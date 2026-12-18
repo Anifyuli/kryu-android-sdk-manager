@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import Kryu
-import Kryu.components
 
 Item {
     id: page

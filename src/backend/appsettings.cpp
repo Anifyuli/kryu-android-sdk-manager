@@ -1,5 +1,6 @@
 #include "appsettings.h"
 
+#include <QDir>
 #include <QSettings>
 
 namespace {

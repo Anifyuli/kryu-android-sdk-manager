@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls
 import Kryu
-import Kryu.components
 
 Item {
     id: page
@@ -187,9 +187,10 @@ Item {
     Dialog {
         id: uninstallDialog
         property string path: ""
-        anchors.centerIn: parent
         modal: true
         title: "Uninstall Paket"
+        width: 440
+        height: 190
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: sdkManager.uninstall(path)
 

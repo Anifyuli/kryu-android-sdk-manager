@@ -43,6 +43,12 @@ qt_add_executable(kryu-android-sdk-manager
     src/backend/tooldetector.cpp
 )
 
+# Single QML module "Kryu"; components/ and pages/ become importable
+# sub-packages (Kryu.components, Kryu.pages). QTP0004 OLD keeps the
+# implicit per-directory layout without requiring qmldir files.
+qt_policy(SET QTP0004 OLD)
+set_source_files_properties(qml/Theme.qml qml/AppState.qml
+    PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_qml_module(kryu-android-sdk-manager
     URI Kryu
     VERSION 1.0
@@ -66,8 +72,6 @@ qt_add_qml_module(kryu-android-sdk-manager
         qml/pages/LogsPage.qml
         qml/pages/SettingsPage.qml
 )
-
-set_source_files_properties(qml/Theme.qml qml/AppState.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 target_link_libraries(kryu-android-sdk-manager PRIVATE
     Qt6::Core

@@ -10,13 +10,13 @@ Rectangle {
     property string variant: "filled" // filled | tonal | outlined | text
     property bool busy: false
     property int horizontalPadding: 20
-    property int height: 40
+    property int buttonHeight: 40
     signal clicked()
 
     property bool hovered: hoverHandler.hovered
 
     implicitWidth: row.implicitWidth + horizontalPadding * 2
-    implicitHeight: height
+    implicitHeight: buttonHeight
     radius: Theme.radiusFull
     clip: true
 

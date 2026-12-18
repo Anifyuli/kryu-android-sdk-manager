@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import Kryu
-import Kryu.components
 
 Item {
     id: page
@@ -277,9 +276,10 @@ Item {
     Dialog {
         id: deleteDialog
         property string name: ""
-        anchors.centerIn: parent
         modal: true
         title: "Hapus AVD"
+        width: 460
+        height: 190
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: avdManager.deleteAvd(name)
 

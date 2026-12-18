@@ -32,18 +32,11 @@ QString ToolDetector::findExecutable(const QString &name) const
 
 void ToolDetector::probe(const QString &name, const QString &path)
 {
-    QVariantMap entry{{"name", name}, {"path", path}, {"installed", !path.isEmpty()}};
-    if (!path.isEmpty()) {
-        QProcess process;
-        process.start(path, {QStringLiteral("--version")});
-        if (process.waitForFinished(4000)) {
-            QString out = QString::fromLocal8Bit(process.readAllStandardOutput())
-                          + QString::fromLocal8Bit(process.readAllStandardError());
-            const QString firstLine = out.section(QLatin1Char('\n'), 0, 0).trimmed();
-            entry[QStringLiteral("version")] = firstLine.left(120);
-        }
-    }
-    m_tools.append(entry);
+    // Existence check only — running `<tool> --version` synchronously on the
+    // GUI thread can block for seconds (e.g. flutter --version).
+    m_tools.append(QVariantMap{{"name", name}, {"path", path},
+                               {"installed", !path.isEmpty()},
+                               {"version", QString()}});
 }
 
 void ToolDetector::refresh()

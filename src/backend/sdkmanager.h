@@ -12,6 +12,13 @@ class AppSettings;
 class CommandRunner;
 class LogModel;
 
+struct SdkPackage {
+    QString path;
+    QString version;
+    QString description;
+    QString location;
+};
+
 // Wraps the Android `sdkmanager` CLI: listing, installing, uninstalling,
 // updating packages and downloading the command-line tools themselves.
 class SdkManager : public QObject
@@ -55,13 +62,6 @@ signals:
     void downloadProgressChanged();
 
 private:
-    struct Package {
-        QString path;
-        QString version;
-        QString description;
-        QString location;
-    };
-
     void runSdkmanager(const QStringList &arguments, bool autoAcceptLicenses = false);
     void parsePackageList(const QString &output);
     void applyParsedPackages();
@@ -76,9 +76,9 @@ private:
     LogModel *m_log;
     QNetworkAccessManager *m_network;
 
-    QVector<Package> m_parsedInstalled;
-    QVector<Package> m_parsedAvailable;
-    QVector<Package> m_parsedUpdates;
+    QVector<SdkPackage> m_parsedInstalled;
+    QVector<SdkPackage> m_parsedAvailable;
+    QVector<SdkPackage> m_parsedUpdates;
 
     QString m_pendingOutput;
     bool m_autoAcceptLicenses = false;

@@ -70,7 +70,7 @@ QString SdkManager::emulatorPath() const
 QVariantList SdkManager::installed() const
 {
     QVariantList list;
-    for (const Package &p : m_parsedInstalled)
+    for (const SdkPackage &p : m_parsedInstalled)
         list.append(QVariantMap{{"path", p.path}, {"version", p.version},
                                 {"description", p.description}, {"location", p.location}});
     return list;
@@ -79,7 +79,7 @@ QVariantList SdkManager::installed() const
 QVariantList SdkManager::available() const
 {
     QVariantList list;
-    for (const Package &p : m_parsedAvailable)
+    for (const SdkPackage &p : m_parsedAvailable)
         list.append(QVariantMap{{"path", p.path}, {"version", p.version},
                                 {"description", p.description}, {"location", p.location}});
     return list;
@@ -88,7 +88,7 @@ QVariantList SdkManager::available() const
 QVariantList SdkManager::updates() const
 {
     QVariantList list;
-    for (const Package &p : m_parsedUpdates)
+    for (const SdkPackage &p : m_parsedUpdates)
         list.append(QVariantMap{{"path", p.path}, {"version", p.version},
                                 {"description", p.description}, {"location", p.location}});
     return list;
@@ -183,12 +183,12 @@ void SdkManager::onRunnerOutput(const QString &text)
 }
 
 namespace {
-Package parsePackageLine(const QString &line)
+SdkPackage parsePackageLine(const QString &line)
 {
     const QStringList cols = line.split(QLatin1Char('|'));
     if (cols.size() < 2)
         return {};
-    Package pkg;
+    SdkPackage pkg;
     pkg.path = cols.at(0).trimmed();
     pkg.version = cols.at(1).trimmed();
     // Description is the second-to-last column when a location column exists,
@@ -245,7 +245,7 @@ void SdkManager::parsePackageList(const QString &output)
         }
         if (!isPackageLine(raw))
             continue;
-        const Package pkg = parsePackageLine(raw);
+        const SdkPackage pkg = parsePackageLine(raw);
         if (pkg.path.isEmpty())
             continue;
         switch (section) {
@@ -260,17 +260,17 @@ void SdkManager::parsePackageList(const QString &output)
     // entries that are not installed, and drop installed entries that also
     // appear under updates.
     QStringList installedPaths;
-    for (const Package &p : m_parsedInstalled)
+    for (const SdkPackage &p : m_parsedInstalled)
         installedPaths.append(p.path);
 
-    QVector<Package> filtered;
-    for (const Package &p : m_parsedAvailable) {
+    QVector<SdkPackage> filtered;
+    for (const SdkPackage &p : m_parsedAvailable) {
         if (!installedPaths.contains(p.path))
             filtered.append(p);
     }
     m_parsedAvailable = filtered;
 
-    auto byPath = [](const Package &a, const Package &b) { return a.path < b.path; };
+    auto byPath = [](const SdkPackage &a, const SdkPackage &b) { return a.path < b.path; };
     std::sort(m_parsedInstalled.begin(), m_parsedInstalled.end(), byPath);
     std::sort(m_parsedAvailable.begin(), m_parsedAvailable.end(), byPath);
     std::sort(m_parsedUpdates.begin(), m_parsedUpdates.end(), byPath);

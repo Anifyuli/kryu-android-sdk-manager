@@ -7,8 +7,8 @@ ColumnLayout {
     id: root
 
     property string label: ""
+    property string placeholderText: ""
     property alias text: input.text
-    property alias placeholderText: input.placeholderText
     property alias readOnly: input.readOnly
     property alias echoMode: input.echoMode
     property alias color: input.color
@@ -35,6 +35,20 @@ ColumnLayout {
         color: input.activeFocus ? Theme.surfaceContainerHigh : Theme.surface
         border.color: input.activeFocus ? Theme.primary : Theme.outlineVariant
         border.width: input.activeFocus ? 2 : 1
+
+        Text {
+            anchors.left: parent.left
+            anchors.leftMargin: 14
+            anchors.right: parent.right
+            anchors.rightMargin: 14
+            anchors.verticalCenter: parent.verticalCenter
+            visible: input.text === "" && root.placeholderText !== ""
+            text: root.placeholderText
+            color: Theme.onSurfaceVariant
+            opacity: 0.7
+            font.pixelSize: Theme.fontSizeBody
+            elide: Text.ElideRight
+        }
 
         TextInput {
             id: input
