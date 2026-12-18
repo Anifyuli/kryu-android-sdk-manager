@@ -73,6 +73,42 @@ qt_add_qml_module(kryu-android-sdk-manager
         qml/pages/SettingsPage.qml
 )
 
+# Translations — .qm files land in the qrc under :/i18n and are picked up
+# by the QTranslator installed in main.cpp based on the system locale.
+find_package(Qt6 COMPONENTS LinguistTools QUIET)
+if(TARGET Qt6::lrelease)
+    qt_add_translations(kryu-android-sdk-manager
+        TS_FILES i18n/kryu_id_ID.ts
+    )
+else()
+    # Fallback for minimal Qt installs without LinguistTools: compile .qm
+    # files with a standalone lrelease binary if one is available.
+    find_program(LRELEASE_EXECUTABLE NAMES lrelease lrelease-pro)
+    if(LRELEASE_EXECUTABLE)
+        set(KRYU_QM_DIR ${CMAKE_CURRENT_BINARY_DIR}/i18n)
+        file(GLOB KRYU_TS_FILES CONFIGURE_DEPENDS i18n/*.ts)
+        set(KRYU_QM_FILES "")
+        foreach(ts_file ${KRYU_TS_FILES})
+            get_filename_component(qm_name ${ts_file} NAME_WE)
+            set(qm_file ${KRYU_QM_DIR}/${qm_name}.qm)
+            add_custom_command(
+                OUTPUT ${qm_file}
+                COMMAND ${CMAKE_COMMAND} -E make_directory ${KRYU_QM_DIR}
+                COMMAND ${LRELEASE_EXECUTABLE} ${ts_file} -qm ${qm_file}
+                DEPENDS ${ts_file}
+                COMMENT "Generating ${qm_name}.qm"
+            )
+            list(APPEND KRYU_QM_FILES ${qm_file})
+            set_source_files_properties(${qm_file}
+                PROPERTIES QT_RESOURCE_ALIAS ${qm_name}.qm)
+        endforeach()
+        qt_add_resources(kryu-android-sdk-manager "kryu_translations"
+            PREFIX "/i18n"
+            FILES ${KRYU_QM_FILES}
+        )
+    endif()
+endif()
+
 target_link_libraries(kryu-android-sdk-manager PRIVATE
     Qt6::Core
     Qt6::Gui

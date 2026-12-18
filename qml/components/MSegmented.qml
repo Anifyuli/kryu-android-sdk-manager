@@ -26,18 +26,22 @@ Rectangle {
                 property int optionIndex: index
 
                 Layout.fillHeight: true
-                Layout.preferredWidth: segmentLabel.implicitWidth + 28
+                Layout.preferredWidth: Math.min(segmentLabel.implicitWidth + 28, 160)
+                Layout.maximumWidth: 160
                 radius: Theme.radiusFull
                 color: optionIndex === root.currentIndex ? Theme.primary : "transparent"
 
                 Text {
                     id: segmentLabel
                     anchors.centerIn: parent
+                    width: parent.width - 8
+                    horizontalAlignment: Text.AlignHCenter
                     text: typeof option === "string" ? option
                          : (option.label !== undefined ? option.label : option)
                     color: optionIndex === root.currentIndex ? Theme.onPrimary : Theme.onSurfaceVariant
                     font.pixelSize: Theme.fontSizeBody
                     font.weight: optionIndex === root.currentIndex ? Font.Medium : Font.Normal
+                    elide: Text.ElideRight
                 }
 
                 HoverHandler {}

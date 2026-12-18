@@ -10,7 +10,7 @@ Item {
     property string searchText: ""
     property var rows: []
 
-    readonly property var categories: ["Terpasang", "Tersedia", "Update"]
+    readonly property var categories: [qsTr("Installed"), qsTr("Available"), qsTr("Updates")]
 
     function sourceList() {
         if (category === 0) return sdkManager.installed
@@ -57,19 +57,19 @@ Item {
             }
             Item { Layout.fillWidth: true }
             MButton {
-                text: "Accept Licenses"
+                text: qsTr("Accept Licenses")
                 variant: "tonal"
                 enabled: !sdkManager.busy && sdkManager.cmdlineToolsInstalled
                 onClicked: sdkManager.acceptLicenses()
             }
             MButton {
-                text: "Update Semua"
+                text: qsTr("Update All")
                 variant: "tonal"
                 enabled: !sdkManager.busy && sdkManager.cmdlineToolsInstalled
                 onClicked: sdkManager.update()
             }
             MButton {
-                text: "Refresh"
+                text: qsTr("Refresh")
                 variant: "outlined"
                 enabled: !sdkManager.busy
                 onClicked: sdkManager.refresh()
@@ -80,7 +80,7 @@ Item {
         MTextField {
             Layout.fillWidth: true
             Layout.maximumWidth: 480
-            placeholderText: "Cari paket… (mis. platform-tools, system-images)"
+            placeholderText: qsTr("Search packages… (e.g. platform-tools, system-images)")
             text: page.searchText
             onTextEdited: page.searchText = text
             enabled: sdkManager.cmdlineToolsInstalled
@@ -92,7 +92,7 @@ Item {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignHCenter
             topPadding: 40
-            text: "Command-line tools belum terpasang.\nBuka Dashboard untuk mengunduhnya."
+            text: qsTr("Command-line tools are not installed.\nOpen the Dashboard to download them.")
             color: Theme.onSurfaceVariant
             horizontalAlignment: Text.AlignHCenter
         }
@@ -101,7 +101,7 @@ Item {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignHCenter
             topPadding: 40
-            text: "Tidak ada paket yang cocok."
+            text: qsTr("No packages match the filter.")
             color: Theme.onSurfaceVariant
             horizontalAlignment: Text.AlignHCenter
         }
@@ -155,7 +155,7 @@ Item {
                         text: modelData.version
                     }
                     MButton {
-                        text: page.category === 0 ? "Uninstall" : "Install"
+                        text: page.category === 0 ? qsTr("Uninstall") : qsTr("Install")
                         variant: page.category === 0 ? "outlined" : "filled"
                         enabled: !sdkManager.busy
                         onClicked: {
@@ -188,14 +188,14 @@ Item {
         id: uninstallDialog
         property string path: ""
         modal: true
-        title: "Uninstall Paket"
+        title: qsTr("Uninstall Package")
         width: 440
         height: 190
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: sdkManager.uninstall(path)
 
         contentItem: Text {
-            text: "Hapus paket " + uninstallDialog.path + "?"
+            text: qsTr("Remove package %1?").arg(uninstallDialog.path)
             color: Theme.onSurface
             font.pixelSize: Theme.fontSizeBody
             wrapMode: Text.WordWrap

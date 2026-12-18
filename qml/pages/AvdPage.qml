@@ -37,7 +37,7 @@ Item {
                 RowLayout {
                     Layout.fillWidth: true
                     Text {
-                        text: "Emulator (AVD)"
+                        text: qsTr("Emulator (AVD)")
                         color: Theme.onSurface
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
@@ -53,7 +53,7 @@ Item {
 
                 Text {
                     visible: avdManager.avds.length === 0
-                    text: "Belum ada AVD.\nBuat baru di panel kanan."
+                    text: qsTr("No AVD yet.\nCreate one in the panel on the right.")
                     color: Theme.onSurfaceVariant
                     horizontalAlignment: Text.AlignHCenter
                     Layout.fillWidth: true
@@ -105,12 +105,12 @@ Item {
                             RowLayout {
                                 spacing: 8
                                 MButton {
-                                    text: "Start"
+                                    text: qsTr("Start")
                                     variant: "tonal"
                                     onClicked: avdManager.launchAvd(modelData.name)
                                 }
                                 MButton {
-                                    text: "Delete"
+                                    text: qsTr("Delete")
                                     variant: "text"
                                     onClicked: {
                                         deleteDialog.name = modelData.name
@@ -145,15 +145,15 @@ Item {
                         ColumnLayout {
                             spacing: 14
                             Text {
-                                text: "Buat AVD Baru"
+                                text: qsTr("Create New AVD")
                                 color: Theme.onSurface
                                 font.pixelSize: Theme.fontSizeTitle
                                 font.weight: Font.DemiBold
                             }
 
                             MTextField {
-                                label: "Nama AVD"
-                                placeholderText: "mis. Pixel_6_API_34"
+                                label: qsTr("AVD name")
+                                placeholderText: qsTr("e.g. Pixel_6_API_34")
                                 text: page.avdName
                                 onTextEdited: page.avdName = text
                                 Layout.fillWidth: true
@@ -172,7 +172,7 @@ Item {
                                     Layout.fillWidth: true
                                     model: avdManager.systemImages
                                     textRole: "path"
-                                    displayText: page.systemImagePath !== "" ? page.systemImagePath : "Pilih system image…"
+                                    displayText: page.systemImagePath !== "" ? page.systemImagePath : qsTr("Select a system image…")
                                     popup.width: imageCombo.width
                                     onActivated: function(index) {
                                         page.systemImagePath = avdManager.systemImages[index].path
@@ -190,7 +190,7 @@ Item {
                                 spacing: 6
                                 Layout.fillWidth: true
                                 Text {
-                                    text: "Device Profile (opsional)"
+                                    text: qsTr("Device Profile (optional)")
                                     color: Theme.onSurfaceVariant
                                     font.pixelSize: Theme.fontSizeSmall
                                 }
@@ -199,7 +199,7 @@ Item {
                                     Layout.fillWidth: true
                                     model: avdManager.devices
                                     displayText: {
-                                        if (page.deviceId === "") return "Default"
+                                        if (page.deviceId === "") return qsTr("Default")
                                         for (const d of avdManager.devices)
                                             if (d.id === page.deviceId) return d.name + " (" + d.id + ")"
                                         return page.deviceId
@@ -220,7 +220,7 @@ Item {
                             RowLayout {
                                 spacing: 12
                                 MButton {
-                                    text: "Buat AVD"
+                                    text: qsTr("Create AVD")
                                     variant: "filled"
                                     enabled: page.avdName.trim() !== "" && page.systemImagePath !== ""
                                              && !avdManager.busy && !sdkManager.busy
@@ -228,7 +228,7 @@ Item {
                                 }
                                 Text {
                                     visible: avdManager.systemImages.length === 0
-                                    text: "Belum ada system image — install via menu SDK Packages."
+                                    text: qsTr("No system image installed — install one via SDK Packages.")
                                     color: Theme.warning
                                     font.pixelSize: Theme.fontSizeSmall
                                     Layout.fillWidth: true
@@ -243,7 +243,7 @@ Item {
                         ColumnLayout {
                             spacing: 8
                             Text {
-                                text: "System Images Terpasang"
+                                text: qsTr("Installed System Images")
                                 color: Theme.onSurface
                                 font.pixelSize: Theme.fontSizeTitle
                                 font.weight: Font.DemiBold
@@ -262,7 +262,7 @@ Item {
                             }
                             Text {
                                 visible: avdManager.systemImages.length === 0
-                                text: "Tidak ada system image terpasang."
+                                text: qsTr("No system image installed.")
                                 color: Theme.onSurfaceVariant
                                 font.pixelSize: Theme.fontSizeBody
                             }
@@ -277,14 +277,14 @@ Item {
         id: deleteDialog
         property string name: ""
         modal: true
-        title: "Hapus AVD"
+        title: qsTr("Delete AVD")
         width: 460
         height: 190
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: avdManager.deleteAvd(name)
 
         contentItem: Text {
-            text: "Hapus emulator '" + deleteDialog.name + "'? Tindakan ini tidak dapat dibatalkan."
+            text: qsTr("Delete emulator '%1'? This cannot be undone.").arg(deleteDialog.name)
             color: Theme.onSurface
             font.pixelSize: Theme.fontSizeBody
             wrapMode: Text.WordWrap

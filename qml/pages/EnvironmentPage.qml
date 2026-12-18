@@ -46,13 +46,13 @@ Item {
                     RowLayout {
                         Layout.fillWidth: true
                         Text {
-                            text: "Variabel Environment"
+                            text: qsTr("Environment Variables")
                             color: Theme.onSurface
                             font.pixelSize: Theme.fontSizeTitle
                             font.weight: Font.DemiBold
                             Layout.fillWidth: true
                         }
-                        MChip { text: "otomatis dari pengaturan" }
+                        MChip { text: qsTr("auto from settings") }
                     }
                     Repeater {
                         model: envManager.variables
@@ -86,7 +86,7 @@ Item {
                     }
                     Text {
                         visible: envManager.variables.length === 0
-                        text: "Atur Android SDK path di Pengaturan terlebih dahulu."
+                        text: qsTr("Set the Android SDK path in Settings first.")
                         color: Theme.warning
                         font.pixelSize: Theme.fontSizeBody
                     }
@@ -99,13 +99,13 @@ Item {
                 ColumnLayout {
                     spacing: 12
                     Text {
-                        text: "Terapkan ke Shell"
+                        text: qsTr("Apply to Shell")
                         color: Theme.onSurface
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
                     }
                     Text {
-                        text: "Blok environment akan ditulis di antara marker '# >>> kryu-android-sdk-manager >>>' sehingga aman di-update ulang."
+                        text: qsTr("An environment block will be written between the '# >>> kryu-android-sdk-manager >>>' markers so it can be safely updated again.")
                         color: Theme.onSurfaceVariant
                         font.pixelSize: Theme.fontSizeSmall
                         wrapMode: Text.WordWrap
@@ -139,12 +139,12 @@ Item {
                     RowLayout {
                         spacing: 12
                         MButton {
-                            text: "Terapkan ke Shell Terpilih"
+                            text: qsTr("Apply to Selected Shells")
                             variant: "filled"
                             onClicked: page.applySelected()
                         }
                         MButton {
-                            text: "Terapkan ke Semua"
+                            text: qsTr("Apply to All")
                             variant: "tonal"
                             onClicked: page.applyAll()
                         }
@@ -161,7 +161,7 @@ Item {
                     RowLayout {
                         Layout.fillWidth: true
                         Text {
-                            text: "Pratinjau Skrip"
+                            text: qsTr("Script Preview")
                             color: Theme.onSurface
                             font.pixelSize: Theme.fontSizeTitle
                             font.weight: Font.DemiBold
@@ -174,7 +174,7 @@ Item {
                             displayText: page.previewShell
                         }
                         MButton {
-                            text: "Salin"
+                            text: qsTr("Copy")
                             variant: "tonal"
                             onClicked: {
                                 scriptText.selectAll()

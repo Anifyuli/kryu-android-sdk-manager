@@ -23,15 +23,15 @@ Item {
             Layout.fillWidth: true
             spacing: 12
             Text {
-                text: "Toolchain Terdeteksi"
+                text: qsTr("Detected Toolchain")
                 color: Theme.onSurface
                 font.pixelSize: Theme.fontSizeTitle
                 font.weight: Font.DemiBold
                 Layout.fillWidth: true
             }
-            MChip { text: toolCount() + " / " + toolDetector.tools.length + " terpasang" }
+            MChip { text: qsTr("%1 / %2 installed").arg(toolCount()).arg(toolDetector.tools.length) }
             MButton {
-                text: "Pindai Ulang"
+                text: qsTr("Rescan")
                 variant: "tonal"
                 enabled: !toolDetector.scanning
                 onClicked: toolDetector.refresh()
@@ -82,7 +82,7 @@ Item {
                             Layout.preferredWidth: 110
                         }
                         Text {
-                            text: modelData.path !== "" ? modelData.path : "tidak ditemukan"
+                            text: modelData.path !== "" ? modelData.path : qsTr("not found")
                             color: modelData.installed ? Theme.onSurfaceVariant : Theme.error
                             font.family: Theme.monoFamily
                             font.pixelSize: Theme.fontSizeSmall

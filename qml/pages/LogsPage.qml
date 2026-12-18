@@ -11,10 +11,10 @@ Item {
 
     function levelName(level) {
         switch (level) {
-        case 0: return "DEBUG"
-        case 1: return "INFO"
-        case 2: return "WARN"
-        case 3: return "ERROR"
+        case 0: return qsTr("DEBUG")
+        case 1: return qsTr("INFO")
+        case 2: return qsTr("WARN")
+        case 3: return qsTr("ERROR")
         }
         return "?"
     }
@@ -76,20 +76,20 @@ Item {
             Layout.fillWidth: true
             spacing: 12
             Text {
-                text: "Log Aktivitas"
+                text: qsTr("Activity Log")
                 color: Theme.onSurface
                 font.pixelSize: Theme.fontSizeTitle
                 font.weight: Font.DemiBold
                 Layout.fillWidth: true
             }
             ComboBox {
-                model: ["Semua Level", "Debug", "Info", "Warning", "Error"]
+                model: [qsTr("All Levels"), qsTr("Debug"), qsTr("Info"), qsTr("Warning"), qsTr("Error")]
                 currentIndex: 0
                 onActivated: function(index) { page.levelFilter = index - 1 }
                 displayText: currentText
             }
             MButton {
-                text: "Bersihkan"
+                text: qsTr("Clear")
                 variant: "tonal"
                 onClicked: logModel.clear()
             }
@@ -159,7 +159,7 @@ Item {
             Text {
                 anchors.centerIn: parent
                 visible: page.rows.length === 0
-                text: "Belum ada log."
+                text: qsTr("No logs yet.")
                 color: Theme.onSurfaceVariant
             }
         }

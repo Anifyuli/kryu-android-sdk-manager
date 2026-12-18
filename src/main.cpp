@@ -5,6 +5,8 @@
 #include <QQmlContext>
 #include <QPalette>
 #include <QQuickStyle>
+#include <QLocale>
+#include <QTranslator>
 
 #include "backend/appsettings.h"
 #include "backend/avdmanager.h"
@@ -29,7 +31,31 @@ int main(int argc, char *argv[])
 
     QQuickStyle::setStyle(QStringLiteral("Basic"));
 
+    // Follow the system UI language. QLocale::uiLanguages() returns BCP-47
+    // tags like "id-ID" while .qm files use underscores ("id_ID"), so
+    // normalize before probing :/i18n/kryu_<locale>.qm.
+    QTranslator translator;
+    QStringList candidates = QLocale::system().uiLanguages();
+    candidates.prepend(QLocale::system().name());
+    for (QString locale : candidates) {
+        locale.replace(QLatin1Char('-'), QLatin1Char('_'));
+        if (translator.load(QStringLiteral(":/i18n/kryu_%1.qm").arg(locale))) {
+            QCoreApplication::installTranslator(&translator);
+            break;
+        }
+    }
+
     AppSettings settings;
+
+    // UI font: empty setting = system default; otherwise the chosen family.
+    auto applyUiFont = [&app, &settings]() {
+        QFont font = app.font();
+        font.setFamily(settings.fontFamily());
+        app.setFont(font);
+    };
+    applyUiFont();
+    QObject::connect(&settings, &AppSettings::fontFamilyChanged, &app, applyUiFont);
+
     CommandRunner runner;
     LogModel logModel;
     SdkManager sdkManager(&settings, &runner, &logModel);

@@ -26,6 +26,8 @@ ColumnLayout {
         text: root.label
         color: Theme.onSurfaceVariant
         font.pixelSize: Theme.fontSizeSmall
+        elide: Text.ElideRight
+        Layout.fillWidth: true
     }
 
     Rectangle {

@@ -12,6 +12,7 @@ class AppSettings : public QObject
     Q_PROPERTY(QString cmdlineToolsUrl READ cmdlineToolsUrl WRITE setCmdlineToolsUrl
                    NOTIFY cmdlineToolsUrlChanged)
     Q_PROPERTY(QString theme READ theme WRITE setTheme NOTIFY themeChanged)
+    Q_PROPERTY(QString fontFamily READ fontFamily WRITE setFontFamily NOTIFY fontFamilyChanged)
 
 public:
     explicit AppSettings(QObject *parent = nullptr);
@@ -29,11 +30,18 @@ public:
     QString theme() const;
     void setTheme(const QString &theme);
 
+    // Font family for the UI — empty means the system default font.
+    QString fontFamily() const;
+    void setFontFamily(const QString &family);
+
+    Q_INVOKABLE QStringList fontFamilies() const;
+
 signals:
     void sdkPathChanged();
     void javaHomeChanged();
     void cmdlineToolsUrlChanged();
     void themeChanged();
+    void fontFamilyChanged();
 
 private:
     void load();
@@ -43,4 +51,5 @@ private:
     QString m_javaHome;
     QString m_cmdlineToolsUrl;
     QString m_theme;
+    QString m_fontFamily;
 };

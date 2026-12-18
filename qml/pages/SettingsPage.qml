@@ -28,7 +28,7 @@ Item {
                 ColumnLayout {
                     spacing: 14
                     Text {
-                        text: "SDK & Lokasi"
+                        text: qsTr("SDK & Location")
                         color: Theme.onSurface
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
@@ -38,13 +38,13 @@ Item {
                         spacing: 10
                         MTextField {
                             id: sdkPathField
-                            label: "Android SDK Path"
+                            label: qsTr("Android SDK Path")
                             text: appSettings.sdkPath
                             onTextEdited: appSettings.sdkPath = text
                             Layout.fillWidth: true
                         }
                         MButton {
-                            text: "Browse"
+                            text: qsTr("Browse")
                             variant: "tonal"
                             onClicked: sdkDialog.open()
                         }
@@ -54,19 +54,19 @@ Item {
                         spacing: 10
                         MTextField {
                             id: javaHomeField
-                            label: "Java Home (JAVA_HOME)"
-                            placeholderText: "Kosongkan untuk pakai Java sistem"
+                            label: qsTr("Java Home (JAVA_HOME)")
+                            placeholderText: qsTr("Leave empty to use system Java")
                             text: appSettings.javaHome
                             onTextEdited: appSettings.javaHome = text
                             Layout.fillWidth: true
                         }
                         MButton {
-                            text: "Browse"
+                            text: qsTr("Browse")
                             variant: "tonal"
                             onClicked: javaDialog.open()
                         }
                         MButton {
-                            text: "Deteksi"
+                            text: qsTr("Detect")
                             variant: "outlined"
                             onClicked: {
                                 const home = envManager.detectJavaHome()
@@ -78,7 +78,7 @@ Item {
                     ComboBox {
                         visible: envManager.detectJdks().length > 0
                         model: envManager.detectJdks()
-                        displayText: "Pilih JDK terdeteksi…"
+                        displayText: qsTr("Select a detected JDK…")
                         onActivated: function(index) {
                             appSettings.javaHome = envManager.detectJdks()[index].path
                         }
@@ -96,7 +96,7 @@ Item {
                 ColumnLayout {
                     spacing: 14
                     Text {
-                        text: "Tampilan"
+                        text: qsTr("Appearance")
                         color: Theme.onSurface
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
@@ -104,13 +104,13 @@ Item {
                     RowLayout {
                         spacing: 16
                         Text {
-                            text: "Tema"
+                            text: qsTr("Theme")
                             color: Theme.onSurfaceVariant
                             font.pixelSize: Theme.fontSizeBody
                             Layout.preferredWidth: 120
                         }
                         ComboBox {
-                            model: ["Sistem", "Terang", "Gelap"]
+                            model: [qsTr("System"), qsTr("Light"), qsTr("Dark")]
                             currentIndex: appSettings.theme === "" ? 0
                                           : (appSettings.theme === "light" ? 1 : 2)
                             onActivated: function(index) {
@@ -118,7 +118,38 @@ Item {
                             }
                         }
                         Item { Layout.fillWidth: true }
-                        MChip { text: "Aksen: warna sistem" }
+                        MChip { text: qsTr("Accent: system color") }
+                    }
+
+                    RowLayout {
+                        spacing: 16
+                        Text {
+                            text: qsTr("Font")
+                            color: Theme.onSurfaceVariant
+                            font.pixelSize: Theme.fontSizeBody
+                            Layout.preferredWidth: 120
+                        }
+                        ComboBox {
+                            id: fontCombo
+                            Layout.fillWidth: true
+                            textRole: "label"
+                            model: {
+                                const opts = [{ label: qsTr("System default"), family: "" }]
+                                for (const f of appSettings.fontFamilies())
+                                    opts.push({ label: f, family: f })
+                                return opts
+                            }
+                            currentIndex: {
+                                const opts = fontCombo.model
+                                for (let i = 0; i < opts.length; i++)
+                                    if (opts[i].family === appSettings.fontFamily) return i
+                                return 0
+                            }
+                            onActivated: function(index) {
+                                appSettings.fontFamily = fontCombo.model[index].family
+                            }
+                            displayText: currentText
+                        }
                     }
                 }
             }
@@ -134,13 +165,13 @@ Item {
                         font.weight: Font.DemiBold
                     }
                     MTextField {
-                        label: "URL Unduhan cmdline-tools (Linux)"
+                        label: qsTr("cmdline-tools download URL (Linux)")
                         text: appSettings.cmdlineToolsUrl
                         onTextEdited: appSettings.cmdlineToolsUrl = text
                         Layout.fillWidth: true
                     }
                     Text {
-                        text: "Diunduh dari dl.google.com saat Command-line Tools belum terpasang."
+                        text: qsTr("Downloaded from dl.google.com when Command-line Tools are not installed yet.")
                         color: Theme.onSurfaceVariant
                         font.pixelSize: Theme.fontSizeSmall
                         wrapMode: Text.WordWrap
@@ -154,18 +185,18 @@ Item {
                 ColumnLayout {
                     spacing: 8
                     Text {
-                        text: "Tentang"
+                        text: qsTr("About")
                         color: Theme.onSurface
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
                     }
                     Text {
-                        text: "Kryu Android SDK Manager v" + Qt.application.version
+                        text: qsTr("Kryu Android SDK Manager v%1").arg(Qt.application.version)
                         color: Theme.onSurfaceVariant
                         font.pixelSize: Theme.fontSizeBody
                     }
                     Text {
-                        text: "Kelola Android SDK & emulator tanpa Android Studio.\nBackend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME"
+                        text: qsTr("Manage the Android SDK & emulators without Android Studio.\nBackend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME")
                         color: Theme.onSurfaceVariant
                         font.pixelSize: Theme.fontSizeSmall
                         wrapMode: Text.WordWrap
@@ -178,7 +209,7 @@ Item {
 
     FolderDialog {
         id: sdkDialog
-        title: "Pilih Android SDK Path"
+        title: qsTr("Select Android SDK Path")
         currentFolder: "file://" + appSettings.sdkPath
         onAccepted: {
             const folder = selectedFolder.toString().replace("file://", "")
@@ -188,7 +219,7 @@ Item {
 
     FolderDialog {
         id: javaDialog
-        title: "Pilih Java Home"
+        title: qsTr("Select Java Home")
         currentFolder: "file:///usr/lib/jvm"
         onAccepted: {
             const folder = selectedFolder.toString().replace("file://", "")

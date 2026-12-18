@@ -12,7 +12,7 @@ ApplicationWindow {
     minimumWidth: 1024
     minimumHeight: 640
     visible: true
-    title: "Kryu — Android SDK Manager"
+    title: qsTr("Kryu — Android SDK Manager")
     color: Theme.background
 
     // Keep native controls (dialogs, combos, checkboxes) in sync with the theme.
@@ -58,13 +58,13 @@ ApplicationWindow {
     }
 
     readonly property var navItems: [
-        { "glyph": Theme.iconCodes.dashboard, "label": "Dashboard", "page": 0 },
-        { "glyph": Theme.iconCodes.inventory, "label": "SDK Packages", "page": 1 },
-        { "glyph": Theme.iconCodes.android, "label": "Emulators", "page": 2 },
-        { "glyph": Theme.iconCodes.dataObject, "label": "Environment", "page": 3 },
-        { "glyph": Theme.iconCodes.build, "label": "Tools", "page": 4 },
-        { "glyph": Theme.iconCodes.listAlt, "label": "Logs", "page": 5 },
-        { "glyph": Theme.iconCodes.settings, "label": "Settings", "page": 6 }
+        { "glyph": Theme.iconCodes.dashboard, "label": qsTr("Dashboard"), "page": 0 },
+        { "glyph": Theme.iconCodes.inventory, "label": qsTr("SDK Packages"), "page": 1 },
+        { "glyph": Theme.iconCodes.android, "label": qsTr("Emulators"), "page": 2 },
+        { "glyph": Theme.iconCodes.dataObject, "label": qsTr("Environment"), "page": 3 },
+        { "glyph": Theme.iconCodes.build, "label": qsTr("Tools"), "page": 4 },
+        { "glyph": Theme.iconCodes.listAlt, "label": qsTr("Logs"), "page": 5 },
+        { "glyph": Theme.iconCodes.settings, "label": qsTr("Settings"), "page": 6 }
     ]
 
     RowLayout {
@@ -114,7 +114,7 @@ ApplicationWindow {
                             font.weight: Font.DemiBold
                         }
                         Text {
-                            text: "Android SDK Manager"
+                            text: qsTr("Android SDK Manager")
                             color: Theme.onSurfaceVariant
                             font.pixelSize: Theme.fontSizeSmall
                         }
@@ -153,7 +153,7 @@ ApplicationWindow {
                         color: sdkManager.cmdlineToolsInstalled ? Theme.success : Theme.warning
                     }
                     Text {
-                        text: sdkManager.cmdlineToolsInstalled ? "SDK siap" : "Tools belum ada"
+                        text: sdkManager.cmdlineToolsInstalled ? qsTr("SDK ready") : qsTr("Tools missing")
                         color: Theme.onSurfaceVariant
                         font.pixelSize: Theme.fontSizeSmall
                     }
@@ -245,7 +245,7 @@ ApplicationWindow {
                     }
                     Text {
                         visible: commandRunner.busy
-                        text: "Sedang bekerja…"
+                        text: qsTr("Working…")
                         color: Theme.primary
                         font.pixelSize: Theme.fontSizeSmall
                     }

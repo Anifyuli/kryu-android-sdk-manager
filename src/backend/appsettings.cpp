@@ -1,6 +1,7 @@
 #include "appsettings.h"
 
 #include <QDir>
+#include <QFontDatabase>
 #include <QSettings>
 
 namespace {
@@ -25,6 +26,7 @@ void AppSettings::load()
     m_cmdlineToolsUrl = settings.value(QStringLiteral("cmdlineToolsUrl"),
                                        QString::fromLatin1(kDefaultCmdlineToolsUrl)).toString();
     m_theme = settings.value(QStringLiteral("theme"), QString()).toString();
+    m_fontFamily = settings.value(QStringLiteral("fontFamily"), QString()).toString();
 }
 
 void AppSettings::save()
@@ -34,6 +36,7 @@ void AppSettings::save()
     settings.setValue(QStringLiteral("javaHome"), m_javaHome);
     settings.setValue(QStringLiteral("cmdlineToolsUrl"), m_cmdlineToolsUrl);
     settings.setValue(QStringLiteral("theme"), m_theme);
+    settings.setValue(QStringLiteral("fontFamily"), m_fontFamily);
 }
 
 QString AppSettings::sdkPath() const { return m_sdkPath; }
@@ -74,4 +77,19 @@ void AppSettings::setTheme(const QString &theme)
     m_theme = theme;
     save();
     emit themeChanged();
+}
+
+QString AppSettings::fontFamily() const { return m_fontFamily; }
+void AppSettings::setFontFamily(const QString &family)
+{
+    if (m_fontFamily == family)
+        return;
+    m_fontFamily = family;
+    save();
+    emit fontFamilyChanged();
+}
+
+QStringList AppSettings::fontFamilies() const
+{
+    return QFontDatabase::families();
 }

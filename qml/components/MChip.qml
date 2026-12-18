@@ -20,5 +20,8 @@ Rectangle {
         text: root.text
         color: root.textColor
         font.pixelSize: Theme.fontSizeSmall
+        elide: Text.ElideRight
+        width: Math.min(implicitWidth, 240)
+        horizontalAlignment: Text.AlignHCenter
     }
 }

@@ -58,6 +58,8 @@ Rectangle {
             }
             font.pixelSize: Theme.fontSizeBody
             font.weight: Font.Medium
+            elide: Text.ElideRight
+            Layout.maximumWidth: 320
         }
     }
 

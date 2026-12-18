@@ -32,13 +32,13 @@ QVector<EnvManager::EnvVar> EnvManager::envVars() const
     const QString sdk = m_settings->sdkPath();
     if (!sdk.isEmpty()) {
         vars.append({QStringLiteral("ANDROID_HOME"), sdk,
-                     QStringLiteral("Android SDK root")});
+                     tr("Android SDK root")});
         vars.append({QStringLiteral("ANDROID_SDK_ROOT"), sdk,
-                     QStringLiteral("Android SDK root (legacy)")});
+                     tr("Android SDK root (legacy)")});
     }
     if (!m_settings->javaHome().isEmpty()) {
         vars.append({QStringLiteral("JAVA_HOME"), m_settings->javaHome(),
-                     QStringLiteral("Java home for Gradle/Android builds")});
+                     tr("Java home for Gradle/Android builds")});
     }
     return vars;
 }
@@ -55,10 +55,10 @@ QVariantList EnvManager::variables() const
 QVariantList EnvManager::shells() const
 {
     return {
-        QVariantMap{{"id", QStringLiteral("bash")}, {"label", QStringLiteral("Bash (~/.bashrc)")}},
-        QVariantMap{{"id", QStringLiteral("zsh")}, {"label", QStringLiteral("Zsh (~/.zshrc)")}},
-        QVariantMap{{"id", QStringLiteral("fish")}, {"label", QStringLiteral("Fish (~/.config/fish/config.fish)")}},
-        QVariantMap{{"id", QStringLiteral("powershell")}, {"label", QStringLiteral("PowerShell (profile.ps1)")}},
+        QVariantMap{{"id", QStringLiteral("bash")}, {"label", tr("Bash (~/.bashrc)")}},
+        QVariantMap{{"id", QStringLiteral("zsh")}, {"label", tr("Zsh (~/.zshrc)")}},
+        QVariantMap{{"id", QStringLiteral("fish")}, {"label", tr("Fish (~/.config/fish/config.fish)")}},
+        QVariantMap{{"id", QStringLiteral("powershell")}, {"label", tr("PowerShell (profile.ps1)")}},
     };
 }
 
