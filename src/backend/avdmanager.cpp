@@ -11,6 +11,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QProcess>
+#include <QStandardPaths>
 #include <QTextStream>
 
 AvdManager::AvdManager(AppSettings *settings, SdkManager *sdk, CommandRunner *runner,
@@ -37,6 +38,15 @@ QString AvdManager::avdHome() const
 
 QString AvdManager::avdmanagerPath() const
 {
+    if (m_settings->toolsSource() == QLatin1String("system")) {
+#ifdef Q_OS_WIN
+        const QString sys = QStandardPaths::findExecutable(QStringLiteral("avdmanager.bat"));
+#else
+        const QString sys = QStandardPaths::findExecutable(QStringLiteral("avdmanager"));
+#endif
+        if (!sys.isEmpty())
+            return sys;
+    }
     const QString base = m_settings->sdkPath() + QStringLiteral("/cmdline-tools/latest/bin/");
 #ifdef Q_OS_WIN
     const QString candidate = base + QStringLiteral("avdmanager.bat");

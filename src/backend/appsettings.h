@@ -13,6 +13,8 @@ class AppSettings : public QObject
                    NOTIFY cmdlineToolsUrlChanged)
     Q_PROPERTY(QString theme READ theme WRITE setTheme NOTIFY themeChanged)
     Q_PROPERTY(QString fontFamily READ fontFamily WRITE setFontFamily NOTIFY fontFamilyChanged)
+    // "kryu" = tools bundled under sdkPath; "system" = executables on PATH.
+    Q_PROPERTY(QString toolsSource READ toolsSource WRITE setToolsSource NOTIFY toolsSourceChanged)
 
 public:
     explicit AppSettings(QObject *parent = nullptr);
@@ -36,12 +38,16 @@ public:
 
     Q_INVOKABLE QStringList fontFamilies() const;
 
+    QString toolsSource() const;
+    void setToolsSource(const QString &source);
+
 signals:
     void sdkPathChanged();
     void javaHomeChanged();
     void cmdlineToolsUrlChanged();
     void themeChanged();
     void fontFamilyChanged();
+    void toolsSourceChanged();
 
 private:
     void load();
@@ -52,4 +58,5 @@ private:
     QString m_cmdlineToolsUrl;
     QString m_theme;
     QString m_fontFamily;
+    QString m_toolsSource;
 };

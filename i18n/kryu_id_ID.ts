@@ -4,52 +4,52 @@
 <context>
     <name>AvdManager</name>
     <message>
-        <location filename="../src/backend/avdmanager.cpp" line="167"/>
+        <location filename="../src/backend/avdmanager.cpp" line="177"/>
         <source>AVD name and system image are required.</source>
         <translation>Nama AVD dan system image wajib diisi.</translation>
     </message>
     <message>
-        <location filename="../src/backend/avdmanager.cpp" line="172"/>
+        <location filename="../src/backend/avdmanager.cpp" line="182"/>
         <source>avdmanager not found. Install command-line tools first.</source>
         <translation>avdmanager tidak ditemukan. Install command-line tools dulu.</translation>
     </message>
     <message>
-        <location filename="../src/backend/avdmanager.cpp" line="189"/>
+        <location filename="../src/backend/avdmanager.cpp" line="199"/>
         <source>Creating AVD &apos;%1&apos; …</source>
         <translation>Membuat AVD &apos;%1&apos; …</translation>
     </message>
     <message>
-        <location filename="../src/backend/avdmanager.cpp" line="211"/>
+        <location filename="../src/backend/avdmanager.cpp" line="221"/>
         <source>Deleted AVD &apos;%1&apos;.</source>
         <translation>AVD &apos;%1&apos; dihapus.</translation>
     </message>
     <message>
-        <location filename="../src/backend/avdmanager.cpp" line="221"/>
+        <location filename="../src/backend/avdmanager.cpp" line="231"/>
         <source>Emulator binary not found. Install the &apos;emulator&apos; package.</source>
         <translation>Binary emulator tidak ditemukan. Install paket &apos;emulator&apos;.</translation>
     </message>
     <message>
-        <location filename="../src/backend/avdmanager.cpp" line="226"/>
+        <location filename="../src/backend/avdmanager.cpp" line="236"/>
         <source>Launching emulator &apos;%1&apos; …</source>
         <translation>Menjalankan emulator &apos;%1&apos; …</translation>
     </message>
     <message>
-        <location filename="../src/backend/avdmanager.cpp" line="228"/>
+        <location filename="../src/backend/avdmanager.cpp" line="238"/>
         <source>Failed to launch emulator &apos;%1&apos;.</source>
         <translation>Gagal menjalankan emulator &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="../src/backend/avdmanager.cpp" line="239"/>
+        <location filename="../src/backend/avdmanager.cpp" line="249"/>
         <source>Could not list device definitions.</source>
         <translation>Tidak dapat menampilkan daftar device.</translation>
     </message>
     <message>
-        <location filename="../src/backend/avdmanager.cpp" line="245"/>
+        <location filename="../src/backend/avdmanager.cpp" line="255"/>
         <source>AVD &apos;%1&apos; created.</source>
         <translation>AVD &apos;%1&apos; dibuat.</translation>
     </message>
     <message>
-        <location filename="../src/backend/avdmanager.cpp" line="248"/>
+        <location filename="../src/backend/avdmanager.cpp" line="258"/>
         <source>Failed to create AVD &apos;%1&apos; (exit %1).</source>
         <translation>Gagal membuat AVD &apos;%1&apos; (exit %1).</translation>
     </message>
@@ -156,79 +156,89 @@ Buat baru di panel kanan.</translation>
 <context>
     <name>DashboardPage</name>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="45"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="46"/>
         <source>Command-line tools installed</source>
         <translation>Command-line tools terpasang</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="46"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="47"/>
         <source>Command-line tools not installed</source>
         <translation>Command-line tools belum terpasang</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="53"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="54"/>
         <source>Android SDK: %1</source>
         <translation>Android SDK: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="62"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="63"/>
         <source>Downloading command-line tools… %1%</source>
         <translation>Mengunduh command-line tools… %1%</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="83"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="84"/>
         <source>Refresh</source>
         <translation>Refresh</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="89"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="90"/>
         <source>Reinstall</source>
         <translation>Install Ulang</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="89"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="90"/>
         <source>Install Command-line Tools</source>
         <translation>Install Command-line Tools</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="110"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="96"/>
+        <source>Choose Location</source>
+        <translation>Pilih Lokasi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml" line="116"/>
         <source>Not configured</source>
         <translation>Belum dikonfigurasi</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="120"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="126"/>
         <source>Detect Java</source>
         <translation>Deteksi Java</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="128"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="134"/>
         <source>Set Manually</source>
         <translation>Atur Manual</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="149"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="155"/>
         <source>%1 AVD</source>
         <translation>%1 AVD</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="153"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="159"/>
         <source>No AVD yet. Create an emulator from the Emulators page.</source>
         <translation>Belum ada AVD. Buat emulator dari halaman Emulators.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="161"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="167"/>
         <source>Open Emulator Manager</source>
         <translation>Buka Emulator Manager</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="191"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="197"/>
         <source>adb, sdkmanager, avdmanager, emulator, java, gradle, flutter, dart, node</source>
         <translation>adb, sdkmanager, avdmanager, emulator, java, gradle, flutter, dart, node</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DashboardPage.qml" line="197"/>
+        <location filename="../qml/pages/DashboardPage.qml" line="203"/>
         <source>Rescan</source>
         <translation>Pindai Ulang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml" line="215"/>
+        <source>Select Android SDK Path</source>
+        <translation>Pilih Android SDK Path</translation>
     </message>
 </context>
 <context>
@@ -461,97 +471,97 @@ Buat baru di panel kanan.</translation>
 <context>
     <name>SdkManager</name>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="111"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="126"/>
         <source>Command-line tools not installed yet.</source>
         <translation>Command-line tools belum terpasang.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="122"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="137"/>
         <source>Installing %1 …</source>
         <translation>Menginstall %1 …</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="135"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="150"/>
         <source>Uninstalling %1 …</source>
         <translation>Menghapus %1 …</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="144"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="159"/>
         <source>Checking for SDK updates …</source>
         <translation>Memeriksa update SDK …</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="153"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="168"/>
         <source>Accepting SDK licenses …</source>
         <translation>Menyetujui lisensi SDK …</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="161"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="176"/>
         <source>sdkmanager not found. Install the command-line tools first.</source>
         <translation>sdkmanager tidak ditemukan. Install command-line tools dulu.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="290"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="305"/>
         <source>Command-line tools installed.</source>
         <translation>Command-line tools terpasang.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="294"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="309"/>
         <source>Failed to extract command-line tools (exit %1).</source>
         <translation>Gagal mengekstrak command-line tools (exit %1).</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="307"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="322"/>
         <source>Package list refreshed: %1 installed, %2 available.</source>
         <translation>Daftar paket diperbarui: %1 terinstall, %2 tersedia.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="311"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="326"/>
         <source>sdkmanager --list failed (exit %1).</source>
         <translation>sdkmanager --list gagal (exit %1).</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="319"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="334"/>
         <source>License acceptance failed (exit %1).</source>
         <translation>Persetujuan lisensi gagal (exit %1).</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="334"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="349"/>
         <source>Command failed (exit %1): %2</source>
         <translation>Perintah gagal (exit %1): %2</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="339"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="354"/>
         <source>Licenses accepted.</source>
         <translation>Lisensi disetujui.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="345"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="360"/>
         <source>Done: %1</source>
         <translation>Selesai: %1</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="354"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="369"/>
         <source>Invalid command-line tools URL.</source>
         <translation>URL command-line tools tidak valid.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="361"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="376"/>
         <source>Cannot write %1</source>
         <translation>Tidak dapat menulis %1</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="379"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="394"/>
         <source>Downloading command-line tools from %1 …</source>
         <translation>Mengunduh command-line tools dari %1 …</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="403"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="418"/>
         <source>Download failed.</source>
         <translation>Unduhan gagal.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="412"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="425"/>
         <source>Extracting command-line tools into %1 …</source>
         <translation>Mengekstrak command-line tools ke %1 …</translation>
     </message>
@@ -665,79 +675,104 @@ Buka Dashboard untuk mengunduhnya.</translation>
         <translation>Pilih JDK terdeteksi…</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="99"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="95"/>
+        <source>Android tools</source>
+        <translation>Android tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="101"/>
+        <source>Kryu</source>
+        <translation>Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="109"/>
+        <source>Use sdkmanager/avdmanager/emulator/adb from PATH</source>
+        <translation>Gunakan sdkmanager/avdmanager/emulator/adb dari PATH</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="110"/>
+        <source>Download and manage tools inside the SDK path</source>
+        <translation>Unduh dan kelola tools di dalam path SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="125"/>
         <source>Appearance</source>
         <translation>Tampilan</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="107"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="133"/>
         <source>Theme</source>
         <translation>Tema</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="113"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="194"/>
+        <source>cmdline-tools download URL</source>
+        <translation>URL Unduhan cmdline-tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="101"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="139"/>
         <source>System</source>
         <translation>Sistem</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="113"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="139"/>
         <source>Light</source>
         <translation>Terang</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="113"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="139"/>
         <source>Dark</source>
         <translation>Gelap</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="121"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="147"/>
         <source>Accent: system color</source>
         <translation>Aksen: warna sistem</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="127"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="153"/>
         <source>Font</source>
         <translation>Font</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="137"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="163"/>
         <source>System default</source>
         <translation>Default sistem</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="168"/>
         <source>cmdline-tools download URL (Linux)</source>
-        <translation>URL Unduhan cmdline-tools (Linux)</translation>
+        <translation type="vanished">URL Unduhan cmdline-tools (Linux)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="174"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="200"/>
         <source>Downloaded from dl.google.com when Command-line Tools are not installed yet.</source>
         <translation>Diunduh dari dl.google.com saat Command-line Tools belum terpasang.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="188"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="214"/>
         <source>About</source>
         <translation>Tentang</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="194"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="220"/>
         <source>Kryu Android SDK Manager v%1</source>
         <translation>Kryu Android SDK Manager v%1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="199"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="225"/>
         <source>Manage the Android SDK &amp; emulators without Android Studio.
 Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</source>
         <translation>Kelola Android SDK &amp; emulator tanpa Android Studio.
 Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="212"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="238"/>
         <source>Select Android SDK Path</source>
         <translation>Pilih Android SDK Path</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="222"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="248"/>
         <source>Select Java Home</source>
         <translation>Pilih Java Home</translation>
     </message>
@@ -745,7 +780,7 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
 <context>
     <name>ToolDetector</name>
     <message>
-        <location filename="../src/backend/tooldetector.cpp" line="74"/>
+        <location filename="../src/backend/tooldetector.cpp" line="101"/>
         <source>Tool scan finished: %1 tools found.</source>
         <translation>Pemindaian tool selesai: %1 tool ditemukan.</translation>
     </message>

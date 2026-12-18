@@ -88,6 +88,32 @@ Item {
                             text: modelData.name + " — " + modelData.path
                         }
                     }
+
+                    RowLayout {
+                        spacing: 16
+                        Text {
+                            text: qsTr("Android tools")
+                            color: Theme.onSurfaceVariant
+                            font.pixelSize: Theme.fontSizeBody
+                            Layout.preferredWidth: 120
+                        }
+                        MSegmented {
+                            options: [qsTr("Kryu"), qsTr("System")]
+                            currentIndex: appSettings.toolsSource === "system" ? 1 : 0
+                            onActivated: function(index) {
+                                appSettings.toolsSource = index === 1 ? "system" : "kryu"
+                            }
+                        }
+                        Text {
+                            text: appSettings.toolsSource === "system"
+                                  ? qsTr("Use sdkmanager/avdmanager/emulator/adb from PATH")
+                                  : qsTr("Download and manage tools inside the SDK path")
+                            color: Theme.onSurfaceVariant
+                            font.pixelSize: Theme.fontSizeSmall
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
+                    }
                 }
             }
 
@@ -165,7 +191,7 @@ Item {
                         font.weight: Font.DemiBold
                     }
                     MTextField {
-                        label: qsTr("cmdline-tools download URL (Linux)")
+                        label: qsTr("cmdline-tools download URL")
                         text: appSettings.cmdlineToolsUrl
                         onTextEdited: appSettings.cmdlineToolsUrl = text
                         Layout.fillWidth: true

@@ -37,6 +37,16 @@ int SdkManager::downloadProgress() const { return m_downloadProgress; }
 
 QString SdkManager::sdkmanagerPath() const
 {
+    // "system" mode: prefer executables provided by the OS/distro packages.
+    if (m_settings->toolsSource() == QLatin1String("system")) {
+#ifdef Q_OS_WIN
+        const QString sys = QStandardPaths::findExecutable(QStringLiteral("sdkmanager.bat"));
+#else
+        const QString sys = QStandardPaths::findExecutable(QStringLiteral("sdkmanager"));
+#endif
+        if (!sys.isEmpty())
+            return sys;
+    }
     const QString base = m_settings->sdkPath() + QStringLiteral("/cmdline-tools/latest/bin/");
 #ifdef Q_OS_WIN
     const QString candidate = base + QStringLiteral("sdkmanager.bat");
@@ -58,6 +68,11 @@ QString SdkManager::platformToolsPath() const
 
 QString SdkManager::emulatorPath() const
 {
+    if (m_settings->toolsSource() == QLatin1String("system")) {
+        const QString sys = QStandardPaths::findExecutable(QStringLiteral("emulator"));
+        if (!sys.isEmpty())
+            return sys;
+    }
     const QString dir = m_settings->sdkPath() + QStringLiteral("/emulator");
 #ifdef Q_OS_WIN
     const QString exe = dir + QStringLiteral("/emulator.exe");
@@ -406,10 +421,32 @@ void SdkManager::onDownloadFinished()
     }
 
     const QString sdk = m_settings->sdkPath();
-    const QString zip = shellQuote(m_downloadFilePath);
-    const QString target = shellQuote(sdk + QStringLiteral("/cmdline-tools"));
     m_extractingTools = true;
     m_log->info(tr("Extracting command-line tools into %1 …").arg(sdk));
+
+#ifdef Q_OS_WIN
+    // PowerShell Expand-Archive; the zip contains a top-level "cmdline-tools" dir.
+    const QString psQuote = [](const QString &v) {
+        return QLatin1Char('\'') + v + QLatin1Char('\'');
+    };
+    const QString zip = psQuote(m_downloadFilePath);
+    const QString target = psQuote(sdk + QStringLiteral("\\cmdline-tools"));
+    const QString script = QStringLiteral(
+        "$ErrorActionPreference='Stop'; "
+        "$tmp = Join-Path $env:TEMP ('kryu-' + [guid]::NewGuid().ToString('N')); "
+        "Expand-Archive -LiteralPath %1 -DestinationPath $tmp -Force; "
+        "New-Item -ItemType Directory -Force -Path %2 | Out-Null; "
+        "$latest = Join-Path %2 'latest'; "
+        "if (Test-Path $latest) { Remove-Item -Recurse -Force $latest }; "
+        "Move-Item (Join-Path $tmp 'cmdline-tools') $latest; "
+        "Remove-Item -Recurse -Force $tmp; "
+        "Write-Output 'KRYU_TOOLS_OK'").arg(zip, target);
+    m_runner->run(QStringLiteral("powershell"),
+                  {QStringLiteral("-NoProfile"), QStringLiteral("-ExecutionPolicy"),
+                   QStringLiteral("Bypass"), QStringLiteral("-Command"), script});
+#else
+    const QString zip = shellQuote(m_downloadFilePath);
+    const QString target = shellQuote(sdk + QStringLiteral("/cmdline-tools"));
     m_runner->runShell(QStringLiteral(
         "set -e; tmp=$(mktemp -d); "
         "unzip -q -o %1 -d \"$tmp\"; "
@@ -418,4 +455,5 @@ void SdkManager::onDownloadFinished()
         "mv \"$tmp/cmdline-tools\" %2/latest; "
         "rm -rf \"$tmp\"; "
         "echo KRYU_TOOLS_OK").arg(zip, target));
+#endif
 }

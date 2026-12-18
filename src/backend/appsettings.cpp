@@ -7,8 +7,20 @@
 namespace {
 constexpr auto kOrg = "Kryu";
 constexpr auto kApp = "AndroidSdkManager";
-constexpr auto kDefaultCmdlineToolsUrl =
-    "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip";
+
+QString defaultCmdlineToolsUrl()
+{
+#if defined(Q_OS_WIN)
+    return QStringLiteral(
+        "https://dl.google.com/android/repository/commandlinetools-win-13114758_latest.zip");
+#elif defined(Q_OS_MACOS)
+    return QStringLiteral(
+        "https://dl.google.com/android/repository/commandlinetools-mac-13114758_latest.zip");
+#else
+    return QStringLiteral(
+        "https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip");
+#endif
+}
 }
 
 AppSettings::AppSettings(QObject *parent)
@@ -24,9 +36,11 @@ void AppSettings::load()
                                QDir::homePath() + QStringLiteral("/Android/Sdk")).toString();
     m_javaHome = settings.value(QStringLiteral("javaHome")).toString();
     m_cmdlineToolsUrl = settings.value(QStringLiteral("cmdlineToolsUrl"),
-                                       QString::fromLatin1(kDefaultCmdlineToolsUrl)).toString();
+                                       defaultCmdlineToolsUrl()).toString();
     m_theme = settings.value(QStringLiteral("theme"), QString()).toString();
     m_fontFamily = settings.value(QStringLiteral("fontFamily"), QString()).toString();
+    m_toolsSource = settings.value(QStringLiteral("toolsSource"),
+                                   QStringLiteral("kryu")).toString();
 }
 
 void AppSettings::save()
@@ -37,6 +51,7 @@ void AppSettings::save()
     settings.setValue(QStringLiteral("cmdlineToolsUrl"), m_cmdlineToolsUrl);
     settings.setValue(QStringLiteral("theme"), m_theme);
     settings.setValue(QStringLiteral("fontFamily"), m_fontFamily);
+    settings.setValue(QStringLiteral("toolsSource"), m_toolsSource);
 }
 
 QString AppSettings::sdkPath() const { return m_sdkPath; }
@@ -92,4 +107,14 @@ void AppSettings::setFontFamily(const QString &family)
 QStringList AppSettings::fontFamilies() const
 {
     return QFontDatabase::families();
+}
+
+QString AppSettings::toolsSource() const { return m_toolsSource; }
+void AppSettings::setToolsSource(const QString &source)
+{
+    if (m_toolsSource == source)
+        return;
+    m_toolsSource = source;
+    save();
+    emit toolsSourceChanged();
 }

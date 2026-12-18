@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Dialogs
 import Kryu
 
 Item {
@@ -90,6 +91,11 @@ Item {
                             variant: "outlined"
                             enabled: !sdkManager.busy && sdkManager.downloadProgress < 0
                             onClicked: sdkManager.installCmdlineTools()
+                        }
+                        MButton {
+                            text: qsTr("Choose Location")
+                            variant: "text"
+                            onClicked: sdkPickDialog.open()
                         }
                     }
                 }
@@ -201,6 +207,16 @@ Item {
                     }
                 }
             }
+        }
+    }
+
+    FolderDialog {
+        id: sdkPickDialog
+        title: qsTr("Select Android SDK Path")
+        currentFolder: "file://" + appSettings.sdkPath
+        onAccepted: {
+            const folder = selectedFolder.toString().replace("file://", "")
+            if (folder !== "") appSettings.sdkPath = folder
         }
     }
 }

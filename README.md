@@ -10,14 +10,18 @@ Flutter dan React Native.
 
 - **Dashboard** — status command-line tools, Java, AVD, dan toolchain
 - **SDK Packages** — install / uninstall / update paket via `sdkmanager`,
-  auto-accept lisensi, download & extract command-line tools
+  auto-accept lisensi, download & extract command-line tools ke lokasi
+  SDK custom (URL default per-OS: Linux/Windows/macOS)
+- **Sumber tools** — mode *Kryu* (tools dikelola di dalam SDK path) atau
+  *System* (pakai `sdkmanager`/`avdmanager`/`emulator`/`adb` dari PATH,
+  mis. paket `android-tools` distro)
 - **Emulators (AVD)** — buat, hapus, dan jalankan emulator via `avdmanager` + `emulator`
 - **Environment** — tulis blok environment terkelola ke profil `~/.bashrc`,
   `~/.zshrc`, `~/.config/fish/config.fish`, dan PowerShell profile
 - **Tools** — deteksi `adb`, `sdkmanager`, `avdmanager`, `emulator`, `java`,
   `gradle`, `flutter`, `dart`, `node`, `npm`
 - **Logs & Settings** — log aktivitas, SDK path, Java home, tema
-  (sistem/terang/gelap), URL unduhan command-line tools
+  (sistem/terang/gelap), font UI, sumber tools, URL unduhan command-line tools
 - **Tema** — mengikuti warna aksen sistem (palette highlight) dan mode gelap/terang OS
 
 ## Prasyarat Development

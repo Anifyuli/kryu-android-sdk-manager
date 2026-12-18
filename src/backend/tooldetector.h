@@ -29,6 +29,7 @@ signals:
 private:
     QString findExecutable(const QString &name) const;
     QString sdkTool(const QString &relativePath) const;
+    QString sdkExecutable(const QString &name) const;
     void probe(const QString &name, const QString &path);
 
     AppSettings *m_settings;

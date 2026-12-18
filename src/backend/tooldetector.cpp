@@ -25,6 +25,22 @@ QString ToolDetector::sdkTool(const QString &relativePath) const
     return QFileInfo::exists(candidate) ? candidate : QString();
 }
 
+QString ToolDetector::sdkExecutable(const QString &name) const
+{
+    // In "system" mode report the PATH executable; otherwise the bundled one.
+    if (m_settings->toolsSource() == QLatin1String("system")) {
+        const QString sys = findExecutable(name);
+        if (!sys.isEmpty())
+            return sys;
+    }
+#ifdef Q_OS_WIN
+    const QString exe = name + QStringLiteral(".bat");
+#else
+    const QString exe = name;
+#endif
+    return sdkTool(QStringLiteral("cmdline-tools/latest/bin/") + exe);
+}
+
 QString ToolDetector::findExecutable(const QString &name) const
 {
     return QStandardPaths::findExecutable(name);
@@ -48,10 +64,21 @@ void ToolDetector::refresh()
 
     m_tools.clear();
     // SDK tools first, then PATH lookup.
-    probe(QStringLiteral("adb"), sdkTool(QStringLiteral("platform-tools/adb")));
-    probe(QStringLiteral("sdkmanager"), sdkTool(QStringLiteral("cmdline-tools/latest/bin/sdkmanager")));
-    probe(QStringLiteral("avdmanager"), sdkTool(QStringLiteral("cmdline-tools/latest/bin/avdmanager")));
-    probe(QStringLiteral("emulator"), sdkTool(QStringLiteral("emulator/emulator")));
+    QString adbPath = sdkTool(QStringLiteral("platform-tools/adb"));
+    if (m_settings->toolsSource() == QLatin1String("system")) {
+        const QString sys = findExecutable(QStringLiteral("adb"));
+        if (!sys.isEmpty())
+            adbPath = sys;
+    }
+    probe(QStringLiteral("adb"), adbPath);
+    probe(QStringLiteral("sdkmanager"), sdkExecutable(QStringLiteral("sdkmanager")));
+    probe(QStringLiteral("avdmanager"), sdkExecutable(QStringLiteral("avdmanager")));
+    if (m_settings->toolsSource() == QLatin1String("system")) {
+        const QString sys = findExecutable(QStringLiteral("emulator"));
+        probe(QStringLiteral("emulator"), sys.isEmpty() ? sdkTool(QStringLiteral("emulator/emulator")) : sys);
+    } else {
+        probe(QStringLiteral("emulator"), sdkTool(QStringLiteral("emulator/emulator")));
+    }
 
     const struct {
         const char *name;
