@@ -1,25 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7C5CFC"/>
-      <stop offset="1" stop-color="#4F46E5"/>
-    </linearGradient>
     <linearGradient id="head" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3EDB8A"/>
-      <stop offset="1" stop-color="#14A065"/>
+      <stop offset="0" stop-color="#A4C639"/>
+      <stop offset="1" stop-color="#689F38"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="#FFFFFF"/>
 
   <!-- Android robot head -->
   <g>
     <!-- antennae -->
-    <g stroke="#1E9E62" stroke-width="15" stroke-linecap="round" fill="none">
+    <g stroke="#689F38" stroke-width="15" stroke-linecap="round" fill="none">
       <path d="M 214 214 L 172 124"/>
       <path d="M 298 214 L 340 124"/>
     </g>
-    <circle cx="172" cy="124" r="16" fill="#1E9E62"/>
-    <circle cx="340" cy="124" r="16" fill="#1E9E62"/>
+    <circle cx="172" cy="124" r="16" fill="#689F38"/>
+    <circle cx="340" cy="124" r="16" fill="#689F38"/>
 
     <!-- head -->
     <path fill="url(#head)" d="M 256 196
@@ -30,11 +26,11 @@
       C 160 396 120 368 120 322
       C 120 248 174 196 256 196 Z"/>
 
-    <!-- eyes -->
+    <!-- eyes (cutouts) -->
     <rect x="205" y="282" width="34" height="62" rx="17" fill="#FFFFFF"/>
     <rect x="273" y="282" width="34" height="62" rx="17" fill="#FFFFFF"/>
 
-    <!-- kanji 基 on the forehead -->
+    <!-- kanji on the forehead -->
     <g transform="translate(256 244) scale(0.72) translate(-50 -50)" fill="#FFFFFF">
       <path d="m 12.65,10.43 v 8.73 h 75.06 v -8.73 z m 3.33,66.33 v 8.82 H 84.83 V 76.76 Z M 31.46,23.03 v 7.56 h 36.72 v -7.56 z m 0,11.52 v 7.56 H 68.18 V 34.55 Z M 7.88,46.07 v 8.82 h 84.15 v -8.82 z m 20.43,16.38 v 8.46 H 71.78 V 62.45 Z M 25.07,3.59 V 50.93 H 35.96 V 3.59 Z M 64.31,3.68 V 50.93 H 75.29 V 3.68 Z M 44.24,56.78 V 81.89 H 55.31 V 56.78 Z M 30.65,48.59 c -4.77,7.29 -14.22,14.22 -23.58,17.64 2.25,1.98 5.31,5.76 6.84,8.28 10.26,-4.59 19.98,-13.05 25.74,-22.59 z m 39.06,0 -8.55,3.24 c 5.67,9 15.03,17.55 24.75,21.87 1.62,-2.52 4.77,-6.39 7.11,-8.37 C 83.75,62 74.48,55.52 69.71,48.59 Z"/>
     </g>
