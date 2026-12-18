@@ -1,6 +1,15 @@
 <RCC>
     <qresource prefix="/icons">
         <file alias="kryu.svg">resources/icons/kryu.svg</file>
+        <file alias="png/kryu-16.png">resources/icons/png/kryu-16.png</file>
+        <file alias="png/kryu-22.png">resources/icons/png/kryu-22.png</file>
+        <file alias="png/kryu-24.png">resources/icons/png/kryu-24.png</file>
+        <file alias="png/kryu-32.png">resources/icons/png/kryu-32.png</file>
+        <file alias="png/kryu-48.png">resources/icons/png/kryu-48.png</file>
+        <file alias="png/kryu-64.png">resources/icons/png/kryu-64.png</file>
+        <file alias="png/kryu-128.png">resources/icons/png/kryu-128.png</file>
+        <file alias="png/kryu-256.png">resources/icons/png/kryu-256.png</file>
+        <file alias="png/kryu-512.png">resources/icons/png/kryu-512.png</file>
     </qresource>
     <qresource prefix="/fonts">
         <file alias="MaterialIcons-Regular.ttf">resources/fonts/MaterialIcons-Regular.ttf</file>

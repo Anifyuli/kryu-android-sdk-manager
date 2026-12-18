@@ -6,6 +6,7 @@
 #include <QPalette>
 #include <QQuickStyle>
 #include <QLocale>
+#include <QStyleHints>
 #include <QTranslator>
 
 #include "backend/appsettings.h"
@@ -23,7 +24,21 @@ int main(int argc, char *argv[])
     QGuiApplication::setApplicationVersion(QStringLiteral("0.1.0"));
     QGuiApplication::setOrganizationName(QStringLiteral("Kryu"));
     QGuiApplication::setOrganizationDomain(QStringLiteral("kryu.dev"));
-    QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/kryu.svg")));
+    // Multi-size window icon: small sizes use a simplified variant (the kanji
+    // turns to noise below ~48px), larger sizes keep the full artwork. The
+    // SVG stays as the scalable fallback.
+    QIcon windowIcon;
+    windowIcon.addFile(QStringLiteral(":/icons/png/kryu-16.png"), QSize(16, 16));
+    windowIcon.addFile(QStringLiteral(":/icons/png/kryu-22.png"), QSize(22, 22));
+    windowIcon.addFile(QStringLiteral(":/icons/png/kryu-24.png"), QSize(24, 24));
+    windowIcon.addFile(QStringLiteral(":/icons/png/kryu-32.png"), QSize(32, 32));
+    windowIcon.addFile(QStringLiteral(":/icons/png/kryu-48.png"), QSize(48, 48));
+    windowIcon.addFile(QStringLiteral(":/icons/png/kryu-64.png"), QSize(64, 64));
+    windowIcon.addFile(QStringLiteral(":/icons/png/kryu-128.png"), QSize(128, 128));
+    windowIcon.addFile(QStringLiteral(":/icons/png/kryu-256.png"), QSize(256, 256));
+    windowIcon.addFile(QStringLiteral(":/icons/png/kryu-512.png"), QSize(512, 512));
+    windowIcon.addFile(QStringLiteral(":/icons/kryu.svg"));
+    QGuiApplication::setWindowIcon(windowIcon);
 
     // Material Icons font (see qml/Theme.qml `iconCodes`).
     QFontDatabase::addApplicationFont(
@@ -78,6 +93,14 @@ int main(int argc, char *argv[])
     // property and feeds it into the Theme singleton.
     context->setContextProperty(QStringLiteral("systemAccent"),
                                 QGuiApplication::palette().highlight().color());
+
+    // Dark-mode detection: styleHints.colorScheme first, falling back to the
+    // window palette's lightness when the platform reports Unknown.
+    const auto scheme = QGuiApplication::styleHints()->colorScheme();
+    const bool systemDark = scheme == Qt::ColorScheme::Dark
+        || (scheme == Qt::ColorScheme::Unknown
+            && QGuiApplication::palette().window().color().lightness() < 128);
+    context->setContextProperty(QStringLiteral("systemDarkMode"), systemDark);
 
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
                      [] { QCoreApplication::exit(-1); }, Qt::QueuedConnection);

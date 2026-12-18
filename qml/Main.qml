@@ -35,7 +35,8 @@ ApplicationWindow {
     palette.shadow: Theme.surfaceVariant
 
     function applyTheme() {
-        const sysDark = Qt.styleHints.colorScheme === Qt.Dark
+        const sysDark = typeof systemDarkMode !== "undefined" ? systemDarkMode
+                            : (Qt.styleHints.colorScheme === Qt.Dark)
         if (appSettings.theme === "dark")
             Theme.darkMode = true
         else if (appSettings.theme === "light")
