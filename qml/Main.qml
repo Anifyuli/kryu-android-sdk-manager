@@ -58,13 +58,13 @@ ApplicationWindow {
     }
 
     readonly property var navItems: [
-        { "glyph": "⌂", "label": "Dashboard", "page": 0 },
-        { "glyph": "▦", "label": "SDK Packages", "page": 1 },
-        { "glyph": "▶", "label": "Emulators", "page": 2 },
-        { "glyph": "⌘", "label": "Environment", "page": 3 },
-        { "glyph": "⚒", "label": "Tools", "page": 4 },
-        { "glyph": "≡", "label": "Logs", "page": 5 },
-        { "glyph": "⚙", "label": "Settings", "page": 6 }
+        { "glyph": Theme.iconCodes.dashboard, "label": "Dashboard", "page": 0 },
+        { "glyph": Theme.iconCodes.inventory, "label": "SDK Packages", "page": 1 },
+        { "glyph": Theme.iconCodes.android, "label": "Emulators", "page": 2 },
+        { "glyph": Theme.iconCodes.dataObject, "label": "Environment", "page": 3 },
+        { "glyph": Theme.iconCodes.build, "label": "Tools", "page": 4 },
+        { "glyph": Theme.iconCodes.listAlt, "label": "Logs", "page": 5 },
+        { "glyph": Theme.iconCodes.settings, "label": "Settings", "page": 6 }
     ]
 
     RowLayout {

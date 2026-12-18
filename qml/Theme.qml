@@ -64,4 +64,32 @@ QtObject {
 
     // Mono font for paths / package ids
     readonly property string monoFamily: "monospace"
+
+    // Material Icons font — loaded from resources in main.cpp via
+    // QFontDatabase::addApplicationFont(). Use Theme.iconCodes.<name> for
+    // the code points (private-use-area glyphs).
+    readonly property string iconFontFamily: "Material Icons"
+    readonly property var iconCodes: ({
+        "dashboard": "\uE5C9",
+        "home": "\uE88A",
+        "inventory": "\uE431",
+        "android": "\uE859",
+        "code": "\uE86F",
+        "build": "\uE869",
+        "dataObject": "\uEAF0",
+        "terminal": "\uE1A5",
+        "listAlt": "\uE152",
+        "settings": "\uE8B8",
+        "refresh": "\uE5D5",
+        "download": "\uE2C4",
+        "delete": "\uE872",
+        "add": "\uE145",
+        "search": "\uE8B6",
+        "check": "\uE5CA",
+        "close": "\uE5CD",
+        "folder": "\uE2C7",
+        "expandMore": "\uE5CF",
+        "play": "\uE037",
+        "stop": "\uE047"
+    })
 }

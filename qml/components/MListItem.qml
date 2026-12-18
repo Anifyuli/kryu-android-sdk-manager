@@ -36,7 +36,8 @@ Rectangle {
             visible: root.glyph !== ""
             text: root.glyph
             color: Theme.primary
-            font.pixelSize: 20
+            font.family: Theme.iconFontFamily
+            font.pixelSize: 22
             Layout.alignment: Qt.AlignVCenter
         }
         ColumnLayout {

@@ -81,30 +81,33 @@ build\Release\kryu-android-sdk-manager.exe
 ## Struktur Proyek
 
 ```
-├── CMakeLists.txt               # Build + qt_add_qml_module + CPack (DEB)
-├── kryu-android-sdk-manager.spec# Spec RPM untuk Fedora Copr
-├── kryu.qrc                     # Icon SVG di resource
+├── CMakeLists.txt                     # Build + qt_add_qml_module + CPack (DEB)
+├── kryu-android-sdk-manager.spec      # Spec RPM untuk Fedora Copr
+├── resources.qrc                      # Icon + font di resource Qt
+├── .github/workflows/                 # release.yml (exe/dmg/deb), copr.yml (RPM)
 ├── resources/
-│   ├── icons/kryu.svg           # Icon aplikasi
-│   └── kryu-android-sdk-manager.desktop
+│   ├── desktop/                       # File .desktop (install ke applications/)
+│   │   └── kryu-android-sdk-manager.desktop
+│   ├── icons/kryu.svg                 # Icon aplikasi (window icon via QRC)
+│   └── fonts/MaterialIcons-Regular.ttf# Font ikon Material (nav & UI)
 ├── src/
-│   ├── main.cpp                 # QQmlApplicationEngine + context properties
-│   └── backend/
-│       ├── commandrunner.*      # Async QProcess wrapper (satu per satu)
-│       ├── appsettings.*        # QSettings (sdkPath, javaHome, tema, URL)
-│       ├── logmodel.*           # Model log untuk halaman Logs
-│       ├── sdkmanager.*         # Wrapper `sdkmanager` CLI
-│       ├── avdmanager.*         # Wrapper `avdmanager` + `emulator`
-│       ├── envmanager.*         # Generator & writer env vars ke shell profile
-│       └── tooldetector.*       # Deteksi tool di PATH & SDK
+│   ├── main.cpp                       # QQmlApplicationEngine + context properties
+│   └── backend/                       # Class C++ QObject (lihat detail di bawah)
+│       ├── commandrunner.*            # Async QProcess wrapper (satu per satu)
+│       ├── appsettings.*              # QSettings (sdkPath, javaHome, tema, URL)
+│       ├── logmodel.*                 # Model log untuk halaman Logs
+│       ├── sdkmanager.*               # Wrapper `sdkmanager` CLI
+│       ├── avdmanager.*               # Wrapper `avdmanager` + `emulator`
+│       ├── envmanager.*               # Generator & writer env vars ke shell profile
+│       └── tooldetector.*             # Deteksi tool di PATH & SDK
 └── qml/
-    ├── Main.qml                 # Window + side navigation + status bar
-    ├── Theme.qml                # Singleton token Material 3 (aksen = warna sistem)
-    ├── AppState.qml             # Singleton state UI (halaman aktif)
-    ├── components/              # MButton, MCard, MTextField, MListItem,
-    │                            #   MSegmented, MChip, MDivider
-    └── pages/                   # Dashboard, SdkPackages, Avd, Environment,
-                                 #   Tools, Logs, Settings
+    ├── Main.qml                       # Window + side navigation + status bar
+    ├── Theme.qml                      # Singleton token Material 3 (aksen = warna sistem)
+    ├── AppState.qml                   # Singleton state UI (halaman aktif)
+    ├── components/                    # MButton, MCard, MTextField, MListItem,
+    │                                  #   MSegmented, MChip, MDivider
+    └── pages/                         # Dashboard, SdkPackages, Avd, Environment,
+                                       #   Tools, Logs, Settings
 ```
 
 ## Arsitektur

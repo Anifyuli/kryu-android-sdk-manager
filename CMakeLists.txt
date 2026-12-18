@@ -25,7 +25,7 @@ qt_standard_project_setup()
 
 qt_add_executable(kryu-android-sdk-manager
     src/main.cpp
-    kryu.qrc
+    resources.qrc
 
     src/backend/commandrunner.h
     src/backend/commandrunner.cpp
@@ -92,7 +92,7 @@ install(FILES resources/icons/kryu.svg
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
     RENAME kryu-android-sdk-manager.svg
 )
-install(FILES resources/kryu-android-sdk-manager.desktop
+install(FILES resources/desktop/kryu-android-sdk-manager.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
 )
 

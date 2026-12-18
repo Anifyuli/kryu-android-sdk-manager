@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file alias="kryu.svg">resources/icons/kryu.svg</file>
+    </qresource>
+    <qresource prefix="/fonts">
+        <file alias="MaterialIcons-Regular.ttf">resources/fonts/MaterialIcons-Regular.ttf</file>
+    </qresource>
+</RCC>

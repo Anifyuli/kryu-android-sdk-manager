@@ -1,3 +1,4 @@
+#include <QFontDatabase>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
@@ -21,6 +22,10 @@ int main(int argc, char *argv[])
     QGuiApplication::setOrganizationName(QStringLiteral("Kryu"));
     QGuiApplication::setOrganizationDomain(QStringLiteral("kryu.dev"));
     QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/kryu.svg")));
+
+    // Material Icons font (see qml/Theme.qml `iconCodes`).
+    QFontDatabase::addApplicationFont(
+        QStringLiteral(":/fonts/MaterialIcons-Regular.ttf"));
 
     QQuickStyle::setStyle(QStringLiteral("Basic"));
 
