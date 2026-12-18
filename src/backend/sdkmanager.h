@@ -50,6 +50,8 @@ public:
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void install(const QString &path);
     Q_INVOKABLE void uninstall(const QString &path);
+    Q_INVOKABLE void installMany(const QStringList &paths);
+    Q_INVOKABLE void uninstallMany(const QStringList &paths);
     Q_INVOKABLE void update();
     Q_INVOKABLE void acceptLicenses();
     Q_INVOKABLE void installCmdlineTools();
@@ -70,6 +72,9 @@ private:
     void onDownloadProgress(qint64 received, qint64 total);
     void onDownloadFinished();
     QString shellQuote(const QString &value) const;
+    void enqueueAction(const QString &doneAction, const QStringList &args, bool needsLicenses);
+    void beginAction(const QString &doneAction, const QStringList &args, bool needsLicenses);
+    void startNextAction();
 
     AppSettings *m_settings;
     CommandRunner *m_runner;
@@ -85,6 +90,7 @@ private:
     QString m_pendingAction;
     QString m_doneAction;
     QStringList m_nextArgs;
+    QVariantList m_actionQueue;
 
     QPointer<QNetworkReply> m_downloadReply;
     QString m_downloadFilePath;

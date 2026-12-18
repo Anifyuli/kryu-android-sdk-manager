@@ -135,29 +135,77 @@ void SdkManager::install(const QString &path)
     if (path.isEmpty())
         return;
     m_log->info(tr("Installing %1 …").arg(path));
-    // Accept licenses automatically, then install.
-    m_doneAction = QStringLiteral("install:%1").arg(path);
-    m_nextArgs = {path};
-    m_pendingAction = QStringLiteral("licenses");
-    runSdkmanager({QStringLiteral("--licenses")}, true);
+    enqueueAction(QStringLiteral("install:%1").arg(path), {path}, true);
 }
 
 void SdkManager::uninstall(const QString &path)
 {
     if (path.isEmpty())
         return;
-    m_pendingAction = QStringLiteral("uninstall:%1").arg(path);
     m_log->info(tr("Uninstalling %1 …").arg(path));
-    runSdkmanager({QStringLiteral("--uninstall"), path});
+    enqueueAction(QStringLiteral("uninstall:%1").arg(path),
+                  {QStringLiteral("--uninstall"), path}, false);
+}
+
+void SdkManager::installMany(const QStringList &paths)
+{
+    if (paths.isEmpty())
+        return;
+    m_log->info(tr("Installing %1 packages …").arg(paths.size()));
+    enqueueAction(QStringLiteral("installBatch"), paths, true);
+}
+
+void SdkManager::uninstallMany(const QStringList &paths)
+{
+    if (paths.isEmpty())
+        return;
+    m_log->info(tr("Uninstalling %1 packages …").arg(paths.size()));
+    QStringList args = {QStringLiteral("--uninstall")};
+    args += paths;
+    enqueueAction(QStringLiteral("uninstallBatch"), args, false);
+}
+
+void SdkManager::enqueueAction(const QString &doneAction, const QStringList &args,
+                               bool needsLicenses)
+{
+    if (m_runner->busy() || !m_pendingAction.isEmpty()) {
+        m_actionQueue.append(QVariantMap{{"action", doneAction}, {"args", args},
+                                         {"licenses", needsLicenses}});
+        return;
+    }
+    beginAction(doneAction, args, needsLicenses);
+}
+
+void SdkManager::beginAction(const QString &doneAction, const QStringList &args,
+                             bool needsLicenses)
+{
+    if (needsLicenses) {
+        m_doneAction = doneAction;
+        m_nextArgs = args;
+        m_pendingAction = QStringLiteral("licenses");
+        runSdkmanager({QStringLiteral("--licenses")}, true);
+    } else {
+        m_pendingAction = doneAction;
+        runSdkmanager(args);
+    }
+}
+
+void SdkManager::startNextAction()
+{
+    if (m_actionQueue.isEmpty()) {
+        refresh();
+        return;
+    }
+    const QVariantMap item = m_actionQueue.takeFirst().toMap();
+    beginAction(item.value(QStringLiteral("action")).toString(),
+                item.value(QStringLiteral("args")).toStringList(),
+                item.value(QStringLiteral("licenses")).toBool());
 }
 
 void SdkManager::update()
 {
-    m_doneAction = QStringLiteral("update");
-    m_nextArgs = {QStringLiteral("--update")};
-    m_pendingAction = QStringLiteral("licenses");
     m_log->info(tr("Checking for SDK updates …"));
-    runSdkmanager({QStringLiteral("--licenses")}, true);
+    enqueueAction(QStringLiteral("update"), {QStringLiteral("--update")}, true);
 }
 
 void SdkManager::acceptLicenses()
@@ -352,13 +400,15 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
 
     if (action == QLatin1String("licenses")) {
         m_log->info(tr("Licenses accepted."));
+        startNextAction();
         return;
     }
 
     if (action.startsWith(QLatin1String("install:")) || action.startsWith(QLatin1String("uninstall:"))
-        || action == QLatin1String("update")) {
+        || action == QLatin1String("update") || action == QLatin1String("installBatch")
+        || action == QLatin1String("uninstallBatch")) {
         m_log->info(tr("Done: %1").arg(action));
-        refresh();
+        startNextAction();
     }
 }
 

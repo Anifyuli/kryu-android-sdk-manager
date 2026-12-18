@@ -46,6 +46,26 @@ int main(int argc, char *argv[])
 
     QQuickStyle::setStyle(QStringLiteral("Basic"));
 
+    // Dark-mode detection: styleHints.colorScheme first, falling back to the
+    // window palette's lightness when the platform reports Unknown.
+    const auto scheme = QGuiApplication::styleHints()->colorScheme();
+    const bool systemDark = scheme == Qt::ColorScheme::Dark
+        || (scheme == Qt::ColorScheme::Unknown
+            && QGuiApplication::palette().window().color().lightness() < 128);
+
+    // Apply a matching palette at APPLICATION level so popups, dialogs and
+    // other auxiliary windows (which don't inherit the window palette set in
+    // QML) also render dark/light correctly. Keep the system accent color.
+    {
+        QPalette appPalette = systemDark ? QPalette(QPalette::Dark)
+                                         : QPalette(QPalette::Light);
+        const QColor accent = QGuiApplication::palette().highlight().color();
+        appPalette.setColor(QPalette::Highlight, accent);
+        appPalette.setColor(QPalette::HighlightedText,
+                            accent.lightness() > 140 ? Qt::black : Qt::white);
+        QGuiApplication::setPalette(appPalette);
+    }
+
     // Follow the system UI language. QLocale::uiLanguages() returns BCP-47
     // tags like "id-ID" while .qm files use underscores ("id_ID"), so
     // normalize before probing :/i18n/kryu_<locale>.qm.
@@ -94,12 +114,6 @@ int main(int argc, char *argv[])
     context->setContextProperty(QStringLiteral("systemAccent"),
                                 QGuiApplication::palette().highlight().color());
 
-    // Dark-mode detection: styleHints.colorScheme first, falling back to the
-    // window palette's lightness when the platform reports Unknown.
-    const auto scheme = QGuiApplication::styleHints()->colorScheme();
-    const bool systemDark = scheme == Qt::ColorScheme::Dark
-        || (scheme == Qt::ColorScheme::Unknown
-            && QGuiApplication::palette().window().color().lightness() < 128);
     context->setContextProperty(QStringLiteral("systemDarkMode"), systemDark);
 
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,

@@ -413,57 +413,57 @@ Buat baru di panel kanan.</translation>
         <translation>Kryu — Android SDK Manager</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="61"/>
+        <location filename="../qml/Main.qml" line="62"/>
         <source>Dashboard</source>
         <translation>Dashboard</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="62"/>
+        <location filename="../qml/Main.qml" line="63"/>
         <source>SDK Packages</source>
         <translation>SDK Packages</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="63"/>
+        <location filename="../qml/Main.qml" line="64"/>
         <source>Emulators</source>
         <translation>Emulator</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="64"/>
+        <location filename="../qml/Main.qml" line="65"/>
         <source>Environment</source>
         <translation>Environment</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="65"/>
+        <location filename="../qml/Main.qml" line="66"/>
         <source>Tools</source>
         <translation>Tools</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="66"/>
+        <location filename="../qml/Main.qml" line="67"/>
         <source>Logs</source>
         <translation>Log</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="67"/>
+        <location filename="../qml/Main.qml" line="68"/>
         <source>Settings</source>
         <translation>Pengaturan</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="117"/>
+        <location filename="../qml/Main.qml" line="118"/>
         <source>Android SDK Manager</source>
         <translation>Android SDK Manager</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="156"/>
+        <location filename="../qml/Main.qml" line="157"/>
         <source>SDK ready</source>
         <translation>SDK siap</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="156"/>
+        <location filename="../qml/Main.qml" line="157"/>
         <source>Tools missing</source>
         <translation>Tools belum ada</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="248"/>
+        <location filename="../qml/Main.qml" line="249"/>
         <source>Working…</source>
         <translation>Sedang bekerja…</translation>
     </message>
@@ -481,87 +481,97 @@ Buat baru di panel kanan.</translation>
         <translation>Menginstall %1 …</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="150"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="145"/>
         <source>Uninstalling %1 …</source>
         <translation>Menghapus %1 …</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="159"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="154"/>
+        <source>Installing %1 packages …</source>
+        <translation>Memasang %1 paket …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp" line="162"/>
+        <source>Uninstalling %1 packages …</source>
+        <translation>Menghapus %1 paket …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp" line="207"/>
         <source>Checking for SDK updates …</source>
         <translation>Memeriksa update SDK …</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="168"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="216"/>
         <source>Accepting SDK licenses …</source>
         <translation>Menyetujui lisensi SDK …</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="176"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="224"/>
         <source>sdkmanager not found. Install the command-line tools first.</source>
         <translation>sdkmanager tidak ditemukan. Install command-line tools dulu.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="305"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="353"/>
         <source>Command-line tools installed.</source>
         <translation>Command-line tools terpasang.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="309"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="357"/>
         <source>Failed to extract command-line tools (exit %1).</source>
         <translation>Gagal mengekstrak command-line tools (exit %1).</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="322"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="370"/>
         <source>Package list refreshed: %1 installed, %2 available.</source>
         <translation>Daftar paket diperbarui: %1 terinstall, %2 tersedia.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="326"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="374"/>
         <source>sdkmanager --list failed (exit %1).</source>
         <translation>sdkmanager --list gagal (exit %1).</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="334"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="382"/>
         <source>License acceptance failed (exit %1).</source>
         <translation>Persetujuan lisensi gagal (exit %1).</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="349"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="397"/>
         <source>Command failed (exit %1): %2</source>
         <translation>Perintah gagal (exit %1): %2</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="354"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="402"/>
         <source>Licenses accepted.</source>
         <translation>Lisensi disetujui.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="360"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="410"/>
         <source>Done: %1</source>
         <translation>Selesai: %1</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="369"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="419"/>
         <source>Invalid command-line tools URL.</source>
         <translation>URL command-line tools tidak valid.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="376"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="426"/>
         <source>Cannot write %1</source>
         <translation>Tidak dapat menulis %1</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="394"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="444"/>
         <source>Downloading command-line tools from %1 …</source>
         <translation>Mengunduh command-line tools dari %1 …</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="418"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="468"/>
         <source>Download failed.</source>
         <translation>Unduhan gagal.</translation>
     </message>
     <message>
-        <location filename="../src/backend/sdkmanager.cpp" line="425"/>
+        <location filename="../src/backend/sdkmanager.cpp" line="475"/>
         <source>Extracting command-line tools into %1 …</source>
         <translation>Mengekstrak command-line tools ke %1 …</translation>
     </message>
@@ -569,71 +579,153 @@ Buat baru di panel kanan.</translation>
 <context>
     <name>SdkPackagesPage</name>
     <message>
-        <location filename="../qml/pages/SdkPackagesPage.qml" line="13"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="94"/>
         <source>Installed</source>
         <translation>Terpasang</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SdkPackagesPage.qml" line="13"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="96"/>
         <source>Available</source>
         <translation>Tersedia</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SdkPackagesPage.qml" line="13"/>
         <source>Updates</source>
-        <translation>Update</translation>
+        <translation type="vanished">Update</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SdkPackagesPage.qml" line="60"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="165"/>
         <source>Accept Licenses</source>
         <translation>Accept Licenses</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SdkPackagesPage.qml" line="66"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="171"/>
         <source>Update All</source>
         <translation>Update Semua</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SdkPackagesPage.qml" line="72"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="177"/>
         <source>Refresh</source>
         <translation>Refresh</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SdkPackagesPage.qml" line="83"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="158"/>
         <source>Search packages… (e.g. platform-tools, system-images)</source>
         <translation>Cari paket… (mis. platform-tools, system-images)</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="40"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="80"/>
+        <source>SDK Platforms</source>
+        <translation>Platform SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="40"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="81"/>
+        <source>Build-Tools</source>
+        <translation>Build-Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="40"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="82"/>
+        <source>System Images</source>
+        <translation>System Image</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="41"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="84"/>
+        <source>Command-line Tools</source>
+        <translation>Command-line Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="42"/>
+        <source>NDK</source>
+        <translation>NDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="42"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="87"/>
+        <source>Sources</source>
+        <translation>Sources</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="42"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="88"/>
+        <source>Extras</source>
+        <translation>Ekstra</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="42"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="89"/>
+        <source>Other</source>
+        <translation>Lainnya</translation>
+    </message>
+    <message>
         <location filename="../qml/pages/SdkPackagesPage.qml" line="95"/>
+        <source>Update</source>
+        <translation>Pembaruan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="191"/>
         <source>Command-line tools are not installed.
 Open the Dashboard to download them.</source>
         <translation>Command-line tools belum terpasang.
 Buka Dashboard untuk mengunduhnya.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SdkPackagesPage.qml" line="104"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="216"/>
+        <source>Categories</source>
+        <translation>Kategori</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="287"/>
+        <source>packages</source>
+        <translation>paket</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="296"/>
         <source>No packages match the filter.</source>
         <translation>Tidak ada paket yang cocok.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SdkPackagesPage.qml" line="158"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="386"/>
+        <source>%1 to install</source>
+        <translation>%1 untuk dipasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="387"/>
+        <source>%1 to remove</source>
+        <translation>%1 untuk dihapus</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="388"/>
+        <source>Nothing selected</source>
+        <translation>Tidak ada yang dipilih</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="396"/>
+        <source>Install Selected</source>
+        <translation>Pasang Terpilih</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml" line="402"/>
+        <source>Remove Selected</source>
+        <translation>Hapus Terpilih</translation>
+    </message>
+    <message>
         <source>Uninstall</source>
-        <translation>Uninstall</translation>
+        <translation type="vanished">Uninstall</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SdkPackagesPage.qml" line="158"/>
         <source>Install</source>
-        <translation>Install</translation>
+        <translation type="vanished">Install</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SdkPackagesPage.qml" line="191"/>
         <source>Uninstall Package</source>
-        <translation>Uninstall Paket</translation>
+        <translation type="vanished">Uninstall Paket</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SdkPackagesPage.qml" line="198"/>
         <source>Remove package %1?</source>
-        <translation>Hapus paket %1?</translation>
+        <translation type="vanished">Hapus paket %1?</translation>
     </message>
 </context>
 <context>
