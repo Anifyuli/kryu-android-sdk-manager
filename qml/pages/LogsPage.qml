@@ -1,0 +1,168 @@
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls
+import Kryu
+import Kryu.components
+
+Item {
+    id: page
+
+    property int levelFilter: -1 // -1 = all
+    property bool autoScroll: true
+
+    function levelName(level) {
+        switch (level) {
+        case 0: return "DEBUG"
+        case 1: return "INFO"
+        case 2: return "WARN"
+        case 3: return "ERROR"
+        }
+        return "?"
+    }
+
+    function levelColor(level) {
+        switch (level) {
+        case 0: return Theme.onSurfaceVariant
+        case 1: return Theme.primary
+        case 2: return Theme.warning
+        case 3: return Theme.error
+        }
+        return Theme.onSurface
+    }
+
+    // Role values mirror LogModel::Roles (Qt::UserRole = 256).
+    readonly property int roleLevel: 257
+    readonly property int roleMessage: 258
+    readonly property int roleTime: 259
+
+    function filteredRows() {
+        const out = []
+        for (let i = 0; i < logModel.rowCount(); i++) {
+            const idx = logModel.index(i, 0)
+            if (levelFilter >= 0 && logModel.data(idx, roleLevel) !== levelFilter)
+                continue
+            out.push({
+                time: logModel.data(idx, roleTime),
+                level: logModel.data(idx, roleLevel),
+                message: logModel.data(idx, roleMessage),
+            })
+        }
+        return out
+    }
+
+    property var rows: []
+
+    function rebuild() {
+        rows = filteredRows()
+        if (autoScroll)
+            listView.positionViewAtEnd()
+    }
+
+    Component.onCompleted: rebuild()
+    onLevelFilterChanged: rebuild()
+
+    Connections {
+        target: logModel
+        function onRowsInserted() { page.rebuild() }
+        function onRowsRemoved() { page.rebuild() }
+        function onModelReset() { page.rebuild() }
+    }
+
+    ColumnLayout {
+        anchors.fill: parent
+        anchors.margins: 16
+        spacing: 12
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 12
+            Text {
+                text: "Log Aktivitas"
+                color: Theme.onSurface
+                font.pixelSize: Theme.fontSizeTitle
+                font.weight: Font.DemiBold
+                Layout.fillWidth: true
+            }
+            ComboBox {
+                model: ["Semua Level", "Debug", "Info", "Warning", "Error"]
+                currentIndex: 0
+                onActivated: function(index) { page.levelFilter = index - 1 }
+                displayText: currentText
+            }
+            MButton {
+                text: "Bersihkan"
+                variant: "tonal"
+                onClicked: logModel.clear()
+            }
+        }
+
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            radius: Theme.radiusLarge
+            color: Theme.surface
+            border.color: Theme.outlineVariant
+            border.width: 1
+            clip: true
+
+            ListView {
+                id: listView
+                anchors.fill: parent
+                anchors.margins: 8
+                clip: true
+                spacing: 2
+                model: page.rows
+                ScrollBar.vertical: ScrollBar {}
+
+                delegate: Rectangle {
+                    required property var modelData
+                    width: ListView.view.width
+                    height: logCol.implicitHeight + 8
+                    color: "transparent"
+                    radius: 4
+
+                    RowLayout {
+                        id: logCol
+                        anchors.fill: parent
+                        spacing: 12
+
+                        Text {
+                            text: modelData.time
+                            color: Theme.onSurfaceVariant
+                            font.family: Theme.monoFamily
+                            font.pixelSize: Theme.fontSizeSmall
+                            Layout.preferredWidth: 70
+                        }
+                        Rectangle {
+                            width: 8; height: 8; radius: 4
+                            color: page.levelColor(modelData.level)
+                            Layout.alignment: Qt.AlignVCenter
+                        }
+                        Text {
+                            text: page.levelName(modelData.level)
+                            color: page.levelColor(modelData.level)
+                            font.pixelSize: Theme.fontSizeSmall
+                            font.weight: Font.DemiBold
+                            Layout.preferredWidth: 56
+                        }
+                        Text {
+                            text: modelData.message
+                            color: Theme.onSurface
+                            font.family: Theme.monoFamily
+                            font.pixelSize: Theme.fontSizeSmall
+                            wrapMode: Text.WrapAnywhere
+                            Layout.fillWidth: true
+                        }
+                    }
+                }
+            }
+
+            Text {
+                anchors.centerIn: parent
+                visible: page.rows.length === 0
+                text: "Belum ada log."
+                color: Theme.onSurfaceVariant
+            }
+        }
+    }
+}

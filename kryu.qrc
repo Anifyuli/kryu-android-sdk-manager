@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file alias="kryu.svg">resources/icons/kryu.svg</file>
+    </qresource>
+</RCC>

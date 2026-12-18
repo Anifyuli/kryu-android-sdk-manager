@@ -1,0 +1,115 @@
+cmake_minimum_required(VERSION 3.21)
+
+project(kryu-android-sdk-manager
+    VERSION 0.1.0
+    DESCRIPTION "Android SDK & emulator manager without Android Studio"
+    LANGUAGES CXX
+)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+
+find_package(Qt6 REQUIRED COMPONENTS
+    Core
+    Gui
+    Qml
+    Quick
+    QuickControls2
+    Network
+    Svg
+)
+
+qt_standard_project_setup()
+
+qt_add_executable(kryu-android-sdk-manager
+    src/main.cpp
+    kryu.qrc
+
+    src/backend/commandrunner.h
+    src/backend/commandrunner.cpp
+    src/backend/appsettings.h
+    src/backend/appsettings.cpp
+    src/backend/logmodel.h
+    src/backend/logmodel.cpp
+    src/backend/sdkmanager.h
+    src/backend/sdkmanager.cpp
+    src/backend/avdmanager.h
+    src/backend/avdmanager.cpp
+    src/backend/envmanager.h
+    src/backend/envmanager.cpp
+    src/backend/tooldetector.h
+    src/backend/tooldetector.cpp
+)
+
+qt_add_qml_module(kryu-android-sdk-manager
+    URI Kryu
+    VERSION 1.0
+    RESOURCE_PREFIX /
+    QML_FILES
+        qml/Main.qml
+        qml/AppState.qml
+        qml/Theme.qml
+        qml/components/MButton.qml
+        qml/components/MCard.qml
+        qml/components/MTextField.qml
+        qml/components/MListItem.qml
+        qml/components/MDivider.qml
+        qml/components/MChip.qml
+        qml/components/MSegmented.qml
+        qml/pages/DashboardPage.qml
+        qml/pages/SdkPackagesPage.qml
+        qml/pages/AvdPage.qml
+        qml/pages/EnvironmentPage.qml
+        qml/pages/ToolsPage.qml
+        qml/pages/LogsPage.qml
+        qml/pages/SettingsPage.qml
+)
+
+set_source_files_properties(qml/Theme.qml qml/AppState.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+
+target_link_libraries(kryu-android-sdk-manager PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
+    Qt6::Quick
+    Qt6::QuickControls2
+    Qt6::Network
+    Qt6::Svg
+)
+
+include(GNUInstallDirs)
+install(TARGETS kryu-android-sdk-manager
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+install(FILES resources/icons/kryu.svg
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
+    RENAME kryu-android-sdk-manager.svg
+)
+install(FILES resources/kryu-android-sdk-manager.desktop
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
+)
+
+# ---------------------------------------------------------------------------
+# CPack — used by CI to produce the Debian package.
+# RPMs are built via Fedora Copr using kryu-android-sdk-manager.spec.
+# ---------------------------------------------------------------------------
+set(CPACK_PACKAGE_NAME "kryu-android-sdk-manager")
+set(CPACK_PACKAGE_VENDOR "Kryu")
+set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY
+    "Android SDK and emulator manager without Android Studio")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/anifyuli/kryu-android-sdk-manager")
+set(CPACK_PACKAGE_CONTACT "Kryu")
+set(CPACK_PACKAGE_INSTALL_DIRECTORY "kryu-android-sdk-manager")
+
+set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Kryu")
+set(CPACK_DEBIAN_PACKAGE_SECTION "devel")
+set(CPACK_DEBIAN_PACKAGE_PRIORITY "optional")
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+set(CPACK_DEBIAN_PACKAGE_GENERATE_SHLIBS ON)
+
+set(CPACK_GENERATOR "DEB")
+include(CPack)

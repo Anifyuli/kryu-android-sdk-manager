@@ -1,0 +1,179 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  QT_VERSION: "6.8"
+
+jobs:
+  windows:
+    name: Windows (exe)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: win64_msvc2022_64
+          cache: true
+
+      - name: Configure
+        shell: pwsh
+        run: |
+          cmake -S . -B build -G "Visual Studio 17 2022" `
+            -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_PREFIX_PATH="$env:QTDIR"
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Deploy Qt runtime
+        shell: pwsh
+        run: |
+          & "$env:QTDIR\bin\windeployqt.exe" `
+            --qmldir qml `
+            --release `
+            "build\Release\kryu-android-sdk-manager.exe"
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive `
+            -Path "build\Release\*" `
+            -DestinationPath "dist\kryu-android-sdk-manager-windows-x64.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kryu-windows-x64
+          path: dist/*.zip
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+
+  macos:
+    name: macOS (dmg)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: mac_arm64
+          cache: true
+
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$QTDIR"
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Bundle .app + create dmg
+        run: |
+          set -e
+          VERSION="${GITHUB_REF_NAME#v}"
+          [ "$VERSION" = "$GITHUB_REF_NAME" ] && VERSION="0.1.0"
+          APP="KryuSdkManager.app"
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+          cp build/kryu-android-sdk-manager "$APP/Contents/MacOS/"
+          cp resources/icons/kryu.svg "$APP/Contents/Resources/kryu.svg"
+          cat > "$APP/Contents/Info.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleExecutable</key><string>kryu-android-sdk-manager</string>
+            <key>CFBundleIdentifier</key><string>dev.kryu.android-sdk-manager</string>
+            <key>CFBundleName</key><string>Kryu Android SDK Manager</string>
+            <key>CFBundleDisplayName</key><string>Kryu Android SDK Manager</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleShortVersionString</key><string>$VERSION</string>
+            <key>CFBundleVersion</key><string>$VERSION</string>
+            <key>LSMinimumSystemVersion</key><string>12.0</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          EOF
+          "$QTDIR/bin/macdeployqt" "$APP" -qmldir=qml
+          mkdir -p dmgroot
+          cp -R "$APP" dmgroot/
+          ln -s /Applications dmgroot/Applications
+          mkdir -p dist
+          hdiutil create -volname "Kryu Android SDK Manager" \
+            -srcfolder dmgroot -ov -format UDZO \
+            "dist/kryu-android-sdk-manager-macos.dmg"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kryu-macos
+          path: dist/*.dmg
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.dmg
+
+  debian:
+    name: Debian (.deb)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: linux
+          cache: true
+
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build \
+            libgl1 libegl1 libxkbcommon0 libdbus-1-3 libfontconfig1 \
+            libfreetype6 libglib2.0-0 libdouble-conversion3 \
+            dpkg-dev
+
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$QTDIR"
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Package .deb
+        run: |
+          cd build && cpack -G DEB
+          mkdir -p ../dist
+          cp *.deb ../dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kryu-debian
+          path: dist/*.deb
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.deb

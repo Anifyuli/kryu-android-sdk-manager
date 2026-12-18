@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kryu Android SDK Manager
+Comment=Manage Android SDK and emulators without Android Studio
+Exec=kryu-android-sdk-manager
+Icon=kryu-android-sdk-manager
+Terminal=false
+Categories=Development;IDE;
+Keywords=android;sdk;emulator;adb;
+StartupNotify=true

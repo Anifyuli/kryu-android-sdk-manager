@@ -1,0 +1,46 @@
+#pragma once
+
+#include <QObject>
+#include <QString>
+
+// Persistent application settings backed by QSettings.
+class AppSettings : public QObject
+{
+    Q_OBJECT
+    Q_PROPERTY(QString sdkPath READ sdkPath WRITE setSdkPath NOTIFY sdkPathChanged)
+    Q_PROPERTY(QString javaHome READ javaHome WRITE setJavaHome NOTIFY javaHomeChanged)
+    Q_PROPERTY(QString cmdlineToolsUrl READ cmdlineToolsUrl WRITE setCmdlineToolsUrl
+                   NOTIFY cmdlineToolsUrlChanged)
+    Q_PROPERTY(QString theme READ theme WRITE setTheme NOTIFY themeChanged)
+
+public:
+    explicit AppSettings(QObject *parent = nullptr);
+
+    QString sdkPath() const;
+    void setSdkPath(const QString &path);
+
+    QString javaHome() const;
+    void setJavaHome(const QString &path);
+
+    QString cmdlineToolsUrl() const;
+    void setCmdlineToolsUrl(const QString &url);
+
+    // "", "light" or "dark" — empty means follow the system.
+    QString theme() const;
+    void setTheme(const QString &theme);
+
+signals:
+    void sdkPathChanged();
+    void javaHomeChanged();
+    void cmdlineToolsUrlChanged();
+    void themeChanged();
+
+private:
+    void load();
+    void save();
+
+    QString m_sdkPath;
+    QString m_javaHome;
+    QString m_cmdlineToolsUrl;
+    QString m_theme;
+};
