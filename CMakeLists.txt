@@ -24,6 +24,16 @@ find_package(Qt6 REQUIRED COMPONENTS
 
 qt_standard_project_setup()
 
+# Qt 6.8's FindWrapOpenGL still links the AGL framework, which the macOS 26
+# SDK (Xcode 26) no longer ships: drop it, nothing in Qt Quick uses it.
+if(APPLE AND TARGET WrapOpenGL::WrapOpenGL)
+    get_target_property(_kryu_gl WrapOpenGL::WrapOpenGL INTERFACE_LINK_LIBRARIES)
+    if(_kryu_gl)
+        list(FILTER _kryu_gl EXCLUDE REGEX "AGL")
+        set_target_properties(WrapOpenGL::WrapOpenGL PROPERTIES INTERFACE_LINK_LIBRARIES "${_kryu_gl}")
+    endif()
+endif()
+
 qt_add_executable(kryu-android-sdk-manager
     src/main.cpp
     resources.qrc
