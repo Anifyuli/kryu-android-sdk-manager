@@ -3,14 +3,20 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  # Manual run: build from this branch and attach to an existing release.
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach the files to (e.g. v0.1.0); empty = artifacts only"
+        required: false
 
 permissions:
   contents: write
 
 env:
-  QT_VERSION: "6.8"
+  QT_VERSION: "6.8.3"
   APP_NAME: kryu-android-sdk-manager
+  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
   # ------------------------------------------------------------------
@@ -27,10 +33,12 @@ jobs:
       matrix:
         include:
           - arch: x64
+            qt_host: windows
             qt_arch: win64_msvc2022_64
             runner: windows-latest
             wix_arch: x64
           - arch: arm64
+            qt_host: windows_arm64
             qt_arch: win64_msvc2022_arm64
             runner: windows-11-arm
             wix_arch: arm64
@@ -41,13 +49,16 @@ jobs:
         uses: jurplel/install-qt-action@v4
         with:
           version: ${{ env.QT_VERSION }}
+          host: ${{ matrix.qt_host }}
           arch: ${{ matrix.qt_arch }}
           cache: true
 
+      # No -G: CMake picks the newest Visual Studio on the runner (Qt's
+      # MSVC 2022 binaries work with later MSVC toolsets).
       - name: Configure
         shell: pwsh
         run: |
-          cmake -S . -B build -G "Visual Studio 17 2022" `
+          cmake -S . -B build `
             -DCMAKE_BUILD_TYPE=Release `
             -DCMAKE_PREFIX_PATH="$env:QTDIR"
 
@@ -72,13 +83,14 @@ jobs:
             -DestinationPath "dist\${{ env.APP_NAME }}-windows-${{ matrix.arch }}.zip"
 
       - name: Install WiX
-        run: dotnet tool install --global wix
+        # WiX 6+ needs its maintenance-fee EULA accepted; 5.x does not.
+        run: dotnet tool install --global wix --version 5.0.2
 
       - name: Package .msi
         shell: pwsh
         run: |
-          $version = "${{ github.ref_name }}" -replace '^v', ''
-          if ($version -eq "${{ github.ref_name }}") { $version = "0.1.0" }
+          $version = "${{ env.RELEASE_TAG }}" -replace '^v', ''
+          if ($version -eq "${{ env.RELEASE_TAG }}") { $version = "0.1.0" }
           $payload = (Resolve-Path "dist\payload").Path
           wix build packaging/windows/kryu.wxs `
             -arch ${{ matrix.wix_arch }} `
@@ -94,29 +106,22 @@ jobs:
             dist/*.msi
 
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.RELEASE_TAG }}
           files: |
             dist/*.zip
             dist/*.msi
 
   # ------------------------------------------------------------------
-  # macOS: .dmg for arm64 (Apple Silicon) and x64 (Intel).
+  # macOS: one universal .dmg (Apple silicon + Intel). Qt's clang_64 is
+  # universal; FFmpeg is skipped (Homebrew's is arm64-only), so mirroring
+  # uses screenshots there.
   # ------------------------------------------------------------------
   macos:
-    name: macOS ${{ matrix.arch }} (dmg)
-    runs-on: ${{ matrix.runner }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - arch: arm64
-            qt_arch: mac_arm64
-            runner: macos-14
-          - arch: x64
-            qt_arch: mac_clang_64
-            runner: macos-13
+    name: macOS universal (dmg)
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -124,13 +129,15 @@ jobs:
         uses: jurplel/install-qt-action@v4
         with:
           version: ${{ env.QT_VERSION }}
-          arch: ${{ matrix.qt_arch }}
+          arch: clang_64
           cache: true
 
       - name: Configure
         run: |
-          cmake -S . -B build -G Ninja \
+          cmake -S . -B build \
             -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
+            -DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=ON \
             -DCMAKE_PREFIX_PATH="$QTDIR"
 
       - name: Build
@@ -139,8 +146,8 @@ jobs:
       - name: Bundle .app + create dmg
         run: |
           set -e
-          VERSION="${GITHUB_REF_NAME#v}"
-          [ "$VERSION" = "$GITHUB_REF_NAME" ] && VERSION="0.1.0"
+          VERSION="${RELEASE_TAG#v}"
+          [ "$VERSION" = "$RELEASE_TAG" ] && VERSION="0.1.0"
           APP="KryuSdkManager.app"
           mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
           cp "build/${{ env.APP_NAME }}" "$APP/Contents/MacOS/"
@@ -168,115 +175,19 @@ jobs:
           ln -s /Applications dmgroot/Applications
           hdiutil create -volname "Kryu Android SDK Manager" \
             -srcfolder dmgroot -ov -format UDZO \
-            "dist/${{ env.APP_NAME }}-macos-${{ matrix.arch }}.dmg"
+            "dist/${{ env.APP_NAME }}-macos-universal.dmg"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: kryu-macos-${{ matrix.arch }}
+          name: kryu-macos-universal
           path: dist/*.dmg
 
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.RELEASE_TAG }}
           files: dist/*.dmg
 
-  # ------------------------------------------------------------------
-  # Linux: .deb + source tarball (Ubuntu/Debian) and .rpm (Fedora/openSUSE).
-  # Copr/OBS packaging is handled separately — see packaging/README.md.
-  # ------------------------------------------------------------------
-  debian:
-    name: Debian/Ubuntu (.deb + tarball)
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{ env.QT_VERSION }}
-          arch: linux
-          cache: true
-
-      - name: System dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            build-essential cmake ninja-build pkg-config libavcodec-dev libswscale-dev \
-            libgl1 libegl1 libxkbcommon0 libdbus-1-3 libfontconfig1 \
-            libfreetype6 libglib2.0-0 libdouble-conversion3 \
-            dpkg-dev
-
-      - name: Configure
-        run: |
-          cmake -S . -B build -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_PREFIX_PATH="$QTDIR"
-
-      - name: Build
-        run: cmake --build build
-
-      - name: Package .deb + tarball
-        run: |
-          cd build && cpack -G DEB && cpack -G TGZ
-          mkdir -p ../dist
-          cp *.deb *.tar.gz ../dist/
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kryu-linux-deb
-          path: dist/*
-
-      - name: Release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/*
-
-  rpm:
-    name: Fedora/openSUSE (.rpm)
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{ env.QT_VERSION }}
-          arch: linux
-          cache: true
-
-      - name: System dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            build-essential cmake ninja-build pkg-config libavcodec-dev libswscale-dev \
-            libgl1 libegl1 libxkbcommon0 libdbus-1-3 libfontconfig1 \
-            libfreetype6 libglib2.0-0 libdouble-conversion3 \
-            rpm
-
-      - name: Configure
-        run: |
-          cmake -S . -B build -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_PREFIX_PATH="$QTDIR"
-
-      - name: Build
-        run: cmake --build build
-
-      - name: Package .rpm
-        run: |
-          cd build && cpack -G RPM
-          mkdir -p ../dist
-          cp *.rpm ../dist/
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kryu-linux-rpm
-          path: dist/*.rpm
-
-      - name: Release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/*.rpm
+  # Linux packages come from Fedora Copr and openSUSE OBS (see
+  # packaging/README.md), built against each distribution's own Qt.

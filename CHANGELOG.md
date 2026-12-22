@@ -57,7 +57,7 @@ First public release.
 - English UI with an Indonesian translation.
 
 ### Packaging
-- Windows (`.zip`, `.msi`), macOS (`.dmg`), Debian/Ubuntu (`.deb`) builds on
-  GitHub Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
+- Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
+  Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
 [0.1.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.1.0

@@ -2,7 +2,7 @@
 
 | Channel | Formats | Built by |
 |---|---|---|
-| GitHub Releases | Windows `.msi`/`.zip` (x64, arm64), macOS `.dmg` (arm64, x64), `.deb` | `.github/workflows/release.yml` on a `v*` tag |
+| GitHub Releases | Windows `.msi`/`.zip` (x64, arm64), macOS universal `.dmg` | `.github/workflows/release.yml` on a `v*` tag |
 | Fedora Copr — [anifyuliansyah/kryu-android-sdk-manager](https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/) | RPM for Fedora and EPEL | Copr SCM package + GitHub webhook, `.copr/Makefile` |
 | openSUSE Build Service — [home:shukaku](https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager) | openSUSE Tumbleweed/Slowroll/Leap, Debian, Ubuntu | `packaging/obs/_service` |
 
@@ -15,6 +15,8 @@
 2. Commit, then tag and push: `git tag -a vX.Y.Z -m "Kryu X.Y.Z" && git push --follow-tags`.
 3. GitHub Actions builds the installers into the release; create the release
    notes from `CHANGELOG.md` (`gh release create vX.Y.Z --notes-file …`).
+   To rebuild the installers for an existing release from `master`:
+   `gh workflow run release.yml -f tag=vX.Y.Z`.
 4. Copr builds automatically (webhook).
 5. OBS: `osc service remoterun home:shukaku kryu-android-sdk-manager`
    (the service fetches `master`; its version comes from the latest tag).

@@ -81,12 +81,12 @@ Unstable and Ubuntu 26.04/26.10 are on the
 [Open Build Service](https://software.opensuse.org/download.html?project=home%3Ashukaku&package=kryu-android-sdk-manager).
 Pick your distribution there for the one-line setup.
 
-### Windows, macOS and `.deb`
+### Windows and macOS
 
-Download the installer from
+Download from
 [GitHub Releases](https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest):
-`.msi`/`.zip` for Windows (x64, arm64), `.dmg` for macOS (Apple silicon, Intel)
-and `.deb` for Debian/Ubuntu.
+`.msi` or `.zip` for Windows (x64, arm64) and a universal `.dmg` for macOS
+(Apple silicon and Intel).
 
 ### Optional extras
 
