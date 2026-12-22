@@ -68,6 +68,11 @@ qt_add_executable(kryu-android-sdk-manager
 # Command-line interface: plain console program, no bundle or GUI subsystem.
 add_executable(kryu src/cli/main.cpp)
 target_link_libraries(kryu PRIVATE kryu-backend)
+if(APPLE)
+    # Case-insensitive file system: "kryu" would clash with the Kryu/ QML
+    # module directory in the build tree.
+    set_target_properties(kryu PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/cli)
+endif()
 
 # Single QML module "Kryu" with components/ and pages/ subdirectories.
 # NEW: Qt generates a qmldir per subdirectory, so files there see the
