@@ -18,15 +18,16 @@
     <MediaTemplate EmbedCab="yes" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
-      <Directory Id="INSTALLFOLDER" Name="Kryu">
-        <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
-          <Files Include="$(var.PayloadDir)\**" />
-        </ComponentGroup>
-      </Directory>
+      <Directory Id="INSTALLFOLDER" Name="Kryu" />
     </StandardDirectory>
 
+    <!-- Everything windeployqt produced, harvested at build time. -->
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PayloadDir)\**" />
+    </ComponentGroup>
+
     <StandardDirectory Id="DesktopFolder">
-      <Component Id="DesktopShortcut" Guid="*" Directory="DesktopFolder">
+      <Component Id="DesktopShortcut" Directory="DesktopFolder">
         <Shortcut Id="DesktopShortcutLink"
                   Name="Kryu Android SDK Manager"
                   Target="[INSTALLFOLDER]kryu-android-sdk-manager.exe"
@@ -42,7 +43,7 @@
 
     <StandardDirectory Id="ProgramMenuFolder">
       <Directory Id="StartMenuDir" Name="Kryu">
-        <Component Id="StartMenuShortcut" Guid="*" Directory="StartMenuDir">
+        <Component Id="StartMenuShortcut" Directory="StartMenuDir">
           <Shortcut Id="StartMenuShortcutLink"
                     Name="Kryu Android SDK Manager"
                     Target="[INSTALLFOLDER]kryu-android-sdk-manager.exe"
@@ -59,7 +60,7 @@
     </StandardDirectory>
 
     <Feature Id="Product" Title="Kryu Android SDK Manager" Level="1"
-             AllowAdvertise="no" InstallDefault="local" Absent="disallow">
+             AllowAdvertise="no" InstallDefault="local" AllowAbsent="no">
       <ComponentGroupRef Id="AppFiles" />
       <ComponentRef Id="DesktopShortcut" />
       <ComponentRef Id="StartMenuShortcut" />
