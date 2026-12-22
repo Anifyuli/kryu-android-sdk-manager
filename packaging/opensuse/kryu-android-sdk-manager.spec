@@ -15,7 +15,6 @@ URL:            https://github.com/Anifyuli/kryu-android-sdk-manager
 Source0:        %{name}-%{version}.tar.gz
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
-BuildRequires:  ninja
 BuildRequires:  desktop-file-utils
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  cmake(Qt6Core)
@@ -28,6 +27,7 @@ BuildRequires:  cmake(Qt6QuickControls2)
 BuildRequires:  cmake(Qt6Svg)
 BuildRequires:  cmake(Qt6LinguistTools)
 BuildRequires:  pkgconfig(libavcodec)
+BuildRequires:  pkgconfig(libavutil)
 BuildRequires:  pkgconfig(libswscale)
 # QML modules and the SVG image plugin are loaded at runtime.
 Requires:       qt6-declarative-imports
@@ -47,7 +47,7 @@ so Kotlin, Java, Flutter and React Native projects build right away.
 %autosetup -p1
 
 %build
-%cmake -G Ninja -DCMAKE_BUILD_TYPE=Release
+%cmake -DCMAKE_BUILD_TYPE=Release
 %cmake_build
 
 %install

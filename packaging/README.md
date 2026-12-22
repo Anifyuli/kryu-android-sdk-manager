@@ -16,9 +16,8 @@
 3. GitHub Actions builds the installers into the release; create the release
    notes from `CHANGELOG.md` (`gh release create vX.Y.Z --notes-file …`).
 4. Copr builds automatically (webhook).
-5. OBS: set `revision` in the package's `_service` to the new tag:
-   `osc co home:shukaku kryu-android-sdk-manager`, edit `_service`,
-   `osc commit` (the service runs on the server).
+5. OBS: `osc service remoterun home:shukaku kryu-android-sdk-manager`
+   (the service fetches `master`; its version comes from the latest tag).
 
 ## Fedora Copr
 
@@ -36,8 +35,13 @@ with screenshots.
 ## openSUSE Build Service
 
 `packaging/obs/_service` (a copy of the package's `_service`) uses `tar_scm`
-to fetch the release tag from GitHub, then extracts:
+to fetch `master` from GitHub, names the version after the latest tag, then
+extracts:
 
 - `packaging/opensuse/kryu-android-sdk-manager.spec` → RPM repositories;
 - `packaging/obs/kryu-android-sdk-manager.dsc` → Debian/Ubuntu repositories,
   built with the `debian/` directory inside the tarball (`DEBTRANSFORM-TAR`).
+
+The project config of `home:shukaku` has
+`Prefer: libavcodec61 libavcodec62 libavcodec63`, so Debian/Ubuntu pick the
+plain FFmpeg library over the `-extra` variant.
