@@ -1,7 +1,8 @@
 # Copr "make_srpm" entry point (webhook builds from GitHub):
 #   make -f .copr/Makefile srpm outdir=<dir> [spec=<spec>]
 # Tagged commits build as <version>-1; other commits get a snapshot suffix
-# so every push is a newer, upgradeable RPM.
+# so every push is a newer, upgradeable RPM (written into the SRPM's spec,
+# so it survives Copr's rebuild).
 top     := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
 spec    ?= $(top)/kryu-android-sdk-manager.spec
 outdir  ?= $(CURDIR)
@@ -16,5 +17,5 @@ srpm:
 	if git describe --exact-match --tags HEAD >/dev/null 2>&1; then snap=; \
 	else snap=.$$(git log -1 --format=%cd --date=format:%Y%m%d).git$$(git rev-parse --short HEAD); fi && \
 	git archive --prefix=$(name)-$$ver/ -o $(outdir)/$(name)-$$ver.tar.gz HEAD && \
-	rpmbuild -bs $(spec) --define "_sourcedir $(outdir)" --define "_srcrpmdir $(outdir)" \
-	         $${snap:+--define "snapshot $$snap"}
+	{ [ -z "$$snap" ] || echo "%global snapshot $$snap"; cat $(spec); } > $(outdir)/$(name).spec && \
+	rpmbuild -bs $(outdir)/$(name).spec --define "_sourcedir $(outdir)" --define "_srcrpmdir $(outdir)"
