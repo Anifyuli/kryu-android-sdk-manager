@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(kryu-android-sdk-manager
-    VERSION 0.1.0
+    VERSION 0.2.0
     DESCRIPTION "Android SDK & emulator manager without Android Studio"
     LANGUAGES CXX
 )
@@ -56,6 +56,7 @@ add_library(kryu-backend STATIC
     src/backend/adbmanager.cpp
 )
 target_include_directories(kryu-backend PUBLIC src)
+target_compile_definitions(kryu-backend PUBLIC KRYU_VERSION="${PROJECT_VERSION}")
 target_link_libraries(kryu-backend PUBLIC
     Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Network)
 

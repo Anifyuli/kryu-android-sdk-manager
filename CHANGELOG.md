@@ -4,12 +4,18 @@ All notable changes to Kryu are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-23
 
+### Added
 - `kryu` command-line tool: `kryu sdk`, `kryu avd` and `kryu devices` for
   scripts and terminals, sharing the app's settings; `--json` for lists.
-- The pop-out device window has its own taskbar entry, apart from Kryu.
-- macOS builds link with the Xcode 26 SDK.
+- The pop-out device window has its own taskbar entry, apart from Kryu, like
+  the emulator next to Android Studio.
+
+### Fixed
+- Windows: the command-line tools download now unpacks (the build failed on
+  MSVC); the `.msi` builds with WiX 5.
+- macOS: links with the Xcode 26 SDK.
 
 ## [0.1.0] - 2026-12-23
 
@@ -67,4 +73,5 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.2.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.1.0

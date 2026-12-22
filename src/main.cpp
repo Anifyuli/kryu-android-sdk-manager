@@ -33,7 +33,7 @@ int main(int argc, char *argv[])
     // only provide native file dialogs to widget-based applications.
     QApplication app(argc, argv);
     QGuiApplication::setApplicationName(QStringLiteral("Kryu Android SDK Manager"));
-    QGuiApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+    QGuiApplication::setApplicationVersion(QStringLiteral(KRYU_VERSION));
     QGuiApplication::setOrganizationName(QStringLiteral("Kryu"));
     // Wayland app-id / X11 class; matches the installed .desktop file.
     QGuiApplication::setDesktopFileName(QStringLiteral("kryu-android-sdk-manager"));

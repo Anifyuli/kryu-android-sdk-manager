@@ -153,7 +153,7 @@ int main(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
     QCoreApplication::setApplicationName(QStringLiteral("kryu"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+    QCoreApplication::setApplicationVersion(QStringLiteral(KRYU_VERSION));
 
     QCommandLineParser parser;
     parser.setApplicationDescription(QStringLiteral("Kryu Android SDK Manager, command line.\n\n")
