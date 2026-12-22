@@ -1,0 +1,20 @@
+<!-- OBS source service for home:shukaku/kryu-android-sdk-manager.
+     Runs on the OBS server: fetches the release tag from GitHub, makes the
+     tarball and takes the spec (openSUSE) and .dsc (Debian/Ubuntu) from the
+     repository. Bump "revision" for a new release. -->
+<services>
+  <service name="tar_scm">
+    <param name="url">https://github.com/Anifyuli/kryu-android-sdk-manager.git</param>
+    <param name="scm">git</param>
+    <param name="revision">v0.1.0</param>
+    <param name="versionformat">@PARENT_TAG@</param>
+    <param name="versionrewrite-pattern">v(.*)</param>
+    <param name="filename">kryu-android-sdk-manager</param>
+    <param name="extract">packaging/opensuse/kryu-android-sdk-manager.spec</param>
+    <param name="extract">packaging/obs/kryu-android-sdk-manager.dsc</param>
+  </service>
+  <service name="recompress">
+    <param name="file">*.tar</param>
+    <param name="compression">gz</param>
+  </service>
+</services>

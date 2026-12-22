@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import QtQuick.Dialogs
 import Kryu
 
 Item {
@@ -19,7 +18,7 @@ Item {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
-            anchors.margins: 16
+            anchors.margins: 20
             spacing: 16
             Layout.maximumWidth: 720
 
@@ -29,7 +28,7 @@ Item {
                     spacing: 14
                     Text {
                         text: qsTr("SDK & Location")
-                        color: Theme.onSurface
+                        color: Theme.textOnSurface
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
                     }
@@ -76,15 +75,18 @@ Item {
                     }
 
                     ComboBox {
-                        visible: envManager.detectJdks().length > 0
-                        model: envManager.detectJdks()
-                        displayText: qsTr("Select a detected JDK…")
+                        id: jdkCombo
+                        property var jdks: envManager.detectJdks()
+                        visible: jdks.length > 0
+                        Layout.fillWidth: true
+                        model: jdks
+                        displayText: qsTr("Select a detected JDK… (%1 found)").arg(jdks.length)
                         onActivated: function(index) {
-                            appSettings.javaHome = envManager.detectJdks()[index].path
+                            appSettings.javaHome = jdks[index].path
                         }
                         delegate: ItemDelegate {
                             required property var modelData
-                            width: parent ? parent.width : 300
+                            width: jdkCombo.width
                             text: modelData.name + " — " + modelData.path
                         }
                     }
@@ -93,7 +95,7 @@ Item {
                         spacing: 16
                         Text {
                             text: qsTr("Android tools")
-                            color: Theme.onSurfaceVariant
+                            color: Theme.textOnSurfaceVariant
                             font.pixelSize: Theme.fontSizeBody
                             Layout.preferredWidth: 120
                         }
@@ -108,7 +110,7 @@ Item {
                             text: appSettings.toolsSource === "system"
                                   ? qsTr("Use sdkmanager/avdmanager/emulator/adb from PATH")
                                   : qsTr("Download and manage tools inside the SDK path")
-                            color: Theme.onSurfaceVariant
+                            color: Theme.textOnSurfaceVariant
                             font.pixelSize: Theme.fontSizeSmall
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
@@ -123,7 +125,7 @@ Item {
                     spacing: 14
                     Text {
                         text: qsTr("Appearance")
-                        color: Theme.onSurface
+                        color: Theme.textOnSurface
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
                     }
@@ -131,7 +133,7 @@ Item {
                         spacing: 16
                         Text {
                             text: qsTr("Theme")
-                            color: Theme.onSurfaceVariant
+                            color: Theme.textOnSurfaceVariant
                             font.pixelSize: Theme.fontSizeBody
                             Layout.preferredWidth: 120
                         }
@@ -151,7 +153,7 @@ Item {
                         spacing: 16
                         Text {
                             text: qsTr("Font")
-                            color: Theme.onSurfaceVariant
+                            color: Theme.textOnSurfaceVariant
                             font.pixelSize: Theme.fontSizeBody
                             Layout.preferredWidth: 120
                         }
@@ -177,6 +179,29 @@ Item {
                             displayText: currentText
                         }
                     }
+
+                    RowLayout {
+                        spacing: 16
+                        Text {
+                            text: qsTr("File chooser")
+                            color: Theme.textOnSurfaceVariant
+                            font.pixelSize: Theme.fontSizeBody
+                            Layout.preferredWidth: 120
+                        }
+                        MSegmented {
+                            options: [qsTr("System"), qsTr("Kryu")]
+                            currentIndex: appSettings.fileChooser === "kryu" ? 1 : 0
+                            onActivated: index => appSettings.fileChooser = index === 1 ? "kryu" : "system"
+                        }
+                        Text {
+                            text: appSettings.fileChooser === "kryu"
+                                  ? qsTr("Kryu's own dialog, matching the app's look")
+                                  : qsTr("Your desktop's native dialog")
+                            color: Theme.textOnSurfaceVariant
+                            font.pixelSize: Theme.fontSizeSmall
+                            Layout.fillWidth: true
+                        }
+                    }
                 }
             }
 
@@ -185,8 +210,8 @@ Item {
                 ColumnLayout {
                     spacing: 14
                     Text {
-                        text: "Command-line Tools"
-                        color: Theme.onSurface
+                        text: qsTr("Command-line Tools")
+                        color: Theme.textOnSurface
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
                     }
@@ -198,7 +223,7 @@ Item {
                     }
                     Text {
                         text: qsTr("Downloaded from dl.google.com when Command-line Tools are not installed yet.")
-                        color: Theme.onSurfaceVariant
+                        color: Theme.textOnSurfaceVariant
                         font.pixelSize: Theme.fontSizeSmall
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
@@ -212,18 +237,40 @@ Item {
                     spacing: 8
                     Text {
                         text: qsTr("About")
-                        color: Theme.onSurface
+                        color: Theme.textOnSurface
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
                     }
-                    Text {
-                        text: qsTr("Kryu Android SDK Manager v%1").arg(Qt.application.version)
-                        color: Theme.onSurfaceVariant
-                        font.pixelSize: Theme.fontSizeBody
+                    RowLayout {
+                        spacing: 16
+                        Layout.fillWidth: true
+                        Image {
+                            Layout.preferredWidth: 64
+                            Layout.preferredHeight: 64
+                            source: "qrc:/icons/png/kryu-128.png"
+                            sourceSize: Qt.size(128, 128)
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true
+                        }
+                        ColumnLayout {
+                            spacing: 2
+                            Layout.fillWidth: true
+                            Text {
+                                text: "Kryu: Android SDK Manager"
+                                color: Theme.textOnSurface
+                                font.pixelSize: 16
+                                font.weight: Font.DemiBold
+                            }
+                            Text {
+                                text: qsTr("Version %1").arg(Qt.application.version)
+                                color: Theme.textOnSurfaceVariant
+                                font.pixelSize: Theme.fontSizeBody
+                            }
+                        }
                     }
                     Text {
                         text: qsTr("Manage the Android SDK & emulators without Android Studio.\nBackend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME")
-                        color: Theme.onSurfaceVariant
+                        color: Theme.textOnSurfaceVariant
                         font.pixelSize: Theme.fontSizeSmall
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
@@ -233,22 +280,22 @@ Item {
         }
     }
 
-    FolderDialog {
+    MFolderDialog {
         id: sdkDialog
         title: qsTr("Select Android SDK Path")
-        currentFolder: "file://" + appSettings.sdkPath
+        currentFolder: appSettings.toUrl(appSettings.sdkPath)
         onAccepted: {
-            const folder = selectedFolder.toString().replace("file://", "")
+            const folder = appSettings.toLocalPath(selectedFolder)
             if (folder !== "") appSettings.sdkPath = folder
         }
     }
 
-    FolderDialog {
+    MFolderDialog {
         id: javaDialog
         title: qsTr("Select Java Home")
-        currentFolder: "file:///usr/lib/jvm"
+        currentFolder: appSettings.toUrl(appSettings.javaHome !== "" ? appSettings.javaHome : "/usr/lib/jvm")
         onAccepted: {
-            const folder = selectedFolder.toString().replace("file://", "")
+            const folder = appSettings.toLocalPath(selectedFolder)
             if (folder !== "") appSettings.javaHome = folder
         }
     }

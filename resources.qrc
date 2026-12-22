@@ -1,6 +1,6 @@
 <RCC>
     <qresource prefix="/icons">
-        <file alias="kryu.svg">resources/icons/kryu.svg</file>
+        <file alias="device-window.svg">resources/icons/device-window.svg</file>
         <file alias="png/kryu-16.png">resources/icons/png/kryu-16.png</file>
         <file alias="png/kryu-22.png">resources/icons/png/kryu-22.png</file>
         <file alias="png/kryu-24.png">resources/icons/png/kryu-24.png</file>
@@ -13,5 +13,31 @@
     </qresource>
     <qresource prefix="/fonts">
         <file alias="MaterialIcons-Regular.ttf">resources/fonts/MaterialIcons-Regular.ttf</file>
+    </qresource>
+    <qresource prefix="/skins">
+        <file alias="kryu_aurora/layout">resources/skins/kryu_aurora/layout</file>
+        <file alias="kryu_aurora/back.png">resources/skins/kryu_aurora/back.png</file>
+        <file alias="kryu_aurora/mask.png">resources/skins/kryu_aurora/mask.png</file>
+        <file alias="kryu_classic/layout">resources/skins/kryu_classic/layout</file>
+        <file alias="kryu_tablet/back.png">resources/skins/kryu_tablet/back.png</file>
+        <file alias="kryu_tablet/mask.png">resources/skins/kryu_tablet/mask.png</file>
+        <file alias="kryu_tablet/layout">resources/skins/kryu_tablet/layout</file>
+        <file alias="kryu_tablet_portrait/back.png">resources/skins/kryu_tablet_portrait/back.png</file>
+        <file alias="kryu_tablet_portrait/mask.png">resources/skins/kryu_tablet_portrait/mask.png</file>
+        <file alias="kryu_tablet_portrait/layout">resources/skins/kryu_tablet_portrait/layout</file>
+        <file alias="kryu_foldable/back.png">resources/skins/kryu_foldable/back.png</file>
+        <file alias="kryu_foldable/mask.png">resources/skins/kryu_foldable/mask.png</file>
+        <file alias="kryu_foldable/layout">resources/skins/kryu_foldable/layout</file>
+        <file alias="kryu_classic/back.png">resources/skins/kryu_classic/back.png</file>
+        <file alias="kryu_classic/mask.png">resources/skins/kryu_classic/mask.png</file>
+        <file alias="kryu_corner_punch_hole/layout">resources/skins/kryu_corner_punch_hole/layout</file>
+        <file alias="kryu_corner_punch_hole/back.png">resources/skins/kryu_corner_punch_hole/back.png</file>
+        <file alias="kryu_corner_punch_hole/mask.png">resources/skins/kryu_corner_punch_hole/mask.png</file>
+        <file alias="kryu_twin_pill/layout">resources/skins/kryu_twin_pill/layout</file>
+        <file alias="kryu_twin_pill/back.png">resources/skins/kryu_twin_pill/back.png</file>
+        <file alias="kryu_twin_pill/mask.png">resources/skins/kryu_twin_pill/mask.png</file>
+        <file alias="kryu_waterdrop/layout">resources/skins/kryu_waterdrop/layout</file>
+        <file alias="kryu_waterdrop/back.png">resources/skins/kryu_waterdrop/back.png</file>
+        <file alias="kryu_waterdrop/mask.png">resources/skins/kryu_waterdrop/mask.png</file>
     </qresource>
 </RCC>

@@ -21,12 +21,12 @@ Item {
 
     function levelColor(level) {
         switch (level) {
-        case 0: return Theme.onSurfaceVariant
+        case 0: return Theme.textOnSurfaceVariant
         case 1: return Theme.primary
         case 2: return Theme.warning
         case 3: return Theme.error
         }
-        return Theme.onSurface
+        return Theme.textOnSurface
     }
 
     // Role values mirror LogModel::Roles (Qt::UserRole = 256).
@@ -77,7 +77,7 @@ Item {
             spacing: 12
             Text {
                 text: qsTr("Activity Log")
-                color: Theme.onSurface
+                color: Theme.textOnSurface
                 font.pixelSize: Theme.fontSizeTitle
                 font.weight: Font.DemiBold
                 Layout.fillWidth: true
@@ -127,7 +127,7 @@ Item {
 
                         Text {
                             text: modelData.time
-                            color: Theme.onSurfaceVariant
+                            color: Theme.textOnSurfaceVariant
                             font.family: Theme.monoFamily
                             font.pixelSize: Theme.fontSizeSmall
                             Layout.preferredWidth: 70
@@ -146,7 +146,7 @@ Item {
                         }
                         Text {
                             text: modelData.message
-                            color: Theme.onSurface
+                            color: Theme.textOnSurface
                             font.family: Theme.monoFamily
                             font.pixelSize: Theme.fontSizeSmall
                             wrapMode: Text.WrapAnywhere
@@ -160,7 +160,7 @@ Item {
                 anchors.centerIn: parent
                 visible: page.rows.length === 0
                 text: qsTr("No logs yet.")
-                color: Theme.onSurfaceVariant
+                color: Theme.textOnSurfaceVariant
             }
         }
     }

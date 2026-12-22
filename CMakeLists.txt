@@ -16,6 +16,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     Gui
     Qml
     Quick
+    Widgets
     QuickControls2
     Network
     Svg
@@ -41,12 +42,16 @@ qt_add_executable(kryu-android-sdk-manager
     src/backend/envmanager.cpp
     src/backend/tooldetector.h
     src/backend/tooldetector.cpp
+    src/backend/systeminfo.h
+    src/backend/systeminfo.cpp
+    src/backend/adbmanager.h
+    src/backend/adbmanager.cpp
 )
 
-# Single QML module "Kryu"; components/ and pages/ become importable
-# sub-packages (Kryu.components, Kryu.pages). QTP0004 OLD keeps the
-# implicit per-directory layout without requiring qmldir files.
-qt_policy(SET QTP0004 OLD)
+# Single QML module "Kryu" with components/ and pages/ subdirectories.
+# NEW: Qt generates a qmldir per subdirectory, so files there see the
+# module's types.
+qt_policy(SET QTP0004 NEW)
 set_source_files_properties(qml/Theme.qml qml/AppState.qml
     PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_qml_module(kryu-android-sdk-manager
@@ -63,10 +68,17 @@ qt_add_qml_module(kryu-android-sdk-manager
         qml/components/MListItem.qml
         qml/components/MDivider.qml
         qml/components/MChip.qml
+        qml/components/MCheckbox.qml
         qml/components/MSegmented.qml
+        qml/components/MFileDialog.qml
+        qml/components/MFolderDialog.qml
+        qml/components/KryuFileChooser.qml
+        qml/components/FramedScreen.qml
         qml/pages/DashboardPage.qml
         qml/pages/SdkPackagesPage.qml
         qml/pages/AvdPage.qml
+        qml/pages/AvdWizard.qml
+        qml/pages/DevicesPage.qml
         qml/pages/EnvironmentPage.qml
         qml/pages/ToolsPage.qml
         qml/pages/LogsPage.qml
@@ -114,6 +126,7 @@ target_link_libraries(kryu-android-sdk-manager PRIVATE
     Qt6::Gui
     Qt6::Qml
     Qt6::Quick
+    Qt6::Widgets
     Qt6::QuickControls2
     Qt6::Network
     Qt6::Svg
@@ -124,10 +137,13 @@ install(TARGETS kryu-android-sdk-manager
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
-install(FILES resources/icons/kryu.svg
-    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
-    RENAME kryu-android-sdk-manager.svg
-)
+# Launcher icon: raster artwork installed at every hicolor size.
+foreach(size 16 22 24 32 48 64 128 256 512)
+    install(FILES resources/icons/png/kryu-${size}.png
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${size}x${size}/apps
+        RENAME kryu-android-sdk-manager.png
+    )
+endforeach()
 install(FILES resources/desktop/kryu-android-sdk-manager.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
 )
@@ -153,3 +169,16 @@ set(CPACK_DEBIAN_PACKAGE_GENERATE_SHLIBS ON)
 
 set(CPACK_GENERATOR "DEB")
 include(CPack)
+
+# Optional: smooth device screen streaming (H.264 via libavcodec).
+# Without it the Devices page falls back to screenshots.
+find_package(PkgConfig QUIET)
+if(PkgConfig_FOUND)
+    pkg_check_modules(LIBAVCODEC IMPORTED_TARGET libavcodec libavutil libswscale)
+endif()
+if(LIBAVCODEC_FOUND)
+    target_link_libraries(kryu-android-sdk-manager PRIVATE PkgConfig::LIBAVCODEC)
+    target_compile_definitions(kryu-android-sdk-manager PRIVATE KRYU_HAVE_FFMPEG)
+else()
+    message(STATUS "libavcodec not found: device screen streaming uses screenshots")
+endif()

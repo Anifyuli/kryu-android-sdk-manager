@@ -3,40 +3,59 @@ import QtQuick.Layouts
 import Kryu
 
 // Material 3 button. Variants: "filled" | "tonal" | "outlined" | "text".
-Rectangle {
+// All variants share one height and one outline geometry so rows line up.
+Item {
     id: root
 
     property string text: ""
+    property string glyph: ""
     property string variant: "filled" // filled | tonal | outlined | text
     property bool busy: false
-    property int horizontalPadding: 20
-    property int buttonHeight: 40
+    property bool muted: false // grey icon, like the emulator's own toolbar
+    property real glyphRotation: 0
+    property int horizontalPadding: variant === "text" ? 12 : 20
     signal clicked()
 
-    property bool hovered: hoverHandler.hovered
+    readonly property bool hovered: hoverHandler.hovered
+    readonly property bool pressed: tapHandler.pressed
 
-    implicitWidth: row.implicitWidth + horizontalPadding * 2
-    implicitHeight: buttonHeight
-    radius: Theme.radiusFull
-    clip: true
+    implicitWidth: Math.max(64, row.implicitWidth + horizontalPadding * 2)
+    implicitHeight: Theme.controlHeight
+    Layout.alignment: Qt.AlignVCenter
 
-    color: {
-        if (!enabled || busy)
-            return Qt.rgba(0, 0, 0, 0.12)
-        if (hoverHandler.hovered) {
-            if (variant === "filled") return Qt.darker(Theme.primary, 1.08)
-            if (variant === "tonal") return Qt.darker(Theme.secondaryContainer, 1.05)
-        }
-        if (variant === "filled") return Theme.primary
-        if (variant === "tonal") return Theme.secondaryContainer
-        if (variant === "outlined") return "transparent"
-        return "transparent" // text
+    readonly property color contentColor: {
+        if (!enabled) return Qt.rgba(Theme.textOnSurface.r, Theme.textOnSurface.g, Theme.textOnSurface.b, 0.38)
+        if (variant === "filled") return Theme.textOnPrimary
+        if (variant === "tonal") return Theme.textOnSecondaryContainer
+        return muted ? Theme.textOnSurfaceVariant : Theme.primary
     }
 
-    border.color: variant === "outlined" ? Theme.outline : "transparent"
-    border.width: variant === "outlined" ? 1 : 0
-
-    opacity: enabled ? 1.0 : 0.6
+    // Fill + state layer in one rectangle (no overlapping children eating
+    // the outline's antialiased edge).
+    Rectangle {
+        id: bg
+        anchors.fill: parent
+        radius: height / 2
+        antialiasing: true
+        color: {
+            let base
+            if (!root.enabled)
+                base = (root.variant === "filled" || root.variant === "tonal")
+                       ? Qt.rgba(Theme.textOnSurface.r, Theme.textOnSurface.g, Theme.textOnSurface.b, 0.12)
+                       : Qt.rgba(0, 0, 0, 0)
+            else if (root.variant === "filled") base = Theme.primary
+            else if (root.variant === "tonal") base = Theme.secondaryContainer
+            else base = Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0)
+            if (!root.enabled) return base
+            const layer = root.pressed ? 0.14 : (root.hovered ? 0.08 : 0)
+            const c = root.contentColor
+            return Qt.rgba(base.r * (1 - layer) + c.r * layer, base.g * (1 - layer) + c.g * layer,
+                           base.b * (1 - layer) + c.b * layer, Math.max(base.a, layer))
+        }
+        border.width: root.variant === "outlined" ? 1 : 0
+        border.color: root.enabled ? Theme.outline : Theme.outlineVariant
+        Behavior on color { ColorAnimation { duration: 100 } }
+    }
 
     RowLayout {
         id: row
@@ -44,18 +63,21 @@ Rectangle {
         spacing: 8
 
         Text {
-            visible: root.busy
-            text: "…"
-            color: root.variant === "filled" ? Theme.onPrimary : Theme.primary
-            font.pixelSize: Theme.fontSizeBody
+            visible: root.glyph !== "" || root.busy
+            text: root.busy ? Theme.iconCodes.refresh : root.glyph
+            color: root.contentColor
+            font.family: Theme.iconFontFamily
+            font.pixelSize: 18
+            rotation: root.glyphRotation
+            RotationAnimator on rotation {
+                running: root.busy
+                from: 0; to: 360; duration: 900; loops: Animation.Infinite
+            }
         }
         Text {
+            visible: root.text !== "" // icon-only buttons stay centered
             text: root.text
-            color: {
-                if (root.variant === "filled") return Theme.onPrimary
-                if (root.variant === "tonal") return Theme.onSecondaryContainer
-                return Theme.primary
-            }
+            color: root.contentColor
             font.pixelSize: Theme.fontSizeBody
             font.weight: Font.Medium
             elide: Text.ElideRight
@@ -63,8 +85,9 @@ Rectangle {
         }
     }
 
-    HoverHandler { id: hoverHandler }
+    HoverHandler { id: hoverHandler; enabled: root.enabled && !root.busy; cursorShape: Qt.PointingHandCursor }
     TapHandler {
+        id: tapHandler
         enabled: root.enabled && !root.busy
         onTapped: root.clicked()
     }

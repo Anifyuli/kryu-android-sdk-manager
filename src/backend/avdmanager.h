@@ -1,8 +1,11 @@
 #pragma once
 
+#include <QHash>
 #include <QObject>
+#include <QVariantMap>
 #include <QString>
 #include <QStringList>
+#include <QUrl>
 #include <QVariantList>
 
 class AppSettings;
@@ -18,7 +21,17 @@ class AvdManager : public QObject
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
     Q_PROPERTY(QVariantList avds READ avds NOTIFY avdsChanged)
     Q_PROPERTY(QVariantList systemImages READ systemImages NOTIFY systemImagesChanged)
+    // Device profiles, enriched from sdklib's device XML: { id, name, oem,
+    // category (phone|tablet|wear|desktop|tv|car|xr), play, minApi, width,
+    // height, density, diagonal, ram, skin, obsolete }
     Q_PROPERTY(QVariantList devices READ devices NOTIFY devicesChanged)
+    // Installed + downloadable system images: { path, api, apiNum, tag,
+    // services, abi, description, installed }
+    Q_PROPERTY(QVariantList imageCatalog READ imageCatalog NOTIFY systemImagesChanged)
+    // Name of an AVD waiting for its system image download, "" if none.
+    Q_PROPERTY(QString pendingCreate READ pendingCreate NOTIFY pendingCreateChanged)
+    // Device frames (emulator skins): { name, label, path, source }
+    Q_PROPERTY(QVariantList skins READ skins NOTIFY skinsChanged)
 
 public:
     AvdManager(AppSettings *settings, SdkManager *sdk, CommandRunner *runner,
@@ -28,25 +41,47 @@ public:
     QVariantList avds() const;
     QVariantList systemImages() const;
     QVariantList devices() const;
+    QVariantList skins() const;
+    QVariantList imageCatalog() const;
+    QString pendingCreate() const { return m_pendingCreate.value(QStringLiteral("name")).toString(); }
 
     Q_INVOKABLE QString avdHome() const;
     Q_INVOKABLE QString avdmanagerPath() const;
     Q_INVOKABLE void refresh();
+    // `skinPath` empty = no device frame.
     Q_INVOKABLE void createAvd(const QString &name, const QString &systemImage,
-                               const QString &deviceId);
+                               const QString &deviceId, const QString &skinPath = QString());
+    // Android Studio-style creation. spec: { name (display name), image,
+    // device, config (avdConfig keys) }. Downloads the image first if needed.
+    Q_INVOKABLE void createVirtualDevice(const QVariantMap &spec);
+    // Copies a skin folder (or extracts a .zip) into Kryu's skins dir.
+    Q_INVOKABLE bool importSkin(const QUrl &source);
+    Q_INVOKABLE QString userSkinsDir() const;
     Q_INVOKABLE void deleteAvd(const QString &name);
     Q_INVOKABLE void launchAvd(const QString &name);
+    // Read/write the editable hardware fields of an AVD's config.ini,
+    // similar to the "Edit" dialog in Android Studio.
+    Q_INVOKABLE QVariantMap avdConfig(const QString &name) const;
+    Q_INVOKABLE bool updateAvdConfig(const QString &name, const QVariantMap &props);
 
 signals:
     void busyChanged();
     void avdsChanged();
     void systemImagesChanged();
     void devicesChanged();
+    void skinsChanged();
+    void pendingCreateChanged();
 
 private:
     void scanAvds();
+    void scanSkins();
+    void rebuildSystemImages();
     void parseDevices(const QString &output);
     void onRunnerFinished(int exitCode, const QString &output);
+    void startDevicesList();
+    void loadDeviceCatalog();
+    void runDeferred();
+    QString avdPathFor(const QString &name) const;
     QString shellQuote(const QString &value) const;
 
     AppSettings *m_settings;
@@ -57,5 +92,21 @@ private:
     QVariantList m_avds;
     QVariantList m_systemImages;
     QVariantList m_devices;
+    QVariantList m_skins;
+    QVariantList m_imageCatalog;
+    QHash<QString, QVariantMap> m_deviceCatalog; // by device id
+    QString m_deviceCatalogJar;
+    QVariantMap m_createConfig; // applied to config.ini once avdmanager finishes
+    QVariantMap m_pendingCreate; // waiting for a system image download
+    QString m_createSdcard;      // avdmanager -c: "" none, "512M" new, or image path
     QString m_pendingAction;
+    // When our runner is busy (e.g. creating an AVD) we defer requests
+    // instead of dropping them on the floor.
+    bool m_devicesRetry = false;
+    bool m_deferredValid = false;
+    bool m_deferredShell = false;
+    QString m_deferredProgram;
+    QStringList m_deferredArgs;
+    QString m_deferredWorkDir;
+    QString m_deferredDoneAction;
 };

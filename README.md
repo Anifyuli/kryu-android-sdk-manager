@@ -1,216 +1,176 @@
-# Kryu — Android SDK Manager
+<p align="center">
+  <img src="resources/icons/png/kryu-128.png" width="96" alt="Kryu icon">
+</p>
 
-A **Qt 6 + QML** desktop app (Material 3-style UI) for installing and managing
-the **Android SDK, system images, and emulators (AVD)** without installing
-Android Studio. It also manages the Android development environment
-(`ANDROID_HOME`, `ANDROID_SDK_ROOT`, `JAVA_HOME`, `PATH`) for native projects
-(Kotlin/Java) as well as Flutter and React Native.
+<h1 align="center">Kryu — Android SDK Manager</h1>
+
+<p align="center">
+  Manage the Android SDK, emulators and devices without Android Studio.<br>
+  Qt 6 · QML · Linux, Windows, macOS
+</p>
+
+<p align="center">
+  <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager"></a>
+  <a href="https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/"><img alt="Copr" src="https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/package/kryu-android-sdk-manager/status_image/last_build.png"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
+
+Kryu is a desktop app for installing and managing the **Android SDK, system
+images, emulators (AVD) and connected devices**. It is built for people who
+write Android apps in Kotlin/Java, Flutter or React Native and want the SDK
+without the full IDE. It also sets up `ANDROID_HOME`, `JAVA_HOME` and `PATH`
+for your shells.
+
+Kryu works next to Android Studio: it uses the same SDK folder and AVDs and
+never changes Studio's own settings.
 
 ## Features
 
-- **Dashboard** — status of command-line tools, Java, AVDs, and toolchain
-- **SDK Packages** — install / uninstall / update packages via `sdkmanager`,
-  auto-accept licenses, download & extract command-line tools to a custom
-  SDK location (per-OS default URLs: Linux/Windows/macOS)
-- **Tools source** — *Kryu* mode (tools managed inside the SDK path) or
-  *System* mode (use `sdkmanager`/`avdmanager`/`emulator`/`adb` from `PATH`,
-  e.g. the distro `android-tools` package)
-- **Emulators (AVD)** — create, delete, and launch emulators via
-  `avdmanager` + `emulator`
-- **Environment** — write a managed environment block into `~/.bashrc`,
-  `~/.zshrc`, `~/.config/fish/config.fish`, and PowerShell profiles
-- **Tools** — detect `adb`, `sdkmanager`, `avdmanager`, `emulator`, `java`,
-  `gradle`, `flutter`, `dart`, `node`, `npm`
-- **Logs & Settings** — activity log, SDK path, Java home, theme
-  (system/light/dark), UI font, tools source, command-line tools URL
-- **Theme** — follows the system accent color (palette highlight) and the OS
-  light/dark mode; UI language follows the system locale (English source,
-  Indonesian translation included)
+**SDK Packages**
+- Android Studio-style SDK Platforms and SDK Tools tabs with grouped packages.
+- Install, remove and update selected packages, or **Update All**; licenses
+  are accepted for you.
+- Update channels (Stable → Canary) and custom update sites.
+- Downloads the command-line tools into any SDK folder, or uses the tools on
+  your `PATH`.
 
-## Development Prerequisites
+**Emulators**
+- A **Create Virtual Device** wizard like Android Studio's: device profiles,
+  system images (downloaded on demand), frame, cameras, network, boot mode,
+  storage, CPU, RAM and graphics.
+- Running state on each card with **Start/Stop**, an edit dialog and a details
+  sheet.
 
-All platforms require **Qt 6.5+** (tested with Qt 6.8/6.12), **CMake 3.21+**,
-and a C++20 compiler.
+**Devices**
+- USB, Wi-Fi (pairing code) and emulator devices; save devices you reconnect to
+  often.
+- **Screen mirroring inside a device frame**, smooth and low-latency (scrcpy
+  server + FFmpeg), with touch, scrolling and hardware keys.
+- A **floating device window** with an emulator-style toolbar: power (hold for
+  the power menu), volume, screenshot, zoom, rotate, back/home/recents and a
+  latency/FPS meter.
+- Optional sound forwarding, **Keep Awake**, screen-off while mirroring, APK
+  install, screenshots, reboot modes and an ADB console.
+- Frames from your SDK and Android Studio, plus Kryu's own phone, tablet and
+  foldable frames.
 
-### Linux (Fedora / RHEL / openSUSE / Debian / Ubuntu)
+**Environment and tools**
+- Writes the Android variables into bash, zsh, fish and PowerShell profiles
+  inside a block Kryu manages.
+- Detects adb, Java, Gradle, Flutter, Dart, Node and npm, and installs what is
+  missing with your system's package manager.
+
+**Interface**
+- Material 3 design that follows your system accent color and light/dark
+  mode; the sidebar folds into an icon rail.
+- English and Indonesian.
+
+## Install
+
+### Fedora, RHEL/EPEL (Copr)
 
 ```bash
-# Fedora / RHEL / CentOS Stream
-sudo dnf install qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtsvg-devel \
-                 cmake ninja-build gcc-c++
+sudo dnf copr enable anifyuliansyah/kryu-android-sdk-manager
+sudo dnf install kryu-android-sdk-manager
+```
+
+### openSUSE, Debian, Ubuntu (OBS)
+
+Repositories for openSUSE Tumbleweed/Slowroll/Leap 16.1, Debian 13/Testing/
+Unstable and Ubuntu 26.04/26.10 are on the
+[Open Build Service](https://software.opensuse.org/download.html?project=home%3Ashukaku&package=kryu-android-sdk-manager).
+Pick your distribution there for the one-line setup.
+
+### Windows, macOS and `.deb`
+
+Download the installer from
+[GitHub Releases](https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest):
+`.msi`/`.zip` for Windows (x64, arm64), `.dmg` for macOS (Apple silicon, Intel)
+and `.deb` for Debian/Ubuntu.
+
+### Optional extras
+
+| For | Install |
+|---|---|
+| Smooth screen mirroring, device input and sound | [scrcpy](https://github.com/Genymobile/scrcpy) 2.0 or newer |
+| Java for the SDK tools | a JDK 17+ (e.g. `java-21-openjdk`) |
+
+Without scrcpy, mirroring falls back to slower screenshots.
+
+## Build from source
+
+You need **Qt 6.5+** (Base, Declarative, SVG), **CMake 3.21+** and a C++20
+compiler. FFmpeg's `libavcodec` + `libswscale` are optional; without them,
+mirroring uses screenshots.
+
+```bash
+# Fedora
+sudo dnf install cmake ninja-build gcc-c++ qt6-qtbase-devel qt6-qtdeclarative-devel \
+                 qt6-qtsvg-devel qt6-qttools-devel 'pkgconfig(libavcodec)' 'pkgconfig(libswscale)'
 
 # Debian / Ubuntu
-sudo apt install qt6-base-dev qt6-declarative-dev qt6-svg-dev \
-                 cmake ninja-build g++
+sudo apt install cmake ninja-build g++ qt6-base-dev qt6-declarative-dev qt6-svg-dev \
+                 qt6-tools-dev libavcodec-dev libswscale-dev pkgconf
 
 # openSUSE
 sudo zypper install cmake ninja gcc-c++ qt6-base-devel qt6-declarative-devel \
-                    qt6-svg-devel
+                    qt6-svg-devel qt6-tools-linguist ffmpeg-7-libavcodec-devel ffmpeg-7-libswscale-devel
+
+# macOS
+brew install qt cmake ninja ffmpeg
 ```
 
-Optional, for rebuilding translations: `qt6-linguist` / `qt6-qttools-devel`
-(provides `lupdate`/`lrelease`). Without it the app still builds and simply
-ships no `.qm` files (UI stays in English).
-
-### Windows
-
-1. Install the [Qt Online Installer](https://www.qt.io/download-qt-installer) —
-   select **Qt 6.x** with the components: `Qt Quick`, `Qt Quick Controls`,
-   `Qt Quick Dialogs`, `Qt SVG`, `Qt Network` for the **MSVC 2022 64-bit**
-   toolchain.
-2. Install **Visual Studio 2022** (*Desktop development with C++* workload)
-   or **MinGW 13 64-bit**.
-3. Install **CMake** ≥ 3.21 and **Ninja**.
-
-### macOS
-
-```bash
-# via Homebrew
-brew install qt cmake ninja
-```
-
-Or install Qt via the Qt Online Installer as above.
-
-## Build & Run
+On Windows, install Qt with the Qt Online Installer (MSVC 2022 64-bit) and
+Visual Studio 2022.
 
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
-
-# Linux / macOS
 ./build/kryu-android-sdk-manager
-
-# Windows (MSVC)
-cmake -S . -B build -G "Visual Studio 17 2022" -DCMAKE_PREFIX_PATH="C:/Qt/6.x.x/msvc2022_64"
-cmake --build build --config Release
-build\Release\kryu-android-sdk-manager.exe
 ```
 
-> **Debug QML**: run with `QT_FORCE_STDERR_LOGGING=1` (Linux) or
-> `-qmljsdebugger=host:port` to see QML binding errors on the console.
+The Qt Linguist tools are only needed for translations; without them the UI
+stays in English.
 
-## Project Structure
+## Development
 
 ```
-├── CMakeLists.txt                     # Build + qt_add_qml_module + CPack (DEB)
-├── kryu-android-sdk-manager.spec      # RPM spec for Fedora Copr
-├── resources.qrc                      # Icons + fonts in the Qt resource
-├── i18n/kryu_id_ID.ts                 # Indonesian translation (Qt Linguist)
-├── .github/workflows/                 # release.yml (exe/dmg/deb), copr.yml (RPM)
-├── resources/
-│   ├── desktop/                       # .desktop file (installs to applications/)
-│   │   └── kryu-android-sdk-manager.desktop
-│   ├── icons/kryu.svg                 # App icon (window icon via QRC)
-│   └── fonts/MaterialIcons-Regular.ttf# Material icon font (nav & UI)
-├── src/
-│   ├── main.cpp                       # QQmlApplicationEngine + context properties
-│   └── backend/                       # C++ QObject classes (see below)
-│       ├── commandrunner.*            # Async QProcess wrapper (one at a time)
-│       ├── appsettings.*              # QSettings (sdkPath, javaHome, theme, ...)
-│       ├── logmodel.*                 # Log model for the Logs page
-│       ├── sdkmanager.*               # `sdkmanager` CLI wrapper
-│       ├── avdmanager.*               # `avdmanager` + `emulator` wrapper
-│       ├── envmanager.*               # Env var generator & shell profile writer
-│       └── tooldetector.*             # Tool detection on PATH & SDK
-└── qml/
-    ├── Main.qml                       # Window + side navigation + status bar
-    ├── Theme.qml                      # Material 3 token singleton (accent = system)
-    ├── AppState.qml                   # UI state singleton (active page)
-    ├── components/                    # MButton, MCard, MTextField, MListItem,
-    │                                  #   MSegmented, MChip, MDivider
-    └── pages/                         # Dashboard, SdkPackages, Avd, Environment,
-                                       #   Tools, Logs, Settings
+├── src/main.cpp                 # Engine setup, context properties
+├── src/backend/                 # C++ QObjects exposed to QML
+│   ├── sdkmanager.*             #   sdkmanager wrapper (lists, install, update)
+│   ├── avdmanager.*             #   avdmanager/emulator, AVD config, skins
+│   ├── adbmanager.*             #   devices, mirroring (scrcpy + FFmpeg), input
+│   ├── envmanager.*             #   shell profile writer
+│   ├── tooldetector.*           #   tool detection and system installs
+│   ├── systeminfo.*             #   dashboard machine info
+│   ├── appsettings.* logmodel.* commandrunner.*
+├── qml/Main.qml                 # Window, sidebar, pages
+├── qml/Theme.qml AppState.qml   # Singletons: design tokens, UI state
+├── qml/components/              # M* controls, FramedScreen, file chooser
+├── qml/pages/                   # Dashboard, SDK, AVD (+ wizard), Devices, ...
+├── resources/skins/             # Kryu frames (generate.py) 
+├── i18n/                        # Translations (Qt Linguist)
+├── scripts/stream-latency.py    # Live mirroring latency/FPS report
+├── debian/ packaging/ *.spec    # Distro packaging
 ```
 
-## Architecture
+- The backend classes are QML context properties (`sdkManager`, `avdManager`,
+  `adbManager`, …): QML calls `Q_INVOKABLE` methods and binds to
+  `Q_PROPERTY` values.
+- Every QML type lives in one flat `Kryu` module: `import Kryu`.
+- Run with `QT_FORCE_STDERR_LOGGING=1` to see QML errors on the console.
+- `scripts/stream-latency.py` starts Kryu and prints mirroring latency and FPS
+  each second.
 
-- **C++ backend** exposes `QObject` classes as *context properties* to QML:
-  `sdkManager`, `avdManager`, `envManager`, `toolDetector`, `appSettings`,
-  `logModel`, `commandRunner`. QML calls `Q_INVOKABLE` methods and reads
-  `Q_PROPERTY` values — no JSON/IPC bridge.
-- **`CommandRunner`** runs ONE external process at a time. All
-  `sdkmanager`/`avdmanager` operations queue through the `busy` property.
-- **`SdkManager`** parses `sdkmanager --list` output into three lists
-  (`installed`, `available`, `updates`). Install flow: `--licenses` (auto-`y`)
-  → install → refresh.
-- **`EnvManager`** writes a block between the markers
-  `# >>> kryu-android-sdk-manager >>>` … `# <<< … <<<` so it can be safely
-  rewritten without touching the rest of the profile.
-- **`Theme`** singleton reads `Qt.styleHints.colorScheme` for dark mode and
-  `systemAccent` (injected from `QPalette::highlight` in `main.cpp`) for the
-  accent color — the app follows the OS accent color automatically.
-- **i18n**: all UI strings go through `qsTr()`/`tr()`; `qt_add_translations`
-  compiles `i18n/*.ts` into `:/i18n/*.qm` (with an `lrelease` fallback when
-  LinguistTools is unavailable). `main.cpp` installs a `QTranslator` matching
-  `QLocale::system().uiLanguages()`.
-
-### QML Conventions
-
-- All component types live in **one flat `Kryu` module** (flat namespace in
-  `qmldir`, files still under `components/` & `pages/`). The correct import
-  is `import Kryu` — **not** `Kryu.components`/`Kryu.pages`.
-- `Theme` and `AppState` are singletons — register them via
-  `set_source_files_properties(... QT_QML_SINGLETON_TYPE TRUE)` **before**
-  `qt_add_qml_module`.
-- Custom components use the `M` prefix (MButton, MCard, etc.). Styling is
-  manual via `Theme.*` tokens — Quick Controls is only used for primitives
-  (`ComboBox`, `CheckBox`, `Dialog`, `ScrollBar`, `FolderDialog`).
-
-## Adding Features
-
-**New backend** (example: a Gradle manager):
-
-1. Create `src/backend/gradlemanager.h/.cpp` — `QObject` + `Q_OBJECT`,
-   `Q_PROPERTY` for state, `Q_INVOKABLE` for actions.
-2. Register the files in `qt_add_executable` in `CMakeLists.txt`.
-3. In `main.cpp`: instantiate and `context->setContextProperty("gradleManager", &obj)`.
-4. Use it from QML: `gradleManager.refresh()` etc.
-
-**New QML page**:
-
-1. Create `qml/pages/NamePage.qml` (`Item`/`Rectangle` root).
-2. Add it to `QML_FILES` in `CMakeLists.txt`.
-3. Add an entry to `navItems` + `StackLayout` in `qml/Main.qml`, and wire
-   `AppState.currentPage`.
-
-**Running shell commands**: use `commandRunner.runShell("...")` for
-pipes/quoting, or `commandRunner.run(program, args)` for argument arrays.
-Always check `commandRunner.busy` before starting a new action.
-
-## Packaging & CI
-
-GitHub Actions are in `.github/workflows/`:
-
-| Workflow | Trigger | Output |
-|---|---|---|
-| `release.yml` | `v*` tag / manual | Windows `.zip` (exe + Qt DLLs via `windeployqt`), macOS `.dmg`, Debian `.deb` (CPack) |
-| `copr.yml` | `v*` tag / manual | Builds an SRPM in a Fedora container → uploads to **Fedora Copr** for RPM builds |
-
-### Building RPMs via Copr
-
-1. Create a Copr project (`copr-cli` or web) and set the GitHub secrets:
-   `COPR_USERNAME`, `COPR_TOKEN`, `COPR_PROJECT` (e.g. `user/kryu-android-sdk-manager`).
-2. Optional: repository variable `COPR_CHROOTS` (e.g. `fedora-41-x86_64 fedora-42-x86_64`).
-3. Push a `v*` tag — the workflow creates the source tarball, runs
-   `rpmbuild -bs`, then `copr-cli build --nowait`.
-
-The spec lives in `kryu-android-sdk-manager.spec`. BuildRequires:
-`qt6-qtbase-devel`, `qt6-qtdeclarative-devel`, `qt6-qtsvg-devel`, `cmake`.
-
-## Troubleshooting
-
-- **"module Kryu is not installed"** — make sure `qt_add_qml_module` is in
-  CMake and `engine.loadFromModule("Kryu", "Main")` in `main.cpp` match.
-- **Binding loop / undefined Theme** — check the generated `qmldir`
-  (`build/Kryu/qmldir`) contains the `singleton Theme ...` line.
-- **sdkmanager slow/hangs** — licenses are handled automatically; if a proxy
-  is required, set `HTTPS_PROXY` before launching the app.
-- **Emulator fails to start** — install the `emulator` package and a system
-  image first via the SDK Packages page.
-- **UI stays in English on an Indonesian system** — the `.qm` is only
-  compiled when LinguistTools/`lrelease` is available at build time; install
-  `qt6-linguist` and rebuild.
+Releases are made by pushing a `v*` tag; see
+[packaging/README.md](packaging/README.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-MIT (adjust to your project's needs).
+Kryu is released under the [MIT License](LICENSE).
+The bundled Material Icons font is under the
+[Apache License 2.0](LICENSES/Apache-2.0.txt); see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Android is a trademark of Google LLC. Kryu is not affiliated with or endorsed
+by Google.

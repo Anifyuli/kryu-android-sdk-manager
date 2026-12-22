@@ -7,10 +7,12 @@
 #include <algorithm>
 
 #include <QDir>
+#include <QHash>
 #include <QFile>
 #include <QFileInfo>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QUrl>
 
@@ -25,10 +27,154 @@ SdkManager::SdkManager(AppSettings *settings, CommandRunner *runner, LogModel *l
     connect(m_runner, &CommandRunner::commandFinished, this, &SdkManager::onRunnerFinished);
     connect(m_runner, &CommandRunner::outputReceived, this, &SdkManager::onRunnerOutput);
     connect(m_runner, &CommandRunner::busyChanged, this, &SdkManager::busyChanged);
-    connect(m_settings, &AppSettings::sdkPathChanged, this, [this] {
+    // SDK location or tools source changed: the old package list is stale.
+    m_refreshTimer.setSingleShot(true);
+    m_refreshTimer.setInterval(600);
+    connect(&m_refreshTimer, &QTimer::timeout, this, &SdkManager::refresh);
+    auto onSourceChanged = [this] {
+        m_parsedInstalled.clear();
+        m_parsedAvailable.clear();
+        m_parsedUpdates.clear();
         emit sdkPathChanged();
         emit statusChanged();
-    });
+        emit packagesChanged();
+        m_refreshTimer.start();
+    };
+    connect(m_settings, &AppSettings::sdkPathChanged, this, onSourceChanged);
+    connect(m_settings, &AppSettings::toolsSourceChanged, this, onSourceChanged);
+    connect(m_settings, &AppSettings::channelChanged, this, [this] { m_refreshTimer.start(); });
+}
+
+bool SdkManager::usesAndroidCli() const
+{
+    // The new wrapper is a shell script that forwards to `android sdk`.
+    QFile script(sdkmanagerPath());
+    if (!script.open(QIODevice::ReadOnly))
+        return false;
+    return script.read(64 * 1024).contains("run_android_cli");
+}
+
+QVariantList SdkManager::defaultSites() const
+{
+    const QString base = QStringLiteral("https://dl.google.com/android/repository/");
+    const QList<QPair<QString, QString>> sites = {
+        {tr("Android Repository"), QStringLiteral("repository2-3.xml")},
+        {tr("Google Add-ons"), QStringLiteral("addon2-3.xml")},
+        {tr("Android System Images"), QStringLiteral("sys-img/android/sys-img2-3.xml")},
+        {tr("Google APIs System Images"), QStringLiteral("sys-img/google_apis/sys-img2-3.xml")},
+        {tr("Google Play System Images"), QStringLiteral("sys-img/google_apis_playstore/sys-img2-3.xml")},
+        {tr("Android TV System Images"), QStringLiteral("sys-img/android-tv/sys-img2-3.xml")},
+        {tr("Wear OS System Images"), QStringLiteral("sys-img/android-wear/sys-img2-3.xml")},
+        {tr("Android Automotive System Images"), QStringLiteral("sys-img/android-automotive/sys-img2-3.xml")},
+    };
+    QVariantList list;
+    for (const auto &s : sites)
+        list.append(QVariantMap{{"name", s.first}, {"url", base + s.second}});
+    return list;
+}
+
+QString SdkManager::repositoriesCfgPath() const
+{
+    const QString userHome = qEnvironmentVariable("ANDROID_USER_HOME");
+    return (userHome.isEmpty() ? QDir::homePath() + QStringLiteral("/.android") : userHome)
+           + QStringLiteral("/repositories.cfg");
+}
+
+namespace {
+// repositories.cfg is a Java .properties file: escape/unescape \, :, =, #, !
+QString propEscape(const QString &v)
+{
+    QString out;
+    for (const QChar c : v) {
+        if (c == QLatin1Char('\\') || c == QLatin1Char(':') || c == QLatin1Char('=')
+            || c == QLatin1Char('#') || c == QLatin1Char('!'))
+            out += QLatin1Char('\\');
+        out += c;
+    }
+    return out;
+}
+
+QString propUnescape(const QString &v)
+{
+    QString out;
+    for (int i = 0; i < v.size(); ++i) {
+        if (v.at(i) == QLatin1Char('\\') && i + 1 < v.size())
+            ++i;
+        out += v.at(i);
+    }
+    return out;
+}
+} // namespace
+
+QVariantList SdkManager::userSites() const
+{
+    QFile file(repositoriesCfgPath());
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+        return {};
+    QHash<QString, QString> props;
+    for (const QString &raw : QString::fromUtf8(file.readAll()).split(QLatin1Char('\n'))) {
+        const QString line = raw.trimmed();
+        if (line.isEmpty() || line.startsWith(QLatin1Char('#')) || line.startsWith(QLatin1Char('!')))
+            continue;
+        // First unescaped '=' or ':' separates key and value.
+        int sep = -1;
+        for (int i = 0; i < line.size(); ++i) {
+            if (line.at(i) == QLatin1Char('\\')) { ++i; continue; }
+            if (line.at(i) == QLatin1Char('=') || line.at(i) == QLatin1Char(':')) { sep = i; break; }
+        }
+        if (sep > 0)
+            props.insert(line.left(sep).trimmed(), propUnescape(line.mid(sep + 1).trimmed()));
+    }
+    QVariantList list;
+    const int count = props.value(QStringLiteral("count")).toInt();
+    for (int i = 0; i < count; ++i) {
+        const QString idx = QStringLiteral("%1").arg(i, 2, 10, QLatin1Char('0'));
+        const QString url = props.value(QStringLiteral("src") + idx);
+        if (url.isEmpty())
+            continue;
+        list.append(QVariantMap{
+            {"name", props.value(QStringLiteral("disp") + idx, url)},
+            {"url", url},
+            {"enabled", props.value(QStringLiteral("enabled") + idx, QStringLiteral("true")) != QLatin1String("false")},
+        });
+    }
+    return list;
+}
+
+bool SdkManager::setUserSites(const QVariantList &sites)
+{
+    QStringList lines = {QStringLiteral("### User Sources for Android SDK Manager"),
+                         QStringLiteral("count=%1").arg(sites.size())};
+    for (int i = 0; i < sites.size(); ++i) {
+        const QVariantMap site = sites.at(i).toMap();
+        const QString url = site.value(QStringLiteral("url")).toString().trimmed();
+        QString name = site.value(QStringLiteral("name")).toString().trimmed();
+        const QUrl parsed(url, QUrl::StrictMode);
+        if (!parsed.isValid() || (parsed.scheme() != QLatin1String("https") && parsed.scheme() != QLatin1String("http"))
+            || parsed.host().isEmpty() || url.contains(QLatin1Char('\n'))) {
+            m_log->error(tr("Invalid update site URL: %1").arg(url));
+            return false;
+        }
+        name.remove(QLatin1Char('\n')).remove(QLatin1Char('\r'));
+        const QString idx = QStringLiteral("%1").arg(i, 2, 10, QLatin1Char('0'));
+        lines << QStringLiteral("disp%1=%2").arg(idx, propEscape(name.isEmpty() ? url : name))
+              << QStringLiteral("enabled%1=%2").arg(idx, site.value(QStringLiteral("enabled"), true).toBool()
+                                                              ? QStringLiteral("true") : QStringLiteral("false"))
+              << QStringLiteral("src%1=%2").arg(idx, propEscape(url));
+    }
+    const QString path = repositoriesCfgPath();
+    QDir().mkpath(QFileInfo(path).absolutePath());
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text)
+        || file.write((lines.join(QLatin1Char('\n')) + QLatin1Char('\n')).toUtf8()) < 0) {
+        m_log->error(tr("Cannot write %1").arg(path));
+        return false;
+    }
+    file.close();
+    m_log->info(tr("Saved %1 update site(s) to %2").arg(sites.size()).arg(path));
+    emit sitesChanged();
+    m_refreshTimer.start();
+    return true;
 }
 
 QString SdkManager::sdkPath() const { return m_settings->sdkPath(); }
@@ -47,18 +193,52 @@ QString SdkManager::sdkmanagerPath() const
         if (!sys.isEmpty())
             return sys;
     }
-    const QString base = m_settings->sdkPath() + QStringLiteral("/cmdline-tools/latest/bin/");
 #ifdef Q_OS_WIN
-    const QString candidate = base + QStringLiteral("sdkmanager.bat");
+    const QString exe = QStringLiteral("sdkmanager.bat");
 #else
-    const QString candidate = base + QStringLiteral("sdkmanager");
+    const QString exe = QStringLiteral("sdkmanager");
 #endif
-    return QFileInfo::exists(candidate) ? candidate : QString();
+    const QString sdk = m_settings->sdkPath();
+    // Try common layouts (newest first, then legacy).
+    const QStringList candidates = {
+        sdk + QStringLiteral("/cmdline-tools/latest/bin/") + exe, // Android Studio's copy
+        sdk + QStringLiteral("/cmdline-tools/kryu/bin/") + exe,   // installed by Kryu
+        sdk + QStringLiteral("/cmdline-tools/bin/") + exe,
+        sdk + QStringLiteral("/tools/bin/") + exe,
+    };
+    for (const QString &candidate : candidates) {
+        if (QFileInfo::exists(candidate))
+            return candidate;
+    }
+    // Also check any cmdline-tools/*/bin/sdkmanager (versioned dirs).
+    const QDir cmdlineDir(sdk + QStringLiteral("/cmdline-tools"));
+    if (cmdlineDir.exists()) {
+        QStringList versions = cmdlineDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+        // Prefer "latest", then lexicographically descending (newer versions).
+        versions.removeAll(QStringLiteral("latest"));
+        std::sort(versions.begin(), versions.end(), std::greater<QString>());
+        versions.prepend(QStringLiteral("latest"));
+        for (const QString &ver : versions) {
+            const QString candidate = cmdlineDir.absoluteFilePath(ver) + QStringLiteral("/bin/") + exe;
+            if (QFileInfo::exists(candidate))
+                return candidate;
+        }
+    }
+    // Last resort: PATH.
+    const QString sys = QStandardPaths::findExecutable(exe);
+    return sys;
 }
 
 bool SdkManager::cmdlineToolsInstalled() const
 {
     return !sdkmanagerPath().isEmpty();
+}
+
+bool SdkManager::licensesAccepted() const
+{
+    // sdkmanager --licenses writes one hash file per accepted license.
+    return QFileInfo::exists(m_settings->sdkPath()
+                             + QStringLiteral("/licenses/android-sdk-license"));
 }
 
 QString SdkManager::platformToolsPath() const
@@ -79,7 +259,10 @@ QString SdkManager::emulatorPath() const
 #else
     const QString exe = dir + QStringLiteral("/emulator");
 #endif
-    return QFileInfo::exists(exe) ? exe : QString();
+    if (QFileInfo::exists(exe))
+        return exe;
+    const QString sys = QStandardPaths::findExecutable(QStringLiteral("emulator"));
+    return sys;
 }
 
 QVariantList SdkManager::installed() const
@@ -124,6 +307,21 @@ void SdkManager::refresh()
         emit packagesChanged();
         emit statusChanged();
         m_log->info(tr("Command-line tools not installed yet."));
+        return;
+    }
+    // Several pages trigger refresh() on completion; if a list refresh is
+    // already running or queued, don't stack duplicates.
+    if (m_pendingAction == QLatin1String("list"))
+        return;
+    for (const QVariant &item : m_actionQueue) {
+        if (item.toMap().value(QStringLiteral("action")).toString()
+            == QLatin1String("list"))
+            return;
+    }
+    // If a command is already running, queue the list refresh instead of
+    // firing into a busy runner.
+    if (m_runner->busy() || !m_pendingAction.isEmpty()) {
+        enqueueAction(QStringLiteral("list"), {QStringLiteral("--list")}, false);
         return;
     }
     m_pendingAction = QStringLiteral("list");
@@ -210,11 +408,9 @@ void SdkManager::update()
 
 void SdkManager::acceptLicenses()
 {
-    m_doneAction.clear();
-    m_nextArgs.clear();
-    m_pendingAction = QStringLiteral("licenses");
     m_log->info(tr("Accepting SDK licenses …"));
-    runSdkmanager({QStringLiteral("--licenses")}, true);
+    // Empty done-action: the license step is the whole job.
+    enqueueAction(QString(), {}, true);
 }
 
 void SdkManager::runSdkmanager(const QStringList &arguments, bool autoAcceptLicenses)
@@ -222,11 +418,16 @@ void SdkManager::runSdkmanager(const QStringList &arguments, bool autoAcceptLice
     const QString tool = sdkmanagerPath();
     if (tool.isEmpty()) {
         m_log->error(tr("sdkmanager not found. Install the command-line tools first."));
+        m_pendingAction.clear();
+        m_actionQueue.clear();
         return;
     }
     m_autoAcceptLicenses = autoAcceptLicenses;
     m_pendingOutput.clear();
-    m_runner->run(tool, arguments, m_settings->sdkPath());
+    QStringList args = arguments;
+    if (m_settings->channel() > 0 && !args.contains(QStringLiteral("--licenses")))
+        args << QStringLiteral("--channel=%1").arg(m_settings->channel());
+    m_runner->run(tool, args, m_settings->sdkPath());
 }
 
 void SdkManager::onRunnerOutput(const QString &text)
@@ -246,6 +447,26 @@ void SdkManager::onRunnerOutput(const QString &text)
 }
 
 namespace {
+
+bool looksLikePackagePath(const QString &path)
+{
+    // Package ids look like "platform-tools", "platforms;android-34" or
+    // "system-images/android-34/google_apis/x86_64" — no whitespace.
+    if (path.isEmpty() || path.contains(QLatin1Char(' ')))
+        return false;
+    return path.contains(QLatin1Char(';')) || path.contains(QLatin1Char('/'))
+           || path == QLatin1String("platform-tools") || path == QLatin1String("emulator");
+}
+
+bool looksLikeVersion(const QString &version)
+{
+    if (version.isEmpty())
+        return false;
+    if (version == QLatin1String("unknown"))
+        return true;
+    return version.at(0).isDigit();
+}
+
 SdkPackage parsePackageLine(const QString &line)
 {
     const QStringList cols = line.split(QLatin1Char('|'));
@@ -265,17 +486,55 @@ SdkPackage parsePackageLine(const QString &line)
     return pkg;
 }
 
+// New "Android CLI" sdkmanager prints whitespace-aligned columns instead of
+// pipes: "  path/pkg    1.2.3    Description words". Update candidates in the
+// installed section show "unknown    ->    4.0.0    Description".
+SdkPackage parseColumnLine(const QString &line, bool *isUpdate = nullptr)
+{
+    if (isUpdate)
+        *isUpdate = false;
+    // Columns are separated by runs of 2+ spaces.
+    const QStringList fields = line.split(QRegularExpression(QStringLiteral("\\s{2,}")),
+                                          Qt::SkipEmptyParts);
+    if (fields.size() < 3 || !looksLikePackagePath(fields.at(0)))
+        return {};
+    if (!looksLikeVersion(fields.at(1)))
+        return {};
+
+    SdkPackage pkg;
+    pkg.path = fields.at(0);
+    int descIndex = 2;
+    if (fields.at(1) == QLatin1String("unknown") && fields.size() > 3
+        && fields.at(2) == QLatin1String("->")) {
+        // "unknown -> <new version>" means an update is available.
+        if (isUpdate)
+            *isUpdate = true;
+        pkg.version = fields.at(3);
+        descIndex = 4;
+    } else {
+        pkg.version = fields.at(1);
+    }
+    pkg.description = fields.mid(descIndex).join(QLatin1Char(' ')).trimmed();
+    return pkg;
+}
+
 bool isPackageLine(const QString &line)
 {
     const QString trimmed = line.trimmed();
-    if (!trimmed.contains(QLatin1Char('|')))
+    if (trimmed.isEmpty())
         return false;
-    if (trimmed.startsWith(QLatin1String("Path"), Qt::CaseInsensitive))
+    if (!line.startsWith(QLatin1Char(' ')))
         return false;
-    if (trimmed.startsWith(QLatin1String("---")))
-        return false;
-    const QString path = trimmed.section(QLatin1Char('|'), 0, 0).trimmed();
-    return path.contains(QLatin1Char(';'));
+    if (trimmed.contains(QLatin1Char('|'))) {
+        if (trimmed.startsWith(QLatin1String("Path"), Qt::CaseInsensitive))
+            return false;
+        if (trimmed.startsWith(QLatin1String("---")))
+            return false;
+        const QString path = trimmed.section(QLatin1Char('|'), 0, 0).trimmed();
+        return looksLikePackagePath(path);
+    }
+    // Column format: delegate validation to parseColumnLine via a probe.
+    return !parseColumnLine(line).path.isEmpty();
 }
 } // namespace
 
@@ -308,11 +567,27 @@ void SdkManager::parsePackageList(const QString &output)
         }
         if (!isPackageLine(raw))
             continue;
-        const SdkPackage pkg = parsePackageLine(raw);
+        bool columnUpdate = false;
+        SdkPackage pkg;
+        if (raw.trimmed().contains(QLatin1Char('|'))) {
+            pkg = parsePackageLine(raw);
+        } else {
+            pkg = parseColumnLine(raw, &columnUpdate);
+        }
         if (pkg.path.isEmpty())
             continue;
         switch (section) {
-        case Section::Installed: m_parsedInstalled.append(pkg); break;
+        case Section::Installed:
+            if (columnUpdate) {
+                // Installed copy has an unknown version; record the available
+                // update separately so the UI can offer it.
+                SdkPackage upd = pkg;
+                upd.version = pkg.version;
+                m_parsedUpdates.append(upd);
+                pkg.version.clear();
+            }
+            m_parsedInstalled.append(pkg);
+            break;
         case Section::Available: m_parsedAvailable.append(pkg); break;
         case Section::Updates: m_parsedUpdates.append(pkg); break;
         case Section::None: break;
@@ -360,6 +635,12 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
     }
 
     const QString action = m_pendingAction;
+    // Clear first: a stale value made refresh()/enqueueAction() think a
+    // command was still running, so queued work (incl. the first --list)
+    // never started until something else drained the queue.
+    m_pendingAction.clear();
+    if (action.isEmpty())
+        return; // not ours
     m_autoAcceptLicenses = false;
     m_pendingOutput.clear();
 
@@ -373,15 +654,23 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
         } else {
             m_log->error(tr("sdkmanager --list failed (exit %1).").arg(exitCode));
         }
+        // A queued refresh may sit behind real actions; keep the queue moving
+        // (startNextAction only runs when the queue is non-empty to avoid a
+        // refresh loop — refresh() itself re-lists when idle).
+        if (!m_actionQueue.isEmpty())
+            startNextAction();
         return;
     }
 
     // License step finished — run the queued real action.
+    if (action == QLatin1String("licenses"))
+        emit statusChanged();
     if (action == QLatin1String("licenses") && !m_doneAction.isEmpty()) {
         if (exitCode != 0) {
             m_log->error(tr("License acceptance failed (exit %1).").arg(exitCode));
             m_doneAction.clear();
             m_nextArgs.clear();
+            startNextAction();
             return;
         }
         const QString done = m_doneAction;
@@ -395,6 +684,7 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
 
     if (exitCode != 0) {
         m_log->error(tr("Command failed (exit %1): %2").arg(exitCode).arg(action));
+        startNextAction();
         return;
     }
 
@@ -470,6 +760,9 @@ void SdkManager::onDownloadFinished()
         return;
     }
 
+    // Kryu's own copy goes to cmdline-tools/kryu. Never touch
+    // cmdline-tools/latest: that is Android Studio's package (it has a
+    // package.xml); replacing or pre-creating it breaks Studio's SDK Manager.
     const QString sdk = m_settings->sdkPath();
     m_extractingTools = true;
     m_log->info(tr("Extracting command-line tools into %1 …").arg(sdk));
@@ -486,9 +779,9 @@ void SdkManager::onDownloadFinished()
         "$tmp = Join-Path $env:TEMP ('kryu-' + [guid]::NewGuid().ToString('N')); "
         "Expand-Archive -LiteralPath %1 -DestinationPath $tmp -Force; "
         "New-Item -ItemType Directory -Force -Path %2 | Out-Null; "
-        "$latest = Join-Path %2 'latest'; "
-        "if (Test-Path $latest) { Remove-Item -Recurse -Force $latest }; "
-        "Move-Item (Join-Path $tmp 'cmdline-tools') $latest; "
+        "$own = Join-Path %2 'kryu'; "
+        "if (Test-Path $own) { Remove-Item -Recurse -Force $own }; "
+        "Move-Item (Join-Path $tmp 'cmdline-tools') $own; "
         "Remove-Item -Recurse -Force $tmp; "
         "Write-Output 'KRYU_TOOLS_OK'").arg(zip, target);
     m_runner->run(QStringLiteral("powershell"),
@@ -501,8 +794,8 @@ void SdkManager::onDownloadFinished()
         "set -e; tmp=$(mktemp -d); "
         "unzip -q -o %1 -d \"$tmp\"; "
         "mkdir -p %2; "
-        "rm -rf %2/latest; "
-        "mv \"$tmp/cmdline-tools\" %2/latest; "
+        "rm -rf %2/kryu; "
+        "mv \"$tmp/cmdline-tools\" %2/kryu; "
         "rm -rf \"$tmp\"; "
         "echo KRYU_TOOLS_OK").arg(zip, target));
 #endif

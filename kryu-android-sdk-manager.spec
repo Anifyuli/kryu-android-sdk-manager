@@ -1,48 +1,68 @@
 Name:           kryu-android-sdk-manager
 Version:        0.1.0
-Release:        1%{?dist}
-Summary:        Android SDK and emulator manager without Android Studio
+Release:        1%{?snapshot}%{?dist}
+Summary:        Android SDK, emulator and device manager without Android Studio
 
-License:        MIT
-URL:            https://github.com/anifyuli/kryu-android-sdk-manager
-Source0:        %{name}-%{version}.tar.gz
+# Kryu is MIT; the bundled Material Icons font is Apache-2.0.
+License:        MIT AND Apache-2.0
+URL:            https://github.com/Anifyuli/kryu-android-sdk-manager
+Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
-BuildRequires:  make
-BuildRequires:  qt6-qtbase-devel
-BuildRequires:  qt6-qtdeclarative-devel
-BuildRequires:  qt6-qtsvg-devel
+BuildRequires:  ninja-build
+BuildRequires:  desktop-file-utils
+BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6Gui)
+BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  cmake(Qt6Network)
+BuildRequires:  cmake(Qt6Qml)
+BuildRequires:  cmake(Qt6Quick)
+BuildRequires:  cmake(Qt6QuickControls2)
+BuildRequires:  cmake(Qt6Svg)
+BuildRequires:  cmake(Qt6LinguistTools)
+%if 0%{?fedora}
+# Smooth screen mirroring; EPEL has no FFmpeg, mirroring then uses screenshots.
+BuildRequires:  pkgconfig(libavcodec)
+BuildRequires:  pkgconfig(libswscale)
+%endif
 
-Requires:       qt6-qtbase
-Requires:       qt6-qtdeclarative
-Requires:       qt6-qtsvg
+# QML modules and the SVG image plugin are loaded at runtime.
+Requires:       qt6-qtdeclarative%{?_isa}
+Requires:       qt6-qtsvg%{?_isa}
 Requires:       hicolor-icon-theme
 Requires:       unzip
+Recommends:     scrcpy
+Recommends:     android-tools
 
 %description
-Kryu is a Qt 6 + QML desktop application that helps install and manage the
-Android SDK, system images and emulators (AVD) without requiring Android
-Studio, and configures ANDROID_HOME / JAVA_HOME / PATH for shells so that
-Kotlin, Java, Flutter and React Native projects can build right away.
+Kryu is a Qt 6 desktop application for installing and managing the Android
+SDK, system images, emulators (AVD) and connected devices without Android
+Studio. It mirrors devices inside device frames, has an emulator-style
+floating window, and configures ANDROID_HOME, JAVA_HOME and PATH for shells
+so Kotlin, Java, Flutter and React Native projects build right away.
 
 %prep
 %autosetup -n %{name}-%{version}
 
 %build
-%cmake -B %_target_builddir \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_PREFIX=%{_prefix}
-%cmake --build %_target_builddir --parallel %{?_smp_mflags}
+%cmake -G Ninja -DCMAKE_BUILD_TYPE=Release
+%cmake_build
 
 %install
-%cmake --install %_target_builddir
+%cmake_install
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 
 %files
-%{_bindir}/kryu-android-sdk-manager
-%{_datadir}/applications/kryu-android-sdk-manager.desktop
-%{_datadir}/icons/hicolor/scalable/apps/kryu-android-sdk-manager.svg
+%license LICENSE LICENSES/Apache-2.0.txt THIRD-PARTY-NOTICES.md
+%doc README.md CHANGELOG.md
+%{_bindir}/%{name}
+%{_datadir}/applications/%{name}.desktop
+%{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
-* Fri Dec 18 2026 Kryu <kryu@localhost> - 0.1.0-1
-- Initial release
+* Wed Dec 23 2026 Anifyuli <anifyuli@users.noreply.github.com> - 0.1.0-1
+- First public release: SDK packages, AVD wizard, device mirroring with
+  frames, floating device window, environment and tool setup

@@ -2,6 +2,7 @@
 
 #include <QObject>
 #include <QString>
+#include <QUrl>
 
 // Persistent application settings backed by QSettings.
 class AppSettings : public QObject
@@ -15,6 +16,12 @@ class AppSettings : public QObject
     Q_PROPERTY(QString fontFamily READ fontFamily WRITE setFontFamily NOTIFY fontFamilyChanged)
     // "kryu" = tools bundled under sdkPath; "system" = executables on PATH.
     Q_PROPERTY(QString toolsSource READ toolsSource WRITE setToolsSource NOTIFY toolsSourceChanged)
+    // Dev-env installer for supporting tools: mise | asdf | sdkman | system ("" = auto).
+    Q_PROPERTY(QString installer READ installer WRITE setInstaller NOTIFY installerChanged)
+    // SDK update channel: 0 Stable, 1 Beta, 2 Dev, 3 Canary.
+    Q_PROPERTY(int channel READ channel WRITE setChannel NOTIFY channelChanged)
+    // File/folder chooser: "system" (native desktop dialog) or "kryu" (built in).
+    Q_PROPERTY(QString fileChooser READ fileChooser WRITE setFileChooser NOTIFY fileChooserChanged)
 
 public:
     explicit AppSettings(QObject *parent = nullptr);
@@ -37,9 +44,21 @@ public:
     void setFontFamily(const QString &family);
 
     Q_INVOKABLE QStringList fontFamilies() const;
+    // FolderDialog returns URLs; this gives a proper local path on every OS.
+    Q_INVOKABLE QString toLocalPath(const QUrl &url) const;
+    Q_INVOKABLE QUrl toUrl(const QString &path) const;
 
     QString toolsSource() const;
     void setToolsSource(const QString &source);
+
+    QString installer() const;
+    void setInstaller(const QString &installer);
+
+    int channel() const;
+    void setChannel(int channel);
+
+    QString fileChooser() const { return m_fileChooser; }
+    void setFileChooser(const QString &chooser);
 
 signals:
     void sdkPathChanged();
@@ -48,6 +67,9 @@ signals:
     void themeChanged();
     void fontFamilyChanged();
     void toolsSourceChanged();
+    void installerChanged();
+    void channelChanged();
+    void fileChooserChanged();
 
 private:
     void load();
@@ -59,4 +81,7 @@ private:
     QString m_theme;
     QString m_fontFamily;
     QString m_toolsSource;
+    QString m_installer;
+    int m_channel = 0;
+    QString m_fileChooser = QStringLiteral("system");
 };

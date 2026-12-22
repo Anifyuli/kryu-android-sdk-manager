@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Kryu
 
 // Single-line list item: optional leading glyph, title + subtitle, trailing slot.
+// The selection pill is inset and uses the accent container color.
 Rectangle {
     id: root
 
@@ -16,26 +17,39 @@ Rectangle {
     // Children declared inside <MListItem> go to the trailing slot.
     default property alias trailingContent: slot.data
 
-    implicitHeight: row.implicitHeight + 20
+    property int minimumHeight: 44
+    implicitHeight: Math.max(minimumHeight, row.implicitHeight + 20)
     width: ListView.view ? ListView.view.width : implicitWidth
-    color: hovered ? Theme.surfaceContainerHigh : (selected ? Theme.secondaryContainer : "transparent")
+    color: "transparent"
     radius: Theme.radiusMedium
 
     property bool hovered: hoverHandler.hovered
-    HoverHandler { id: hoverHandler }
+
+    // Inset state layer: selection pill + hover wash share the same margins.
+    Rectangle {
+        anchors.fill: parent
+        radius: height / 2
+        color: root.selected ? Theme.primaryContainer
+                             : (root.hovered ? Theme.surfaceContainerHigh : "transparent")
+        Behavior on color { ColorAnimation { duration: 120 } }
+    }
+
+    HoverHandler { id: hoverHandler; cursorShape: Qt.PointingHandCursor }
     TapHandler { onTapped: root.clicked() }
 
     RowLayout {
         id: row
         anchors.fill: parent
-        anchors.leftMargin: 16
-        anchors.rightMargin: 16
+        // Icon only (e.g. the folded sidebar): centre the glyph.
+        readonly property bool iconOnly: root.title === "" && root.subtitle === "" && root.glyph !== ""
+        anchors.leftMargin: iconOnly ? Math.max(0, (root.width - 22) / 2) : 16
+        anchors.rightMargin: iconOnly ? 0 : 16
         spacing: 14
 
         Text {
             visible: root.glyph !== ""
             text: root.glyph
-            color: Theme.primary
+            color: root.selected ? Theme.textOnPrimaryContainer : Theme.textOnSurfaceVariant
             font.family: Theme.iconFontFamily
             font.pixelSize: 22
             Layout.alignment: Qt.AlignVCenter
@@ -45,16 +59,16 @@ Rectangle {
             spacing: 2
             Text {
                 text: root.title
-                color: Theme.onSurface
+                color: root.selected ? Theme.textOnPrimaryContainer : Theme.textOnSurface
                 font.pixelSize: Theme.fontSizeBody
-                font.weight: Font.Medium
+                font.weight: root.selected ? Font.DemiBold : Font.Medium
                 elide: Text.ElideRight
                 Layout.fillWidth: true
             }
             Text {
                 visible: root.subtitle !== ""
                 text: root.subtitle
-                color: Theme.onSurfaceVariant
+                color: root.selected ? Theme.textOnPrimaryContainer : Theme.textOnSurfaceVariant
                 font.pixelSize: Theme.fontSizeSmall
                 elide: Text.ElideMiddle
                 Layout.fillWidth: true

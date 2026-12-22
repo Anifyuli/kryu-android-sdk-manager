@@ -3,29 +3,84 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import Kryu
 
+// Android Studio SDK Manager style: two tabs (SDK Platforms / SDK Tools),
+// each a tree of expandable groups (API level, tool family) whose children
+// are the concrete packages.
 Item {
     id: page
 
     property string searchText: ""
-    property string selectedCategory: ""
-    property var rows: []
-    property var categories: []
+    property int tab: 0 // 0 = SDK Platforms, 1 = SDK Tools, 2 = Update Sites
+    property var packages: ({}) // path -> { path, version, description, status }
+    property var groups: [] // groups of the current tab
+    property var rows: [] // flattened tree rows for the ListView
+    property var expanded: ({})
     property var selected: ({})
 
-    // Merge installed / available / updates into one row model per category,
-    // Android Studio SDK Manager style: everything listed once with a status.
+    readonly property var androidVersions: Theme.androidVersions
+    readonly property var toolLabels: ({
+        "build-tools": qsTr("Android SDK Build-Tools"),
+        "ndk": qsTr("NDK (Side by side)"),
+        "ndk-bundle": qsTr("NDK (legacy)"),
+        "cmake": "CMake",
+        "cmdline-tools": qsTr("Android SDK Command-line Tools"),
+        "platform-tools": qsTr("Android SDK Platform-Tools"),
+        "emulator": qsTr("Android Emulator"),
+        "extras": qsTr("Extras"),
+        "skiaparser": qsTr("Layout Inspector image server")
+    })
+    readonly property var toolOrder: ["build-tools", "ndk", "cmake", "cmdline-tools",
+        "platform-tools", "emulator", "extras"]
+
+    function segments(path) { return path.split(/[;/]/) }
+
+    // API level of a platform-tab package, or "" for tool packages.
+    function apiOf(path) {
+        const segs = segments(path)
+        if (["platforms", "sources", "system-images"].indexOf(segs[0]) >= 0) {
+            for (const s of segs)
+                if (s.startsWith("android-")) return s.slice(8)
+        }
+        if (segs[0] === "add-ons") {
+            const m = path.match(/-(\d+)$/)
+            if (m) return m[1]
+        }
+        return ""
+    }
+
+    function apiLabel(api) {
+        const base = api.split(/[.-]/)[0]
+        const name = androidVersions[base]
+        if (name) return qsTr("Android %1 (API %2)").arg(name).arg(api)
+        if (/^\d/.test(api)) return qsTr("Android API %1").arg(api)
+        return qsTr("Android %1 (Preview)").arg(api)
+    }
+
+    function apiSortKey(api) {
+        const n = parseFloat(api)
+        return isNaN(n) ? 10000 : n // previews (codenames) on top
+    }
+
+    // Natural compare so 34.0.10 > 34.0.9.
+    function naturalCompare(a, b) {
+        return a.localeCompare(b, undefined, { numeric: true })
+    }
+
+    function childRank(path) {
+        const seg = segments(path)[0]
+        return { "platforms": 0, "sources": 1, "add-ons": 2, "system-images": 3 }[seg] ?? 4
+    }
+
     function rebuild() {
-        const byPath = ({})
+        const merged = ({})
+        const rank = { "available": 0, "installed": 1, "update": 2 }
         const add = (item, status) => {
-            const key = item.path
-            const existing = byPath[key]
-            // "update" wins over "installed", which wins over "available".
-            const rank = { "available": 0, "installed": 1, "update": 2 }
+            const existing = merged[item.path]
             if (!existing || rank[status] > rank[existing.status]) {
-                byPath[key] = {
+                merged[item.path] = {
                     path: item.path,
-                    version: item.version,
-                    description: item.description,
+                    version: item.version || (existing ? existing.version : ""),
+                    description: item.description || (existing ? existing.description : ""),
                     status: status
                 }
             }
@@ -33,389 +88,664 @@ Item {
         for (const item of sdkManager.available) add(item, "available")
         for (const item of sdkManager.installed) add(item, "installed")
         for (const item of sdkManager.updates) add(item, "update")
+        packages = merged
 
-        const catMap = ({})
-        const catOrder = []
-        const orderedCats = [
-            qsTr("SDK Platforms"), qsTr("Build-Tools"), qsTr("System Images"),
-            "Platform-Tools", qsTr("Command-line Tools"), "Emulator",
-            qsTr("NDK"), qsTr("Sources"), qsTr("Extras"), qsTr("Other")
-        ]
-        for (const key in byPath) {
-            const cat = categoryOf(byPath[key].path)
-            if (!catMap[cat]) {
-                catMap[cat] = []
-                catOrder.push(cat)
+        // Group the current tab.
+        const byKey = ({})
+        for (const path in merged) {
+            const api = apiOf(path)
+            if ((tab === 0) !== (api !== ""))
+                continue
+            const key = tab === 0 ? "api:" + api : segments(path)[0]
+            if (!byKey[key]) {
+                byKey[key] = {
+                    key: key,
+                    label: tab === 0 ? apiLabel(api) : (toolLabels[key] || key),
+                    sortKey: tab === 0 ? -apiSortKey(api)
+                                       : (toolOrder.indexOf(key) < 0 ? 99 : toolOrder.indexOf(key)),
+                    children: []
+                }
             }
-            catMap[cat].push(byPath[key])
+            byKey[key].children.push(merged[path])
         }
-        catOrder.sort((a, b) => {
-            const ia = orderedCats.indexOf(a), ib = orderedCats.indexOf(b)
-            return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)
-        })
-
-        categories = catOrder.map(c => ({ label: c, count: catMap[c].length }))
-
-        if (selectedCategory === "" || !catMap[selectedCategory]) {
-            selectedCategory = catOrder.length > 0 ? catOrder[0] : ""
+        const list = Object.values(byKey)
+        for (const g of list) {
+            if (tab === 0)
+                g.children.sort((a, b) => childRank(a.path) - childRank(b.path) || naturalCompare(a.path, b.path))
+            else
+                g.children.sort((a, b) => naturalCompare(b.path, a.path)) // newest first
         }
+        list.sort((a, b) => a.sortKey - b.sortKey || a.label.localeCompare(b.label))
+        groups = list
+        flatten()
+    }
 
-        const needle = searchText.toLowerCase()
+    // Update channel filter (Android CLI lists every channel). Installed
+    // packages always stay visible.
+    function inChannel(pkg) {
+        if (pkg.status !== "available") return true
+        const ch = appSettings.channel
+        if (ch >= 2) return true
+        const text = (pkg.path + " " + pkg.version).toLowerCase()
+        const api = apiOf(pkg.path)
+        const canary = /canary|alpha|\bdev\b|preview/.test(text) || (api !== "" && !/^\d/.test(api))
+        const beta = /beta|-rc|\brc\d*\b/.test(text)
+        return ch === 1 ? !canary : !(canary || beta)
+    }
+
+    function matches(pkg, needle) {
+        if (!inChannel(pkg)) return false
+        return needle === "" || (pkg.path + " " + pkg.description).toLowerCase().indexOf(needle) >= 0
+    }
+
+    function flatten() {
+        const needle = searchText.trim().toLowerCase()
         const out = []
-        for (const item of (catMap[selectedCategory] || [])) {
-            if (needle !== "") {
-                const hay = (item.path + " " + item.description).toLowerCase()
-                if (hay.indexOf(needle) < 0)
-                    continue
+        for (const g of groups) {
+            const kids = g.children.filter(c => matches(c, needle)
+                || (inChannel(c) && needle !== "" && g.label.toLowerCase().indexOf(needle) >= 0))
+            if (kids.length === 0)
+                continue
+            // Single-package tool families render as a plain top-level leaf.
+            if (tab === 1 && g.children.length === 1) {
+                out.push(Object.assign({ kind: "pkg", depth: 0, title: g.label }, kids[0]))
+                continue
             }
-            out.push(item)
+            const installed = g.children.filter(c => c.status !== "available").length
+            const updates = g.children.filter(c => c.status === "update").length
+            const isOpen = needle !== "" || expanded[g.key] === true
+            out.push({ kind: "group", key: g.key, title: g.label, depth: 0, open: isOpen,
+                       paths: kids.map(c => c.path), total: g.children.length,
+                       installed: installed, updates: updates })
+            if (isOpen)
+                for (const c of kids)
+                    out.push(Object.assign({ kind: "pkg", depth: 1, title: c.description || c.path }, c))
         }
-        out.sort((a, b) => a.path < b.path ? -1 : (a.path > b.path ? 1 : 0))
         rows = out
     }
 
-    function categoryOf(path) {
-        const seg = path.split(";")[0]
-        switch (seg) {
-        case "platforms": return qsTr("SDK Platforms")
-        case "build-tools": return qsTr("Build-Tools")
-        case "system-images": return qsTr("System Images")
-        case "platform-tools": return "Platform-Tools"
-        case "cmdline-tools": return qsTr("Command-line Tools")
-        case "emulator": return "Emulator"
-        case "ndk": return "NDK"
-        case "sources": return qsTr("Sources")
-        case "extras": return qsTr("Extras")
-        default: return qsTr("Other")
+    function toggleExpanded(key) {
+        const copy = Object.assign({}, expanded)
+        copy[key] = !copy[key]
+        expanded = copy
+        flatten()
+    }
+
+    function setSelected(paths, on) {
+        const copy = Object.assign({}, selected)
+        for (const p of paths) {
+            if (on) copy[p] = true
+            else delete copy[p]
         }
+        selected = copy
     }
 
-    function statusName(status) {
-        if (status === "installed") return qsTr("Installed")
-        if (status === "update") return qsTr("Update")
-        return qsTr("Available")
+    function selectedCount(paths) {
+        let n = 0
+        for (const p of paths) if (selected[p] === true) n++
+        return n
     }
 
-    function statusColor(status) {
-        if (status === "installed") return Theme.secondaryContainer
-        if (status === "update") return Theme.tertiaryContainer
-        return Theme.surfaceContainerHigh
-    }
-
-    function statusTextColor(status) {
-        if (status === "installed") return Theme.onSecondaryContainer
-        if (status === "update") return Theme.onTertiaryContainer
-        return Theme.onSurfaceVariant
-    }
-
+    // Selected packages to install (not installed / has update) or remove.
     function selectedPaths(forInstall) {
         const out = []
-        for (const row of rows) {
-            if (selected[row.path] !== true)
-                continue
-            const isInstalled = row.status === "installed"
-            if (forInstall !== isInstalled)
-                out.push(row.path)
+        for (const path in selected) {
+            const pkg = packages[path]
+            if (!pkg) continue
+            if (forInstall !== (pkg.status === "installed"))
+                out.push(path)
         }
         return out
     }
 
-    function installSelected() {
-        const paths = selectedPaths(true)
-        if (paths.length > 0)
-            sdkManager.installMany(paths)
-        selected = ({})
+    readonly property int selectedUpdates: {
+        let n = 0
+        for (const path in selected)
+            if (packages[path] && packages[path].status === "update") n++
+        return n
     }
 
-    function removeSelected() {
-        const paths = selectedPaths(false)
-        if (paths.length > 0)
-            sdkManager.uninstallMany(paths)
-        selected = ({})
+    function statusName(status) {
+        if (status === "installed") return qsTr("Installed")
+        if (status === "update") return qsTr("Update available")
+        return qsTr("Not installed")
     }
 
     Component.onCompleted: rebuild()
-    onSelectedCategoryChanged: rebuild()
-    onSearchTextChanged: rebuild()
+    onTabChanged: rebuild()
+
+    Connections {
+        target: appSettings
+        function onChannelChanged() { page.flatten() }
+    }
+
+    // ---- Update sites helpers ----
+    function saveSites(list) { sdkManager.setUserSites(list) }
+    function sitesCopy() { return sdkManager.userSites.map(x => Object.assign({}, x)) }
+    onSearchTextChanged: flatten()
 
     Connections {
         target: sdkManager
-        function onPackagesChanged() { page.rebuild() }
+        function onPackagesChanged() {
+            // Drop selections that no longer exist / changed state.
+            page.selected = ({})
+            page.rebuild()
+        }
     }
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 16
-        spacing: 12
+        anchors.margins: 20
+        spacing: 14
 
         // Header
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
+            MSegmented {
+                options: [qsTr("SDK Platforms"), qsTr("SDK Tools"), qsTr("Update Sites")]
+                currentIndex: page.tab
+                onActivated: index => page.tab = index
+            }
             MTextField {
                 Layout.fillWidth: true
-                Layout.maximumWidth: 480
-                placeholderText: qsTr("Search packages… (e.g. platform-tools, system-images)")
+                Layout.maximumWidth: 420
+                placeholderText: qsTr("Search packages…")
+                visible: page.tab !== 2
                 text: page.searchText
                 onTextEdited: page.searchText = text
                 enabled: sdkManager.cmdlineToolsInstalled
             }
-            Item { Layout.fillWidth: true }
             MButton {
-                text: qsTr("Accept Licenses")
+                text: sdkManager.licensesAccepted ? qsTr("Licenses Accepted") : qsTr("Accept Licenses")
+                glyph: sdkManager.licensesAccepted ? Theme.iconCodes.check : ""
                 variant: "tonal"
-                enabled: !sdkManager.busy && sdkManager.cmdlineToolsInstalled
+                enabled: !sdkManager.licensesAccepted && !sdkManager.busy && sdkManager.cmdlineToolsInstalled
                 onClicked: sdkManager.acceptLicenses()
             }
             MButton {
                 text: qsTr("Update All")
                 variant: "tonal"
-                enabled: !sdkManager.busy && sdkManager.cmdlineToolsInstalled
+                enabled: !sdkManager.busy && sdkManager.cmdlineToolsInstalled && sdkManager.updates.length > 0
                 onClicked: sdkManager.update()
             }
             MButton {
                 text: qsTr("Refresh")
+                glyph: Theme.iconCodes.refresh
                 variant: "outlined"
-                enabled: !sdkManager.busy
+                busy: sdkManager.busy
+                enabled: sdkManager.cmdlineToolsInstalled
                 onClicked: sdkManager.refresh()
             }
         }
 
-        // Empty state: tools missing
+        // Empty / loading states
         Text {
-            visible: !sdkManager.cmdlineToolsInstalled
+            visible: page.tab !== 2 && (!sdkManager.cmdlineToolsInstalled || page.rows.length === 0)
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.alignment: Qt.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-            text: qsTr("Command-line tools are not installed.\nOpen the Dashboard to download them.")
-            color: Theme.onSurfaceVariant
             horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            wrapMode: Text.WordWrap
+            color: Theme.textOnSurfaceVariant
+            text: {
+                if (!sdkManager.cmdlineToolsInstalled)
+                    return qsTr("Command-line tools are not installed.\nOpen the Dashboard to download them.")
+                if (sdkManager.busy && Object.keys(page.packages).length === 0)
+                    return qsTr("Loading package list from the SDK repository…")
+                if (page.searchText !== "")
+                    return qsTr("No packages match “%1”.").arg(page.searchText)
+                return qsTr("No packages found. Press Refresh to query the repository.")
+            }
         }
 
-        RowLayout {
-            visible: sdkManager.cmdlineToolsInstalled
+        // Tree
+        Rectangle {
+            visible: page.tab !== 2 && sdkManager.cmdlineToolsInstalled && page.rows.length > 0
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 12
+            radius: Theme.radiusLarge
+            color: Theme.surfaceContainer
+            clip: true
 
-            // ---------- Category sidebar ----------
-            Rectangle {
-                Layout.preferredWidth: 220
-                Layout.fillHeight: true
-                radius: Theme.radiusLarge
-                color: Theme.surfaceContainer
-                clip: true
+            ColumnLayout {
+                anchors.fill: parent
+                spacing: 0
 
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.margins: 8
-                    spacing: 4
+                // Column header
+                RowLayout {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 40
+                    Layout.leftMargin: 52
+                    Layout.rightMargin: 20
+                    spacing: 12
+                    Text { text: qsTr("Name"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.DemiBold; Layout.fillWidth: true }
+                    Text { text: qsTr("Version"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.DemiBold; Layout.preferredWidth: 110 }
+                    Text { text: qsTr("Status"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.DemiBold; Layout.preferredWidth: 130 }
+                }
+                MDivider { Layout.fillWidth: true }
 
-                    Text {
-                        text: qsTr("Categories")
-                        color: Theme.onSurfaceVariant
-                        font.pixelSize: Theme.fontSizeSmall
-                        font.weight: Font.DemiBold
-                        Layout.leftMargin: 8
-                        Layout.topMargin: 8
-                    }
+                ListView {
+                    id: tree
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    clip: true
+                    model: page.rows
+                    ScrollBar.vertical: ScrollBar {}
 
-                    ListView {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        clip: true
-                        spacing: 2
-                        model: page.categories
+                    delegate: Rectangle {
+                        id: rowItem
+                        required property var modelData
+                        required property int index
+                        readonly property bool isGroup: modelData.kind === "group"
 
-                        delegate: Rectangle {
-                            required property var modelData
-                            required property int index
-                            width: ListView.view.width
-                            height: 40
-                            radius: Theme.radiusMedium
-                            color: modelData.label === page.selectedCategory
-                                   ? Theme.primaryContainer : "transparent"
+                        width: ListView.view.width
+                        height: isGroup ? 48 : 52
+                        color: hover.hovered ? Theme.surfaceContainerHigh : "transparent"
 
-                            RowLayout {
-                                anchors.fill: parent
-                                anchors.leftMargin: 12
-                                anchors.rightMargin: 12
-                                spacing: 8
-                                Text {
-                                    text: modelData.label
-                                    color: modelData.label === page.selectedCategory
-                                           ? Theme.onPrimaryContainer : Theme.onSurface
-                                    font.pixelSize: Theme.fontSizeBody
-                                    elide: Text.ElideRight
-                                    Layout.fillWidth: true
-                                }
-                                MChip {
-                                    text: modelData.count
-                                    chipColor: modelData.label === page.selectedCategory
-                                               ? Theme.primary : Theme.surfaceContainerHigh
-                                    textColor: modelData.label === page.selectedCategory
-                                              ? Theme.onPrimary : Theme.onSurfaceVariant
+                        HoverHandler { id: hover }
+                        TapHandler {
+                            enabled: rowItem.isGroup
+                            onTapped: page.toggleExpanded(rowItem.modelData.key)
+                        }
+
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 12 + rowItem.modelData.depth * 28
+                            anchors.rightMargin: 20
+                            spacing: 12
+
+                            // Expander (groups) / spacer (leaves)
+                            Text {
+                                Layout.preferredWidth: 20
+                                text: rowItem.isGroup ? Theme.iconCodes.chevronRight : ""
+                                color: Theme.textOnSurfaceVariant
+                                font.family: Theme.iconFontFamily
+                                font.pixelSize: 20
+                                rotation: rowItem.isGroup && rowItem.modelData.open ? 90 : 0
+                                Behavior on rotation { NumberAnimation { duration: 120 } }
+                            }
+
+                            MCheckbox {
+                                enabled: !sdkManager.busy
+                                readonly property int count: rowItem.isGroup
+                                    ? page.selectedCount(rowItem.modelData.paths) : 0
+                                checked: rowItem.isGroup ? count === rowItem.modelData.paths.length
+                                                         : page.selected[rowItem.modelData.path] === true
+                                partial: rowItem.isGroup && count > 0 && !checked
+                                onToggled: {
+                                    if (rowItem.isGroup)
+                                        page.setSelected(rowItem.modelData.paths, count < rowItem.modelData.paths.length)
+                                    else
+                                        page.setSelected([rowItem.modelData.path], checked)
                                 }
                             }
 
-                            TapHandler {
-                                onTapped: page.selectedCategory = modelData.label
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 2
+                                Text {
+                                    text: rowItem.modelData.title
+                                    color: Theme.textOnSurface
+                                    font.pixelSize: Theme.fontSizeBody
+                                    font.weight: rowItem.isGroup ? Font.DemiBold : Font.Normal
+                                    elide: Text.ElideRight
+                                    Layout.fillWidth: true
+                                }
+                                Text {
+                                    visible: !rowItem.isGroup
+                                    text: rowItem.modelData.path || ""
+                                    color: Theme.textOnSurfaceVariant
+                                    font.family: Theme.monoFamily
+                                    font.pixelSize: 11
+                                    elide: Text.ElideMiddle
+                                    Layout.fillWidth: true
+                                }
+                            }
+
+                            Text {
+                                Layout.preferredWidth: 110
+                                text: rowItem.isGroup ? qsTr("%n package(s)", "", rowItem.modelData.total)
+                                                      : (rowItem.modelData.version || "")
+                                color: Theme.textOnSurfaceVariant
+                                font.pixelSize: Theme.fontSizeSmall
+                                elide: Text.ElideRight
+                            }
+
+                            Item {
+                                Layout.preferredWidth: 130
+                                Layout.fillHeight: true
+                                MChip {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    readonly property string status: rowItem.isGroup
+                                        ? (rowItem.modelData.updates > 0 ? "update"
+                                           : (rowItem.modelData.installed > 0 ? "installed" : "available"))
+                                        : rowItem.modelData.status
+                                    text: rowItem.isGroup
+                                          ? (rowItem.modelData.updates > 0 ? qsTr("Update available")
+                                             : (rowItem.modelData.installed > 0
+                                                ? qsTr("%1 installed").arg(rowItem.modelData.installed)
+                                                : qsTr("Not installed")))
+                                          : page.statusName(status)
+                                    chipColor: status === "installed" ? Theme.secondaryContainer
+                                             : status === "update" ? Theme.tertiaryContainer : "transparent"
+                                    textColor: status === "installed" ? Theme.textOnSecondaryContainer
+                                             : status === "update" ? Theme.textOnTertiaryContainer
+                                             : Theme.textOnSurfaceVariant
+                                    horizontalPadding: status === "available" ? 0 : 10
+                                }
                             }
                         }
                     }
                 }
             }
+        }
 
-            // ---------- Package list ----------
+        // ---------- Update Sites (tab 2) ----------
+        ScrollView {
+            visible: page.tab === 2
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            clip: true
+            contentWidth: availableWidth
+
             ColumnLayout {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                spacing: 8
+                width: parent.width
+                spacing: 14
 
-                RowLayout {
+                MCard {
+                    visible: sdkManager.usesAndroidCli
                     Layout.fillWidth: true
-                    spacing: 10
-                    Text {
-                        text: page.selectedCategory
-                        color: Theme.onSurface
-                        font.pixelSize: Theme.fontSizeTitle
-                        font.weight: Font.DemiBold
-                        elide: Text.ElideRight
-                        Layout.fillWidth: true
-                    }
-                    MChip { text: page.rows.length + " " + qsTr("packages") }
-                }
-
-                Text {
-                    visible: page.rows.length === 0 && !sdkManager.busy
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    Layout.alignment: Qt.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                    text: qsTr("No packages match the filter.")
-                    color: Theme.onSurfaceVariant
-                    horizontalAlignment: Text.AlignHCenter
-                }
-
-                ListView {
-                    id: pkgList
-                    visible: page.rows.length > 0
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    clip: true
-                    spacing: 6
-                    model: page.rows
-
-                    delegate: Rectangle {
-                        required property var modelData
-                        required property int index
-                        width: ListView.view.width
-                        height: 68
-                        radius: Theme.radiusMedium
-                        color: Theme.surfaceContainer
-
-                        RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: 8
-                            anchors.rightMargin: 14
-                            spacing: 12
-
-                            CheckBox {
-                                checked: page.selected[modelData.path] === true
-                                onToggled: {
-                                    const copy = Object.assign({}, page.selected)
-                                    if (checked) copy[modelData.path] = true
-                                    else delete copy[modelData.path]
-                                    page.selected = copy
-                                }
-                                enabled: !sdkManager.busy
-                            }
-
-                            ColumnLayout {
-                                Layout.fillWidth: true
-                                spacing: 3
-                                Text {
-                                    text: modelData.path
-                                    color: Theme.primary
-                                    font.family: Theme.monoFamily
-                                    font.pixelSize: Theme.fontSizeBody
-                                    elide: Text.ElideMiddle
-                                    Layout.fillWidth: true
-                                }
-                                Text {
-                                    text: modelData.description
-                                    color: Theme.onSurfaceVariant
-                                    font.pixelSize: Theme.fontSizeSmall
-                                    elide: Text.ElideRight
-                                    Layout.fillWidth: true
-                                }
-                            }
-
-                            MChip {
-                                visible: modelData.version !== ""
-                                text: modelData.version
-                            }
-                            MChip {
-                                text: page.statusName(modelData.status)
-                                chipColor: page.statusColor(modelData.status)
-                                textColor: page.statusTextColor(modelData.status)
-                            }
-                        }
-                    }
-                }
-
-                // ---------- Action bar ----------
-                Rectangle {
-                    Layout.fillWidth: true
-                    height: 52
-                    radius: Theme.radiusLarge
-                    color: Theme.surfaceContainerHigh
-
+                    cardColor: Theme.warningContainer
                     RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: 16
-                        anchors.rightMargin: 12
                         spacing: 12
-
+                        Layout.fillWidth: true
                         Text {
-                            text: {
-                                const n = page.selectedPaths(true).length
-                                const m = page.selectedPaths(false).length
-                                const parts = []
-                                if (n > 0) parts.push(qsTr("%1 to install").arg(n))
-                                if (m > 0) parts.push(qsTr("%1 to remove").arg(m))
-                                return parts.length > 0 ? parts.join(" · ") : qsTr("Nothing selected")
-                            }
-                            color: Theme.onSurfaceVariant
+                            text: Theme.iconCodes.warningIcon
+                            color: Theme.textOnTertiaryContainer
+                            font.family: Theme.iconFontFamily
+                            font.pixelSize: 22
+                            Layout.alignment: Qt.AlignTop
+                        }
+                        Text {
+                            text: qsTr("Your command-line tools are the new Android CLI, which only uses Google's repositories: custom sites below are saved but ignored. The update channel still applies. To use custom sites, install the classic command-line tools from the Dashboard: Kryu puts them in cmdline-tools/kryu and leaves Android Studio's copy untouched.")
+                            color: Theme.textOnTertiaryContainer
                             font.pixelSize: Theme.fontSizeSmall
-                            elide: Text.ElideRight
+                            wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
-                        MButton {
-                            text: qsTr("Install Selected")
-                            variant: "filled"
-                            enabled: !sdkManager.busy && page.selectedPaths(true).length > 0
-                            onClicked: page.installSelected()
+                    }
+                }
+
+                MCard {
+                    Layout.fillWidth: true
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 16
+                        ColumnLayout {
+                            spacing: 2
+                            Layout.fillWidth: true
+                            Text {
+                                text: qsTr("Update channel")
+                                color: Theme.textOnSurface
+                                font.pixelSize: 16
+                                font.weight: Font.DemiBold
+                            }
+                            Text {
+                                text: [qsTr("Only stable releases."),
+                                       qsTr("Stable and beta releases."),
+                                       qsTr("Stable, beta and dev releases."),
+                                       qsTr("Everything, including canary and preview builds.")][appSettings.channel]
+                                color: Theme.textOnSurfaceVariant
+                                font.pixelSize: Theme.fontSizeSmall
+                                Layout.fillWidth: true
+                            }
+                        }
+                        MSegmented {
+                            options: [qsTr("Stable"), qsTr("Beta"), qsTr("Dev"), qsTr("Canary")]
+                            currentIndex: appSettings.channel
+                            onActivated: index => appSettings.channel = index
+                        }
+                    }
+                }
+
+                MCard {
+                    Layout.fillWidth: true
+                    Text {
+                        text: qsTr("Google repositories")
+                        color: Theme.textOnSurface
+                        font.pixelSize: 16
+                        font.weight: Font.DemiBold
+                    }
+                    Repeater {
+                        model: sdkManager.defaultSites
+                        delegate: RowLayout {
+                            required property var modelData
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 36
+                            spacing: 12
+                            Text {
+                                text: Theme.iconCodes.checkCircle
+                                color: Theme.success
+                                font.family: Theme.iconFontFamily
+                                font.pixelSize: 18
+                            }
+                            Text {
+                                text: modelData.name
+                                color: Theme.textOnSurface
+                                font.pixelSize: Theme.fontSizeBody
+                                Layout.preferredWidth: 260
+                                elide: Text.ElideRight
+                            }
+                            Text {
+                                text: modelData.url
+                                color: Theme.textOnSurfaceVariant
+                                font.family: Theme.monoFamily
+                                font.pixelSize: Theme.fontSizeSmall
+                                elide: Text.ElideMiddle
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+                }
+
+                MCard {
+                    Layout.fillWidth: true
+                    RowLayout {
+                        Layout.fillWidth: true
+                        ColumnLayout {
+                            spacing: 2
+                            Layout.fillWidth: true
+                            Text {
+                                text: qsTr("Custom update sites")
+                                color: Theme.textOnSurface
+                                font.pixelSize: 16
+                                font.weight: Font.DemiBold
+                            }
+                            Text {
+                                text: sdkManager.repositoriesCfgPath()
+                                color: Theme.textOnSurfaceVariant
+                                font.family: Theme.monoFamily
+                                font.pixelSize: Theme.fontSizeSmall
+                                elide: Text.ElideMiddle
+                                Layout.fillWidth: true
+                            }
                         }
                         MButton {
-                            text: qsTr("Remove Selected")
-                            variant: "outlined"
-                            enabled: !sdkManager.busy && page.selectedPaths(false).length > 0
-                            onClicked: page.removeSelected()
+                            text: qsTr("Add Site")
+                            glyph: Theme.iconCodes.add
+                            variant: "tonal"
+                            onClicked: siteDialog.openFor(-1)
                         }
+                    }
+                    Text {
+                        visible: sdkManager.userSites.length === 0
+                        text: qsTr("No custom sites. Add a repository XML URL, e.g. a company mirror.")
+                        color: Theme.textOnSurfaceVariant
+                        font.pixelSize: Theme.fontSizeBody
+                        Layout.topMargin: 6
+                    }
+                    Repeater {
+                        model: sdkManager.userSites
+                        delegate: RowLayout {
+                            required property var modelData
+                            required property int index
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 44
+                            spacing: 12
+                            MCheckbox {
+                                checked: modelData.enabled
+                                onToggled: {
+                                    const list = page.sitesCopy()
+                                    list[index].enabled = checked
+                                    page.saveSites(list)
+                                }
+                            }
+                            Text {
+                                text: modelData.name
+                                color: Theme.textOnSurface
+                                font.pixelSize: Theme.fontSizeBody
+                                Layout.preferredWidth: 220
+                                elide: Text.ElideRight
+                            }
+                            Text {
+                                text: modelData.url
+                                color: Theme.textOnSurfaceVariant
+                                font.family: Theme.monoFamily
+                                font.pixelSize: Theme.fontSizeSmall
+                                elide: Text.ElideMiddle
+                                Layout.fillWidth: true
+                            }
+                            MButton {
+                                text: qsTr("Edit")
+                                variant: "outlined"
+                                onClicked: siteDialog.openFor(index)
+                            }
+                            MButton {
+                                text: qsTr("Remove")
+                                variant: "outlined"
+                                onClicked: {
+                                    const list = page.sitesCopy()
+                                    list.splice(index, 1)
+                                    page.saveSites(list)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Action bar
+        Rectangle {
+            visible: page.tab !== 2 && sdkManager.cmdlineToolsInstalled
+            Layout.fillWidth: true
+            Layout.preferredHeight: 60
+            radius: Theme.radiusLarge
+            color: Theme.surfaceContainerHigh
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.leftMargin: 20
+                anchors.rightMargin: 12
+                spacing: 12
+
+                Text {
+                    text: {
+                        const u = page.selectedUpdates
+                        const n = page.selectedPaths(true).length - u
+                        const m = page.selectedPaths(false).length
+                        const parts = []
+                        if (n > 0) parts.push(qsTr("%1 to install").arg(n))
+                        if (u > 0) parts.push(qsTr("%1 to update").arg(u))
+                        if (m > 0) parts.push(qsTr("%1 to remove").arg(m))
+                        return parts.length > 0 ? parts.join(" · ") : qsTr("Nothing selected")
+                    }
+                    color: Theme.textOnSurfaceVariant
+                    font.pixelSize: Theme.fontSizeBody
+                    elide: Text.ElideRight
+                    Layout.fillWidth: true
+                }
+                MButton {
+                    text: qsTr("Clear")
+                    variant: "text"
+                    enabled: Object.keys(page.selected).length > 0
+                    onClicked: page.selected = ({})
+                }
+                MButton {
+                    text: qsTr("Remove Selected")
+                    variant: "outlined"
+                    enabled: !sdkManager.busy && page.selectedPaths(false).length > 0
+                    onClicked: {
+                        sdkManager.uninstallMany(page.selectedPaths(false))
+                        page.selected = ({})
+                    }
+                }
+                MButton {
+                    // Installing a package that has an update installs its newest revision.
+                    readonly property int toInstall: page.selectedPaths(true).length
+                    text: toInstall > 0 && page.selectedUpdates === toInstall ? qsTr("Update Selected")
+                        : page.selectedUpdates > 0 ? qsTr("Install & Update")
+                        : qsTr("Install Selected")
+                    variant: "filled"
+                    enabled: !sdkManager.busy && page.selectedPaths(true).length > 0
+                    onClicked: {
+                        sdkManager.installMany(page.selectedPaths(true))
+                        page.selected = ({})
                     }
                 }
             }
         }
     }
 
-    // Busy indicator
-    Rectangle {
-        anchors.bottom: parent.bottom
-        width: parent.width
-        height: sdkManager.busy ? 3 : 0
-        color: Theme.primary
-        Behavior on height { NumberAnimation { duration: 150 } }
+    Dialog {
+        id: siteDialog
+        property int editIndex: -1
+        function openFor(i) {
+            editIndex = i
+            const site = i >= 0 ? sdkManager.userSites[i] : { name: "", url: "" }
+            siteName.text = site.name
+            siteUrl.text = site.url
+            open()
+        }
+        readonly property bool urlOk: /^https?:\/\/[^\s\/]+\/\S*$/.test(siteUrl.text.trim())
+        modal: true
+        anchors.centerIn: Overlay.overlay
+        width: 520
+        title: editIndex >= 0 ? qsTr("Edit Update Site") : qsTr("Add Update Site")
+        standardButtons: Dialog.Save | Dialog.Cancel
+        onOpened: standardButton(Dialog.Save).enabled = Qt.binding(() => siteDialog.urlOk)
+        onAccepted: {
+            const list = page.sitesCopy()
+            const site = { name: siteName.text.trim(), url: siteUrl.text.trim(), enabled: true }
+            if (editIndex >= 0) {
+                site.enabled = list[editIndex].enabled
+                list[editIndex] = site
+            } else {
+                list.push(site)
+            }
+            page.saveSites(list)
+        }
+        contentItem: ColumnLayout {
+            spacing: 12
+            MTextField {
+                id: siteName
+                label: qsTr("Name")
+                placeholderText: qsTr("e.g. Company mirror")
+                Layout.fillWidth: true
+            }
+            MTextField {
+                id: siteUrl
+                label: qsTr("URL")
+                placeholderText: "https://example.com/android/repository2-3.xml"
+                Layout.fillWidth: true
+            }
+            Text {
+                visible: siteUrl.text !== "" && !siteDialog.urlOk
+                text: qsTr("Enter a full http(s) URL to a repository XML file.")
+                color: Theme.error
+                font.pixelSize: Theme.fontSizeSmall
+            }
+        }
     }
 }

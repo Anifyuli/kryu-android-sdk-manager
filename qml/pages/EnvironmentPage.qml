@@ -9,86 +9,170 @@ Item {
     property var selectedShells: ({})
     property string previewShell: "bash"
 
-    // Default: bash + zsh selected.
-    Component.onCompleted: {
-        selectedShells = { "bash": true, "zsh": true, "fish": false, "powershell": false }
+    // Default selection: shells that exist here, login shell first.
+    function resetSelection() {
+        const sel = ({})
+        for (const shell of envManager.shells)
+            sel[shell.id] = shell.installed
+        selectedShells = sel
+        for (const shell of envManager.shells)
+            if (shell.current) previewShell = shell.id
     }
 
-    function applySelected() {
-        for (const shell of envManager.shells) {
-            if (selectedShells[shell.id] === true)
-                envManager.applyToShell(shell.id)
-        }
-    }
+    Component.onCompleted: resetSelection()
 
-    function applyAll() {
-        envManager.applyAll()
+    function statusChip(status) {
+        if (status === "ok") return { text: qsTr("Active"), bg: Theme.successContainer, fg: Theme.textOnSuccessContainer }
+        if (status === "differs") return { text: qsTr("Different value"), bg: Theme.warningContainer, fg: Theme.textOnTertiaryContainer }
+        return { text: qsTr("Not set in session"), bg: Theme.surfaceContainerHigh, fg: Theme.textOnSurfaceVariant }
     }
 
     Flickable {
         anchors.fill: parent
-        contentHeight: contentCol.implicitHeight + 32
+        contentHeight: contentCol.implicitHeight + 40
         clip: true
+        ScrollBar.vertical: ScrollBar {}
 
         ColumnLayout {
             id: contentCol
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
-            anchors.margins: 16
+            anchors.margins: 20
             spacing: 16
 
             // Variables card
             MCard {
                 Layout.fillWidth: true
-                ColumnLayout {
-                    spacing: 8
-                    RowLayout {
+                RowLayout {
+                    Layout.fillWidth: true
+                    Text {
+                        text: qsTr("Environment Variables")
+                        color: Theme.textOnSurface
+                        font.pixelSize: Theme.fontSizeTitle
+                        font.weight: Font.DemiBold
                         Layout.fillWidth: true
-                        Text {
-                            text: qsTr("Environment Variables")
-                            color: Theme.onSurface
-                            font.pixelSize: Theme.fontSizeTitle
-                            font.weight: Font.DemiBold
-                            Layout.fillWidth: true
-                        }
-                        MChip { text: qsTr("auto from settings") }
                     }
-                    Repeater {
-                        model: envManager.variables
-                        delegate: RowLayout {
-                            required property var modelData
+                    MButton {
+                        text: qsTr("Re-detect")
+                        glyph: Theme.iconCodes.refresh
+                        variant: "text"
+                        onClicked: envManager.refresh()
+                    }
+                }
+                Text {
+                    text: qsTr("Values come from Settings. “Session” is what the environment Kryu was started from exports.")
+                    color: Theme.textOnSurfaceVariant
+                    font.pixelSize: Theme.fontSizeSmall
+                    wrapMode: Text.WordWrap
+                    Layout.fillWidth: true
+                    Layout.bottomMargin: 6
+                }
+                Repeater {
+                    model: envManager.variables
+                    delegate: RowLayout {
+                        required property var modelData
+                        readonly property var chip: page.statusChip(modelData.status)
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 44
+                        spacing: 16
+                        Text {
+                            text: modelData.name
+                            color: Theme.primary
+                            font.family: Theme.monoFamily
+                            font.pixelSize: Theme.fontSizeBody
+                            Layout.preferredWidth: 180
+                        }
+                        ColumnLayout {
+                            spacing: 2
                             Layout.fillWidth: true
-                            spacing: 16
-                            Text {
-                                text: modelData.name
-                                color: Theme.primary
-                                font.family: Theme.monoFamily
-                                font.pixelSize: Theme.fontSizeBody
-                                Layout.preferredWidth: 200
-                            }
                             Text {
                                 text: modelData.value
-                                color: Theme.onSurface
+                                color: Theme.textOnSurface
                                 font.family: Theme.monoFamily
                                 font.pixelSize: Theme.fontSizeBody
                                 elide: Text.ElideMiddle
                                 Layout.fillWidth: true
                             }
                             Text {
-                                text: modelData.description
-                                color: Theme.onSurfaceVariant
+                                visible: modelData.status === "differs"
+                                text: qsTr("session: %1").arg(modelData.current)
+                                color: Theme.warning
+                                font.family: Theme.monoFamily
                                 font.pixelSize: Theme.fontSizeSmall
-                                Layout.preferredWidth: 260
-                                elide: Text.ElideRight
+                                elide: Text.ElideMiddle
+                                Layout.fillWidth: true
                             }
                         }
+                        MChip { text: chip.text; chipColor: chip.bg; textColor: chip.fg }
                     }
-                    Text {
-                        visible: envManager.variables.length === 0
-                        text: qsTr("Set the Android SDK path in Settings first.")
-                        color: Theme.warning
-                        font.pixelSize: Theme.fontSizeBody
+                }
+                Repeater {
+                    model: envManager.pathEntries
+                    delegate: RowLayout {
+                        required property var modelData
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 36
+                        spacing: 16
+                        Text {
+                            text: "PATH"
+                            color: Theme.primary
+                            font.family: Theme.monoFamily
+                            font.pixelSize: Theme.fontSizeBody
+                            Layout.preferredWidth: 180
+                        }
+                        Text {
+                            text: modelData.dir
+                            color: Theme.textOnSurface
+                            font.family: Theme.monoFamily
+                            font.pixelSize: Theme.fontSizeBody
+                            elide: Text.ElideMiddle
+                            Layout.fillWidth: true
+                        }
+                        MChip {
+                            readonly property var chip: page.statusChip(modelData.inPath ? "ok" : "unset")
+                            text: modelData.inPath ? qsTr("In PATH") : qsTr("Not in PATH")
+                            chipColor: chip.bg
+                            textColor: chip.fg
+                        }
+                    }
+                }
+                Text {
+                    visible: envManager.variables.length === 0
+                    text: qsTr("Set the Android SDK path in Settings first.")
+                    color: Theme.warning
+                    font.pixelSize: Theme.fontSizeBody
+                }
+            }
+
+            // Conflicting definitions
+            MCard {
+                visible: envManager.externalDefinitions.length > 0
+                Layout.fillWidth: true
+                cardColor: Theme.warningContainer
+                Text {
+                    text: qsTr("Also defined outside Kryu")
+                    color: Theme.textOnTertiaryContainer
+                    font.pixelSize: 16
+                    font.weight: Font.DemiBold
+                }
+                Text {
+                    text: qsTr("These lines may override or duplicate the managed block. Remove them if they point to a different SDK or JDK.")
+                    color: Theme.textOnTertiaryContainer
+                    font.pixelSize: Theme.fontSizeSmall
+                    wrapMode: Text.WordWrap
+                    Layout.fillWidth: true
+                }
+                Repeater {
+                    model: envManager.externalDefinitions
+                    delegate: Text {
+                        required property var modelData
+                        text: modelData.file + ":" + modelData.line + "   " + modelData.text
+                        color: Theme.textOnTertiaryContainer
+                        font.family: Theme.monoFamily
+                        font.pixelSize: Theme.fontSizeSmall
+                        elide: Text.ElideMiddle
+                        Layout.fillWidth: true
                     }
                 }
             }
@@ -96,58 +180,83 @@ Item {
             // Shell targets card
             MCard {
                 Layout.fillWidth: true
-                ColumnLayout {
-                    spacing: 12
-                    Text {
-                        text: qsTr("Apply to Shell")
-                        color: Theme.onSurface
-                        font.pixelSize: Theme.fontSizeTitle
-                        font.weight: Font.DemiBold
-                    }
-                    Text {
-                        text: qsTr("An environment block will be written between the '# >>> kryu-android-sdk-manager >>>' markers so it can be safely updated again.")
-                        color: Theme.onSurfaceVariant
-                        font.pixelSize: Theme.fontSizeSmall
-                        wrapMode: Text.WordWrap
+                Text {
+                    text: qsTr("Apply to Shell")
+                    color: Theme.textOnSurface
+                    font.pixelSize: Theme.fontSizeTitle
+                    font.weight: Font.DemiBold
+                }
+                Text {
+                    text: qsTr("An environment block is written between the '# >>> kryu-android-sdk-manager >>>' markers so it can be safely updated again.")
+                    color: Theme.textOnSurfaceVariant
+                    font.pixelSize: Theme.fontSizeSmall
+                    wrapMode: Text.WordWrap
+                    Layout.fillWidth: true
+                    Layout.bottomMargin: 6
+                }
+                Repeater {
+                    model: envManager.shells
+                    delegate: RowLayout {
+                        required property var modelData
                         Layout.fillWidth: true
-                    }
-                    GridLayout {
-                        columns: 2
-                        columnSpacing: 24
-                        rowSpacing: 8
-                        Repeater {
-                            model: envManager.shells
-                            delegate: RowLayout {
-                                required property var modelData
-                                spacing: 10
-                                CheckBox {
-                                    checked: page.selectedShells[modelData.id] === true
-                                    onToggled: {
-                                        const copy = Object.assign({}, page.selectedShells)
-                                        copy[modelData.id] = checked
-                                        page.selectedShells = copy
-                                    }
-                                }
-                                Text {
-                                    text: modelData.label
-                                    color: Theme.onSurface
-                                    font.pixelSize: Theme.fontSizeBody
-                                }
+                        Layout.preferredHeight: 44
+                        spacing: 14
+                        opacity: modelData.installed ? 1 : 0.55
+                        MCheckbox {
+                            checked: page.selectedShells[modelData.id] === true
+                            onToggled: {
+                                const copy = Object.assign({}, page.selectedShells)
+                                copy[modelData.id] = checked
+                                page.selectedShells = copy
                             }
                         }
+                        Text {
+                            text: modelData.label
+                            color: Theme.textOnSurface
+                            font.pixelSize: Theme.fontSizeBody
+                            font.weight: Font.Medium
+                            Layout.preferredWidth: 100
+                        }
+                        Text {
+                            text: modelData.profile
+                            color: Theme.textOnSurfaceVariant
+                            font.family: Theme.monoFamily
+                            font.pixelSize: Theme.fontSizeSmall
+                            elide: Text.ElideMiddle
+                            Layout.fillWidth: true
+                        }
+                        MChip { visible: modelData.current; text: qsTr("Login shell") }
+                        MChip {
+                            visible: !modelData.installed
+                            text: qsTr("Not installed")
+                            chipColor: Theme.surfaceContainerHigh
+                            textColor: Theme.textOnSurfaceVariant
+                        }
+                        MChip {
+                            visible: modelData.configured
+                            text: qsTr("Configured")
+                            chipColor: Theme.successContainer
+                            textColor: Theme.textOnSuccessContainer
+                        }
                     }
-                    RowLayout {
-                        spacing: 12
-                        MButton {
-                            text: qsTr("Apply to Selected Shells")
-                            variant: "filled"
-                            onClicked: page.applySelected()
+                }
+                RowLayout {
+                    spacing: 12
+                    Layout.topMargin: 6
+                    MButton {
+                        text: qsTr("Apply to Selected Shells")
+                        variant: "filled"
+                        enabled: Object.values(page.selectedShells).some(v => v)
+                        onClicked: {
+                            for (const shell of envManager.shells)
+                                if (page.selectedShells[shell.id] === true)
+                                    envManager.applyToShell(shell.id)
                         }
-                        MButton {
-                            text: qsTr("Apply to All")
-                            variant: "tonal"
-                            onClicked: page.applyAll()
-                        }
+                    }
+                    MButton {
+                        text: qsTr("Apply to All Installed")
+                        variant: "tonal"
+                        onClicked: envManager.applyAll()
                     }
                 }
             }
@@ -155,56 +264,55 @@ Item {
             // Preview card
             MCard {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 260
-                ColumnLayout {
-                    spacing: 10
-                    RowLayout {
+                Layout.preferredHeight: 280
+                RowLayout {
+                    Layout.fillWidth: true
+                    Text {
+                        text: qsTr("Script Preview")
+                        color: Theme.textOnSurface
+                        font.pixelSize: Theme.fontSizeTitle
+                        font.weight: Font.DemiBold
                         Layout.fillWidth: true
-                        Text {
-                            text: qsTr("Script Preview")
-                            color: Theme.onSurface
-                            font.pixelSize: Theme.fontSizeTitle
-                            font.weight: Font.DemiBold
-                            Layout.fillWidth: true
-                        }
-                        ComboBox {
-                            model: ["bash", "zsh", "fish", "powershell"]
-                            currentIndex: 0
-                            onActivated: function(index) { page.previewShell = currentText }
-                            displayText: page.previewShell
-                        }
-                        MButton {
-                            text: qsTr("Copy")
-                            variant: "tonal"
-                            onClicked: {
-                                scriptText.selectAll()
-                                scriptText.copy()
-                            }
+                    }
+                    MSegmented {
+                        options: ["bash", "zsh", "fish", "powershell"]
+                        currentIndex: Math.max(0, options.indexOf(page.previewShell))
+                        onActivated: index => page.previewShell = options[index]
+                    }
+                    MButton {
+                        text: qsTr("Copy")
+                        variant: "tonal"
+                        onClicked: {
+                            scriptText.selectAll()
+                            scriptText.copy()
+                            scriptText.deselect()
                         }
                     }
-                    Rectangle {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        radius: Theme.radiusSmall
-                        color: Theme.surface
-                        border.color: Theme.outlineVariant
-                        border.width: 1
-                        clip: true
-                        Flickable {
-                            anchors.fill: parent
-                            anchors.margins: 10
-                            contentWidth: scriptText.implicitWidth
-                            contentHeight: scriptText.implicitHeight
-                            TextEdit {
-                                id: scriptText
-                                text: envManager.scriptForShell(page.previewShell)
-                                readOnly: true
-                                selectByMouse: true
-                                color: Theme.onSurface
-                                font.family: Theme.monoFamily
-                                font.pixelSize: Theme.fontSizeSmall
-                                wrapMode: TextEdit.NoWrap
-                            }
+                }
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    radius: Theme.radiusSmall
+                    color: Theme.surface
+                    border.color: Theme.outlineVariant
+                    border.width: 1
+                    clip: true
+                    Flickable {
+                        anchors.fill: parent
+                        anchors.margins: 12
+                        contentWidth: scriptText.implicitWidth
+                        contentHeight: scriptText.implicitHeight
+                        TextEdit {
+                            id: scriptText
+                            text: envManager.variables && envManager.scriptForShell(page.previewShell)
+                            readOnly: true
+                            selectByMouse: true
+                            color: Theme.textOnSurface
+                            selectionColor: Theme.primary
+                            selectedTextColor: Theme.textOnPrimary
+                            font.family: Theme.monoFamily
+                            font.pixelSize: Theme.fontSizeSmall
+                            wrapMode: TextEdit.NoWrap
                         }
                     }
                 }

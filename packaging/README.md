@@ -1,69 +1,43 @@
-# Packaging & distribution
+# Packaging & releases
 
-Kryu ships through three channels:
-
-| Channel | Formats | Where the config lives |
+| Channel | Formats | Built by |
 |---|---|---|
-| GitHub Releases | `.exe`/`.msi` (x64+arm64), `.dmg` (arm64+x64), `.deb`, `.rpm`, tarball | `.github/workflows/release.yml` |
-| Fedora Copr | RPM for Fedora + EPEL chroots | `kryu-android-sdk-manager.spec` + `.github/workflows/copr.yml` |
-| openSUSE OBS | Debian/Ubuntu (`debian/`) + openSUSE (`packaging/opensuse/*.spec`) | this directory + `debian/` |
+| GitHub Releases | Windows `.msi`/`.zip` (x64, arm64), macOS `.dmg` (arm64, x64), `.deb` | `.github/workflows/release.yml` on a `v*` tag |
+| Fedora Copr — [anifyuliansyah/kryu-android-sdk-manager](https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/) | RPM for Fedora and EPEL | Copr SCM package + GitHub webhook, `.copr/Makefile` |
+| openSUSE Build Service — [home:shukaku](https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager) | openSUSE Tumbleweed/Slowroll/Leap, Debian, Ubuntu | `packaging/obs/_service` |
 
-## GitHub Releases
+## Making a release
 
-Push a `v*` tag (or run the workflow manually). The `Release` workflow builds
-all formats and attaches them to the GitHub release:
+1. Bump the version in `CMakeLists.txt`, `kryu-android-sdk-manager.spec`,
+   `packaging/opensuse/kryu-android-sdk-manager.spec`,
+   `packaging/obs/kryu-android-sdk-manager.dsc` (`Version` and
+   `DEBTRANSFORM-TAR`) and `debian/changelog`; add a `CHANGELOG.md` section.
+2. Commit, then tag and push: `git tag -a vX.Y.Z -m "Kryu X.Y.Z" && git push --follow-tags`.
+3. GitHub Actions builds the installers into the release; create the release
+   notes from `CHANGELOG.md` (`gh release create vX.Y.Z --notes-file …`).
+4. Copr builds automatically (webhook).
+5. OBS: set `revision` in the package's `_service` to the new tag:
+   `osc co home:shukaku kryu-android-sdk-manager`, edit `_service`,
+   `osc commit` (the service runs on the server).
 
-- **Windows** — MSVC build, `windeployqt`, then `.zip` and `.msi` (WiX) for
-  `x64` and `arm64`. arm64 uses the `windows-11-arm` hosted runner.
-- **macOS** — `macdeployqt` bundle + `hdiutil` DMG for `arm64` and `x64`.
-- **Linux** — `.deb` + source tarball (Ubuntu runner) and `.rpm` (CPack).
+## Fedora Copr
 
-## Fedora Copr — project already created
+The Copr package uses the **SCM / make_srpm** method on this repository's
+`master` branch with webhook rebuilds, so every push builds. `.copr/Makefile`
+makes the tarball with `git archive` and the SRPM. Commits that are not
+tagged get a `.YYYYMMDD.git<hash>` release suffix so they upgrade cleanly; a
+tagged commit builds as plain `X.Y.Z-1`.
 
-Project: <https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/>
-Chroots enabled: `fedora-43/44/45-x86_64`, `fedora-44-aarch64`,
-`epel-9/10-x86_64`, `epel-10-aarch64`.
+Build locally the same way: `make -f .copr/Makefile srpm outdir=/tmp/srpm`.
 
-`.github/workflows/copr.yml` builds an SRPM on tag push and uploads it to
-Copr. One-time setup remaining — add repository secrets:
+FFmpeg is only a BuildRequires on Fedora; EPEL has none, so EPEL builds mirror
+with screenshots.
 
-- `COPR_USERNAME` = `anifyuliansyah`
-- `COPR_TOKEN` = API token from <https://copr.fedorainfracloud.org/api_3/token>
-- variable `COPR_PROJECT` = `anifyuliansyah/kryu-android-sdk-manager`
-- optional `COPR_CHROOTS` to limit/extend chroots per build
+## openSUSE Build Service
 
-The spec is `kryu-android-sdk-manager.spec` at the repo root; bump `Version`
-and the `%changelog` entry on each release.
+`packaging/obs/_service` (a copy of the package's `_service`) uses `tar_scm`
+to fetch the release tag from GitHub, then extracts:
 
-## openSUSE OBS
-
-OBS project creation is only possible via the web UI (the API does not expose
-it). Create **two** projects under `home:shukaku` (account `shukaku`):
-
-1. **`home:shukaku:kryu`** — type *rpm*, linked to `openSUSE:Factory`
-   (Tumbleweed) and optionally `openSUSE:15.6` (Leap).
-2. **`home:shukaku:kryu-deb`** — type *Debian_Ubuntu*, linked to e.g.
-   `Debian:12` and `Ubuntu:24.04`.
-
-### Sources for the rpm project (`home:shukaku:kryu`)
-
-In the package `kryu-android-sdk-manager`, add two download-url sources:
-
-- Upstream tarball — use the GitHub archive of the release tag so the
-  filename matches `Source0` in the spec:
-  `https://github.com/Anifyuli/kryu-android-sdk-manager/archive/refs/tags/v0.1.0.tar.gz`
-- Spec file:
-  `https://raw.githubusercontent.com/Anifyuli/kryu-android-sdk-manager/master/packaging/opensuse/kryu-android-sdk-manager.spec`
-
-Keep `Version:` in `packaging/opensuse/kryu-android-sdk-manager.spec` in sync
-with the tag. Qt6-devel package names differ between openSUSE versions — if a
-`BuildRequires` is missing, check `zypper se libqt6` on the target and adjust.
-
-### Sources for the Debian/Ubuntu project (`home:shukaku:kryu-deb`)
-
-The `debian/` directory lives at the **repo root**, so a single upstream
-tarball is enough — OBS picks up `debian/` automatically:
-
-- `https://github.com/Anifyuli/kryu-android-sdk-manager/archive/refs/tags/v0.1.0.tar.gz`
-
-Keep `debian/changelog` version (`0.1.0-1`) in sync with the tag.
+- `packaging/opensuse/kryu-android-sdk-manager.spec` → RPM repositories;
+- `packaging/obs/kryu-android-sdk-manager.dsc` → Debian/Ubuntu repositories,
+  built with the `debian/` directory inside the tarball (`DEBTRANSFORM-TAR`).

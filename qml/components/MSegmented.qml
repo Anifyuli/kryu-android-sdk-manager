@@ -10,11 +10,13 @@ Rectangle {
     property int currentIndex: 0
     signal activated(int index)
 
-    implicitHeight: 40
-    radius: Theme.radiusFull
+    implicitHeight: Theme.controlHeight
+    implicitWidth: segRow.implicitWidth + 8
+    radius: height / 2
     color: Theme.surfaceVariant
 
     RowLayout {
+        id: segRow
         anchors.fill: parent
         anchors.margins: 4
         spacing: 4
@@ -26,25 +28,37 @@ Rectangle {
                 property int optionIndex: index
 
                 Layout.fillHeight: true
-                Layout.preferredWidth: Math.min(segmentLabel.implicitWidth + 28, 160)
-                Layout.maximumWidth: 160
-                radius: Theme.radiusFull
+                Layout.preferredWidth: Math.min(segmentLabel.implicitWidth + 32, 180)
+                Layout.maximumWidth: 180
+                radius: height / 2
                 color: optionIndex === root.currentIndex ? Theme.primary : "transparent"
 
-                Text {
+                // Option: a string, or { label, unavailable } where unavailable
+                // shows a red ✕ before the label.
+                readonly property bool unavailable: typeof option === "object" && option.unavailable === true
+                Row {
                     id: segmentLabel
                     anchors.centerIn: parent
-                    width: parent.width - 8
-                    horizontalAlignment: Text.AlignHCenter
-                    text: typeof option === "string" ? option
-                         : (option.label !== undefined ? option.label : option)
-                    color: optionIndex === root.currentIndex ? Theme.onPrimary : Theme.onSurfaceVariant
-                    font.pixelSize: Theme.fontSizeBody
-                    font.weight: optionIndex === root.currentIndex ? Font.Medium : Font.Normal
-                    elide: Text.ElideRight
+                    spacing: 4
+                    Text {
+                        visible: parent.parent.unavailable
+                        text: "✕"
+                        color: Theme.redOn(parent.parent.color.a > 0 ? parent.parent.color : root.color)
+                        font.pixelSize: Theme.fontSizeBody
+                        font.weight: Font.DemiBold
+                    }
+                    Text {
+                        width: Math.min(implicitWidth, 172 - x)
+                        text: typeof option === "string" ? option
+                             : (option.label !== undefined ? option.label : option)
+                        color: optionIndex === root.currentIndex ? Theme.textOnPrimary : Theme.textOnSurfaceVariant
+                        font.pixelSize: Theme.fontSizeBody
+                        font.weight: optionIndex === root.currentIndex ? Font.Medium : Font.Normal
+                        elide: Text.ElideRight
+                    }
                 }
 
-                HoverHandler {}
+                HoverHandler { cursorShape: Qt.PointingHandCursor }
                 TapHandler {
                     onTapped: {
                         root.currentIndex = optionIndex

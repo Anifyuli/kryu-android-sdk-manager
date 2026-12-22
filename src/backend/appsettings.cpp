@@ -1,7 +1,9 @@
 #include "appsettings.h"
 
 #include <QDir>
+#include <QFileInfo>
 #include <QFontDatabase>
+#include <QProcessEnvironment>
 #include <QSettings>
 
 namespace {
@@ -21,6 +23,65 @@ QString defaultCmdlineToolsUrl()
         "https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip");
 #endif
 }
+
+bool looksLikeSdkRoot(const QString &path)
+{
+    if (path.isEmpty())
+        return false;
+    const QFileInfo root(path);
+    if (!root.isDir())
+        return false;
+    // Common SDK markers (any one is enough).
+    const QStringList markers = {
+        QStringLiteral("platform-tools"),
+        QStringLiteral("cmdline-tools"),
+        QStringLiteral("platforms"),
+        QStringLiteral("emulator"),
+        QStringLiteral("build-tools"),
+        QStringLiteral("sources"),
+    };
+    for (const QString &marker : markers) {
+        if (QFileInfo::exists(path + QLatin1Char('/') + marker))
+            return true;
+    }
+    return false;
+}
+
+QString detectSdkPath()
+{
+    const QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+    const QStringList envKeys = {
+        QStringLiteral("ANDROID_HOME"),
+        QStringLiteral("ANDROID_SDK_ROOT"),
+        QStringLiteral("ANDROID_SDK_HOME"), // rare, but seen in the wild
+    };
+    for (const QString &key : envKeys) {
+        const QString value = env.value(key).trimmed();
+        if (looksLikeSdkRoot(value))
+            return QDir::cleanPath(value);
+    }
+    // No env var pointing to a real SDK: probe common locations.
+    const QString home = QDir::homePath();
+    const QStringList candidates = {
+        home + QStringLiteral("/Android/Sdk"),
+        home + QStringLiteral("/Android/sdk"),
+        home + QStringLiteral("/.android/sdk"),
+        home + QStringLiteral("/android-sdk"),
+        QStringLiteral("/opt/android-sdk"),
+        QStringLiteral("/usr/lib/android-sdk"),
+    };
+    for (const QString &candidate : candidates) {
+        if (looksLikeSdkRoot(candidate))
+            return QDir::cleanPath(candidate);
+    }
+    // Fall back to ANDROID_HOME even if dir not fully populated yet, else default.
+    for (const QString &key : envKeys) {
+        const QString value = env.value(key).trimmed();
+        if (!value.isEmpty())
+            return QDir::cleanPath(value);
+    }
+    return QDir::cleanPath(home + QStringLiteral("/Android/Sdk"));
+}
 }
 
 AppSettings::AppSettings(QObject *parent)
@@ -32,8 +93,11 @@ AppSettings::AppSettings(QObject *parent)
 void AppSettings::load()
 {
     QSettings settings(kOrg, kApp);
-    m_sdkPath = settings.value(QStringLiteral("sdkPath"),
-                               QDir::homePath() + QStringLiteral("/Android/Sdk")).toString();
+    const QString detected = detectSdkPath();
+    m_sdkPath = settings.value(QStringLiteral("sdkPath"), detected).toString();
+    // If stored path is empty or clearly bogus, prefer detected.
+    if (m_sdkPath.trimmed().isEmpty())
+        m_sdkPath = detected;
     m_javaHome = settings.value(QStringLiteral("javaHome")).toString();
     m_cmdlineToolsUrl = settings.value(QStringLiteral("cmdlineToolsUrl"),
                                        defaultCmdlineToolsUrl()).toString();
@@ -41,6 +105,10 @@ void AppSettings::load()
     m_fontFamily = settings.value(QStringLiteral("fontFamily"), QString()).toString();
     m_toolsSource = settings.value(QStringLiteral("toolsSource"),
                                    QStringLiteral("kryu")).toString();
+    m_installer = settings.value(QStringLiteral("installer")).toString();
+    m_channel = qBound(0, settings.value(QStringLiteral("channel"), 0).toInt(), 3);
+    m_fileChooser = settings.value(QStringLiteral("fileChooser")).toString() == QLatin1String("kryu")
+                        ? QStringLiteral("kryu") : QStringLiteral("system");
 }
 
 void AppSettings::save()
@@ -52,6 +120,9 @@ void AppSettings::save()
     settings.setValue(QStringLiteral("theme"), m_theme);
     settings.setValue(QStringLiteral("fontFamily"), m_fontFamily);
     settings.setValue(QStringLiteral("toolsSource"), m_toolsSource);
+    settings.setValue(QStringLiteral("installer"), m_installer);
+    settings.setValue(QStringLiteral("channel"), m_channel);
+    settings.setValue(QStringLiteral("fileChooser"), m_fileChooser);
 }
 
 QString AppSettings::sdkPath() const { return m_sdkPath; }
@@ -109,6 +180,16 @@ QStringList AppSettings::fontFamilies() const
     return QFontDatabase::families();
 }
 
+QString AppSettings::toLocalPath(const QUrl &url) const
+{
+    return QDir::cleanPath(url.toLocalFile());
+}
+
+QUrl AppSettings::toUrl(const QString &path) const
+{
+    return QUrl::fromLocalFile(path);
+}
+
 QString AppSettings::toolsSource() const { return m_toolsSource; }
 void AppSettings::setToolsSource(const QString &source)
 {
@@ -117,4 +198,35 @@ void AppSettings::setToolsSource(const QString &source)
     m_toolsSource = source;
     save();
     emit toolsSourceChanged();
+}
+
+QString AppSettings::installer() const { return m_installer; }
+void AppSettings::setInstaller(const QString &installer)
+{
+    if (m_installer == installer)
+        return;
+    m_installer = installer;
+    save();
+    emit installerChanged();
+}
+
+int AppSettings::channel() const { return m_channel; }
+void AppSettings::setChannel(int channel)
+{
+    channel = qBound(0, channel, 3);
+    if (m_channel == channel)
+        return;
+    m_channel = channel;
+    save();
+    emit channelChanged();
+}
+
+void AppSettings::setFileChooser(const QString &chooser)
+{
+    const QString value = chooser == QLatin1String("kryu") ? chooser : QStringLiteral("system");
+    if (m_fileChooser == value)
+        return;
+    m_fileChooser = value;
+    save();
+    emit fileChooserChanged();
 }

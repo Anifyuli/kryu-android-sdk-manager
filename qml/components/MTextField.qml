@@ -14,7 +14,7 @@ ColumnLayout {
     property alias color: input.color
     property alias font: input.font
     property alias selectByMouse: input.selectByMouse
-    property int contentHeight: 44
+    property int contentHeight: Theme.controlHeight
     signal textEdited()
     signal accepted()
 
@@ -24,7 +24,7 @@ ColumnLayout {
     Text {
         visible: root.label !== ""
         text: root.label
-        color: Theme.onSurfaceVariant
+        color: Theme.textOnSurfaceVariant
         font.pixelSize: Theme.fontSizeSmall
         elide: Text.ElideRight
         Layout.fillWidth: true
@@ -34,9 +34,10 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.preferredHeight: root.contentHeight
         radius: Theme.radiusSmall
-        color: input.activeFocus ? Theme.surfaceContainerHigh : Theme.surface
-        border.color: input.activeFocus ? Theme.primary : Theme.outlineVariant
+        color: Theme.surface
+        border.color: input.activeFocus ? Theme.primary : Theme.outline
         border.width: input.activeFocus ? 2 : 1
+        opacity: root.enabled ? 1 : 0.5
 
         Text {
             anchors.left: parent.left
@@ -46,7 +47,7 @@ ColumnLayout {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === "" && root.placeholderText !== ""
             text: root.placeholderText
-            color: Theme.onSurfaceVariant
+            color: Theme.textOnSurfaceVariant
             opacity: 0.7
             font.pixelSize: Theme.fontSizeBody
             elide: Text.ElideRight
@@ -58,7 +59,9 @@ ColumnLayout {
             anchors.leftMargin: 14
             anchors.rightMargin: 14
             verticalAlignment: TextInput.AlignVCenter
-            color: Theme.onSurface
+            color: Theme.textOnSurface
+            selectionColor: Theme.primary
+            selectedTextColor: Theme.textOnPrimary
             font.pixelSize: Theme.fontSizeBody
             clip: true
             onTextEdited: root.textEdited()

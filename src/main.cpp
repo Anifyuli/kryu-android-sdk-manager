@@ -1,3 +1,4 @@
+#include <QApplication>
 #include <QFontDatabase>
 #include <QGuiApplication>
 #include <QIcon>
@@ -9,24 +10,33 @@
 #include <QStyleHints>
 #include <QTranslator>
 
+#include "backend/adbmanager.h"
 #include "backend/appsettings.h"
 #include "backend/avdmanager.h"
 #include "backend/commandrunner.h"
 #include "backend/envmanager.h"
 #include "backend/logmodel.h"
 #include "backend/sdkmanager.h"
+#include "backend/systeminfo.h"
 #include "backend/tooldetector.h"
+
+// Luminance test used when the OS reports an unknown color scheme.
+static bool ThemeIsDark(const QPalette &palette)
+{
+    const QColor c = palette.window().color();
+    return 0.2126 * c.redF() + 0.7152 * c.greenF() + 0.0722 * c.blueF() < 0.4;
+}
 
 int main(int argc, char *argv[])
 {
-    QGuiApplication app(argc, argv);
+    // QApplication (not QGuiApplication): desktop platform themes (KDE, GTK)
+    // only provide native file dialogs to widget-based applications.
+    QApplication app(argc, argv);
     QGuiApplication::setApplicationName(QStringLiteral("Kryu Android SDK Manager"));
     QGuiApplication::setApplicationVersion(QStringLiteral("0.1.0"));
     QGuiApplication::setOrganizationName(QStringLiteral("Kryu"));
     QGuiApplication::setOrganizationDomain(QStringLiteral("kryu.dev"));
-    // Multi-size window icon: small sizes use a simplified variant (the kanji
-    // turns to noise below ~48px), larger sizes keep the full artwork. The
-    // SVG stays as the scalable fallback.
+    // Multi-size window icon from the launcher artwork.
     QIcon windowIcon;
     windowIcon.addFile(QStringLiteral(":/icons/png/kryu-16.png"), QSize(16, 16));
     windowIcon.addFile(QStringLiteral(":/icons/png/kryu-22.png"), QSize(22, 22));
@@ -37,34 +47,28 @@ int main(int argc, char *argv[])
     windowIcon.addFile(QStringLiteral(":/icons/png/kryu-128.png"), QSize(128, 128));
     windowIcon.addFile(QStringLiteral(":/icons/png/kryu-256.png"), QSize(256, 256));
     windowIcon.addFile(QStringLiteral(":/icons/png/kryu-512.png"), QSize(512, 512));
-    windowIcon.addFile(QStringLiteral(":/icons/kryu.svg"));
     QGuiApplication::setWindowIcon(windowIcon);
 
     // Material Icons font (see qml/Theme.qml `iconCodes`).
     QFontDatabase::addApplicationFont(
         QStringLiteral(":/fonts/MaterialIcons-Regular.ttf"));
 
-    QQuickStyle::setStyle(QStringLiteral("Basic"));
+    // Material style makes native popups/dialogs follow the window palette in
+    // dark mode instead of forcing light text on dark surfaces.
+    QQuickStyle::setStyle(QStringLiteral("Material"));
+    // Dense variant: ComboBox/Switch sized like our 40px buttons and fields.
+    if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_MATERIAL_VARIANT"))
+        qputenv("QT_QUICK_CONTROLS_MATERIAL_VARIANT", "Dense");
 
     // Dark-mode detection: styleHints.colorScheme first, falling back to the
     // window palette's lightness when the platform reports Unknown.
     const auto scheme = QGuiApplication::styleHints()->colorScheme();
     const bool systemDark = scheme == Qt::ColorScheme::Dark
         || (scheme == Qt::ColorScheme::Unknown
-            && QGuiApplication::palette().window().color().lightness() < 128);
+            && ThemeIsDark(QGuiApplication::palette()));
 
-    // Apply a matching palette at APPLICATION level so popups, dialogs and
-    // other auxiliary windows (which don't inherit the window palette set in
-    // QML) also render dark/light correctly. Keep the system accent color.
-    {
-        QPalette appPalette = systemDark ? QPalette(QPalette::Dark)
-                                         : QPalette(QPalette::Light);
-        const QColor accent = QGuiApplication::palette().highlight().color();
-        appPalette.setColor(QPalette::Highlight, accent);
-        appPalette.setColor(QPalette::HighlightedText,
-                            accent.lightness() > 140 ? Qt::black : Qt::white);
-        QGuiApplication::setPalette(appPalette);
-    }
+    // Dark/light for controls and popups is driven from QML via the Material
+    // attached properties (Main.qml), so no application palette override.
 
     // Follow the system UI language. QLocale::uiLanguages() returns BCP-47
     // tags like "id-ID" while .qm files use underscores ("id_ID"), so
@@ -81,24 +85,44 @@ int main(int argc, char *argv[])
     }
 
     AppSettings settings;
+    // Default Material theme for every window, including Qt's own dialogs
+    // that open in separate windows and don't inherit Main.qml's
+    // Material.theme (their icons were black on dark). Applies at startup.
+    if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_MATERIAL_THEME")) {
+        const QString t = settings.theme();
+        const bool dark = t == QLatin1String("dark") || (t.isEmpty() && systemDark);
+        qputenv("QT_QUICK_CONTROLS_MATERIAL_THEME", dark ? "Dark" : "Light");
+    }
 
     // UI font: empty setting = system default; otherwise the chosen family.
-    auto applyUiFont = [&app, &settings]() {
-        QFont font = app.font();
-        font.setFamily(settings.fontFamily());
+    // Empty family must restore the platform default, not setFamily("")
+    // (which resolves to an arbitrary fallback, often monospace).
+    const QFont defaultFont = QGuiApplication::font();
+    auto applyUiFont = [&app, &settings, defaultFont]() {
+        QFont font = defaultFont;
+        if (!settings.fontFamily().isEmpty())
+            font.setFamily(settings.fontFamily());
         app.setFont(font);
     };
     applyUiFont();
     QObject::connect(&settings, &AppSettings::fontFamilyChanged, &app, applyUiFont);
 
+    // Separate runners: sharing one made each manager see the other's
+    // commandFinished and stall its own queue.
     CommandRunner runner;
+    CommandRunner avdRunner;
     LogModel logModel;
     SdkManager sdkManager(&settings, &runner, &logModel);
-    AvdManager avdManager(&settings, &sdkManager, &runner, &logModel);
+    AvdManager avdManager(&settings, &sdkManager, &avdRunner, &logModel);
     EnvManager envManager(&settings, &logModel);
     ToolDetector toolDetector(&settings, &logModel);
+    SystemInfo systemInfo(&settings);
+    // The engine takes ownership of the image provider.
+    auto *adbScreens = new AdbScreenProvider;
+    AdbManager adbManager(&settings, &logModel, adbScreens);
 
     QQmlApplicationEngine engine;
+    engine.addImageProvider(QStringLiteral("adbscreen"), adbScreens);
     QQmlContext *context = engine.rootContext();
     context->setContextProperty(QStringLiteral("appSettings"), &settings);
     context->setContextProperty(QStringLiteral("commandRunner"), &runner);
@@ -107,12 +131,21 @@ int main(int argc, char *argv[])
     context->setContextProperty(QStringLiteral("avdManager"), &avdManager);
     context->setContextProperty(QStringLiteral("envManager"), &envManager);
     context->setContextProperty(QStringLiteral("toolDetector"), &toolDetector);
+    context->setContextProperty(QStringLiteral("systemInfo"), &systemInfo);
+    context->setContextProperty(QStringLiteral("adbManager"), &adbManager);
 
     // System accent color (KDE/GNOME accent, macOS accent, etc.) shown as the
     // palette highlight color. QML reads it via the `systemAccent` context
     // property and feeds it into the Theme singleton.
-    context->setContextProperty(QStringLiteral("systemAccent"),
-                                QGuiApplication::palette().highlight().color());
+    // QPalette::Accent (Qt 6.6+) carries the real desktop accent (KDE, GNOME
+    // via xdg-desktop-portal, Windows, macOS); Highlight is the fallback.
+    {
+        const QPalette pal = QGuiApplication::palette();
+        QColor accent = pal.color(QPalette::Accent);
+        if (!accent.isValid())
+            accent = pal.color(QPalette::Highlight);
+        context->setContextProperty(QStringLiteral("systemAccent"), accent);
+    }
 
     context->setContextProperty(QStringLiteral("systemDarkMode"), systemDark);
 
