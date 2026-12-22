@@ -14,6 +14,15 @@
     <param name="extract">packaging/opensuse/kryu-android-sdk-manager.spec</param>
     <param name="extract">packaging/obs/kryu-android-sdk-manager.dsc</param>
   </service>
+  <!-- debian/ as debian.tar.gz: OBS's debtransform needs it next to the .dsc -->
+  <service name="tar_scm">
+    <param name="url">https://github.com/Anifyuli/kryu-android-sdk-manager.git</param>
+    <param name="scm">git</param>
+    <param name="revision">master</param>
+    <param name="subdir">debian</param>
+    <param name="filename">debian</param>
+    <param name="version">_none_</param>
+  </service>
   <service name="recompress">
     <param name="file">*.tar</param>
     <param name="compression">gz</param>

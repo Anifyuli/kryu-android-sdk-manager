@@ -40,7 +40,8 @@ extracts:
 
 - `packaging/opensuse/kryu-android-sdk-manager.spec` → RPM repositories;
 - `packaging/obs/kryu-android-sdk-manager.dsc` → Debian/Ubuntu repositories,
-  built with the `debian/` directory inside the tarball (`DEBTRANSFORM-TAR`).
+  built from that tarball (`DEBTRANSFORM-TAR`) plus `debian.tar.gz`, which a
+  second `tar_scm` makes from the repository's `debian/` directory.
 
 The project config of `home:shukaku` has
 `Prefer: libavcodec61 libavcodec62 libavcodec63`, so Debian/Ubuntu pick the
