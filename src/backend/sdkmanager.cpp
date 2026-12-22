@@ -769,8 +769,9 @@ void SdkManager::onDownloadFinished()
 
 #ifdef Q_OS_WIN
     // PowerShell Expand-Archive; the zip contains a top-level "cmdline-tools" dir.
-    const QString psQuote = [](const QString &v) {
-        return QLatin1Char('\'') + v + QLatin1Char('\'');
+    // Single-quoted PowerShell literal: a quote inside is doubled.
+    const auto psQuote = [](QString v) {
+        return QLatin1Char('\'') + v.replace(QLatin1Char('\''), QStringLiteral("''")) + QLatin1Char('\'');
     };
     const QString zip = psQuote(m_downloadFilePath);
     const QString target = psQuote(sdk + QStringLiteral("\\cmdline-tools"));
