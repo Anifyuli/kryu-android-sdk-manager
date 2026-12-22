@@ -46,7 +46,7 @@ so Kotlin, Java, Flutter and React Native projects build right away.
 %autosetup -n %{name}-%{version}
 
 %build
-%cmake -G Ninja -DCMAKE_BUILD_TYPE=Release
+%cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_SKIP_INSTALL_RPATH=ON
 %cmake_build
 
 %install

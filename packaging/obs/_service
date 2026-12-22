@@ -13,6 +13,7 @@
     <param name="filename">kryu-android-sdk-manager</param>
     <param name="extract">packaging/opensuse/kryu-android-sdk-manager.spec</param>
     <param name="extract">packaging/obs/kryu-android-sdk-manager.dsc</param>
+    <param name="extract">packaging/opensuse/kryu-android-sdk-manager.changes</param>
   </service>
   <!-- debian/ as debian.tar.gz: OBS's debtransform needs it next to the .dsc -->
   <service name="tar_scm">
