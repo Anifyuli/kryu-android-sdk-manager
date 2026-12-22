@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  WiX v4+ installer for Kryu Android SDK Manager.
+  Build (see .github/workflows/release.yml):
+    wix build packaging/windows/kryu.wxs -arch x64 \
+      -d ProductVersion=0.1.0 -d PayloadDir=<deployed-files-dir> \
+      -out kryu-android-sdk-manager-windows-x64.msi
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Kryu Android SDK Manager"
+           Manufacturer="Kryu"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="3f8b2c1d-4e5a-4b6c-9d0e-1a2b3c4d5e6f"
+           Scope="perMachine">
+
+    <MajorUpgrade Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="A newer version of Kryu is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Kryu">
+        <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+          <Files Include="$(var.PayloadDir)\**" />
+        </ComponentGroup>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="*" Directory="DesktopFolder">
+        <Shortcut Id="DesktopShortcutLink"
+                  Name="Kryu Android SDK Manager"
+                  Target="[INSTALLFOLDER]kryu-android-sdk-manager.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKLM"
+                       Key="Software\Kryu\KryuAndroidSdkManager"
+                       Name="DesktopShortcut"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="StartMenuDir" Name="Kryu">
+        <Component Id="StartMenuShortcut" Guid="*" Directory="StartMenuDir">
+          <Shortcut Id="StartMenuShortcutLink"
+                    Name="Kryu Android SDK Manager"
+                    Target="[INSTALLFOLDER]kryu-android-sdk-manager.exe"
+                    WorkingDirectory="INSTALLFOLDER" />
+          <RemoveFolder Id="StartMenuDir" On="uninstall" />
+          <RegistryValue Root="HKLM"
+                         Key="Software\Kryu\KryuAndroidSdkManager"
+                         Name="StartMenuShortcut"
+                         Type="integer"
+                         Value="1"
+                         KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Product" Title="Kryu Android SDK Manager" Level="1"
+             AllowAdvertise="no" InstallDefault="local" Absent="disallow">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="DesktopShortcut" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+  </Package>
+</Wix>

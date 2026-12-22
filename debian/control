@@ -1,0 +1,26 @@
+Source: kryu-android-sdk-manager
+Section: devel
+Priority: optional
+Maintainer: Anifyuli <anifyuli@users.noreply.github.com>
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               qt6-base-dev,
+               qt6-declarative-dev,
+               qt6-svg-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/anifyuli/kryu-android-sdk-manager
+Rules-Requires-Root: no
+
+Package: kryu-android-sdk-manager
+Architecture: any
+Depends: ${shlibs:Depends},
+         ${misc:Depends},
+         qt6-qpa-plugins,
+         libgl1,
+         hicolor-icon-theme,
+         desktop-file-utils
+Description: Android SDK and emulator manager without Android Studio
+ Kryu is a Qt 6 + QML desktop application that helps install and manage the
+ Android SDK, system images and emulators (AVD) without requiring Android
+ Studio, and configures ANDROID_HOME / JAVA_HOME / PATH for shells so that
+ Kotlin, Java, Flutter and React Native projects can build right away.
