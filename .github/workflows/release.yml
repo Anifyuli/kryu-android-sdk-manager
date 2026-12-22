@@ -151,6 +151,7 @@ jobs:
           APP="KryuSdkManager.app"
           mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
           cp "build/${{ env.APP_NAME }}" "$APP/Contents/MacOS/"
+          cp build/kryu "$APP/Contents/MacOS/"
           cp resources/icons/png/kryu-512.png "$APP/Contents/Resources/kryu.png"
           cat > "$APP/Contents/Info.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
@@ -169,7 +170,7 @@ jobs:
           </dict>
           </plist>
           EOF
-          "$QT_ROOT_DIR/bin/macdeployqt" "$APP" -qmldir=qml
+          "$QT_ROOT_DIR/bin/macdeployqt" "$APP" -qmldir=qml -executable="$APP/Contents/MacOS/kryu"
           mkdir -p dmgroot dist
           cp -R "$APP" dmgroot/
           ln -s /Applications dmgroot/Applications

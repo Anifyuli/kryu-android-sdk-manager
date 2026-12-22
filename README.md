@@ -132,6 +132,24 @@ cmake --build build
 The Qt Linguist tools are only needed for translations; without them the UI
 stays in English.
 
+## Command line
+
+The `kryu` tool, installed next to the app, uses the same backends and
+settings:
+
+```sh
+kryu sdk list --updates
+kryu sdk install platforms/android-36 build-tools/36.0.0
+kryu avd create Pixel --image system-images/android-36/google_apis/x86_64 --device pixel_8
+kryu avd start Pixel
+kryu devices install app-release.apk -s emulator-5554
+kryu devices --json
+```
+
+Package and image paths are written as `kryu sdk list` and `kryu avd images`
+print them. `kryu --help` lists every command. Progress goes to stderr, so the lists and
+`--json` on stdout pipe cleanly.
+
 ## Development
 
 ```

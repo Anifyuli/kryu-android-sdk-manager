@@ -59,6 +59,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %license LICENSE LICENSES/Apache-2.0.txt THIRD-PARTY-NOTICES.md
 %doc README.md CHANGELOG.md
 %{_bindir}/%{name}
+%{_bindir}/kryu
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 

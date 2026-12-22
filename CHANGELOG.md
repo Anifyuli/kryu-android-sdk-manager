@@ -4,6 +4,13 @@ All notable changes to Kryu are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- `kryu` command-line tool: `kryu sdk`, `kryu avd` and `kryu devices` for
+  scripts and terminals, sharing the app's settings; `--json` for lists.
+- The pop-out device window has its own taskbar entry, apart from Kryu.
+- macOS builds link with the Xcode 26 SDK.
+
 ## [0.1.0] - 2026-12-23
 
 First public release.

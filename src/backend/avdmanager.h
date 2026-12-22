@@ -63,6 +63,8 @@ public:
     // similar to the "Edit" dialog in Android Studio.
     Q_INVOKABLE QVariantMap avdConfig(const QString &name) const;
     Q_INVOKABLE bool updateAvdConfig(const QString &name, const QVariantMap &props);
+    // Re-reads the AVD folders only (refresh() also runs avdmanager).
+    void scanAvds();
 
 signals:
     void busyChanged();
@@ -73,7 +75,6 @@ signals:
     void pendingCreateChanged();
 
 private:
-    void scanAvds();
     void scanSkins();
     void rebuildSystemImages();
     void parseDevices(const QString &output);

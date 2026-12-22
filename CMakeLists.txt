@@ -34,10 +34,8 @@ if(APPLE AND TARGET WrapOpenGL::WrapOpenGL)
     endif()
 endif()
 
-qt_add_executable(kryu-android-sdk-manager
-    src/main.cpp
-    resources.qrc
-
+# Backends shared by the app and the `kryu` command-line tool.
+add_library(kryu-backend STATIC
     src/backend/commandrunner.h
     src/backend/commandrunner.cpp
     src/backend/appsettings.h
@@ -57,6 +55,18 @@ qt_add_executable(kryu-android-sdk-manager
     src/backend/adbmanager.h
     src/backend/adbmanager.cpp
 )
+target_include_directories(kryu-backend PUBLIC src)
+target_link_libraries(kryu-backend PUBLIC
+    Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Network)
+
+qt_add_executable(kryu-android-sdk-manager
+    src/main.cpp
+    resources.qrc
+)
+
+# Command-line interface: plain console program, no bundle or GUI subsystem.
+add_executable(kryu src/cli/main.cpp)
+target_link_libraries(kryu PRIVATE kryu-backend)
 
 # Single QML module "Kryu" with components/ and pages/ subdirectories.
 # NEW: Qt generates a qmldir per subdirectory, so files there see the
@@ -132,6 +142,7 @@ else()
 endif()
 
 target_link_libraries(kryu-android-sdk-manager PRIVATE
+    kryu-backend
     Qt6::Core
     Qt6::Gui
     Qt6::Qml
@@ -143,7 +154,7 @@ target_link_libraries(kryu-android-sdk-manager PRIVATE
 )
 
 include(GNUInstallDirs)
-install(TARGETS kryu-android-sdk-manager
+install(TARGETS kryu-android-sdk-manager kryu
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
@@ -187,8 +198,8 @@ if(PkgConfig_FOUND)
     pkg_check_modules(LIBAVCODEC IMPORTED_TARGET libavcodec libavutil libswscale)
 endif()
 if(LIBAVCODEC_FOUND)
-    target_link_libraries(kryu-android-sdk-manager PRIVATE PkgConfig::LIBAVCODEC)
-    target_compile_definitions(kryu-android-sdk-manager PRIVATE KRYU_HAVE_FFMPEG)
+    target_link_libraries(kryu-backend PUBLIC PkgConfig::LIBAVCODEC)
+    target_compile_definitions(kryu-backend PRIVATE KRYU_HAVE_FFMPEG)
 else()
     message(STATUS "libavcodec not found: device screen streaming uses screenshots")
 endif()
