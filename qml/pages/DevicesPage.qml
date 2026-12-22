@@ -646,7 +646,10 @@ Item {
             lastW = width; lastH = height
         }
         Timer { id: reshowTimer; interval: 60; onTriggered: floatWin.replacing = false }
-        Component.onCompleted: adbManager.setWindowIcon(floatWin, ":/icons/device-window.svg")
+        Component.onCompleted: {
+            adbManager.setWindowIcon(floatWin, ":/icons/device-window.svg")
+            adbManager.setWindowAppId(floatWin, "kryu-android-sdk-manager-device")
+        }
 
         FramedScreen {
             id: floatScreen

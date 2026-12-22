@@ -35,6 +35,8 @@ int main(int argc, char *argv[])
     QGuiApplication::setApplicationName(QStringLiteral("Kryu Android SDK Manager"));
     QGuiApplication::setApplicationVersion(QStringLiteral("0.1.0"));
     QGuiApplication::setOrganizationName(QStringLiteral("Kryu"));
+    // Wayland app-id / X11 class; matches the installed .desktop file.
+    QGuiApplication::setDesktopFileName(QStringLiteral("kryu-android-sdk-manager"));
     QGuiApplication::setOrganizationDomain(QStringLiteral("kryu.dev"));
     // Multi-size window icon from the launcher artwork.
     QIcon windowIcon;

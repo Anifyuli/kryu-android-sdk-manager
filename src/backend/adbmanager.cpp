@@ -4,6 +4,7 @@
 #include "logmodel.h"
 
 #include <QDateTime>
+#include <QGuiApplication>
 #include <QIcon>
 #include <QImageReader>
 #include <QRegion>
@@ -1193,6 +1194,29 @@ void AdbManager::setWindowIcon(QObject *window, const QString &path)
             icon.addPixmap(QPixmap::fromImage(img));
     }
     w->setIcon(icon.isNull() ? QIcon(path) : icon);
+}
+
+void AdbManager::setWindowAppId(QObject *window, const QString &appId)
+{
+    if (auto *w = qobject_cast<QWindow *>(window)) {
+        w->setProperty("_kryuAppId", appId);
+        w->installEventFilter(this);
+    }
+}
+
+bool AdbManager::eventFilter(QObject *watched, QEvent *event)
+{
+    // Qt takes the app-id from desktopFileName when a window is shown (its
+    // Show event comes just before), so swap it in for that moment only.
+    if (event->type() == QEvent::Show) {
+        const QString appId = watched->property("_kryuAppId").toString();
+        if (!appId.isEmpty() && QGuiApplication::desktopFileName() != appId) {
+            const QString own = QGuiApplication::desktopFileName();
+            QGuiApplication::setDesktopFileName(appId);
+            QTimer::singleShot(0, this, [own] { QGuiApplication::setDesktopFileName(own); });
+        }
+    }
+    return QObject::eventFilter(watched, event);
 }
 
 void AdbManager::scroll(int x, int y, int w, int h, qreal vertical, qreal horizontal)

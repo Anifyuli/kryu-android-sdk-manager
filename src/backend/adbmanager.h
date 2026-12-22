@@ -133,6 +133,9 @@ public:
     Q_INVOKABLE void setInputMask(QObject *window, const QVariantList &rects);
     // Window icon from a resource/file path (e.g. ":/icons/device-window.svg").
     Q_INVOKABLE void setWindowIcon(QObject *window, const QString &path);
+    // Give a window its own app identity (Wayland app-id), so the taskbar
+    // shows it apart from Kryu, like the emulator next to Android Studio.
+    Q_INVOKABLE void setWindowAppId(QObject *window, const QString &appId);
     // A view showing the stream calls this when a new frame reached the
     // screen (QQuickWindow::frameSwapped).
     Q_INVOKABLE void frameShown();
@@ -171,6 +174,7 @@ private:
     void fallbackToScreencap(const QString &why);
     bool sendControl(const QByteArray &msg);
     bool sendKey(const QString &serial, const QString &key, int action);
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
     AppSettings *m_settings;
     LogModel *m_log;
