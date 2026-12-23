@@ -25,8 +25,11 @@
 #include "backend/tooldetector.h"
 #include "updater.h"
 
+#include <QtGui/qtguiglobal.h>
+#if QT_CONFIG(opengl) // not in Qt for Windows on Arm
 #include <QOpenGLContext>
 #include <QOpenGLFunctions>
+#endif
 #include <QQuickWindow>
 // QRhi names the device on every backend (D3D, Metal, Vulkan, GL); its
 // headers ship with the Qt installer but not always with distro Qt.
@@ -268,10 +271,12 @@ int main(int argc, char *argv[])
             if (QRhi *rhi = window->rhi())
                 name = QString::fromUtf8(rhi->driverInfo().deviceName);
 #endif
+#if QT_CONFIG(opengl)
             if (name.isEmpty())
                 if (QOpenGLContext *gl = QOpenGLContext::currentContext())
                     name = QString::fromLatin1(reinterpret_cast<const char *>(
                         gl->functions()->glGetString(GL_RENDERER)));
+#endif
             if (!name.isEmpty())
                 QMetaObject::invokeMethod(&systemInfo, [&systemInfo, name] { systemInfo.setRenderGpu(name); });
         }, Qt::DirectConnection); // render thread: read there, hand over queued
