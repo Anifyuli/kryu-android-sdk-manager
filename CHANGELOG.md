@@ -4,6 +4,32 @@ All notable changes to Kryu are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [0.3.0] - 2026-12-23
+
+### Fixed
+- `kryu -v` printed the version instead of turning on verbose output; the
+  version is now `-V`/`--version`.
+
+### Changed
+- The SDK status moved from the bottom bar into the sidebar footer (a dot
+  with a tooltip in the icon rail); the bottom bar is gone.
+- The app accepts `--verbose`/`-v` (activity log and Qt/QML messages in the
+  terminal), `--help` and `--version`/`-V`.
+- Sidebar tooltips in the icon rail sit beside the icon in Material 3 style.
+
+### Added
+- **Starter Pack**: guided Android SDK setup for beginners. It opens at every
+  start until an SDK is set up (and from the Dashboard any time): pick the SDK
+  folder, download the command-line tools, then install the packages an app
+  needs, each explained in plain words, and create a first emulator.
+- Tab completion for `kryu` in bash, zsh, fish and PowerShell, installed with
+  the Linux packages. On Windows and macOS, **Environment › Apply** puts `kryu`
+  on `PATH` and loads its completion.
+- User guides: [docs/gui.md](docs/gui.md) for the app and
+  [docs/cli.md](docs/cli.md) for the command line.
+
 ## [0.2.1] - 2026-12-23
 
 ### Changed
@@ -80,6 +106,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.3.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.3.0
 [0.2.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.1.0

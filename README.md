@@ -31,6 +31,9 @@ for your shells.
 Kryu works next to Android Studio: it uses the same SDK folder and AVDs and
 never changes Studio's own settings.
 
+**Docs:** [Using the app](docs/gui.md) · [Command line](docs/cli.md) ·
+[Changelog](CHANGELOG.md)
+
 ## Features
 
 **SDK Packages**
@@ -174,13 +177,17 @@ kryu devices --json
 ```
 
 Package and image paths are written as `kryu sdk list` and `kryu avd images`
-print them. `kryu --help` lists every command. Progress goes to stderr, so the lists and
-`--json` on stdout pipe cleanly.
+print them. Progress goes to stderr, so the lists and `--json` on stdout pipe
+cleanly. Tab completion for bash, zsh, fish and PowerShell is included.
+
+Every command, option and the completion setup are in
+[docs/cli.md](docs/cli.md).
 
 ## Development
 
 ```
 ├── src/main.cpp                 # Engine setup, context properties
+├── src/cli/main.cpp             # The `kryu` command-line tool
 ├── src/backend/                 # C++ QObjects exposed to QML
 │   ├── sdkmanager.*             #   sdkmanager wrapper (lists, install, update)
 │   ├── avdmanager.*             #   avdmanager/emulator, AVD config, skins
@@ -196,14 +203,18 @@ print them. `kryu --help` lists every command. Progress goes to stderr, so the l
 ├── resources/skins/             # Kryu frames (generate.py) 
 ├── i18n/                        # Translations (Qt Linguist)
 ├── scripts/stream-latency.py    # Live mirroring latency/FPS report
+├── completions/                 # bash, zsh, fish, PowerShell completion for `kryu`
+├── docs/                        # User guides: app (gui.md), command line (cli.md)
 ├── debian/ packaging/ *.spec    # Distro packaging
 ```
 
+- The backends build as a static library shared by the app and `kryu`.
 - The backend classes are QML context properties (`sdkManager`, `avdManager`,
   `adbManager`, …): QML calls `Q_INVOKABLE` methods and binds to
   `Q_PROPERTY` values.
 - Every QML type lives in one flat `Kryu` module: `import Kryu`.
-- Run with `QT_FORCE_STDERR_LOGGING=1` to see QML errors on the console.
+- Run `kryu-android-sdk-manager --verbose` to print the activity log and QML
+  errors to the terminal.
 - `scripts/stream-latency.py` starts Kryu and prints mirroring latency and FPS
   each second.
 

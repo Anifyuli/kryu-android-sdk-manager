@@ -1,0 +1,136 @@
+# Command line: `kryu`
+
+`kryu` is installed next to the Kryu app and drives the same backends: it
+reads the app's settings (SDK path, tools source, update channel), so the
+two always agree on which SDK they manage.
+
+```sh
+kryu [options] <group> <command> [arguments]
+```
+
+- [Where to find it](#where-to-find-it)
+- [Options](#options)
+- [`kryu sdk`](#kryu-sdk): SDK packages
+- [`kryu avd`](#kryu-avd): virtual devices
+- [`kryu devices`](#kryu-devices): phones and emulators
+- [Output and exit codes](#output-and-exit-codes)
+- [Shell completion](#shell-completion)
+- [Examples](#examples)
+
+## Where to find it
+
+| Install | Path |
+|---|---|
+| Copr, OBS, from source | `kryu` on your `PATH` (`/usr/bin/kryu`) |
+| Windows | `kryu.exe` in the install folder (e.g. `C:\Program Files\Kryu`); add it to `PATH` to call it anywhere |
+| macOS | `KryuSdkManager.app/Contents/MacOS/kryu`; link it with `sudo ln -s /Applications/KryuSdkManager.app/Contents/MacOS/kryu /usr/local/bin/kryu` |
+
+## Options
+
+| Option | Meaning |
+|---|---|
+| `-s`, `--serial <serial>` | Device to use. Can be left out when exactly one device is online. |
+| `--json` | Print lists as JSON instead of a table. |
+| `-v`, `--verbose` | Also show debug messages. |
+| `-h`, `--help` | Show the commands. |
+| `-V`, `--version` | Show the version. |
+
+Options can go anywhere on the line: `kryu --json devices` and
+`kryu devices --json` are the same.
+
+## `kryu sdk`
+
+| Command | What it does |
+|---|---|
+| `kryu sdk list` | Installed packages: path, version, description. |
+| `kryu sdk list --available` | Packages you can install. |
+| `kryu sdk list --updates` | Installed packages that have an update. |
+| `kryu sdk install <package>...` | Install one or more packages. |
+| `kryu sdk uninstall <package>...` | Remove packages. |
+| `kryu sdk update` | Update every installed package. |
+| `kryu sdk licenses` | Accept the SDK licenses. |
+| `kryu sdk setup` | Download the Android command-line tools into the SDK folder (Kryu puts them in `cmdline-tools/kryu`, never touching Android Studio's `cmdline-tools/latest`). |
+
+Package paths are written the way `kryu sdk list` prints them, with slashes:
+`platforms/android-36`, `build-tools/36.0.0`,
+`system-images/android-36/google_apis/x86_64`.
+
+`install`, `update` and `avd create` accept the SDK licenses for you, as
+the app does.
+
+## `kryu avd`
+
+| Command | What it does |
+|---|---|
+| `kryu avd list` | Virtual devices with their profile, ABI, status (`running`/`stopped`) and serial when running. |
+| `kryu avd images` | System images, installed and downloadable. |
+| `kryu avd profiles` | Hardware profiles (`pixel_8`, `pixel_tablet`, …) for `--device`. |
+| `kryu avd create <name> --image <path> [--device <id>]` | Create a virtual device. The system image is downloaded first if needed; the hardware keyboard is on. |
+| `kryu avd start <name>` | Start the emulator (it keeps running after `kryu` exits). |
+| `kryu avd stop <name>` | Stop a running emulator. |
+| `kryu avd delete <name>` | Delete a virtual device. Refused while it is running. |
+
+`<name>` is the AVD id shown in the first column of `kryu avd list`.
+
+## `kryu devices`
+
+`kryu device` works too.
+
+| Command | What it does |
+|---|---|
+| `kryu devices` or `kryu devices list` | Connected phones and emulators: serial, state, name, Android version. |
+| `kryu devices connect <host:port>` | Connect over Wi-Fi (wireless debugging). |
+| `kryu devices pair <host:port> <code>` | Pair with the code from *Developer options › Wireless debugging › Pair device with pairing code*. Then `connect` with the port shown on the Wireless debugging screen. |
+| `kryu devices disconnect <serial>` | Disconnect a Wi-Fi device. |
+| `kryu devices install <apk> [-s serial]` | Install (or reinstall) an APK. |
+| `kryu devices screenshot [-s serial]` | Save a screenshot to `Pictures/Kryu`. |
+| `kryu devices reboot [recovery \| bootloader] [-s serial]` | Reboot, optionally into recovery or the bootloader. |
+
+## Output and exit codes
+
+- Tables and JSON go to **stdout**; progress and messages go to **stderr**,
+  so `kryu devices --json | jq …` gets clean JSON.
+- Exit code `0`: done. `1`: something failed (the message says what).
+  `2`: unknown command or missing argument.
+
+## Shell completion
+
+Completion is available for bash, zsh, fish and PowerShell. It completes
+groups, commands and options, and also AVD names (`avd start|stop|delete`),
+device serials (`-s`, `devices disconnect`), APK files (`devices install`)
+and reboot modes.
+
+| Shell | Copr / OBS / `cmake --install` | Manual setup |
+|---|---|---|
+| bash | installed to `/usr/share/bash-completion/completions/kryu`; needs the `bash-completion` package | `source completions/kryu.bash` in `~/.bashrc` |
+| zsh | installed to `/usr/share/zsh/site-functions/_kryu` | copy `completions/_kryu` into a folder on `$fpath`, then `autoload -Uz compinit && compinit` |
+| fish | installed to `/usr/share/fish/vendor_completions.d/kryu.fish` | copy `completions/kryu.fish` to `~/.config/fish/completions/` |
+| PowerShell | — | add `. "C:\Program Files\Kryu\completions\kryu.ps1"` to your `$PROFILE` |
+
+On **Windows and macOS** the app does this for you: **Environment › Apply**
+puts `kryu` on `PATH` and loads its completion in each shell you pick. (On
+macOS the scripts live in
+`KryuSdkManager.app/Contents/Resources/completions/`.) zsh loads it when
+`compinit` is active, as in most setups. Open a new shell afterwards.
+
+## Examples
+
+```sh
+# Set up a fresh SDK
+kryu sdk setup
+kryu sdk install platform-tools platforms/android-36 build-tools/36.0.0 emulator
+
+# Create a phone and start it
+kryu avd images
+kryu avd create Pixel_8 --image system-images/android-36/google_apis/x86_64 --device pixel_8
+kryu avd start Pixel_8
+
+# Install a build on every connected device
+for s in $(kryu devices --json | jq -r '.[] | select(.state == "device") | .serial'); do
+    kryu devices install app/build/outputs/apk/debug/app-debug.apk -s "$s"
+done
+
+# Update the SDK from a script (cron, CI)
+kryu sdk list --updates
+kryu sdk update
+```

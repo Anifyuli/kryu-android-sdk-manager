@@ -38,7 +38,6 @@ Item {
             AppState.currentPage = 1
     }
 
-    Component.onCompleted: toolDetector.refresh()
 
     ColumnLayout {
         anchors.fill: parent

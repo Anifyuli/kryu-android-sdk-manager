@@ -16,7 +16,9 @@
 3. GitHub Actions builds the installers into the release; create the release
    notes from `CHANGELOG.md` (`gh release create vX.Y.Z --notes-file …`).
    To rebuild the installers for an existing release from `master`:
-   `gh workflow run release.yml -f tag=vX.Y.Z`.
+   `gh workflow run release.yml -f tag=vX.Y.Z`. Jobs that GitHub cancels
+   because no runner picked them up (common for macOS) are re-run
+   automatically by `.github/workflows/retry-no-runner.yml`, up to 4 attempts.
 4. Copr builds automatically (webhook).
 5. OBS: `osc service remoterun home:shukaku kryu-android-sdk-manager`
    (the service fetches `master`; its version comes from the latest tag).

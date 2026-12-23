@@ -1,4 +1,5 @@
 #include <QApplication>
+#include <QCommandLineParser>
 #include <QFontDatabase>
 #include <QGuiApplication>
 #include <QIcon>
@@ -7,6 +8,7 @@
 #include <QPalette>
 #include <QQuickStyle>
 #include <QLocale>
+#include <QStandardPaths>
 #include <QStyleHints>
 #include <QTranslator>
 
@@ -29,6 +31,14 @@ static bool ThemeIsDark(const QPalette &palette)
 
 int main(int argc, char *argv[])
 {
+    // --verbose: Qt/QML messages go to the terminal even when stderr is not
+    // one (e.g. a journal); read before Qt starts logging.
+    bool verbose = false;
+    for (int i = 1; i < argc; ++i)
+        verbose |= qstrcmp(argv[i], "-v") == 0 || qstrcmp(argv[i], "--verbose") == 0;
+    if (verbose)
+        qputenv("QT_FORCE_STDERR_LOGGING", "1");
+
     // QApplication (not QGuiApplication): desktop platform themes (KDE, GTK)
     // only provide native file dialogs to widget-based applications.
     QApplication app(argc, argv);
@@ -37,8 +47,27 @@ int main(int argc, char *argv[])
     QGuiApplication::setApplicationName(QStringLiteral("Kryu Android SDK Manager"));
     QGuiApplication::setApplicationVersion(QStringLiteral(KRYU_VERSION));
     QGuiApplication::setOrganizationName(QStringLiteral("Kryu"));
-    // Wayland app-id / X11 class; matches the installed .desktop file.
-    QGuiApplication::setDesktopFileName(QStringLiteral("kryu-android-sdk-manager"));
+
+    QCommandLineParser parser;
+    parser.setApplicationDescription(QStringLiteral(
+        "Kryu: SDK Manager for Android.\nFor the command line, see 'kryu --help'."));
+    parser.addHelpOption();
+    // Qt's addVersionOption() takes -v, which is --verbose here.
+    const QCommandLineOption versionOpt({QStringLiteral("V"), QStringLiteral("version")},
+                                        QStringLiteral("Show the version."));
+    parser.addOption(versionOpt);
+    parser.addOption({{QStringLiteral("v"), QStringLiteral("verbose")},
+                      QStringLiteral("Print Kryu's activity log and Qt/QML messages to the terminal.")});
+    parser.process(app);
+    if (parser.isSet(versionOpt))
+        parser.showVersion();
+    // Wayland app-id / X11 class; matches the installed .desktop file. Only
+    // when it is installed: Qt registers the name with xdg-desktop-portal,
+    // which warns for an unknown app (e.g. running from the build tree).
+    // Without it the app-id is the executable name, which is the same.
+    const QString desktopId = QStringLiteral("kryu-android-sdk-manager");
+    if (!QStandardPaths::locate(QStandardPaths::ApplicationsLocation, desktopId + QStringLiteral(".desktop")).isEmpty())
+        QGuiApplication::setDesktopFileName(desktopId);
     QGuiApplication::setOrganizationDomain(QStringLiteral("kryu.dev"));
     // Multi-size window icon from the launcher artwork.
     QIcon windowIcon;
@@ -116,6 +145,21 @@ int main(int argc, char *argv[])
     CommandRunner runner;
     CommandRunner avdRunner;
     LogModel logModel;
+    if (verbose) {
+        // Everything the Logs page shows, as it happens.
+        QObject::connect(&logModel, &QAbstractItemModel::rowsInserted, &app,
+                         [&logModel](const QModelIndex &, int first, int last) {
+            static const char *levels[] = {"DEBUG", "INFO", "WARN", "ERROR"};
+            for (int row = first; row <= last; ++row) {
+                const QModelIndex i = logModel.index(row);
+                const int level = qBound(0, logModel.data(i, LogModel::LevelRole).toInt(), 3);
+                fprintf(stderr, "[%s] %-5s %s\n",
+                        qPrintable(logModel.data(i, LogModel::TimeRole).toString()), levels[level],
+                        qPrintable(logModel.data(i, LogModel::MessageRole).toString()));
+            }
+            fflush(stderr);
+        });
+    }
     SdkManager sdkManager(&settings, &runner, &logModel);
     AvdManager avdManager(&settings, &sdkManager, &avdRunner, &logModel);
     EnvManager envManager(&settings, &logModel);

@@ -1,3 +1,13 @@
+kryu-android-sdk-manager (0.3.0-1) unstable; urgency=medium
+
+  * Starter Pack: guided Android SDK setup for beginners.
+  * Shell completion for kryu (bash, zsh, fish, PowerShell).
+  * GUI --verbose, --help and --version; kryu -V for the version.
+  * SDK status in the sidebar footer; Material 3 tooltips.
+  * User guides for the app and the command line.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Wed, 23 Dec 2026 23:00:00 +0700
+
 kryu-android-sdk-manager (0.2.1-1) unstable; urgency=medium
 
   * Shown name is now "Kryu: SDK Manager for Android".

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(kryu-android-sdk-manager
-    VERSION 0.2.1
+    VERSION 0.3.0
     DESCRIPTION "Android SDK & emulator manager without Android Studio"
     LANGUAGES CXX
 )
@@ -96,6 +96,7 @@ qt_add_qml_module(kryu-android-sdk-manager
         qml/components/MChip.qml
         qml/components/MCheckbox.qml
         qml/components/MSegmented.qml
+        qml/components/MToolTip.qml
         qml/components/MFileDialog.qml
         qml/components/MFolderDialog.qml
         qml/components/KryuFileChooser.qml
@@ -109,6 +110,7 @@ qt_add_qml_module(kryu-android-sdk-manager
         qml/pages/ToolsPage.qml
         qml/pages/LogsPage.qml
         qml/pages/SettingsPage.qml
+        qml/pages/StarterPack.qml
 )
 
 # Translations — .qm files land in the qrc under :/i18n and are picked up
@@ -174,6 +176,15 @@ endforeach()
 install(FILES resources/desktop/kryu-android-sdk-manager.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
 )
+# Shell completions for `kryu` (PowerShell's ships in the Windows zip/msi).
+if(UNIX AND NOT APPLE)
+    install(FILES completions/kryu.bash
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/bash-completion/completions RENAME kryu)
+    install(FILES completions/_kryu
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/zsh/site-functions)
+    install(FILES completions/kryu.fish
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/fish/vendor_completions.d)
+endif()
 
 # ---------------------------------------------------------------------------
 # CPack — used by CI to produce the Debian package.

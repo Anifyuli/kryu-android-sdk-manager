@@ -1,0 +1,77 @@
+#compdef kryu
+# zsh completion for kryu (Kryu: SDK Manager for Android)
+
+_kryu_avds() {
+  local dir=${ANDROID_AVD_HOME:-${ANDROID_USER_HOME:-$HOME/.android}/avd}
+  local -a avds
+  avds=(${dir}/*.ini(N:t:r))
+  _describe -t avds 'virtual device' avds
+}
+
+_kryu_serials() {
+  local -a serials
+  serials=(${(f)"$(adb devices 2>/dev/null | awk 'NR > 1 && $2 == "device" { print $1 }')"})
+  _describe -t serials 'device serial' serials
+}
+
+_kryu() {
+  local curcontext=$curcontext state line ret=1
+  typeset -A opt_args
+  local -a common
+  common=(
+    '(- *)'{-h,--help}'[show help]'
+    '(- *)'{-V,--version}'[show version]'
+    '--json[print lists as JSON]'
+    '(-v --verbose)'{-v,--verbose}'[show debug messages]'
+    '(-s --serial)'{-s+,--serial=}'[device to use]:serial:_kryu_serials'
+  )
+
+  _arguments -C $common \
+    '1:group:((sdk\:"SDK packages" avd\:"virtual devices" devices\:"phones and emulators"))' \
+    '*::argument:->args' && ret=0
+  [[ $state == args ]] || return ret
+
+  # Here words[1] is the group and words[2] the command.
+  if (( CURRENT == 2 )); then
+    case $words[1] in
+      sdk) _values command \
+             'list[installed packages]' 'install[install packages]' \
+             'uninstall[remove packages]' 'update[update installed packages]' \
+             'licenses[accept SDK licenses]' 'setup[download the command-line tools]' ;;
+      avd) _values command \
+             'list[virtual devices and status]' 'images[system images]' \
+             'profiles[hardware profiles]' 'create[create a virtual device]' \
+             'start[start an emulator]' 'stop[stop an emulator]' \
+             'delete[delete a virtual device]' ;;
+      devices|device) _values command \
+             'list[connected devices]' 'connect[connect over Wi-Fi]' \
+             'pair[pair with a code]' 'disconnect[disconnect a device]' \
+             'install[install an APK]' 'screenshot[save a screenshot]' \
+             'reboot[reboot]' ;;
+    esac
+    return
+  fi
+
+  local -a extra
+  local group=$words[1]
+  [[ $group == device ]] && group=devices
+  case "$group $words[2]" in
+    'sdk list') extra=('--available[packages not installed]' '--updates[updates only]') ;;
+    'sdk install'|'sdk uninstall') extra=('*:package path:') ;;
+    'avd create') extra=('--image=[system image path]:image path:' '--device=[hardware profile id]:profile id:' '1:name:') ;;
+    'avd start'|'avd stop'|'avd delete') extra=('1:virtual device:_kryu_avds') ;;
+    'devices disconnect') extra=('1:serial:_kryu_serials') ;;
+    'devices install') extra=('1:APK file:_files -g "*.apk(-.)"') ;;
+    'devices reboot') extra=('1:mode:(recovery bootloader)') ;;
+    'devices connect') extra=('1:host\:port:') ;;
+    'devices pair') extra=('1:host\:port:' '2:pairing code:') ;;
+  esac
+  # Complete the command's own arguments, with the command as words[1].
+  shift words
+  (( CURRENT-- ))
+  curcontext=${curcontext%:*:*}:kryu-$words[1]:
+  _arguments $common $extra && ret=0
+  return ret
+}
+
+_kryu "$@"

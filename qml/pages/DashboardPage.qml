@@ -185,6 +185,12 @@ Item {
                     }
                 }
                 MButton {
+                    text: qsTr("Starter Pack")
+                    glyph: Theme.iconCodes.school
+                    variant: "outlined"
+                    onClicked: AppState.openStarterPack()
+                }
+                MButton {
                     text: qsTr("Refresh All")
                     glyph: Theme.iconCodes.refresh
                     variant: "tonal"

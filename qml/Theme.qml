@@ -171,6 +171,7 @@ QtObject {
         "checkCircle": "\uE86C",
         "computer": "\uE30A",
         "memory": "\uE322",
+        "school": "\uE80C",
         "storage": "\uE1DB",
         "developerBoard": "\uE30D",
         "desktop": "\uE30C",

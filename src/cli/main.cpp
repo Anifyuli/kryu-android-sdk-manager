@@ -159,7 +159,10 @@ int main(int argc, char *argv[])
     parser.setApplicationDescription(QStringLiteral("Kryu: SDK Manager for Android, command line.\n\n")
                                      + QString::fromUtf8(kUsage));
     parser.addHelpOption();
-    parser.addVersionOption();
+    // Qt's addVersionOption() takes -v, which is --verbose here.
+    const QCommandLineOption versionOpt({QStringLiteral("V"), QStringLiteral("version")},
+                                        QStringLiteral("Show the version."));
+    parser.addOption(versionOpt);
     const QCommandLineOption jsonOpt(QStringLiteral("json"), QStringLiteral("Print lists as JSON."));
     const QCommandLineOption verboseOpt({QStringLiteral("v"), QStringLiteral("verbose")},
                                         QStringLiteral("Show debug messages."));
@@ -173,6 +176,8 @@ int main(int argc, char *argv[])
     const QCommandLineOption updatesOpt(QStringLiteral("updates"), QStringLiteral("sdk list: updates only."));
     parser.addOptions({jsonOpt, verboseOpt, serialOpt, imageOpt, deviceOpt, availableOpt, updatesOpt});
     parser.process(app);
+    if (parser.isSet(versionOpt))
+        parser.showVersion();
 
     const QStringList args = parser.positionalArguments();
     if (args.isEmpty()) {

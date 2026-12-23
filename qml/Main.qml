@@ -79,6 +79,7 @@ ApplicationWindow {
         applyTheme()
         // Qt sets palette/scheme slightly after construction on some platforms.
         Qt.callLater(window.applyTheme)
+        Qt.callLater(window.maybeOfferStarter)
     }
 
     Connections {
@@ -108,8 +109,38 @@ ApplicationWindow {
     Settings {
         category: "ui"
         property alias navCollapsed: window.navCollapsed
+        property alias starterSeen: window.starterSeen
     }
     property bool navCollapsed: false
+    property bool starterSeen: false
+
+    StarterPack { id: starterPack }
+    Connections {
+        target: AppState
+        function onOpenStarterPack() { starterPack.open() }
+    }
+    // No SDK yet (no command-line tools): open the Starter Pack at every
+    // start until one is set up. Otherwise offer it once, on the first run,
+    // when something essential (platform-tools, a platform, …) is missing.
+    function maybeOfferStarter() {
+        if (starterPack.opened)
+            return
+        if (!sdkManager.cmdlineToolsInstalled) {
+            starterPack.open()
+            return
+        }
+        if (starterSeen)
+            return
+        if (!starterPack.listed)
+            return // wait for the package list
+        starterSeen = true
+        if (starterPack.missing.some(i => i.key !== "image"))
+            starterPack.open()
+    }
+    Connections {
+        target: sdkManager
+        function onPackagesChanged() { window.maybeOfferStarter() }
+    }
 
     ColumnLayout {
         anchors.fill: parent
@@ -158,9 +189,11 @@ ApplicationWindow {
                         implicitHeight: 40
                         Layout.alignment: window.navCollapsed ? Qt.AlignHCenter : Qt.AlignLeft
                         Layout.fillWidth: window.navCollapsed
-                        ToolTip.visible: hovered
-                        ToolTip.text: window.navCollapsed ? qsTr("Show sidebar") : qsTr("Collapse sidebar to icons")
                         onClicked: window.navCollapsed = !window.navCollapsed
+                        MToolTip {
+                            visible: parent.hovered
+                            text: window.navCollapsed ? qsTr("Show sidebar") : qsTr("Collapse sidebar to icons")
+                        }
                     }
                     ColumnLayout {
                         visible: !window.navCollapsed
@@ -188,6 +221,7 @@ ApplicationWindow {
                     model: window.navItems
 
                     delegate: MListItem {
+                        id: navItem
                         required property var modelData
                         required property int index
 
@@ -195,11 +229,69 @@ ApplicationWindow {
                         minimumHeight: 46
                         glyph: modelData.glyph
                         title: window.navCollapsed ? "" : modelData.label
-                        ToolTip.visible: window.navCollapsed && hovered
-                        ToolTip.text: modelData.label
+                        // MListItem's children go to its trailing slot, so
+                        // anchor the tooltip to the row itself.
+                        MToolTip {
+                            parent: navItem
+                            visible: window.navCollapsed && navItem.hovered
+                            text: navItem.modelData.label
+                        }
                         selected: AppState.currentPage === modelData.page
                         showDivider: false
                         onClicked: AppState.currentPage = modelData.page
+                    }
+                }
+
+                // SDK status: a dot (with a tooltip) in the rail, the dot and a
+                // label in the drawer.
+                Item {
+                    id: sdkStatus
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 40
+                    readonly property bool ready: sdkManager.cmdlineToolsInstalled
+                    HoverHandler { id: statusHover }
+                    MToolTip {
+                        visible: statusHover.hovered
+                        text: (sdkStatus.ready ? qsTr("SDK ready") : qsTr("Tools missing"))
+                              + (sdkManager.sdkPath ? " · " + sdkManager.sdkPath : "")
+                              + (window.anyBusy ? " · " + qsTr("Working…") : "")
+                    }
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.leftMargin: window.navCollapsed ? (sdkStatus.width - 8) / 2 : 16
+                        spacing: 10
+                        Rectangle {
+                            id: statusDot
+                            Layout.alignment: Qt.AlignVCenter
+                            Layout.preferredWidth: 8
+                            Layout.preferredHeight: 8
+                            radius: 4
+                            color: sdkStatus.ready ? Theme.success : Theme.warning
+                            SequentialAnimation on opacity {
+                                running: window.anyBusy
+                                loops: Animation.Infinite
+                                onRunningChanged: if (!running) statusDot.opacity = 1
+                                NumberAnimation { to: 0.3; duration: 500 }
+                                NumberAnimation { to: 1; duration: 500 }
+                            }
+                        }
+                        ColumnLayout {
+                            visible: !window.navCollapsed
+                            spacing: 0
+                            Layout.fillWidth: true
+                            Text {
+                                text: window.anyBusy ? qsTr("Working…")
+                                      : sdkStatus.ready ? qsTr("SDK ready") : qsTr("Tools missing")
+                                color: window.anyBusy ? Theme.primary : Theme.textOnSurfaceVariant
+                                font.pixelSize: Theme.fontSizeSmall
+                            }
+                            Text {
+                                text: "v" + Qt.application.version
+                                color: Theme.textOnSurfaceVariant
+                                opacity: 0.7
+                                font.pixelSize: 11
+                            }
+                        }
                     }
                 }
             }
@@ -258,57 +350,5 @@ ApplicationWindow {
         }
     }
 
-        // Status bar spans the whole window: its top line meets the
-        // sidebar's right border instead of stopping short of it.
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 30
-            color: Theme.surfaceContainer
-
-            Rectangle {
-                anchors.top: parent.top
-                width: parent.width
-                height: 1
-                color: Theme.outlineVariant
-            }
-
-            RowLayout {
-                anchors.fill: parent
-                anchors.leftMargin: 16
-                anchors.rightMargin: 16
-                spacing: 14
-
-                Rectangle {
-                    Layout.preferredWidth: 8
-                    Layout.preferredHeight: 8
-                    radius: 4
-                    color: sdkManager.cmdlineToolsInstalled ? Theme.success : Theme.warning
-                }
-                Text {
-                    text: sdkManager.cmdlineToolsInstalled ? qsTr("SDK ready") : qsTr("Tools missing")
-                    color: Theme.textOnSurfaceVariant
-                    font.pixelSize: Theme.fontSizeSmall
-                }
-                Text {
-                    text: sdkManager.sdkPath
-                    color: Theme.textOnSurfaceVariant
-                    font.family: Theme.monoFamily
-                    font.pixelSize: Theme.fontSizeSmall
-                    elide: Text.ElideMiddle
-                    Layout.fillWidth: true
-                }
-                Text {
-                    visible: window.anyBusy
-                    text: qsTr("Working…")
-                    color: Theme.primary
-                    font.pixelSize: Theme.fontSizeSmall
-                }
-                Text {
-                    text: "v" + Qt.application.version
-                    color: Theme.textOnSurfaceVariant
-                    font.pixelSize: Theme.fontSizeSmall
-                }
-            }
-        }
     }
 }

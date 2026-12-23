@@ -6,7 +6,7 @@
 #
 
 Name:           kryu-android-sdk-manager
-Version:        0.2.1
+Version:        0.3.0
 Release:        0
 Summary:        Android SDK, emulator and device manager without Android Studio
 License:        MIT AND Apache-2.0
@@ -61,6 +61,15 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %doc README.md CHANGELOG.md
 %{_bindir}/%{name}
 %{_bindir}/kryu
+%dir %{_datadir}/bash-completion
+%dir %{_datadir}/bash-completion/completions
+%{_datadir}/bash-completion/completions/kryu
+%dir %{_datadir}/zsh
+%dir %{_datadir}/zsh/site-functions
+%{_datadir}/zsh/site-functions/_kryu
+%dir %{_datadir}/fish
+%dir %{_datadir}/fish/vendor_completions.d
+%{_datadir}/fish/vendor_completions.d/kryu.fish
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 

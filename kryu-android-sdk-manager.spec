@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.2.1
+Version:        0.3.0
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -60,10 +60,26 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %doc README.md CHANGELOG.md
 %{_bindir}/%{name}
 %{_bindir}/kryu
+%dir %{_datadir}/bash-completion
+%dir %{_datadir}/bash-completion/completions
+%{_datadir}/bash-completion/completions/kryu
+%dir %{_datadir}/zsh
+%dir %{_datadir}/zsh/site-functions
+%{_datadir}/zsh/site-functions/_kryu
+%dir %{_datadir}/fish
+%dir %{_datadir}/fish/vendor_completions.d
+%{_datadir}/fish/vendor_completions.d/kryu.fish
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.3.0-1
+- Starter Pack: guided Android SDK setup for beginners
+- Shell completion for kryu (bash, zsh, fish, PowerShell)
+- GUI --verbose, --help and --version; kryu -V for the version
+- SDK status in the sidebar footer; Material 3 tooltips
+- User guides for the app and the command line
+
 * Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.2.1-1
 - Shown name is now "Kryu: SDK Manager for Android"
 - Credit the app icon's sources

@@ -6,6 +6,7 @@
 #include <algorithm>
 
 #include <QCollator>
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -109,14 +110,36 @@ QVariantList EnvManager::variables() const
 
 QStringList EnvManager::sdkPathDirs() const
 {
+    QStringList dirs;
     const QString sdk = m_settings->sdkPath();
-    if (sdk.isEmpty())
-        return {};
-    const QString studioTools = sdk + QStringLiteral("/cmdline-tools/latest/bin");
-    const QString kryuTools = sdk + QStringLiteral("/cmdline-tools/kryu/bin");
-    return {sdk + QStringLiteral("/platform-tools"),
-            !QFileInfo::exists(studioTools) && QFileInfo::exists(kryuTools) ? kryuTools : studioTools,
-            sdk + QStringLiteral("/emulator")};
+    if (!sdk.isEmpty()) {
+        const QString studioTools = sdk + QStringLiteral("/cmdline-tools/latest/bin");
+        const QString kryuTools = sdk + QStringLiteral("/cmdline-tools/kryu/bin");
+        dirs = {sdk + QStringLiteral("/platform-tools"),
+                !QFileInfo::exists(studioTools) && QFileInfo::exists(kryuTools) ? kryuTools : studioTools,
+                sdk + QStringLiteral("/emulator")};
+    }
+    // Windows and macOS installs keep `kryu` next to the app, off PATH.
+    if (!bundledCompletion(QStringLiteral("bash")).isEmpty()
+        || !bundledCompletion(QStringLiteral("powershell")).isEmpty())
+        dirs << QDir::toNativeSeparators(QCoreApplication::applicationDirPath());
+    return dirs;
+}
+
+QString EnvManager::bundledCompletion(const QString &shell) const
+{
+    const QString name = shell == QLatin1String("powershell") ? QStringLiteral("kryu.ps1")
+                       : shell == QLatin1String("fish")       ? QStringLiteral("kryu.fish")
+                       : shell == QLatin1String("zsh")        ? QStringLiteral("_kryu")
+                                                              : QStringLiteral("kryu.bash");
+    const QString app = QCoreApplication::applicationDirPath();
+    for (const QString &dir : {app + QStringLiteral("/completions"),                 // Windows
+                               app + QStringLiteral("/../Resources/completions")}) { // macOS
+        const QFileInfo f(dir + QLatin1Char('/') + name);
+        if (f.isFile())
+            return QDir::toNativeSeparators(f.canonicalFilePath());
+    }
+    return {};
 }
 
 QVariantList EnvManager::pathEntries() const
@@ -266,6 +289,23 @@ QString EnvManager::blockFor(const QString &shell) const
             lines << QStringLiteral("export %1=%2").arg(v.name, shellQuote(v.value));
         if (!dirs.isEmpty())
             lines << QStringLiteral("export PATH=\"%1:$PATH\"").arg(dirs.join(QLatin1Char(':')));
+    }
+
+    // Tab completion for `kryu`, when it ships with the app.
+    const QString completion = bundledCompletion(shell);
+    if (!completion.isEmpty()) {
+        const QString q = shellQuote(completion);
+        if (shell == QLatin1String("fish"))
+            lines << QStringLiteral("test -f %1; and source %1").arg(q);
+        else if (shell == QLatin1String("powershell"))
+            lines << QStringLiteral("if (Test-Path %1) { . %1 }").arg(q);
+        else if (shell == QLatin1String("zsh"))
+            // compdef exists once compinit has run (most setups do that).
+            lines << QStringLiteral("if (( $+functions[compdef] )); then fpath=(%1 $fpath); "
+                                    "autoload -Uz _kryu; compdef _kryu kryu; fi")
+                         .arg(shellQuote(QFileInfo(completion).absolutePath()));
+        else
+            lines << QStringLiteral("[ -f %1 ] && . %1").arg(q);
     }
     lines << kEndMark;
     return lines.join(QLatin1Char('\n'));

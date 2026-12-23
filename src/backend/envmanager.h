@@ -51,6 +51,9 @@ private:
 
     QVector<EnvVar> envVars() const;
     QStringList sdkPathDirs() const;
+    // Completion script for `kryu` shipped next to the app (Windows zip/msi,
+    // macOS bundle); empty when the system has it (Linux packages).
+    QString bundledCompletion(const QString &shell) const;
     QString ndkHome() const;
     QString profilePathFor(const QString &shell) const;
     QString blockFor(const QString &shell) const;

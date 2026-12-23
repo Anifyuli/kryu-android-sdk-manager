@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec 23 16:00:00 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 0.3.0:
+  * Starter Pack: guided Android SDK setup for beginners
+  * Shell completion for kryu (bash, zsh, fish, PowerShell)
+  * GUI --verbose, --help and --version; kryu -V for the version
+  * SDK status in the sidebar footer; Material 3 tooltips
+  * User guides for the app and the command line
+
+-------------------------------------------------------------------
 Wed Dec 23 14:00:00 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 0.2.1:
