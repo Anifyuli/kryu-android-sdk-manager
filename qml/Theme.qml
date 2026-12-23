@@ -12,7 +12,11 @@ QtObject {
 
     // System accent color, injected from the application palette.
     property color accent: "#6750A4"
-    property bool useSystemAccent: true
+    // Settings › Appearance › Accent: the system's, or one of the Material 3
+    // seed colors (baseline purple, then the Material palette hues). Names
+    // are in SettingsPage (translated). Lowercase, as AppSettings stores them.
+    readonly property var accentPresets: ["#6750a4", "#3f51b5", "#2196f3", "#009688", "#4caf50",
+                                          "#ffeb3b", "#ff9800", "#ff5722", "#e91e63"]
 
     function luminance(c) {
         return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
@@ -39,7 +43,7 @@ QtObject {
     readonly property color neutralDark: "#131316"
     readonly property color neutralLight: "#FAFAFC"
 
-    readonly property color accentColor: useSystemAccent ? accent : "#6750A4"
+    readonly property color accentColor: appSettings.accent !== "" ? appSettings.accent : accent
 
     // Primary keeps enough contrast against the surface in both modes.
     readonly property color primary: {
@@ -47,6 +51,19 @@ QtObject {
         if (darkMode && l < 0.35) return mix(accentColor, white, 0.35)
         if (!darkMode && l > 0.55) return mix(accentColor, black, 0.35)
         return accentColor
+    }
+    // Accent for text and icons (text/outlined buttons, links): the accent's
+    // hue at a tone that reads on surfaces and accent-tinted cards alike
+    // (Material 3: primary tone 80 in dark, 40 in light). A mid-bright
+    // system accent used as is nearly vanishes on its own tint.
+    readonly property color primaryText: {
+        let c = accentColor
+        for (let i = 0; i < 10; ++i) {
+            const l = luminance(c)
+            if (darkMode ? l >= 0.55 : l <= 0.25) break
+            c = mix(c, darkMode ? white : black, 0.1)
+        }
+        return c
     }
     // NOTE: properties may not start with "on" + uppercase — QML reserves that
     // prefix for signal handlers, and such properties silently resolve wrong.
@@ -57,6 +74,8 @@ QtObject {
     readonly property color background: surface
     readonly property color surfaceContainer: mix(surface, darkMode ? white : black, darkMode ? 0.05 : 0.035)
     readonly property color surfaceContainerHigh: mix(surface, darkMode ? white : black, darkMode ? 0.09 : 0.065)
+    // Filled fields and selectors: neutral, so they don't read as buttons.
+    readonly property color surfaceContainerHighest: mix(surface, darkMode ? white : black, darkMode ? 0.13 : 0.09)
     readonly property color surfaceVariant: mix(mix(surface, darkMode ? white : black, darkMode ? 0.15 : 0.1), accentColor, 0.06)
 
     // Accent containers (selection, tonal buttons, chips). Text colors are
@@ -172,6 +191,8 @@ QtObject {
         "computer": "\uE30A",
         "memory": "\uE322",
         "school": "\uE80C",
+        "help": "\uE887",
+        "copy": "\uE14D",
         "storage": "\uE1DB",
         "developerBoard": "\uE30D",
         "desktop": "\uE30C",

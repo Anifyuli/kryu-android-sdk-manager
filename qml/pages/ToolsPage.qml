@@ -47,9 +47,11 @@ Item {
     }
 
     function installTool(name) {
+        const declare = toolDetector.installer === "mise" && appSettings.miseDeclareOnly
         AppState.confirm({
-            title: qsTr("Install %1?").arg(name),
-            text: qsTr("Kryu runs this command. It may ask for your password in a separate window."),
+            title: declare ? qsTr("Add %1 to the mise config?").arg(name) : qsTr("Install %1?").arg(name),
+            text: declare ? qsTr("Kryu runs this command; mise install installs it later.")
+                          : qsTr("Kryu runs this command. It may ask for your password in a separate window."),
             details: [toolDetector.installCommand(name)],
             confirmText: qsTr("Install"),
             glyph: Theme.iconCodes.download,
@@ -107,6 +109,59 @@ Item {
                 variant: "tonal"
                 busy: toolDetector.scanning
                 onClicked: toolDetector.refresh()
+            }
+        }
+
+        // mise is declarative: its global config lists the tools.
+        MCard {
+            visible: toolDetector.installer === "mise"
+            Layout.fillWidth: true
+            padding: 14
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 12
+                MCheckbox {
+                    checked: appSettings.miseDeclareOnly
+                    onToggled: appSettings.miseDeclareOnly = checked
+                }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+                    Text {
+                        text: qsTr("Only add to the mise config")
+                        color: Theme.textOnSurface
+                        font.pixelSize: Theme.fontSizeBody; font.weight: Font.Medium
+                    }
+                    Text {
+                        text: toolDetector.miseMissing > 0
+                              ? qsTr("%n tool(s) in your mise config are not installed yet.", "", toolDetector.miseMissing)
+                              : qsTr("Install records each tool in %1 without installing it; mise install sets them all up, here or on another computer.").arg(toolDetector.miseConfigFile)
+                        color: toolDetector.miseMissing > 0 ? Theme.warning : Theme.textOnSurfaceVariant
+                        font.pixelSize: Theme.fontSizeSmall
+                        wrapMode: Text.Wrap; Layout.fillWidth: true
+                    }
+                }
+                MButton {
+                    text: qsTr("Open config")
+                    variant: "outlined"
+                    onClicked: Qt.openUrlExternally(appSettings.toUrl(toolDetector.miseConfigFile))
+                }
+                MButton {
+                    visible: toolDetector.miseMissing > 0
+                    text: qsTr("Install all (mise install)")
+                    glyph: Theme.iconCodes.download
+                    variant: "filled"
+                    enabled: toolDetector.installing === ""
+                    busy: toolDetector.installing === "mise install"
+                    onClicked: AppState.confirm({
+                        title: qsTr("Install the tools in your mise config?"),
+                        text: qsTr("Kryu runs mise install, which installs every tool the config lists."),
+                        details: [toolDetector.miseConfigFile],
+                        confirmText: qsTr("Install"),
+                        glyph: Theme.iconCodes.download,
+                        onAccepted: () => toolDetector.installDeclared()
+                    })
+                }
             }
         }
 
@@ -187,11 +242,25 @@ Item {
                                     elide: Text.ElideMiddle
                                     Layout.fillWidth: true
                                 }
+                                MChip { // installed by mise but not on PATH (mise not activated)
+                                    visible: modelData.viaMise === true
+                                    text: qsTr("via mise")
+                                    ToolTip.visible: viaMiseHover.hovered
+                                    ToolTip.text: qsTr("Installed by mise but not on PATH: activate mise in your shell, or apply Environment › mise.")
+                                    HoverHandler { id: viaMiseHover }
+                                }
+                                MChip {
+                                    visible: modelData.declaredMissing === true
+                                    text: qsTr("In mise config")
+                                    tone: "update"
+                                }
                                 MButton {
                                     readonly property bool sdk: modelData.primary
-                                    visible: !modelData.installed && (sdk || modelData.installable)
+                                    visible: !modelData.installed && !modelData.declaredMissing && (sdk || modelData.installable)
                                     text: toolDetector.installing === modelData.name ? qsTr("Installing…")
-                                        : sdk ? qsTr("Install via SDK") : qsTr("Install")
+                                        : sdk ? qsTr("Install via SDK")
+                                        : toolDetector.installer === "mise" && appSettings.miseDeclareOnly ? qsTr("Add to config")
+                                        : qsTr("Install")
                                     glyph: Theme.iconCodes.download
                                     variant: "tonal"
                                     busy: toolDetector.installing === modelData.name

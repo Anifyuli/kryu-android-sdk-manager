@@ -1,4 +1,6 @@
 #include <QApplication>
+#include <functional>
+#include <QEvent>
 #include <QCommandLineParser>
 #include <QFontDatabase>
 #include <QGuiApplication>
@@ -21,6 +23,17 @@
 #include "backend/sdkmanager.h"
 #include "backend/systeminfo.h"
 #include "backend/tooldetector.h"
+#include "updater.h"
+
+#include <QOpenGLContext>
+#include <QOpenGLFunctions>
+#include <QQuickWindow>
+// QRhi names the device on every backend (D3D, Metal, Vulkan, GL); its
+// headers ship with the Qt installer but not always with distro Qt.
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0) && __has_include(<rhi/qrhi.h>)
+#include <rhi/qrhi.h>
+#define KRYU_HAVE_RHI
+#endif
 
 // Luminance test used when the OS reports an unknown color scheme.
 static bool ThemeIsDark(const QPalette &palette)
@@ -28,6 +41,25 @@ static bool ThemeIsDark(const QPalette &palette)
     const QColor c = palette.window().color();
     return 0.2126 * c.redF() + 0.7152 * c.greenF() + 0.0722 * c.blueF() < 0.4;
 }
+
+namespace {
+// Calls back when the application palette changes (desktop accent or color
+// scheme switched while Kryu runs).
+class PaletteWatcher : public QObject
+{
+public:
+    explicit PaletteWatcher(std::function<void()> onChange) : m_onChange(std::move(onChange)) {}
+    bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        if (watched == qApp && event->type() == QEvent::ApplicationPaletteChange)
+            m_onChange();
+        return false;
+    }
+
+private:
+    std::function<void()> m_onChange;
+};
+} // namespace
 
 int main(int argc, char *argv[])
 {
@@ -103,21 +135,21 @@ int main(int argc, char *argv[])
     // Dark/light for controls and popups is driven from QML via the Material
     // attached properties (Main.qml), so no application palette override.
 
-    // Follow the system UI language. QLocale::uiLanguages() returns BCP-47
-    // tags like "id-ID" while .qm files use underscores ("id_ID"), so
-    // normalize before probing :/i18n/kryu_<locale>.qm.
-    QTranslator translator;
-    QStringList candidates = QLocale::system().uiLanguages();
-    candidates.prepend(QLocale::system().name());
-    for (QString locale : candidates) {
-        locale.replace(QLatin1Char('-'), QLatin1Char('_'));
-        if (translator.load(QStringLiteral(":/i18n/kryu_%1.qm").arg(locale))) {
-            QCoreApplication::installTranslator(&translator);
-            break;
-        }
-    }
-
     AppSettings settings;
+    // UI language: the one picked in Settings, else the system's (QTranslator
+    // tries each system UI language, then its language alone: pt_PT -> pt).
+    // "en" is the source text. Changing it retranslates the running UI.
+    QTranslator translator;
+    auto loadLanguage = [&translator, &settings] {
+        QCoreApplication::removeTranslator(&translator);
+        const QString lang = settings.language();
+        if (lang == QLatin1String("en"))
+            return;
+        const QLocale locale = lang.isEmpty() ? QLocale::system() : QLocale(lang);
+        if (translator.load(locale, QStringLiteral("kryu"), QStringLiteral("_"), QStringLiteral(":/i18n")))
+            QCoreApplication::installTranslator(&translator);
+    };
+    loadLanguage();
     // Default Material theme for every window, including Qt's own dialogs
     // that open in separate windows and don't inherit Main.qml's
     // Material.theme (their icons were black on dark). Applies at startup.
@@ -168,6 +200,7 @@ int main(int argc, char *argv[])
     // The engine takes ownership of the image provider.
     auto *adbScreens = new AdbScreenProvider;
     AdbManager adbManager(&settings, &logModel, adbScreens);
+    Updater updater; // before the engine: QML bindings outlive it otherwise
 
     QQmlApplicationEngine engine;
     engine.addImageProvider(QStringLiteral("adbscreen"), adbScreens);
@@ -181,19 +214,21 @@ int main(int argc, char *argv[])
     context->setContextProperty(QStringLiteral("toolDetector"), &toolDetector);
     context->setContextProperty(QStringLiteral("systemInfo"), &systemInfo);
     context->setContextProperty(QStringLiteral("adbManager"), &adbManager);
+    context->setContextProperty(QStringLiteral("updater"), &updater);
 
     // System accent color (KDE/GNOME accent, macOS accent, etc.) shown as the
     // palette highlight color. QML reads it via the `systemAccent` context
     // property and feeds it into the Theme singleton.
     // QPalette::Accent (Qt 6.6+) carries the real desktop accent (KDE, GNOME
     // via xdg-desktop-portal, Windows, macOS); Highlight is the fallback.
-    {
+    const auto readSystemAccent = [context] {
         const QPalette pal = QGuiApplication::palette();
         QColor accent = pal.color(QPalette::Accent);
         if (!accent.isValid())
             accent = pal.color(QPalette::Highlight);
         context->setContextProperty(QStringLiteral("systemAccent"), accent);
-    }
+    };
+    readSystemAccent();
 
     context->setContextProperty(QStringLiteral("systemDarkMode"), systemDark);
 
@@ -206,6 +241,41 @@ int main(int argc, char *argv[])
     // the executable).
     engine.addImportPath(QStringLiteral("qrc:/"));
     engine.loadFromModule(QStringLiteral("Kryu"), QStringLiteral("Main"));
+
+    // Changing the desktop accent while Kryu runs recolors it too.
+    PaletteWatcher paletteWatcher([&engine, readSystemAccent] {
+        readSystemAccent();
+        if (QObject *root = engine.rootObjects().value(0))
+            QMetaObject::invokeMethod(root, "applyTheme");
+    });
+    app.installEventFilter(&paletteWatcher);
+    QObject::connect(&settings, &AppSettings::languageChanged, &engine,
+                     [&engine, loadLanguage, &toolDetector, &envManager, &systemInfo] {
+        loadLanguage();
+        engine.retranslate();
+        // Texts the backend built in the old language.
+        toolDetector.refresh();
+        envManager.refresh();
+        systemInfo.refresh();
+    });
+
+    // The Dashboard names the GPU Kryu actually renders on, so a launch on
+    // the dGPU (Windows GPU preference, prime-run, DRI_PRIME) shows the dGPU.
+    if (auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().value(0))) {
+        QObject::connect(window, &QQuickWindow::sceneGraphInitialized, &systemInfo, [window, &systemInfo] {
+            QString name;
+#ifdef KRYU_HAVE_RHI
+            if (QRhi *rhi = window->rhi())
+                name = QString::fromUtf8(rhi->driverInfo().deviceName);
+#endif
+            if (name.isEmpty())
+                if (QOpenGLContext *gl = QOpenGLContext::currentContext())
+                    name = QString::fromLatin1(reinterpret_cast<const char *>(
+                        gl->functions()->glGetString(GL_RENDERER)));
+            if (!name.isEmpty())
+                QMetaObject::invokeMethod(&systemInfo, [&systemInfo, name] { systemInfo.setRenderGpu(name); });
+        }, Qt::DirectConnection); // render thread: read there, hand over queued
+    }
 
     return QCoreApplication::exec();
 }

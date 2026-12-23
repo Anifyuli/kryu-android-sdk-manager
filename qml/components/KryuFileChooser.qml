@@ -304,7 +304,7 @@ Dialog {
                 onTextEdited: chooser.selectedPath = text
                 onAccepted: chooser.accept_()
             }
-            ComboBox {
+            MComboBox {
                 visible: !chooser.selectFolder && chooser.nameFilters.length > 0
                 Layout.preferredWidth: 220
                 model: chooser.nameFilters

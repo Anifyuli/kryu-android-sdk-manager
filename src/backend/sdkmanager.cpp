@@ -15,6 +15,12 @@
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QUrl>
+#include <QCoreApplication>
+#include <QDirIterator>
+#include <QSysInfo>
+#include <QSet>
+#include <QThreadPool>
+#include <QXmlStreamReader>
 
 SdkManager::SdkManager(AppSettings *settings, CommandRunner *runner, LogModel *log,
                        QObject *parent)
@@ -43,6 +49,116 @@ SdkManager::SdkManager(AppSettings *settings, CommandRunner *runner, LogModel *l
     connect(m_settings, &AppSettings::sdkPathChanged, this, onSourceChanged);
     connect(m_settings, &AppSettings::toolsSourceChanged, this, onSourceChanged);
     connect(m_settings, &AppSettings::channelChanged, this, [this] { m_refreshTimer.start(); });
+    connect(this, &SdkManager::packagesChanged, this, [this] {
+        if (m_sizesFetched)
+            measureInstalled();
+    });
+}
+
+void SdkManager::loadSizes()
+{
+    if (m_sizesFetched)
+        return;
+    m_sizesFetched = true;
+    fetchDownloadSizes();
+    measureInstalled();
+}
+
+// Each repository XML lists <remotePackage path="..."> with one <archive> per
+// host; the archive for this OS/CPU (or a host-independent one) gives the size.
+// Stable revisions (channel-0) win over previews of the same path.
+void SdkManager::fetchDownloadSizes()
+{
+#if defined(Q_OS_WIN)
+    const QString os = QStringLiteral("windows");
+#elif defined(Q_OS_MACOS)
+    const QString os = QStringLiteral("macosx");
+#else
+    const QString os = QStringLiteral("linux");
+#endif
+    const QString arch = QSysInfo::currentCpuArchitecture().contains(QLatin1String("arm"))
+                             ? QStringLiteral("aarch64") : QStringLiteral("x64");
+    for (const QVariant &site : defaultSites()) {
+        QNetworkReply *reply = m_network->get(QNetworkRequest(QUrl(site.toMap().value(QStringLiteral("url")).toString())));
+        connect(reply, &QNetworkReply::finished, this, [this, reply, os, arch] {
+            reply->deleteLater();
+            if (reply->error() != QNetworkReply::NoError)
+                return; // sizes are a nicety: no size shown
+            QXmlStreamReader xml(reply);
+            QString path, hostOs, hostArch, channel;
+            qint64 size = -1, best = -1;
+            bool inComplete = false;
+            QSet<QString> stablePaths;
+            while (!xml.atEnd()) {
+                xml.readNext();
+                const auto name = xml.name();
+                if (xml.isStartElement()) {
+                    if (name == QLatin1String("remotePackage")) {
+                        path = xml.attributes().value(QLatin1String("path")).toString();
+                        channel.clear();
+                        best = -1;
+                    } else if (name == QLatin1String("channelRef")) {
+                        channel = xml.attributes().value(QLatin1String("ref")).toString();
+                    } else if (name == QLatin1String("archive")) {
+                        hostOs.clear(); hostArch.clear(); size = -1;
+                    } else if (name == QLatin1String("host-os")) {
+                        hostOs = xml.readElementText();
+                    } else if (name == QLatin1String("host-arch")) {
+                        hostArch = xml.readElementText();
+                    } else if (name == QLatin1String("complete")) {
+                        inComplete = true;
+                    } else if (name == QLatin1String("size") && inComplete) {
+                        size = xml.readElementText().toLongLong();
+                    }
+                } else if (xml.isEndElement()) {
+                    if (name == QLatin1String("complete")) {
+                        inComplete = false;
+                    } else if (name == QLatin1String("archive")) {
+                        if (size > 0 && (hostOs.isEmpty() || hostOs == os) && (hostArch.isEmpty() || hostArch == arch))
+                            best = size;
+                    } else if (name == QLatin1String("remotePackage") && best > 0) {
+                        const bool stable = channel.isEmpty() || channel == QLatin1String("channel-0");
+                        if (!stablePaths.contains(path) && (stable || !m_downloadSizes.contains(path)))
+                            m_downloadSizes.insert(path, double(best));
+                        if (stable)
+                            stablePaths.insert(path);
+                    }
+                }
+            }
+            emit sizesChanged();
+        });
+    }
+}
+
+// Disk use of each installed package folder, summed off the GUI thread.
+void SdkManager::measureInstalled()
+{
+    QHash<QString, QString> folders;
+    const QDir sdk(sdkPath()); // sdkmanager prints locations relative to the SDK
+    // The Android CLI lists no location: a package lives at its path.
+    for (const SdkPackage &p : m_parsedInstalled)
+        folders.insert(QString(p.path).replace(QLatin1Char('/'), QLatin1Char(';')),
+                       sdk.absoluteFilePath(p.location.isEmpty() ? QString(p.path).replace(QLatin1Char(';'), QLatin1Char('/'))
+                                                                 : p.location));
+    if (folders.isEmpty())
+        return;
+    QPointer<SdkManager> self(this);
+    QThreadPool::globalInstance()->start([self, folders] {
+        QVariantMap sizes;
+        for (auto it = folders.cbegin(); it != folders.cend(); ++it) {
+            qint64 total = 0;
+            QDirIterator dir(it.value(), QDir::Files | QDir::Hidden | QDir::NoSymLinks, QDirIterator::Subdirectories);
+            while (dir.hasNext())
+                total += dir.nextFileInfo().size();
+            sizes.insert(it.key(), double(total));
+        }
+        QMetaObject::invokeMethod(qApp, [self, sizes] {
+            if (self) {
+                self->m_diskSizes = sizes;
+                emit self->sizesChanged();
+            }
+        });
+    });
 }
 
 bool SdkManager::usesAndroidCli() const

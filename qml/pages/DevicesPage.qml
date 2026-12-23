@@ -452,7 +452,7 @@ Item {
                     RowLayout {
                         Layout.fillWidth: true
                         Text { text: qsTr("Frame"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall }
-                        ComboBox {
+                        MComboBox {
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1 // don't grow to the longest skin name
                             Layout.minimumWidth: 0

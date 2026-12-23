@@ -229,10 +229,13 @@ static int starter(Cli &cli, bool yes, bool emulator)
     QVariantList rows;
     for (const Item &i : items) {
         const bool done = !i.path.isEmpty() && installed.contains(i.path);
-        if (!i.path.isEmpty() && !done)
+        // --no-emulator: no emulator and no image (it only runs in the emulator).
+        const bool skip = !emulator && (i.path == QLatin1String("emulator") || i.path == image);
+        if (!i.path.isEmpty() && !done && !skip)
             toInstall << i.path;
         rows << QVariantMap{{"part", i.name}, {"package", i.path.isEmpty() ? QStringLiteral("(not offered)") : i.path},
-                            {"status", done ? QStringLiteral("installed") : i.path.isEmpty() ? QString() : QStringLiteral("to install")},
+                            {"status", done ? QStringLiteral("installed") : i.path.isEmpty() ? QString()
+                                       : skip ? QStringLiteral("skipped") : QStringLiteral("to install")},
                             {"why", i.why}};
     }
     QString deviceId;
@@ -315,7 +318,7 @@ int main(int argc, char *argv[])
     const QCommandLineOption availableOpt(QStringLiteral("available"), QStringLiteral("sdk list: packages not installed."));
     const QCommandLineOption updatesOpt(QStringLiteral("updates"), QStringLiteral("sdk list: updates only."));
     const QCommandLineOption yesOpt({QStringLiteral("y"), QStringLiteral("yes")}, QStringLiteral("sdk starter: don't ask."));
-    const QCommandLineOption noEmuOpt(QStringLiteral("no-emulator"), QStringLiteral("sdk starter: no first emulator."));
+    const QCommandLineOption noEmuOpt(QStringLiteral("no-emulator"), QStringLiteral("sdk starter: skip the emulator, its system image and the first AVD."));
     parser.addOptions({jsonOpt, verboseOpt, serialOpt, imageOpt, deviceOpt, availableOpt, updatesOpt, yesOpt, noEmuOpt});
     parser.process(app);
     if (parser.isSet(versionOpt))

@@ -1,5 +1,7 @@
 #include "appsettings.h"
 
+#include <QColor>
+
 #include <QDir>
 #include <QFileInfo>
 #include <QFontDatabase>
@@ -102,11 +104,15 @@ void AppSettings::load()
     m_cmdlineToolsUrl = settings.value(QStringLiteral("cmdlineToolsUrl"),
                                        defaultCmdlineToolsUrl()).toString();
     m_theme = settings.value(QStringLiteral("theme"), QString()).toString();
+    m_language = settings.value(QStringLiteral("language"), QString()).toString();
+    m_miseDeclareOnly = settings.value(QStringLiteral("miseDeclareOnly"), false).toBool();
     m_fontFamily = settings.value(QStringLiteral("fontFamily"), QString()).toString();
     m_toolsSource = settings.value(QStringLiteral("toolsSource"),
                                    QStringLiteral("kryu")).toString();
     m_installer = settings.value(QStringLiteral("installer")).toString();
     m_channel = qBound(0, settings.value(QStringLiteral("channel"), 0).toInt(), 3);
+    const QString accent = settings.value(QStringLiteral("accent")).toString();
+    m_accent = QColor::isValidColorName(accent) ? QColor(accent).name() : QString();
     m_fileChooser = settings.value(QStringLiteral("fileChooser")).toString() == QLatin1String("kryu")
                         ? QStringLiteral("kryu") : QStringLiteral("system");
 }
@@ -118,11 +124,14 @@ void AppSettings::save()
     settings.setValue(QStringLiteral("javaHome"), m_javaHome);
     settings.setValue(QStringLiteral("cmdlineToolsUrl"), m_cmdlineToolsUrl);
     settings.setValue(QStringLiteral("theme"), m_theme);
+    settings.setValue(QStringLiteral("language"), m_language);
+    settings.setValue(QStringLiteral("miseDeclareOnly"), m_miseDeclareOnly);
     settings.setValue(QStringLiteral("fontFamily"), m_fontFamily);
     settings.setValue(QStringLiteral("toolsSource"), m_toolsSource);
     settings.setValue(QStringLiteral("installer"), m_installer);
     settings.setValue(QStringLiteral("channel"), m_channel);
     settings.setValue(QStringLiteral("fileChooser"), m_fileChooser);
+    settings.setValue(QStringLiteral("accent"), m_accent);
 }
 
 QString AppSettings::sdkPath() const { return m_sdkPath; }
@@ -163,6 +172,24 @@ void AppSettings::setTheme(const QString &theme)
     m_theme = theme;
     save();
     emit themeChanged();
+}
+
+void AppSettings::setMiseDeclareOnly(bool on)
+{
+    if (m_miseDeclareOnly == on)
+        return;
+    m_miseDeclareOnly = on;
+    save();
+    emit installerChanged();
+}
+
+void AppSettings::setLanguage(const QString &language)
+{
+    if (m_language == language)
+        return;
+    m_language = language;
+    save();
+    emit languageChanged();
 }
 
 QString AppSettings::fontFamily() const { return m_fontFamily; }
@@ -219,6 +246,16 @@ void AppSettings::setChannel(int channel)
     m_channel = channel;
     save();
     emit channelChanged();
+}
+
+void AppSettings::setAccent(const QString &accent)
+{
+    const QString value = QColor::isValidColorName(accent) ? QColor(accent).name() : QString();
+    if (m_accent == value)
+        return;
+    m_accent = value;
+    save();
+    emit accentChanged();
 }
 
 void AppSettings::setFileChooser(const QString &chooser)

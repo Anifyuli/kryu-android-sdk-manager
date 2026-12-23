@@ -28,7 +28,7 @@ Item {
         if (!enabled) return Qt.rgba(Theme.textOnSurface.r, Theme.textOnSurface.g, Theme.textOnSurface.b, 0.38)
         if (variant === "filled") return danger ? Theme.white : Theme.textOnPrimary
         if (variant === "tonal") return Theme.textOnSecondaryContainer
-        return muted ? Theme.textOnSurfaceVariant : danger ? Theme.error : Theme.primary
+        return muted ? Theme.textOnSurfaceVariant : danger ? Theme.error : Theme.primaryText
     }
 
     // Fill + state layer in one rectangle (no overlapping children eating

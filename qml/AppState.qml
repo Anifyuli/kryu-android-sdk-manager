@@ -12,4 +12,6 @@ QtObject {
     // Main.qml shows the dialog and runs onAccepted on confirm.
     signal confirmRequested(var opts)
     function confirm(opts) { confirmRequested(opts) }
+    signal updateRequested(string version)
+    function confirmUpdate(version) { updateRequested(version) }
 }

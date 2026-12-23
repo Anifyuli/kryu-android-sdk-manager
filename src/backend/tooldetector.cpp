@@ -1,4 +1,9 @@
 #include "tooldetector.h"
+#include <QRegularExpression>
+#include <QSet>
+#include <QJsonObject>
+#include <QJsonDocument>
+#include <QJsonArray>
 
 #include "appsettings.h"
 #include "logmodel.h"
@@ -69,7 +74,9 @@ constexpr Recipe kRecipes[] = {
      .winget = "pnpm.pnpm", .scoop = "pnpm", .choco = "pnpm"},
     {.tool = "bun", .mise = "bun@latest", .asdf = "bun latest", .brew = "oven-sh/bun/bun",
      .winget = "Oven-sh.Bun", .scoop = "bun"},
-    {.tool = "watchman", .apt = "watchman", .brew = "watchman", .port = "watchman"},
+    // Fedora/openSUSE don't package it; mise takes Meta's release build.
+    {.tool = "watchman", .mise = "github:facebook/watchman@latest", .apt = "watchman",
+     .brew = "watchman", .port = "watchman"},
     {.tool = "dotnet", .mise = "dotnet@latest", .asdf = "dotnet-core latest", .dnf = "dotnet-sdk-8.0",
      .apt = "dotnet-sdk-8.0", .pacman = "dotnet-sdk", .snap = "dotnet-sdk --classic",
      .brew = "--cask dotnet-sdk", .winget = "Microsoft.DotNet.SDK.8", .scoop = "dotnet-sdk",
@@ -248,10 +255,19 @@ QVariantList ToolDetector::installers() const
                         {"available", !findExecutable(QStringLiteral("mise")).isEmpty()},
                         {"bootstrap", miseBootstrap}};
 #ifndef Q_OS_WIN
-    // asdf and SDKMAN! are POSIX-shell tools.
+    // asdf and SDKMAN! are POSIX-shell tools (no Windows build).
+    const QString brew = findExecutable(QStringLiteral("brew"));
     list << QVariantMap{{"id", "asdf"}, {"label", QStringLiteral("asdf")},
                         {"available", !findExecutable(QStringLiteral("asdf")).isEmpty()},
-                        {"bootstrap", QString()}}
+                        {"bootstrap", !brew.isEmpty() ? QStringLiteral("%1 install asdf").arg(shQuote(brew))
+                                                      : QStringLiteral(
+                            // Official release binary into ~/.local/bin (asdf >= 0.16 is one Go binary).
+                            "set -e; u=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "
+                            "https://github.com/asdf-vm/asdf/releases/latest); v=${u##*/}; "
+                            "os=$(uname -s | tr A-Z a-z); case $(uname -m) in x86_64|amd64) a=amd64;; "
+                            "aarch64|arm64) a=arm64;; *) a=386;; esac; mkdir -p \"$HOME/.local/bin\"; "
+                            "curl -fsSL \"https://github.com/asdf-vm/asdf/releases/download/$v/asdf-$v-$os-$a.tar.gz\" "
+                            "| tar -xzf - -C \"$HOME/.local/bin\" asdf")}}
          << QVariantMap{{"id", "sdkman"}, {"label", QStringLiteral("SDKMAN!")},
                         {"available", QFileInfo::exists(sdkmanInit())},
                         {"bootstrap", QStringLiteral("curl -s \"https://get.sdkman.io\" | bash")}};
@@ -283,15 +299,43 @@ QString ToolDetector::installer() const
     return {};
 }
 
+// The chosen installer first; if it has no recipe for the tool, the next
+// available one that does (e.g. watchman via mise on Fedora).
 QString ToolDetector::installCommand(const QString &tool) const
+{
+    QString cmd = installCommandWith(tool, installer());
+    for (const QVariant &v : installers()) {
+        if (!cmd.isEmpty())
+            break;
+        if (v.toMap().value(QStringLiteral("available")).toBool())
+            cmd = installCommandWith(tool, v.toMap().value(QStringLiteral("id")).toString());
+    }
+    return cmd;
+}
+
+QString ToolDetector::installCommandWith(const QString &tool, const QString &id) const
 {
     const Recipe *r = recipeFor(tool);
     if (!r)
         return {};
-    const QString id = installer();
     if (id == QLatin1String("mise")) {
         if (!*r->mise)
             return {};
+        if (m_settings->miseDeclareOnly()) {
+            // Declarative: only a [tools] line in the global config.
+            const QString spec = QLatin1String(r->mise);
+            const int at = spec.lastIndexOf(QLatin1Char('@'));
+            const QString key = spec.left(at), version = spec.mid(at + 1);
+            const QString path = QStringLiteral("tools.") + (key.contains(QRegularExpression(QStringLiteral("[^A-Za-z0-9_-]")))
+                                                                 ? QLatin1Char('"') + key + QLatin1Char('"') : key);
+#ifdef Q_OS_WIN
+            return powershell(QStringLiteral("& %1 config set --global %2 %3")
+                .arg(psQuote(findExecutable(QStringLiteral("mise"))), psQuote(path), psQuote(version)));
+#else
+            return QStringLiteral("%1 config set --global %2 %3")
+                .arg(shQuote(findExecutable(QStringLiteral("mise"))), shQuote(path), shQuote(version));
+#endif
+        }
         // `mise reshim` so the shims dir (checked by detection) is current.
 #ifdef Q_OS_WIN
         return powershell(QStringLiteral("& %1 use -g %2; if ($?) { & %1 reshim }")
@@ -307,9 +351,9 @@ QString ToolDetector::installCommand(const QString &tool) const
         const QString plugin = QString::fromLatin1(r->asdf).section(QLatin1Char(' '), 0, 0);
         const QString version = QString::fromLatin1(r->asdf).section(QLatin1Char(' '), 1);
         // asdf >= 0.16 uses `set --home`; older releases `global`.
-        return QStringLiteral("asdf plugin add %1 2>/dev/null; asdf install %1 %2 && "
-                              "(asdf set --home %1 %2 2>/dev/null || asdf global %1 %2)")
-            .arg(plugin, version);
+        return QStringLiteral("A=%3; $A plugin add %1 2>/dev/null; $A install %1 %2 && "
+                              "($A set --home %1 %2 2>/dev/null || $A global %1 %2)")
+            .arg(plugin, version, shQuote(findExecutable(QStringLiteral("asdf"))));
     }
     if (id == QLatin1String("sdkman")) {
         if (!*r->sdkman)
@@ -389,6 +433,85 @@ void ToolDetector::bootstrapInstaller(const QString &id)
         }
         return;
     }
+}
+
+// mise's global config: MISE_GLOBAL_CONFIG_FILE, else config.toml in
+// MISE_CONFIG_DIR / $XDG_CONFIG_HOME/mise / ~/.config/mise (all OSes).
+QString ToolDetector::miseConfigFile() const
+{
+    QString file = qEnvironmentVariable("MISE_GLOBAL_CONFIG_FILE");
+    if (file.isEmpty()) {
+        QString dir = qEnvironmentVariable("MISE_CONFIG_DIR");
+        if (dir.isEmpty())
+            dir = dataDir("XDG_CONFIG_HOME", QStringLiteral("/.config")) + QStringLiteral("/mise");
+        file = dir + QStringLiteral("/config.toml");
+    }
+    return QDir::toNativeSeparators(file);
+}
+
+void ToolDetector::installDeclared()
+{
+    const QString mise = findExecutable(QStringLiteral("mise"));
+    if (mise.isEmpty())
+        return;
+#ifdef Q_OS_WIN
+    runInstall(QStringLiteral("mise install"), powershell(QStringLiteral("& %1 install; if ($?) { & %1 reshim }").arg(psQuote(mise))));
+#else
+    runInstall(QStringLiteral("mise install"), QStringLiteral("%1 install && %1 reshim").arg(shQuote(mise)));
+#endif
+}
+
+// What mise knows (`mise ls --json`): tools its global config lists, and
+// tools it has installed. A tool mise installed counts as installed even off
+// PATH (mise not activated, no shim yet), so Kryu never offers it again.
+void ToolDetector::scanMiseConfig()
+{
+    const QString mise = findExecutable(QStringLiteral("mise"));
+    if (mise.isEmpty())
+        return;
+    auto *p = new QProcess(this);
+    p->setWorkingDirectory(QDir::homePath()); // global config, no project's
+    connect(p, &QProcess::finished, this, [this, p] {
+        p->deleteLater();
+        const QJsonObject all = QJsonDocument::fromJson(p->readAllStandardOutput()).object();
+        const QString config = QDir::cleanPath(QDir::fromNativeSeparators(miseConfigFile()));
+        QHash<QString, QString> installedAt; // key -> install path
+        QSet<QString> declared;
+        for (auto it = all.begin(); it != all.end(); ++it) {
+            for (const QJsonValue &v : it.value().toArray()) {
+                if (v[QStringLiteral("installed")].toBool() && !installedAt.contains(it.key()))
+                    installedAt.insert(it.key(), v[QStringLiteral("install_path")].toString());
+                const QString source = v[QStringLiteral("source")][QStringLiteral("path")].toString();
+                if (QDir::cleanPath(QDir::fromNativeSeparators(source)) == config)
+                    declared.insert(it.key());
+            }
+        }
+        m_miseMissing = 0;
+        QSet<QString> counted;
+        for (QVariant &v : m_tools) {
+            QVariantMap t = v.toMap();
+            const Recipe *r = recipeFor(t.value(QStringLiteral("name")).toString());
+            if (!r || !*r->mise)
+                continue;
+            const QString spec = QLatin1String(r->mise);
+            const QString key = spec.left(spec.lastIndexOf(QLatin1Char('@')));
+            if (!t.value(QStringLiteral("installed")).toBool() && installedAt.contains(key)) {
+                t[QStringLiteral("installed")] = true;
+                t[QStringLiteral("path")] = QDir::toNativeSeparators(installedAt.value(key));
+                t[QStringLiteral("viaMise")] = true;
+            }
+            const bool missing = declared.contains(key) && !t.value(QStringLiteral("installed")).toBool();
+            t[QStringLiteral("declared")] = declared.contains(key);
+            t[QStringLiteral("declaredMissing")] = missing;
+            if (missing && !counted.contains(key)) {
+                counted.insert(key);
+                ++m_miseMissing;
+            }
+            v = t;
+        }
+        emit toolsChanged();
+    });
+    p->start(mise, {QStringLiteral("ls"), QStringLiteral("--json")});
 }
 
 bool ToolDetector::scanning() const { return m_scanning; }
@@ -521,26 +644,25 @@ void ToolDetector::refresh()
         const char *exe;
         const char *hint;
     } pathTools[] = {
-        {"Java & Kotlin", "java", "JDK runtime (Gradle needs JDK 17+)"},
-        {"Java & Kotlin", "javac", "JDK compiler"},
-        {"Java & Kotlin", "gradle", "Optional: projects ship ./gradlew"},
-        {"Java & Kotlin", "kotlin", "Kotlin CLI"},
-        {"Java & Kotlin", "kotlinc", "Kotlin compiler"},
-        {"Flutter", "flutter", "Flutter SDK"},
-        {"Flutter", "dart", "Dart SDK"},
-        {"Flutter", "fvm", "Flutter version manager"},
-        {"React Native", "node", "Node.js runtime"},
-        {"React Native", "npm", "Package manager"},
-        {"React Native", "npx", "Runs react-native / expo CLIs"},
-        {"React Native", "yarn", "Alternative package manager"},
-        {"React Native", "pnpm", "Alternative package manager"},
-        {"React Native", "bun", "Alternative runtime"},
-        {"React Native", "watchman", "File watcher used by Metro"},
-        {"Other frameworks", "dotnet", ".NET MAUI"},
-        {"Other frameworks", "cordova", "Apache Cordova"},
-        {"Other frameworks", "ionic", "Ionic / Capacitor"},
-        {"Other frameworks", "cargo", "Rust (Tauri, cargo-ndk)"},
-        {"Other frameworks", "go", "Go (gomobile)"},
+        {"Java & Kotlin", "java", QT_TR_NOOP("JDK runtime (Gradle needs JDK 17+)")},
+        {"Java & Kotlin", "javac", QT_TR_NOOP("JDK compiler")},
+        {"Java & Kotlin", "gradle", QT_TR_NOOP("Optional: projects ship ./gradlew")},
+        {"Java & Kotlin", "kotlin", QT_TR_NOOP("Kotlin CLI")},
+        {"Java & Kotlin", "kotlinc", QT_TR_NOOP("Kotlin compiler")},
+        {"Flutter", "flutter", QT_TR_NOOP("Flutter SDK")},
+        {"Flutter", "dart", QT_TR_NOOP("Dart SDK")},
+        {"React Native", "node", QT_TR_NOOP("Node.js runtime")},
+        {"React Native", "npm", QT_TR_NOOP("Package manager")},
+        {"React Native", "npx", QT_TR_NOOP("Runs react-native / expo CLIs")},
+        {"React Native", "yarn", QT_TR_NOOP("Alternative package manager")},
+        {"React Native", "pnpm", QT_TR_NOOP("Alternative package manager")},
+        {"React Native", "bun", QT_TR_NOOP("Alternative runtime")},
+        {"React Native", "watchman", QT_TR_NOOP("File watcher used by Metro")},
+        {"Other frameworks", "dotnet", QT_TR_NOOP(".NET MAUI")},
+        {"Other frameworks", "cordova", QT_TR_NOOP("Apache Cordova")},
+        {"Other frameworks", "ionic", QT_TR_NOOP("Ionic / Capacitor")},
+        {"Other frameworks", "cargo", QT_TR_NOOP("Rust (Tauri, cargo-ndk)")},
+        {"Other frameworks", "go", QT_TR_NOOP("Go (gomobile)")},
     };
     for (const auto &tool : pathTools)
         probe(QString::fromLatin1(tool.group), QString::fromLatin1(tool.exe),
@@ -549,6 +671,7 @@ void ToolDetector::refresh()
     m_scanning = false;
     emit scanningChanged();
     emit toolsChanged();
+    scanMiseConfig();
     m_log->info(tr("Tool scan finished: %1 tools found.")
                     .arg(std::count_if(m_tools.begin(), m_tools.end(),
                                        [](const QVariant &v) {

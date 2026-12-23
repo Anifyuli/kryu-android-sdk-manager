@@ -45,6 +45,7 @@ Item {
                         MButton {
                             text: qsTr("Browse")
                             variant: "tonal"
+                            Layout.alignment: Qt.AlignBottom // level with the field, not its label
                             onClicked: sdkDialog.open()
                         }
                     }
@@ -62,10 +63,12 @@ Item {
                         MButton {
                             text: qsTr("Browse")
                             variant: "tonal"
+                            Layout.alignment: Qt.AlignBottom // level with the field, not its label
                             onClicked: javaDialog.open()
                         }
                         MButton {
                             text: qsTr("Detect")
+                            Layout.alignment: Qt.AlignBottom // level with the field, not its label
                             variant: "outlined"
                             onClicked: {
                                 const home = envManager.detectJavaHome()
@@ -74,7 +77,7 @@ Item {
                         }
                     }
 
-                    ComboBox {
+                    MComboBox {
                         id: jdkCombo
                         property var jdks: envManager.detectJdks()
                         visible: jdks.length > 0
@@ -129,37 +132,115 @@ Item {
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
                     }
-                    RowLayout {
+                    // Every row: label, control, then a short note; controls line up.
+                    component SettingRow: RowLayout {
+                        id: settingRow
+                        property string label
+                        property string note
+                        default property alias control: holder.data
                         spacing: 16
                         Text {
-                            text: qsTr("Theme")
+                            text: settingRow.label
                             color: Theme.textOnSurfaceVariant
                             font.pixelSize: Theme.fontSizeBody
                             Layout.preferredWidth: 120
                         }
-                        ComboBox {
-                            model: [qsTr("System"), qsTr("Light"), qsTr("Dark")]
-                            currentIndex: appSettings.theme === "" ? 0
-                                          : (appSettings.theme === "light" ? 1 : 2)
-                            onActivated: function(index) {
-                                appSettings.theme = index === 0 ? "" : (index === 1 ? "light" : "dark")
-                            }
+                        Item {
+                            id: holder
+                            implicitWidth: childrenRect.width
+                            implicitHeight: childrenRect.height
                         }
-                        Item { Layout.fillWidth: true }
-                        MChip { text: qsTr("Accent: system color") }
+                        Text {
+                            text: settingRow.note
+                            visible: text !== ""
+                            color: Theme.textOnSurfaceVariant
+                            font.pixelSize: Theme.fontSizeSmall
+                            wrapMode: Text.Wrap
+                            Layout.fillWidth: true
+                        }
+                        Item { Layout.fillWidth: true; visible: settingRow.note === "" }
                     }
 
-                    RowLayout {
-                        spacing: 16
-                        Text {
-                            text: qsTr("Font")
-                            color: Theme.textOnSurfaceVariant
-                            font.pixelSize: Theme.fontSizeBody
-                            Layout.preferredWidth: 120
+                    SettingRow {
+                        label: qsTr("Theme")
+                        note: appSettings.theme === "" ? qsTr("Follows your system's light or dark mode") : ""
+                        MSegmented {
+                            options: [qsTr("System"), qsTr("Light"), qsTr("Dark")]
+                            currentIndex: appSettings.theme === "" ? 0 : (appSettings.theme === "light" ? 1 : 2)
+                            onActivated: index => appSettings.theme = ["", "light", "dark"][index]
                         }
-                        ComboBox {
+                    }
+
+                    SettingRow {
+                        label: qsTr("Accent")
+                        // Same order as Theme.accentPresets.
+                        readonly property var names: [qsTr("Baseline purple"), qsTr("Indigo"), qsTr("Blue"),
+                                                      qsTr("Teal"), qsTr("Green"), qsTr("Yellow"), qsTr("Orange"),
+                                                      qsTr("Deep orange"), qsTr("Pink")]
+                        function nameOf(color) {
+                            if (color === "")
+                                return qsTr("Your system's accent color")
+                            const i = Theme.accentPresets.indexOf(color)
+                            return i >= 0 ? names[i] : color
+                        }
+                        id: accentRow
+                        note: nameOf(appSettings.accent)
+                        Row {
+                            spacing: 8
+                            Repeater {
+                                // "" = the system's accent, then fixed colors.
+                                model: [""].concat(Theme.accentPresets)
+                                delegate: Rectangle {
+                                    id: swatch
+                                    required property string modelData
+                                    readonly property bool chosen: appSettings.accent === modelData
+                                    width: Theme.controlHeight; height: width; radius: width / 2
+                                    color: modelData === "" ? Theme.accent : modelData
+                                    border.width: chosen ? 3 : 0
+                                    border.color: Theme.textOnSurface
+                                    Text {
+                                        anchors.centerIn: parent
+                                        visible: swatch.modelData === "" || swatch.chosen
+                                        text: swatch.modelData === "" && !swatch.chosen ? Theme.iconCodes.desktop
+                                                                                          : Theme.iconCodes.check
+                                        color: Theme.textFor(swatch.color)
+                                        font.family: Theme.iconFontFamily
+                                        font.pixelSize: 18
+                                    }
+                                    MouseArea {
+                                        id: swatchArea
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        cursorShape: Qt.PointingHandCursor
+                                        onClicked: appSettings.accent = swatch.modelData
+                                    }
+                                    ToolTip.visible: swatchArea.containsMouse
+                                    ToolTip.text: swatch.modelData === "" ? qsTr("System accent")
+                                                                          : accentRow.nameOf(swatch.modelData)
+                                    ToolTip.delay: 400
+                                }
+                            }
+                        }
+                    }
+
+                    SettingRow {
+                        label: qsTr("Language")
+                        MComboBox {
+                            // Names in their own language, so anyone finds theirs.
+                            readonly property var codes: ["", "en", "es", "pt", "zh_CN", "ja", "ko", "id"]
+                            width: 280
+                            model: [qsTr("System"), "English", "Español", "Português (Brasil)",
+                                    "中文（简体）", "日本語", "한국어", "Bahasa Indonesia"]
+                            currentIndex: Math.max(0, codes.indexOf(appSettings.language))
+                            onActivated: function(index) { appSettings.language = codes[index] }
+                        }
+                    }
+
+                    SettingRow {
+                        label: qsTr("Font")
+                        MComboBox {
                             id: fontCombo
-                            Layout.fillWidth: true
+                            width: 280
                             textRole: "label"
                             model: {
                                 const opts = [{ label: qsTr("System default"), family: "" }]
@@ -180,26 +261,15 @@ Item {
                         }
                     }
 
-                    RowLayout {
-                        spacing: 16
-                        Text {
-                            text: qsTr("File chooser")
-                            color: Theme.textOnSurfaceVariant
-                            font.pixelSize: Theme.fontSizeBody
-                            Layout.preferredWidth: 120
-                        }
+                    SettingRow {
+                        label: qsTr("File chooser")
+                        note: appSettings.fileChooser === "kryu"
+                              ? qsTr("Kryu's own dialog, matching the app's look")
+                              : qsTr("Your desktop's native dialog")
                         MSegmented {
                             options: [qsTr("System"), qsTr("Kryu")]
                             currentIndex: appSettings.fileChooser === "kryu" ? 1 : 0
                             onActivated: index => appSettings.fileChooser = index === 1 ? "kryu" : "system"
-                        }
-                        Text {
-                            text: appSettings.fileChooser === "kryu"
-                                  ? qsTr("Kryu's own dialog, matching the app's look")
-                                  : qsTr("Your desktop's native dialog")
-                            color: Theme.textOnSurfaceVariant
-                            font.pixelSize: Theme.fontSizeSmall
-                            Layout.fillWidth: true
                         }
                     }
                 }
@@ -274,6 +344,61 @@ Item {
                         font.pixelSize: Theme.fontSizeSmall
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
+                    }
+                    Text {
+                        text: qsTr("Made by <a href=\"https://github.com/Anifyuli\">Anifyuli</a> · "
+                                   + "<a href=\"https://github.com/Anifyuli/kryu-android-sdk-manager\">Source code on GitHub</a> · MIT License")
+                        textFormat: Text.StyledText
+                        linkColor: Theme.primaryText
+                        color: Theme.textOnSurfaceVariant
+                        font.pixelSize: Theme.fontSizeSmall
+                        wrapMode: Text.WordWrap
+                        Layout.fillWidth: true
+                        onLinkActivated: link => Qt.openUrlExternally(link)
+                        HoverHandler { cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor }
+                    }
+
+                    // Updates (release builds): Windows/macOS install, Linux only tells.
+                    RowLayout {
+                        visible: updater.supported
+                        spacing: 12
+                        Layout.fillWidth: true
+                        Layout.topMargin: 4
+                        Text {
+                            text: {
+                                switch (updater.state) {
+                                case "checking": return qsTr("Checking for updates…")
+                                case "latest": return qsTr("Kryu is up to date.")
+                                case "available": return updater.canInstall
+                                    ? qsTr("Kryu %1 is available.").arg(updater.latestVersion)
+                                    : qsTr("Kryu %1 is available: update it with your package manager.").arg(updater.latestVersion)
+                                case "downloading": return qsTr("Downloading Kryu %1… %2%").arg(updater.latestVersion).arg(Math.max(0, updater.progress))
+                                case "installing": return qsTr("Installing; Kryu restarts when done.")
+                                case "error": return qsTr("Update check failed: %1").arg(updater.error)
+                                default: return updater.canInstall ? qsTr("Updates come from GitHub Releases.")
+                                                                   : qsTr("Kryu tells you when a new version is out.")
+                                }
+                            }
+                            color: updater.state === "available" ? Theme.primaryText : Theme.textOnSurfaceVariant
+                            font.pixelSize: Theme.fontSizeBody
+                            wrapMode: Text.Wrap
+                            Layout.fillWidth: true
+                        }
+                        MButton {
+                            visible: updater.state === "available"
+                            text: qsTr("What's new")
+                            variant: "text"
+                            onClicked: Qt.openUrlExternally(updater.releaseUrl)
+                        }
+                        MButton {
+                            readonly property bool canInstall: updater.canInstall && updater.state === "available"
+                            text: canInstall ? qsTr("Update now") : qsTr("Check for updates")
+                            glyph: canInstall ? Theme.iconCodes.download : Theme.iconCodes.refresh
+                            variant: canInstall ? "filled" : "tonal"
+                            busy: updater.state === "checking" || updater.state === "downloading"
+                            enabled: !busy && updater.state !== "installing"
+                            onClicked: canInstall ? AppState.confirmUpdate(updater.latestVersion) : updater.check()
+                        }
                     }
                 }
             }

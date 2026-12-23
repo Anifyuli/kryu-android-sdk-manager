@@ -31,7 +31,7 @@ for your shells.
 Kryu works next to Android Studio: it uses the same SDK folder and AVDs and
 never changes Studio's own settings.
 
-**Docs:** [Using the app](docs/gui.md) · [Command line](docs/cli.md) ·
+**Docs:** [How-to guides](docs/howto.md) · [Using the app](docs/gui.md) · [Command line](docs/cli.md) ·
 [Changelog](CHANGELOG.md)
 
 ## Features
@@ -73,7 +73,9 @@ never changes Studio's own settings.
 **Interface**
 - Material 3 design that follows your system accent color and light/dark
   mode; the sidebar folds into an icon rail.
-- English and Indonesian.
+- English, Spanish, Portuguese (Brazil), Chinese (Simplified), Japanese,
+  Korean and Indonesian: the system language by default, or pick one in
+  Settings; it switches without a restart.
 
 ## Install
 
@@ -160,7 +162,19 @@ cmake --build build
 ```
 
 The Qt Linguist tools are only needed for translations; without them the UI
-stays in English.
+stays in English. After changing texts, `cmake --build build --target
+update_translations` refreshes the `.ts` files in `i18n/` for translators.
+
+Build options (pass with `-D` to the first `cmake` command):
+
+| Option | Default | What it does |
+|---|---|---|
+| `CMAKE_BUILD_TYPE` | (none) | `Release` for an optimized build, `Debug` while developing. |
+| `KRYU_SELF_UPDATE` | `OFF` | Checks GitHub Releases for a new version at start and in **Settings › About**. Windows and macOS builds also download and install it; Linux builds only show a notice (the package manager updates). The release installers and the Copr/OBS packages turn it on. Leave it off for your own builds: they get no check and no notice, and you update with `git pull`. |
+| `CMAKE_DISABLE_FIND_PACKAGE_PkgConfig` | `OFF` | `ON` builds without FFmpeg, so mirroring uses screenshots. FFmpeg is also skipped when `libavcodec`/`libswscale` aren't found. |
+| `CMAKE_PREFIX_PATH` | (none) | Where Qt is, if not the system Qt (e.g. from the Qt Online Installer). |
+| `CMAKE_OSX_ARCHITECTURES` | host | `"arm64;x86_64"` for a universal macOS build. |
+| `CMAKE_INSTALL_PREFIX` | `/usr/local` | Where `cmake --install build` puts the app, `kryu`, icons, desktop file and completions. |
 
 ## Command line
 
@@ -188,6 +202,7 @@ Every command, option and the completion setup are in
 ```
 ├── src/main.cpp                 # Engine setup, context properties
 ├── src/cli/main.cpp             # The `kryu` command-line tool
+├── src/updater.*                # Update check/install (KRYU_SELF_UPDATE)
 ├── src/backend/                 # C++ QObjects exposed to QML
 │   ├── sdkmanager.*             #   sdkmanager wrapper (lists, install, update)
 │   ├── avdmanager.*             #   avdmanager/emulator, AVD config, skins
@@ -204,7 +219,7 @@ Every command, option and the completion setup are in
 ├── i18n/                        # Translations (Qt Linguist)
 ├── scripts/stream-latency.py    # Live mirroring latency/FPS report
 ├── completions/                 # bash, zsh, fish, PowerShell completion for `kryu`
-├── docs/                        # User guides: app (gui.md), command line (cli.md)
+├── docs/                        # How-to (howto.md), app (gui.md), command line (cli.md)
 ├── debian/ packaging/ *.spec    # Distro packaging
 ```
 

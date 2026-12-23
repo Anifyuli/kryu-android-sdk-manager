@@ -49,7 +49,7 @@ Options can go anywhere on the line: `kryu --json devices` and
 | `kryu sdk uninstall <package>...` | Remove packages. |
 | `kryu sdk update` | Update every installed package. |
 | `kryu sdk licenses` | Accept the SDK licenses. |
-| `kryu sdk starter` | **Start here on a new computer.** Sets up what an Android app needs, like the app's Starter Pack: downloads the command-line tools if missing, then installs Platform-Tools, the newest SDK Platform and Build-Tools, the Emulator and a Google Play system image for your CPU, and creates an emulator "My Phone" when there is none. It shows the plan, with what each part is for, and asks first. `-y`/`--yes`: don't ask. `--no-emulator`: skip the emulator. `--json`: print the plan only. |
+| `kryu sdk starter` | **Start here on a new computer.** Sets up what an Android app needs, like the app's Starter Pack: downloads the command-line tools if missing, then installs Platform-Tools, the newest SDK Platform and Build-Tools, the Emulator and a Google Play system image for your CPU, and creates an emulator "My Phone" when there is none. It shows the plan, with what each part is for, and asks first. `-y`/`--yes`: don't ask. `--no-emulator`: skip the Emulator, the system image and the first emulator (for testing on a real phone). `--json`: print the plan only. |
 | `kryu sdk setup` | Download the Android command-line tools into the SDK folder (Kryu puts them in `cmdline-tools/kryu`, never touching Android Studio's `cmdline-tools/latest`). |
 
 Package paths are written the way `kryu sdk list` prints them, with slashes:

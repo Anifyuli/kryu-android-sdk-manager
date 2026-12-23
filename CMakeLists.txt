@@ -62,8 +62,16 @@ target_link_libraries(kryu-backend PUBLIC
 
 qt_add_executable(kryu-android-sdk-manager
     src/main.cpp
+    src/updater.h
+    src/updater.cpp
     resources.qrc
 )
+# Update check against GitHub Releases, on in release builds and distro
+# packages only: Windows/macOS install the update, Linux shows a notice.
+option(KRYU_SELF_UPDATE "Check GitHub Releases for updates; install them on Windows/macOS" OFF)
+if(KRYU_SELF_UPDATE)
+    target_compile_definitions(kryu-android-sdk-manager PRIVATE KRYU_SELF_UPDATE)
+endif()
 
 # Command-line interface: plain console program, no bundle or GUI subsystem.
 add_executable(kryu src/cli/main.cpp)
@@ -96,9 +104,11 @@ qt_add_qml_module(kryu-android-sdk-manager
         qml/components/MChip.qml
         qml/components/MCheckbox.qml
         qml/components/MSegmented.qml
+        qml/components/MComboBox.qml
         qml/components/MToolTip.qml
         qml/components/MConfirmDialog.qml
         qml/components/TaskPanel.qml
+        qml/components/AccelHelp.qml
         qml/components/MFileDialog.qml
         qml/components/MFolderDialog.qml
         qml/components/KryuFileChooser.qml
@@ -120,7 +130,7 @@ qt_add_qml_module(kryu-android-sdk-manager
 find_package(Qt6 COMPONENTS LinguistTools QUIET)
 if(TARGET Qt6::lrelease)
     qt_add_translations(kryu-android-sdk-manager
-        TS_FILES i18n/kryu_id_ID.ts
+        TS_FILES i18n/kryu_id.ts i18n/kryu_es.ts i18n/kryu_pt.ts i18n/kryu_zh_CN.ts i18n/kryu_ja.ts i18n/kryu_ko.ts
     )
 else()
     # Fallback for minimal Qt installs without LinguistTools: compile .qm

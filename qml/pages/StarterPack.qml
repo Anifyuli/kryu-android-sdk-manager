@@ -63,15 +63,17 @@ Dialog {
           why: qsTr("Turns code and resources into an installable APK or bundle: aapt2, d8, zipalign, apksigner. Gradle picks them up automatically.") },
         { key: "emulator", path: allPaths.indexOf("emulator") >= 0 ? "emulator" : "",
           title: qsTr("Android Emulator"), glyph: Theme.iconCodes.phone,
-          why: qsTr("Runs virtual Android phones and tablets on this computer, so you can test without a real device.") },
+          why: qsTr("Runs virtual Android phones and tablets on this computer. Optional: skip it if you test on a real phone (the system image and first emulator need it).") },
         { key: "image", path: imagePath,
           title: imagePath ? qsTr("System image · Android API %1 (%2)").arg(imageApi).arg(hostAbi) : qsTr("System image"),
           glyph: Theme.iconCodes.sdk,
           why: qsTr("The Android system an emulator boots, with Google Play, built for your computer's processor (%1).").arg(hostAbi) }
     ]
     readonly property var missing: items.filter(i => i.path && installedPaths.indexOf(i.path) < 0)
+    // A system image runs only in the emulator: skipping it skips both.
+    readonly property bool wantEmulator: !skipped["emulator"] || installedPaths.indexOf("emulator") >= 0
     readonly property var chosen: missing.filter(i => !skipped[i.key]
-                                                     && !(i.key === "image" && createEmulator))
+                                                     && !(i.key === "image" && (createEmulator || !wantEmulator)))
     readonly property string deviceId: {
         const ids = avdManager.devices.map(d => d.id)
         return ["medium_phone", "pixel_9", "pixel_8", "pixel_7"].find(id => ids.indexOf(id) >= 0) || ""
@@ -93,7 +95,7 @@ Dialog {
             sdkManager.installMany(paths)
         // The AVD wizard's path: downloads the image (queued after the
         // packages above) and creates the device once it is there.
-        if (createEmulator && canCreate)
+        if (createEmulator && canCreate && wantEmulator)
             avdManager.createVirtualDevice({ name: qsTr("My Phone"), image: imagePath,
                                              device: deviceId, config: { keyboard: "yes" } })
         close()
@@ -160,7 +162,7 @@ Dialog {
                     Text {
                         Layout.alignment: Qt.AlignTop
                         text: Theme.iconCodes.folder
-                        color: Theme.primary
+                        color: Theme.primaryText
                         font.family: Theme.iconFontFamily; font.pixelSize: 22
                     }
                     ColumnLayout {
@@ -232,7 +234,8 @@ Dialog {
                         id: row
                         required property var modelData
                         readonly property bool isInstalled: dlg.installedPaths.indexOf(modelData.path) >= 0
-                        readonly property bool viaEmulator: modelData.key === "image" && dlg.createEmulator
+                        readonly property bool needsEmulator: modelData.key === "image" && !dlg.wantEmulator
+                        readonly property bool viaEmulator: modelData.key === "image" && dlg.createEmulator && dlg.wantEmulator
                         visible: modelData.path !== ""
                         Layout.fillWidth: true
                         spacing: 12
@@ -240,8 +243,9 @@ Dialog {
                         MCheckbox {
                             Layout.alignment: Qt.AlignTop
                             Layout.topMargin: 2
-                            enabled: !row.isInstalled && !row.viaEmulator
-                            checked: row.isInstalled || row.viaEmulator || !dlg.skipped[row.modelData.key]
+                            enabled: !row.isInstalled && !row.viaEmulator && !row.needsEmulator
+                            checked: row.isInstalled || row.viaEmulator
+                                     || (!row.needsEmulator && !dlg.skipped[row.modelData.key])
                             onToggled: {
                                 const s = Object.assign({}, dlg.skipped)
                                 s[row.modelData.key] = !checked
@@ -251,7 +255,7 @@ Dialog {
                         Text {
                             Layout.alignment: Qt.AlignTop
                             text: row.modelData.glyph
-                            color: Theme.primary
+                            color: Theme.primaryText
                             font.family: Theme.iconFontFamily; font.pixelSize: 22
                         }
                         ColumnLayout {
@@ -288,13 +292,14 @@ Dialog {
                     MCheckbox {
                         Layout.alignment: Qt.AlignTop
                         Layout.topMargin: 2
-                        checked: dlg.createEmulator
+                        enabled: dlg.wantEmulator
+                        checked: dlg.createEmulator && dlg.wantEmulator
                         onToggled: dlg.createEmulator = checked
                     }
                     Text {
                         Layout.alignment: Qt.AlignTop
                         text: Theme.iconCodes.phone
-                        color: Theme.primary
+                        color: Theme.primaryText
                         font.family: Theme.iconFontFamily; font.pixelSize: 22
                     }
                     ColumnLayout {
@@ -338,7 +343,7 @@ Dialog {
                             Layout.preferredWidth: 72
                             Layout.alignment: Qt.AlignTop
                             text: modelData[0]
-                            color: Theme.primary
+                            color: Theme.primaryText
                             font.pixelSize: Theme.fontSizeSmall; font.weight: Font.Medium
                         }
                         Text {

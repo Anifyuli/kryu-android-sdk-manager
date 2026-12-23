@@ -252,7 +252,7 @@ Item {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: qsTr("Open")
-                color: Theme.primary
+                color: Theme.primaryText
                 font.pixelSize: Theme.fontSizeSmall
                 font.weight: Font.Medium
                 MouseArea {

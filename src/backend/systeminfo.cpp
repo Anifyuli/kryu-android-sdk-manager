@@ -1,5 +1,9 @@
 #include "systeminfo.h"
 
+#ifdef __GLIBC__
+#include <malloc.h>
+#endif
+
 #include "appsettings.h"
 
 #include <QDir>
@@ -168,9 +172,11 @@ QVariantMap acceleration()
 {
 #if defined(Q_OS_LINUX)
     const QFileInfo kvm(QStringLiteral("/dev/kvm"));
+    const bool cpuFlag = readText(QStringLiteral("/proc/cpuinfo")).contains(QRegularExpression(QStringLiteral("\\b(vmx|svm)\\b")));
     if (!kvm.exists())
         return {{"ok", false}, {"label", QObject::tr("KVM not available")},
-                {"hint", QObject::tr("Enable virtualization (VT-x/AMD-V) in firmware and load the kvm module.")}};
+                {"hint", cpuFlag ? QObject::tr("Load the kvm module (kvm_intel or kvm_amd).")
+                                 : QObject::tr("Virtualization (VT-x/AMD-V) is off: turn it on in the firmware (BIOS/UEFI) settings.")}};
     if (!kvm.isReadable() || !kvm.isWritable())
         return {{"ok", false}, {"label", QObject::tr("KVM: no permission")},
                 {"hint", QObject::tr("Add your user to the 'kvm' group, then log in again.")}};
@@ -197,6 +203,29 @@ SystemInfo::SystemInfo(AppSettings *settings, QObject *parent)
 
 QVariantMap SystemInfo::info() const { return m_info; }
 
+void SystemInfo::setRenderGpu(const QString &name)
+{
+    // Driver strings: "AMD Radeon 680M (radeonsi, rembrandt, ACO, DRM 3.61)",
+    // "NVIDIA GeForce RTX 3050/PCIe/SSE2", "Mesa Intel(R) UHD Graphics 620 (KBL GT2)".
+    QString n = name.section(QLatin1Char('/'), 0, 0);
+    if (!n.startsWith(QLatin1String("llvmpipe")))
+        n = n.section(QStringLiteral(" ("), 0, 0);
+    n.remove(QStringLiteral("(R)")).remove(QStringLiteral("(TM)"));
+    if (n.startsWith(QLatin1String("Mesa ")))
+        n = n.mid(5);
+    m_renderGpu = n.simplified();
+    m_info[QStringLiteral("renderGpu")] = m_renderGpu;
+    emit changed();
+}
+
+void SystemInfo::releaseMemory()
+{
+#ifdef __GLIBC__
+    malloc_trim(0);
+#endif
+    // Windows and macOS allocators return large free blocks by themselves.
+}
+
 void SystemInfo::refresh()
 {
     QVariantMap i;
@@ -209,6 +238,7 @@ void SystemInfo::refresh()
     i[QStringLiteral("ramTotal")] = double(totalRamBytes());
     i[QStringLiteral("ramAvailable")] = double(availableRamBytes());
     i[QStringLiteral("gpus")] = gpus();
+    i[QStringLiteral("renderGpu")] = m_renderGpu;
     i[QStringLiteral("qt")] = QString::fromLatin1(qVersion());
 
     QString desktop = qEnvironmentVariable("XDG_CURRENT_DESKTOP").replace(QLatin1Char(':'), QStringLiteral(" / "));
@@ -239,4 +269,47 @@ void SystemInfo::refresh()
     i[QStringLiteral("accel")] = acceleration();
     m_info = i;
     emit changed();
+    checkAcceleration();
+}
+
+// The emulator's own check (KVM, WHPX/AEHD, Hypervisor.framework) replaces
+// the quick guess above once it answers. Output: "accel:\n<code>\n<message>\naccel".
+void SystemInfo::checkAcceleration()
+{
+#ifdef Q_OS_WIN
+    const QString emulator = m_settings->sdkPath() + QStringLiteral("/emulator/emulator.exe");
+#else
+    const QString emulator = m_settings->sdkPath() + QStringLiteral("/emulator/emulator");
+#endif
+    if (m_accelCheck || !QFileInfo::exists(emulator))
+        return;
+    m_accelCheck = new QProcess(this);
+    connect(m_accelCheck, &QProcess::finished, this, [this, p = m_accelCheck.data()] {
+        p->deleteLater();
+        QStringList lines = QString::fromLocal8Bit(p->readAllStandardOutput()).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        for (QString &l : lines)
+            l = l.trimmed();
+        lines.removeAll(QStringLiteral("accel:"));
+        lines.removeAll(QStringLiteral("accel"));
+        if (lines.size() < 2)
+            return;
+        bool isCode = false;
+        const int code = lines.takeFirst().toInt(&isCode);
+        if (!isCode)
+            return;
+        const QString message = lines.join(QLatin1Char(' '));
+        QVariantMap accel = m_info.value(QStringLiteral("accel")).toMap();
+        const bool ok = code == 0;
+        // "KVM (version 12) is installed and usable." -> "KVM ready"
+        const QString name = message.section(QLatin1Char(' '), 0, 0).section(QLatin1Char('('), 0, 0);
+        accel[QStringLiteral("ok")] = ok;
+        accel[QStringLiteral("label")] = ok ? tr("%1 ready").arg(name) : tr("Acceleration not ready");
+        accel[QStringLiteral("detail")] = message;
+        accel[QStringLiteral("checked")] = true;
+        if (ok)
+            accel[QStringLiteral("hint")] = QString();
+        m_info[QStringLiteral("accel")] = accel;
+        emit changed();
+    });
+    m_accelCheck->start(emulator, {QStringLiteral("-accel-check")});
 }

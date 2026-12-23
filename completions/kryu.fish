@@ -68,7 +68,7 @@ complete -c kryu -n '__kryu_args sdk' -a licenses -d 'Accept SDK licenses'
 complete -c kryu -n '__kryu_args sdk' -a setup -d 'Download the command-line tools'
 complete -c kryu -n '__kryu_args sdk' -a starter -d 'Set up what an app needs, with a first emulator'
 complete -c kryu -n '__kryu_under sdk starter' -s y -l yes -d "Don't ask"
-complete -c kryu -n '__kryu_under sdk starter' -l no-emulator -d 'No first emulator'
+complete -c kryu -n '__kryu_under sdk starter' -l no-emulator -d 'Skip the emulator and system image'
 complete -c kryu -n '__kryu_under sdk list' -l available -d 'Packages not installed'
 complete -c kryu -n '__kryu_under sdk list' -l updates -d 'Updates only'
 

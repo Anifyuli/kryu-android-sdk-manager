@@ -6,6 +6,62 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Updates: the Windows and macOS installers from GitHub Releases check for a
+  new version, then download and install it (`.msi`, portable `.zip` or
+  `.dmg`) and restart. Linux packages show a notice; the package manager
+  updates. Builds from source don't check (CMake option `KRYU_SELF_UPDATE`,
+  off by default).
+- How-to guides (docs/howto.md): setup, emulators, phones, packages, tools,
+  updates and troubleshooting, in the app and on the command line.
+- Tools: asdf installs from the installer list, like mise. Watchman installs
+  through mise where the system has no package (Fedora, openSUSE, Windows);
+  a tool the chosen installer lacks comes from the next one that has it.
+- Settings › About: author credit and links to GitHub.
+- Languages: English, Spanish, Portuguese (Brazil), Chinese (Simplified),
+  Japanese, Korean and Indonesian, picked in Settings › Appearance ›
+  Language (default: the system's) and switched without a restart.
+- mise, declaratively: Environment can write the variables to mise's config
+  (`conf.d/kryu.toml`); Tools can only add tools to mise's config, shows those
+  not installed yet and installs them with `mise install`.
+- SDK Packages: a Size column (download size, or space on disk once
+  installed), and the install confirmation shows the total download.
+- Dashboard › Setup help: emulator acceleration as the emulator's own
+  `-accel-check` reports it (KVM, WHPX/AEHD, Hypervisor.framework), with
+  setup steps for this computer's OS and commands to copy.
+
+### Changed
+- The Emulator is optional in the Starter Pack: unticking it also skips the
+  system image and first emulator. `kryu sdk starter --no-emulator` skips all
+  three.
+- Dashboard text wraps instead of being cut off with "…".
+- Dashboard › Graphics names the GPU Kryu renders on, so a launch on the
+  dGPU (Windows GPU preference, `prime-run`, `DRI_PRIME=1`) shows the dGPU;
+  all GPUs are listed underneath. Windows and macOS show a GPU now too.
+- Windows: emulator acceleration is checked instead of "not verified".
+- Selectors (level filter, language, font, AVD options, …) are pills the
+  height of the buttons, in Material 3 filled-field colors (neutral fill,
+  thin outline) so they don't look like the tonal buttons beside them.
+- Browse and Detect sit level with the SDK and Java path fields.
+- Settings › Appearance: the accent can be picked (the system's, or one of
+  the Material 3 seed colors, by name); a system accent changed while Kryu
+  runs recolors it at once; theme is a System/Light/Dark switch, and every row lines up
+  with a short note beside it.
+- Package search covers both tabs, matches each word anywhere in the name,
+  path, version or group ("38", "play arm64 36") and falls back to fuzzy
+  matching ("bldtls").
+- Text and outlined buttons and links use an accent tone that stays readable
+  on accent-tinted cards and with any system accent.
+- Less memory: pages are built when first opened (about 30 MB less at
+  start, and the SDK and emulator lists load once instead of twice);
+  Emulators, Environment, Tools, Logs and Settings are let go a minute after
+  you leave them and the memory goes back to the system (about 13 MB after
+  visiting them); file choosers and the Starter Pack are only made when
+  opened; SDK Packages no longer copies the size tables for every row.
+
+### Removed
+- fvm from Tools (mise and asdf manage Flutter versions).
+
 ## [0.4.0] - 2026-12-23
 
 ### Added

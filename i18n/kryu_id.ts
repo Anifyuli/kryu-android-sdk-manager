@@ -1,0 +1,3924 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="id">
+<context>
+    <name>AccelHelp</name>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Turn on virtualization in the firmware</source>
+        <translation>Aktifkan virtualisasi di firmware</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Restart into the BIOS/UEFI settings and enable Intel Virtualization Technology (VT-x) or AMD SVM Mode. Task Manager › Performance › CPU shows “Virtualization: Enabled” when it is on.</source>
+        <translation>Mulai ulang ke pengaturan BIOS/UEFI lalu aktifkan Intel Virtualization Technology (VT-x) atau AMD SVM Mode. Task Manager › Performance › CPU menampilkan “Virtualization: Enabled” bila sudah aktif.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Turn on Windows Hypervisor Platform</source>
+        <translation>Aktifkan Windows Hypervisor Platform</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>In PowerShell as administrator (or Turn Windows features on or off), then restart:</source>
+        <translation>Di PowerShell sebagai administrator (atau lewat Turn Windows features on or off), lalu mulai ulang:</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Or: the Android Emulator hypervisor driver</source>
+        <translation>Atau: driver hypervisor Android Emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Without Hyper-V, install “Android Emulator hypervisor driver” from SDK Packages › SDK Tools, then run this as administrator:</source>
+        <translation>Tanpa Hyper-V, pasang “Android Emulator hypervisor driver” dari Paket SDK › SDK Tools, lalu jalankan ini sebagai administrator:</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Check</source>
+        <translation>Periksa</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>The emulator's own test (Check again runs it too):</source>
+        <translation>Tes bawaan emulator (Periksa lagi juga menjalankannya):</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Nothing to install</source>
+        <translation>Tidak ada yang perlu dipasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>The emulator uses Apple's Hypervisor.framework, built into macOS 11 and newer.</source>
+        <translation>Emulator memakai Hypervisor.framework milik Apple, bawaan macOS 11 ke atas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Pick the right system image</source>
+        <translation>Pilih system image yang tepat</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Apple silicon runs arm64-v8a images; Intel Macs run x86_64 images. Other ABIs are slow or don't start.</source>
+        <translation>Apple silicon menjalankan image arm64-v8a; Mac Intel menjalankan image x86_64. ABI lain lambat atau tidak bisa jalan.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Restart into the BIOS/UEFI settings and enable Intel VT-x or AMD-V (SVM Mode). This prints a number above 0 when it is on:</source>
+        <translation>Mulai ulang ke pengaturan BIOS/UEFI lalu aktifkan Intel VT-x atau AMD-V (SVM Mode). Perintah ini menampilkan angka di atas 0 bila sudah aktif:</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Load KVM</source>
+        <translation>Muat KVM</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Most distributions load it by themselves. If /dev/kvm is missing (kvm_intel on Intel):</source>
+        <translation>Kebanyakan distro memuatnya sendiri. Jika /dev/kvm tidak ada (kvm_intel untuk Intel):</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Allow your user to use it</source>
+        <translation>Izinkan pengguna Anda memakainya</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Then log out and back in:</source>
+        <translation>Lalu keluar dan masuk lagi:</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Emulator acceleration</source>
+        <translation>Akselerasi emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>The emulator runs Android in a virtual machine; without the CPU's virtualization it is very slow or won't start.</source>
+        <translation>Emulator menjalankan Android di mesin virtual; tanpa virtualisasi CPU, emulator sangat lambat atau tidak bisa jalan.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Emulator check: %1</source>
+        <translation>Pemeriksaan emulator: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Install the Android Emulator (SDK Packages) for a full check.</source>
+        <translation>Pasang Android Emulator (Paket SDK) untuk pemeriksaan lengkap.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Copy</source>
+        <translation>Salin</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Android's guide</source>
+        <translation>Panduan Android</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Check again</source>
+        <translation>Periksa lagi</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Close</source>
+        <translation>Tutup</translation>
+    </message>
+</context>
+<context>
+    <name>AdbManager</name>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>adb not found. Install Platform-Tools from SDK Packages.</source>
+        <translation>adb tidak ditemukan. Pasang Platform-Tools dari Paket SDK.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>adb %1 failed: %2</source>
+        <translation>adb %1 gagal: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Pairing with %1 …</source>
+        <translation>Memasangkan dengan %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Connecting to %1 …</source>
+        <translation>Menghubungkan ke %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%1 may sleep again (original settings restored).</source>
+        <translation>%1 boleh tidur lagi (pengaturan asli dikembalikan).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%1 will stay awake until you turn Keep Awake off.</source>
+        <translation>%1 tetap menyala sampai Anda mematikan Jaga Tetap Menyala.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>A command is still running.</source>
+        <translation>Masih ada perintah yang berjalan.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>adb not found.
+</source>
+        <translation>adb tidak ditemukan.
+</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>[exit %1]
+</source>
+        <translation>[exit %1]
+</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Stopping %1 …</source>
+        <translation>Menghentikan %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Rebooting %1 …</source>
+        <translation>Memulai ulang %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Installing %1 on %2 …</source>
+        <translation>Memasang %1 di %2 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Installed %1.</source>
+        <translation>%1 terpasang.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Screenshot failed.</source>
+        <translation>Tangkapan layar gagal.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Screenshot saved to %1</source>
+        <translation>Tangkapan layar disimpan ke %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>scrcpy-server exited (%1): %2</source>
+        <translation>scrcpy-server berhenti (%1): %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>scrcpy-server did not accept the connection.</source>
+        <translation>scrcpy-server tidak menerima koneksi.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Screen stream closed.</source>
+        <translation>Stream layar ditutup.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Video decoding failed: %1</source>
+        <translation>Dekode video gagal: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Streaming the screen of %1.</source>
+        <translation>Menampilkan layar %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%1 Falling back to screenshots.</source>
+        <translation>%1 Beralih ke tangkapan layar.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Screen capture of %1 failed; mirroring stopped.</source>
+        <translation>Tangkapan layar %1 gagal; mirroring dihentikan.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Sound needs scrcpy. Install it from the Tools page or your package manager.</source>
+        <translation>Suara butuh scrcpy. Pasang dari halaman Alat atau package manager Anda.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Sound from %1 stopped (exit %2). Needs Android 11 or newer.%3</source>
+        <translation>Suara dari %1 berhenti (exit %2). Butuh Android 11 atau lebih baru.%3</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Playing sound from %1 on this computer.</source>
+        <translation>Memutar suara dari %1 di komputer ini.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>scrcpy not found. Install it from the Tools page or your package manager.</source>
+        <translation>scrcpy tidak ditemukan. Pasang dari halaman Alat atau package manager Anda.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>scrcpy started for %1.</source>
+        <translation>scrcpy dijalankan untuk %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Failed to start scrcpy.</source>
+        <translation>Gagal menjalankan scrcpy.</translation>
+    </message>
+</context>
+<context>
+    <name>AvdManager</name>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>A name and a system image are required.</source>
+        <translation>Nama dan system image wajib diisi.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>SD card image not found: %1</source>
+        <translation>Image kartu SD tidak ditemukan: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Downloading %1 before creating '%2' …</source>
+        <translation>Mengunduh %1 sebelum membuat '%2' …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Imported</source>
+        <translation>Diimpor</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Kryu</source>
+        <translation>Kryu</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>SDK</source>
+        <translation>SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Android Studio</source>
+        <translation>Android Studio</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Generic</source>
+        <translation>Generik</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Skin source not found: %1</source>
+        <translation>Sumber skin tidak ditemukan: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Could not extract %1 (is it a zip?).</source>
+        <translation>Tidak dapat mengekstrak %1 (apakah ini zip?).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Imported device frame '%1'.</source>
+        <translation>Bingkai perangkat '%1' diimpor.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>No emulator skin (a folder with a 'layout' file) found in %1.</source>
+        <translation>Tidak ada skin emulator (folder berisi berkas 'layout') di %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Android Open Source</source>
+        <translation>Android Open Source</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Google Play Store</source>
+        <translation>Google Play Store</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Google APIs</source>
+        <translation>Google APIs</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>AVD name and system image are required.</source>
+        <translation>Nama AVD dan system image wajib diisi.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>avdmanager not found. Install command-line tools first.</source>
+        <translation>avdmanager tidak ditemukan. Pasang command-line tools dulu.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Another operation is running; AVD '%1' creation queued.</source>
+        <translation>Ada operasi lain yang berjalan; pembuatan AVD '%1' masuk antrean.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Creating AVD '%1' …</source>
+        <translation>Membuat AVD '%1' …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Deleted AVD '%1'.</source>
+        <translation>AVD '%1' dihapus.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Could not open config.ini for AVD '%1'.</source>
+        <translation>Tidak dapat membuka config.ini untuk AVD '%1'.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid value '%1' for %2.</source>
+        <translation>Nilai tidak valid '%1' untuk %2 diabaikan.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid device frame: %1</source>
+        <translation>Bingkai perangkat tidak valid diabaikan: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Failed to write config.ini for AVD '%1'.</source>
+        <translation>Gagal menulis config.ini untuk AVD '%1'.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>AVD '%1' configuration updated.</source>
+        <translation>Konfigurasi AVD '%1' diperbarui.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Emulator binary not found. Install the 'emulator' package.</source>
+        <translation>Binary emulator tidak ditemukan. Pasang paket 'emulator'.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Launching emulator '%1' …</source>
+        <translation>Menjalankan emulator '%1' …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Failed to launch emulator '%1'.</source>
+        <translation>Gagal menjalankan emulator '%1'.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Could not list device definitions.</source>
+        <translation>Tidak dapat menampilkan daftar definisi perangkat.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>AVD '%1' created.</source>
+        <translation>AVD '%1' dibuat.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Failed to create AVD '%1' (exit %2).</source>
+        <translation>Gagal membuat AVD '%1' (exit %2).</translation>
+    </message>
+</context>
+<context>
+    <name>AvdPage</name>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>No frame</source>
+        <translation>Tanpa bingkai</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Emulator (AVD)</source>
+        <translation>Emulator (AVD)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Downloading image for %1…</source>
+        <translation>Mengunduh image untuk %1…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Refresh</source>
+        <translation>Muat ulang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Create Virtual Device</source>
+        <translation>Buat Perangkat Virtual</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>No virtual device yet.
+Click “Create Virtual Device” to add one.</source>
+        <translation>Belum ada perangkat virtual.
+Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Running</source>
+        <translation>Berjalan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Edit</source>
+        <translation>Ubah</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stop</source>
+        <translation>Hentikan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Start</source>
+        <translation>Jalankan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Delete</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stop the emulator before deleting it</source>
+        <translation>Hentikan emulator sebelum menghapusnya</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Delete emulator '%1'?</source>
+        <translation>Hapus emulator '%1'?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Its disk, snapshots and settings are deleted. This cannot be undone.</source>
+        <translation>Disk, snapshot, dan pengaturannya ikut terhapus. Tindakan ini tidak bisa dibatalkan.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Edit AVD</source>
+        <translation>Ubah AVD</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Display name</source>
+        <translation>Nama tampilan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>CPU cores</source>
+        <translation>Inti CPU</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>e.g. 4</source>
+        <translation>mis. 4</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>RAM (MB)</source>
+        <translation>RAM (MB)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>e.g. 2048</source>
+        <translation>mis. 2048</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>VM heap (MB)</source>
+        <translation>VM heap (MB)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>e.g. 256</source>
+        <translation>mis. 256</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Internal storage</source>
+        <translation>Penyimpanan internal</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>e.g. 6G or 800M</source>
+        <translation>mis. 6G atau 800M</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Graphics acceleration</source>
+        <translation>Akselerasi grafis</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Device frame</source>
+        <translation>Bingkai perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Enable hardware keyboard</source>
+        <translation>Aktifkan keyboard fisik</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Always cold boot (skip Quick Boot snapshot)</source>
+        <translation>Selalu cold boot (lewati snapshot Quick Boot)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Hardware</source>
+        <translation>Perangkat keras</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Device profile</source>
+        <translation>Profil perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Custom</source>
+        <translation>Kustom</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Screen</source>
+        <translation>Layar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Orientation</source>
+        <translation>Orientasi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Landscape</source>
+        <translation>Lanskap</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Portrait</source>
+        <translation>Potret</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Frame</source>
+        <translation>Bingkai</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>None</source>
+        <translation>Tidak ada</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Keyboard input</source>
+        <translation>Input keyboard</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Off — the emulator's side buttons won't respond</source>
+        <translation>Mati: tombol samping emulator tidak akan merespons</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>On</source>
+        <translation>Hidup</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cameras</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Front: %1  ·  Back: %2</source>
+        <translation>Depan: %1  ·  Belakang: %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>System</source>
+        <translation>Sistem</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Target</source>
+        <translation>Target</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>ABI</source>
+        <translation>ABI</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Image</source>
+        <translation>Image</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Boot</source>
+        <translation>Boot</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cold boot</source>
+        <translation>Cold boot</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Quick boot (snapshot)</source>
+        <translation>Quick boot (snapshot)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Performance</source>
+        <translation>Performa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>RAM</source>
+        <translation>RAM</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>VM heap</source>
+        <translation>VM heap</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Graphics</source>
+        <translation>Grafis</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Storage &amp; network</source>
+        <translation>Penyimpanan &amp; jaringan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>SD card</source>
+        <translation>Kartu SD</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Yes</source>
+        <translation>Ya</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Network</source>
+        <translation>Jaringan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>latency %1</source>
+        <translation>latensi %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Running as %1</source>
+        <translation>Berjalan sebagai %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>battery %1%</source>
+        <translation>baterai %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stopped</source>
+        <translation>Berhenti</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Open folder</source>
+        <translation>Buka folder</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Import device frame (.zip)</source>
+        <translation>Impor bingkai perangkat (.zip)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Zip archives (*.zip)</source>
+        <translation>Arsip zip (*.zip)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Import device frame folder</source>
+        <translation>Impor folder bingkai perangkat</translation>
+    </message>
+</context>
+<context>
+    <name>AvdWizard</name>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Add Device</source>
+        <translation>Tambah Perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Phone</source>
+        <translation>Ponsel</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Tablet</source>
+        <translation>Tablet</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Wear OS</source>
+        <translation>Wear OS</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Desktop</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>TV</source>
+        <translation>TV</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Automotive</source>
+        <translation>Otomotif</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>XR</source>
+        <translation>XR</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>API %1 · Android %2</source>
+        <translation>API %1 · Android %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>API %1</source>
+        <translation>API %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>No frame</source>
+        <translation>Tanpa bingkai</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Optimal</source>
+        <translation>Optimal</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Form factor</source>
+        <translation>Jenis perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Show obsolete profiles</source>
+        <translation>Tampilkan profil usang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Search for a device by name</source>
+        <translation>Cari perangkat berdasarkan nama</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Name</source>
+        <translation>Nama</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Play</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>API</source>
+        <translation>API</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Width</source>
+        <translation>Lebar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Height</source>
+        <translation>Tinggi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Density</source>
+        <translation>Kepadatan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Loading device profiles… (needs command-line tools)</source>
+        <translation>Memuat profil perangkat… (butuh command-line tools)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Configure virtual device</source>
+        <translation>Atur perangkat virtual</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Device</source>
+        <translation>Perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Additional settings</source>
+        <translation>Pengaturan tambahan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Select system image</source>
+        <translation>Pilih system image</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Use the filters to find the system image you prefer. The combination of device profile and system image is only an approximation of the equivalent physical hardware.</source>
+        <translation>Gunakan filter untuk menemukan system image yang Anda inginkan. Kombinasi profil perangkat dan system image hanya mendekati perangkat keras fisik yang setara.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Services</source>
+        <translation>Layanan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>All</source>
+        <translation>Semua</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>System Image</source>
+        <translation>System Image</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>ABI</source>
+        <translation>ABI</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Loading system images…</source>
+        <translation>Memuat system image…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>No compatible system image.</source>
+        <translation>Tidak ada system image yang kompatibel.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Show unsupported system images</source>
+        <translation>Tampilkan system image yang tidak didukung</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Device skin</source>
+        <translation>Skin perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Import…</source>
+        <translation>Impor…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Camera</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Front</source>
+        <translation>Depan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Emulated</source>
+        <translation>Diemulasikan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>None</source>
+        <translation>Tidak ada</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Webcam</source>
+        <translation>Webcam</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Rear</source>
+        <translation>Belakang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>VirtualScene</source>
+        <translation>VirtualScene</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Network</source>
+        <translation>Jaringan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Speed</source>
+        <translation>Kecepatan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Full</source>
+        <translation>Penuh</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Latency</source>
+        <translation>Latensi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Startup</source>
+        <translation>Startup</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Orientation</source>
+        <translation>Orientasi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Portrait</source>
+        <translation>Potret</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Landscape</source>
+        <translation>Lanskap</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Default boot</source>
+        <translation>Boot bawaan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Quick</source>
+        <translation>Cepat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Cold</source>
+        <translation>Cold</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Enable keyboard input (also needed by the emulator's side buttons)</source>
+        <translation>Aktifkan input keyboard (juga dibutuhkan tombol samping emulator)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Storage</source>
+        <translation>Penyimpanan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Internal storage</source>
+        <translation>Penyimpanan internal</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Expanded storage</source>
+        <translation>Penyimpanan tambahan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Custom</source>
+        <translation>Kustom</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Existing image</source>
+        <translation>Image yang ada</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>SD card size</source>
+        <translation>Ukuran kartu SD</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>SD card image</source>
+        <translation>Image kartu SD</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>/path/to/sdcard.img</source>
+        <translation>/path/ke/sdcard.img</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Browse…</source>
+        <translation>Telusuri…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Emulated performance</source>
+        <translation>Performa emulasi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>CPU cores</source>
+        <translation>Inti CPU</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Graphics acceleration</source>
+        <translation>Akselerasi grafis</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Automatic</source>
+        <translation>Otomatis</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Hardware</source>
+        <translation>Perangkat keras</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Software</source>
+        <translation>Software</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>RAM</source>
+        <translation>RAM</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>VM heap size</source>
+        <translation>Ukuran VM heap</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Preferred ABI</source>
+        <translation>ABI pilihan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>The system image will be downloaded first</source>
+        <translation>System image akan diunduh terlebih dahulu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>OEM</source>
+        <translation>OEM</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Supported API</source>
+        <translation>API didukung</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>API level</source>
+        <translation>Level API</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Translated ABI</source>
+        <translation>ABI terjemahan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Screen</source>
+        <translation>Layar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Resolution</source>
+        <translation>Resolusi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source> profiles</source>
+        <translation> profil</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Previous</source>
+        <translation>Sebelumnya</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Next</source>
+        <translation>Berikutnya</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Finish</source>
+        <translation>Selesai</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Choose an SD card image</source>
+        <translation>Pilih image kartu SD</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Disk images (*.img *.iso)</source>
+        <translation>Image disk (*.img *.iso)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>All files (*)</source>
+        <translation>Semua berkas (*)</translation>
+    </message>
+</context>
+<context>
+    <name>CommandRunner</name>
+    <message>
+        <location filename="../src/backend/commandrunner.cpp"/>
+        <source>Another command is still running.</source>
+        <translation>Perintah lain masih berjalan.</translation>
+    </message>
+</context>
+<context>
+    <name>DashboardPage</name>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Dashboard</source>
+        <translation>Dasbor</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Your Android development environment at a glance</source>
+        <translation>Lingkungan pengembangan Android Anda dalam sekali lihat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Starter Pack</source>
+        <translation>Paket Pemula</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Refresh All</source>
+        <translation>Muat Ulang Semua</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Development machine</source>
+        <translation>Mesin pengembangan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Setup help</source>
+        <translation>Bantuan setup</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Processor</source>
+        <translation>Prosesor</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 threads</source>
+        <translation>%1 thread</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Memory</source>
+        <translation>Memori</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 available</source>
+        <translation>%1 tersedia</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Graphics</source>
+        <translation>Grafis</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>GPUs: %1</source>
+        <translation>GPU: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>SDK storage</source>
+        <translation>Penyimpanan SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 free</source>
+        <translation>%1 kosong</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>of %1 on %2</source>
+        <translation>dari %1 di %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Desktop</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Display</source>
+        <translation>Layar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Emulator acceleration</source>
+        <translation>Akselerasi emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Runtime</source>
+        <translation>Runtime</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Disk usage · %1</source>
+        <translation>Pemakaian disk · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 used of %2 (%3%)</source>
+        <translation>%1 terpakai dari %2 (%3%)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Android SDK</source>
+        <translation>Android SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Tools missing</source>
+        <translation>Alat belum lengkap</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 installed</source>
+        <translation>%1 terpasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 update(s) available · %2</source>
+        <translation>%1 pembaruan tersedia · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Packages</source>
+        <translation>Paket</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Install Tools</source>
+        <translation>Pasang Alat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Location</source>
+        <translation>Lokasi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Emulators</source>
+        <translation>Emulator</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%n AVD(s)</source>
+        <translation>
+            <numerusform>%n AVD</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>No emulator yet — create one with a device frame.</source>
+        <translation>Belum ada emulator. Buat satu dengan bingkai perangkat.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Create</source>
+        <translation>Buat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Manage</source>
+        <translation>Kelola</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Java (JAVA_HOME)</source>
+        <translation>Java (JAVA_HOME)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Not configured</source>
+        <translation>Belum diatur</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Gradle needs JDK 17 or newer.</source>
+        <translation>Gradle butuh JDK 17 atau lebih baru.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Detect</source>
+        <translation>Deteksi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Choose</source>
+        <translation>Pilih</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Toolchain</source>
+        <translation>Toolchain</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 / %2 SDK tools</source>
+        <translation>%1 / %2 alat SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 of %2 supporting tools found</source>
+        <translation>%1 dari %2 alat pendukung ditemukan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Details</source>
+        <translation>Detail</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Downloading command-line tools… %1%</source>
+        <translation>Mengunduh command-line tools… %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Select Android SDK Path</source>
+        <translation>Pilih Path Android SDK</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>The device restarts; unsaved work in its apps is lost.</source>
+        <translation>Perangkat akan dimulai ulang; pekerjaan yang belum disimpan di aplikasinya akan hilang.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>The device restarts into %1 and leaves Android until you boot it again.</source>
+        <translation>Perangkat dimulai ulang ke %1 dan keluar dari Android sampai Anda menyalakannya lagi.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Back</source>
+        <translation>Kembali</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Home</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Recent apps</source>
+        <translation>Aplikasi terbaru</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Volume down</source>
+        <translation>Volume turun</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Volume up</source>
+        <translation>Volume naik</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Power</source>
+        <translation>Daya</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Auto (match model)</source>
+        <translation>Otomatis (sesuai model)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>No frame</source>
+        <translation>Tanpa bingkai</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Unauthorized: allow USB debugging on the device</source>
+        <translation>Belum diizinkan: izinkan USB debugging di perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Offline</source>
+        <translation>Offline</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Android %1 (API %2)</source>
+        <translation>Android %1 (API %2)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>%1% battery</source>
+        <translation>Baterai %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Devices</source>
+        <translation>Perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pair</source>
+        <translation>Pasangkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Connect</source>
+        <translation>Hubungkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>adb not found. Install Android SDK Platform-Tools from SDK Packages.</source>
+        <translation>adb tidak ditemukan. Pasang Android SDK Platform-Tools dari Paket SDK.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>No device connected.
+Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugging.</source>
+        <translation>Tidak ada perangkat terhubung.
+Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan untuk wireless debugging.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Saved devices</source>
+        <translation>Perangkat tersimpan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Forget</source>
+        <translation>Lupakan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Select a device</source>
+        <translation>Pilih perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Saved</source>
+        <translation>Tersimpan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Save</source>
+        <translation>Simpan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Disconnect</source>
+        <translation>Putuskan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Stop Screen</source>
+        <translation>Hentikan Layar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Show Screen</source>
+        <translation>Tampilkan Layar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pop Out</source>
+        <translation>Lepas Jendela</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>scrcpy (no frame)</source>
+        <translation>scrcpy (tanpa bingkai)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>scrcpy draws its own window, so it cannot show the device frame</source>
+        <translation>scrcpy menggambar jendelanya sendiri, jadi tidak bisa menampilkan bingkai perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Staying Awake</source>
+        <translation>Tetap Menyala</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Keep Awake</source>
+        <translation>Jaga Tetap Menyala</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>The device never sleeps. Click to restore its original sleep settings.</source>
+        <translation>Perangkat tidak pernah tidur. Klik untuk mengembalikan pengaturan tidur aslinya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Stop the device from sleeping (stays on while powered, longest screen timeout). Your original settings are restored when you turn it off.</source>
+        <translation>Cegah perangkat tidur (tetap menyala saat diisi daya, batas waktu layar terlama). Pengaturan asli Anda dikembalikan saat fitur ini dimatikan.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screen Off</source>
+        <translation>Layar Mati</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Turn Screen Off</source>
+        <translation>Matikan Layar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Keep mirroring and controlling the phone with its own screen dark (saves battery). Turned back on when mirroring stops.</source>
+        <translation>Tetap mencerminkan dan mengendalikan ponsel dengan layarnya sendiri gelap (hemat baterai). Dinyalakan lagi saat mirroring berhenti.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Sound</source>
+        <translation>Suara</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Playing the device's sound here. Click to stop.</source>
+        <translation>Memutar suara perangkat di sini. Klik untuk berhenti.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Play the device's sound on this computer (Android 11 or newer)</source>
+        <translation>Putar suara perangkat di komputer ini (Android 11 atau lebih baru)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screenshot</source>
+        <translation>Tangkapan layar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Install APK…</source>
+        <translation>Pasang APK…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Reboot…</source>
+        <translation>Mulai ulang…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Reboot</source>
+        <translation>Mulai ulang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Reboot to recovery</source>
+        <translation>Mulai ulang ke recovery</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Reboot to bootloader</source>
+        <translation>Mulai ulang ke bootloader</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Frame</source>
+        <translation>Bingkai</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Shown in a floating window</source>
+        <translation>Ditampilkan di jendela mengambang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Bring Back</source>
+        <translation>Kembalikan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Open in a floating window</source>
+        <translation>Buka di jendela mengambang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Live stream via scrcpy-server</source>
+        <translation>Stream langsung lewat scrcpy-server</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screenshot mode (slow): the stream failed, see Logs</source>
+        <translation>Mode tangkapan layar (lambat): stream gagal, lihat Log</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screenshot mode (install scrcpy for a smooth stream)</source>
+        <translation>Mode tangkapan layar (pasang scrcpy agar stream mulus)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>ADB console</source>
+        <translation>Konsol ADB</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Clear</source>
+        <translation>Bersihkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Packages</source>
+        <translation>Paket</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Logcat</source>
+        <translation>Logcat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Battery</source>
+        <translation>Baterai</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Properties</source>
+        <translation>Properti</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Storage</source>
+        <translation>Penyimpanan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Wireless (tcpip 5555)</source>
+        <translation>Nirkabel (tcpip 5555)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>shell ls /sdcard   ·   install app.apk   ·   logcat -d</source>
+        <translation>shell ls /sdcard   ·   install app.apk   ·   logcat -d</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Stop</source>
+        <translation>Hentikan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Run</source>
+        <translation>Jalankan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Device</source>
+        <translation>Perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Minimize</source>
+        <translation>Minimalkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Back to Kryu</source>
+        <translation>Kembali ke Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Power (hold for the power menu)</source>
+        <translation>Daya (tahan untuk menu daya)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Take screenshot</source>
+        <translation>Ambil tangkapan layar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Zoom in</source>
+        <translation>Perbesar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Zoom out</source>
+        <translation>Perkecil</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rotate left</source>
+        <translation>Putar ke kiri</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rotate right</source>
+        <translation>Putar ke kanan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>More</source>
+        <translation>Lainnya</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Sound on this computer</source>
+        <translation>Suara di komputer ini</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Turn device screen off</source>
+        <translation>Matikan layar perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Keep screen awake</source>
+        <translation>Jaga layar tetap menyala</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Open in scrcpy</source>
+        <translation>Buka di scrcpy</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.</source>
+        <translation>Waktu sejak data video perangkat tiba di komputer ini sampai tampil di layar, dan jumlah frame yang ditampilkan per detik. Encoding di perangkat dan transfer USB belum termasuk.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pair with wireless debugging</source>
+        <translation>Pasangkan dengan wireless debugging</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>On the device: Developer options › Wireless debugging › Pair device with pairing code. Enter the IP address &amp; port and the code shown there.</source>
+        <translation>Di perangkat: Opsi developer › Wireless debugging › Sambungkan perangkat dengan kode penyambungan. Masukkan alamat IP &amp; port serta kode yang tampil di sana.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>IP address &amp; port</source>
+        <translation>Alamat IP &amp; port</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pairing code</source>
+        <translation>Kode penyambungan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>After pairing, use Connect with the port shown on the Wireless debugging screen.</source>
+        <translation>Setelah dipasangkan, pakai Hubungkan dengan port yang tampil di layar Wireless debugging.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Connect to a device</source>
+        <translation>Hubungkan ke perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Save this device</source>
+        <translation>Simpan perangkat ini</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Name (optional)</source>
+        <translation>Nama (opsional)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Save device</source>
+        <translation>Simpan perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Name</source>
+        <translation>Nama</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Saved wireless devices can be reconnected from the list.</source>
+        <translation>Perangkat nirkabel yang tersimpan bisa dihubungkan lagi dari daftar.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>The name is shown whenever this device is plugged in.</source>
+        <translation>Nama ini ditampilkan setiap kali perangkat ini dicolokkan.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Choose an APK to install</source>
+        <translation>Pilih APK untuk dipasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Android packages (*.apk)</source>
+        <translation>Paket Android (*.apk)</translation>
+    </message>
+</context>
+<context>
+    <name>EnvManager</name>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Android SDK root</source>
+        <translation>Root Android SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Android SDK root (legacy)</source>
+        <translation>Root Android SDK (lama)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>NDK for Flutter / React Native / CMake builds</source>
+        <translation>NDK untuk build Flutter / React Native / CMake</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Java home for Gradle/Android builds</source>
+        <translation>Java home untuk build Gradle/Android</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Bash</source>
+        <translation>Bash</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Zsh</source>
+        <translation>Zsh</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Fish</source>
+        <translation>Fish</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>PowerShell</source>
+        <translation>PowerShell</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>mise (config)</source>
+        <translation>mise (config)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Cannot write %1</source>
+        <translation>Tidak dapat menulis %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Unknown shell '%1'.</source>
+        <translation>Shell tidak dikenal '%1'.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Environment updated in %1</source>
+        <translation>Environment diperbarui di %1</translation>
+    </message>
+</context>
+<context>
+    <name>EnvironmentPage</name>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Update %1 shell profile(s)?</source>
+        <translation>Perbarui %1 profil shell?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Kryu writes ANDROID_HOME, PATH and the other variables between its own marker lines, replacing an earlier Kryu block. The rest of each file stays as it is. Open a new terminal afterwards.</source>
+        <translation>Kryu menulis ANDROID_HOME, PATH, dan variabel lainnya di antara baris penanda miliknya, menggantikan blok Kryu sebelumnya. Bagian lain tiap berkas tetap seperti semula. Buka terminal baru setelahnya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Apply</source>
+        <translation>Terapkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Active</source>
+        <translation>Aktif</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Different value</source>
+        <translation>Nilai berbeda</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Not set in session</source>
+        <translation>Tidak diatur di sesi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Environment Variables</source>
+        <translation>Variabel Environment</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Re-detect</source>
+        <translation>Deteksi Ulang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Values come from Settings. “Session” is what the environment Kryu was started from exports.</source>
+        <translation>Nilai berasal dari Pengaturan. “Sesi” adalah yang diekspor environment tempat Kryu dijalankan.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>session: %1</source>
+        <translation>sesi: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>In PATH</source>
+        <translation>Ada di PATH</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Not in PATH</source>
+        <translation>Tidak ada di PATH</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Set the Android SDK path in Settings first.</source>
+        <translation>Atur path Android SDK di Pengaturan terlebih dahulu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Also defined outside Kryu</source>
+        <translation>Juga didefinisikan di luar Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>These lines may override or duplicate the managed block. Remove them if they point to a different SDK or JDK.</source>
+        <translation>Baris-baris ini bisa menimpa atau menduplikasi blok yang dikelola. Hapus jika mengarah ke SDK atau JDK lain.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Apply to Shell</source>
+        <translation>Terapkan ke Shell</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>An environment block is written between the '# &gt;&gt;&gt; kryu-android-sdk-manager &gt;&gt;&gt;' markers so it can be safely updated again.</source>
+        <translation>Blok environment ditulis di antara penanda '# &gt;&gt;&gt; kryu-android-sdk-manager &gt;&gt;&gt;' agar bisa diperbarui lagi dengan aman.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Login shell</source>
+        <translation>Shell login</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Not installed</source>
+        <translation>Belum terpasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Configured</source>
+        <translation>Sudah diatur</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Apply to Selected Shells</source>
+        <translation>Terapkan ke Shell Terpilih</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Apply to All Installed</source>
+        <translation>Terapkan ke Semua yang Terpasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Script Preview</source>
+        <translation>Pratinjau Skrip</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Copy</source>
+        <translation>Salin</translation>
+    </message>
+</context>
+<context>
+    <name>FramedScreen</name>
+    <message>
+        <location filename="../qml/components/FramedScreen.qml"/>
+        <source>Connecting to screen…</source>
+        <translation>Menghubungkan ke layar…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/FramedScreen.qml"/>
+        <source>Screenshot saved</source>
+        <translation>Tangkapan layar disimpan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/FramedScreen.qml"/>
+        <source>Open</source>
+        <translation>Buka</translation>
+    </message>
+</context>
+<context>
+    <name>KryuFileChooser</name>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Home</source>
+        <translation>Home</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Desktop</source>
+        <translation>Desktop</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Documents</source>
+        <translation>Dokumen</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Downloads</source>
+        <translation>Unduhan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Pictures</source>
+        <translation>Gambar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Android SDK</source>
+        <translation>Android SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>File system</source>
+        <translation>Sistem berkas</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Parent folder</source>
+        <translation>Folder induk</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Hide hidden files</source>
+        <translation>Sembunyikan berkas tersembunyi</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Show hidden files</source>
+        <translation>Tampilkan berkas tersembunyi</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Name</source>
+        <translation>Nama</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Size</source>
+        <translation>Ukuran</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Modified</source>
+        <translation>Diubah</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>No subfolders</source>
+        <translation>Tidak ada subfolder</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>No matching files</source>
+        <translation>Tidak ada berkas yang cocok</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Folder</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>File</source>
+        <translation>Berkas</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Select Folder</source>
+        <translation>Pilih Folder</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Open</source>
+        <translation>Buka</translation>
+    </message>
+</context>
+<context>
+    <name>LogsPage</name>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>DEBUG</source>
+        <translation>DEBUG</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>INFO</source>
+        <translation>INFO</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>WARN</source>
+        <translation>WARN</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>ERROR</source>
+        <translation>ERROR</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Activity Log</source>
+        <translation>Log Aktivitas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>All Levels</source>
+        <translation>Semua Level</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Debug</source>
+        <translation>Debug</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Info</source>
+        <translation>Info</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Warning</source>
+        <translation>Peringatan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Error</source>
+        <translation>Galat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Clear</source>
+        <translation>Bersihkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>No logs yet.</source>
+        <translation>Belum ada log.</translation>
+    </message>
+</context>
+<context>
+    <name>MConfirmDialog</name>
+    <message>
+        <location filename="../qml/components/MConfirmDialog.qml"/>
+        <source>Continue</source>
+        <translation>Lanjutkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/MConfirmDialog.qml"/>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+</context>
+<context>
+    <name>Main</name>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Dashboard</source>
+        <translation>Dasbor</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>SDK Packages</source>
+        <translation>Paket SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Emulators</source>
+        <translation>Emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Devices</source>
+        <translation>Perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Environment</source>
+        <translation>Environment</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Tools</source>
+        <translation>Alat</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Logs</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Settings</source>
+        <translation>Pengaturan</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Kryu %1 is out</source>
+        <translation>Kryu %1 sudah rilis</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Update it the way you installed it:</source>
+        <translation>Perbarui dengan cara yang sama seperti saat memasangnya:</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>What's new</source>
+        <translation>Yang baru</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Update to Kryu %1?</source>
+        <translation>Perbarui ke Kryu %1?</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Kryu downloads the new version from GitHub Releases, closes, installs it and starts again.</source>
+        <translation>Kryu mengunduh versi baru dari GitHub Releases, menutup diri, memasangnya, lalu terbuka lagi.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Windows may ask for administrator rights.</source>
+        <translation>Windows mungkin meminta hak administrator.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>The old app is moved to the Trash.</source>
+        <translation>Aplikasi lama dipindahkan ke Tempat Sampah.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Update now</source>
+        <translation>Perbarui sekarang</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Continue</source>
+        <translation>Lanjutkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Show sidebar</source>
+        <translation>Tampilkan sidebar</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Collapse sidebar to icons</source>
+        <translation>Ciutkan sidebar jadi ikon</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>SDK Manager for Android</source>
+        <translation>Pengelola SDK untuk Android</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>SDK ready</source>
+        <translation>SDK siap</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Tools missing</source>
+        <translation>Alat belum lengkap</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Working…</source>
+        <translation>Sedang bekerja…</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>KVM not available</source>
+        <translation>KVM tidak tersedia</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Load the kvm module (kvm_intel or kvm_amd).</source>
+        <translation>Muat modul kvm (kvm_intel atau kvm_amd).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Virtualization (VT-x/AMD-V) is off: turn it on in the firmware (BIOS/UEFI) settings.</source>
+        <translation>Virtualisasi (VT-x/AMD-V) mati: aktifkan di pengaturan firmware (BIOS/UEFI).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>KVM: no permission</source>
+        <translation>KVM: tidak ada izin</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Add your user to the 'kvm' group, then log in again.</source>
+        <translation>Tambahkan pengguna Anda ke grup 'kvm', lalu masuk lagi.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>KVM ready</source>
+        <translation>KVM siap</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Hypervisor.framework</source>
+        <translation>Hypervisor.framework</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>WHPX / AEHD (not verified)</source>
+        <translation>WHPX / AEHD (belum diverifikasi)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Enable Windows Hypervisor Platform, or install the Android Emulator hypervisor driver (AEHD).</source>
+        <translation>Aktifkan Windows Hypervisor Platform, atau pasang driver hypervisor Android Emulator (AEHD).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Unknown</source>
+        <translation>Tidak diketahui</translation>
+    </message>
+</context>
+<context>
+    <name>SdkManager</name>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Android Repository</source>
+        <translation>Repositori Android</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Google Add-ons</source>
+        <translation>Add-on Google</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Android System Images</source>
+        <translation>System Image Android</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Google APIs System Images</source>
+        <translation>System Image Google APIs</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Google Play System Images</source>
+        <translation>System Image Google Play</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Android TV System Images</source>
+        <translation>System Image Android TV</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Wear OS System Images</source>
+        <translation>System Image Wear OS</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Android Automotive System Images</source>
+        <translation>System Image Android Automotive</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Invalid update site URL: %1</source>
+        <translation>URL situs pembaruan tidak valid: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Cannot write %1</source>
+        <translation>Tidak dapat menulis %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Saved %1 update site(s) to %2</source>
+        <translation>%1 situs pembaruan disimpan ke %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Command-line tools not installed yet.</source>
+        <translation>Command-line tools belum terpasang.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Installing %1 …</source>
+        <translation>Memasang %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Uninstalling %1 …</source>
+        <translation>Melepas %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Checking for SDK updates …</source>
+        <translation>Memeriksa pembaruan SDK …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Accepting SDK licenses …</source>
+        <translation>Menyetujui lisensi SDK …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager not found. Install the command-line tools first.</source>
+        <translation>sdkmanager tidak ditemukan. Pasang command-line tools dulu.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Accepting licenses …</source>
+        <translation>Menyetujui lisensi …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Loading the package list</source>
+        <translation>Memuat daftar paket</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Accepting SDK licenses</source>
+        <translation>Menyetujui lisensi SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Updating SDK packages</source>
+        <translation>Memperbarui paket SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Installing %1</source>
+        <translation>Memasang %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Removing %1</source>
+        <translation>Menghapus %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Installing %1 packages</source>
+        <translation>Memasang %1 paket</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Removing %1 packages</source>
+        <translation>Menghapus %1 paket</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Working on the SDK</source>
+        <translation>Mengerjakan SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Command-line tools installed.</source>
+        <translation>Command-line tools terpasang.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Failed to extract command-line tools (exit %1).</source>
+        <translation>Gagal mengekstrak command-line tools (exit %1).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Package list refreshed: %1 installed, %2 available.</source>
+        <translation>Daftar paket diperbarui: %1 terpasang, %2 tersedia.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager --list failed (exit %1).</source>
+        <translation>sdkmanager --list gagal (exit %1).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>License acceptance failed (exit %1).</source>
+        <translation>Persetujuan lisensi gagal (exit %1).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Failed (exit %1): %2</source>
+        <translation>Gagal (exit %1): %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Licenses accepted.</source>
+        <translation>Lisensi disetujui.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Done: %1</source>
+        <translation>Selesai: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Invalid command-line tools URL.</source>
+        <translation>URL command-line tools tidak valid.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Downloading command-line tools from %1 …</source>
+        <translation>Mengunduh command-line tools dari %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Downloading the command-line tools</source>
+        <translation>Mengunduh command-line tools</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>%1 of %2 MB</source>
+        <translation>%1 dari %2 MB</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Download failed.</source>
+        <translation>Unduhan gagal.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Extracting command-line tools into %1 …</source>
+        <translation>Mengekstrak command-line tools ke %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Extracting the command-line tools</source>
+        <translation>Mengekstrak command-line tools</translation>
+    </message>
+</context>
+<context>
+    <name>SdkPackagesPage</name>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android SDK Build-Tools</source>
+        <translation>Android SDK Build-Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>NDK (Side by side)</source>
+        <translation>NDK (Side by side)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>NDK (legacy)</source>
+        <translation>NDK (lama)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android SDK Command-line Tools</source>
+        <translation>Android SDK Command-line Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android SDK Platform-Tools</source>
+        <translation>Android SDK Platform-Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android Emulator</source>
+        <translation>Android Emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Extras</source>
+        <translation>Ekstra</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Layout Inspector image server</source>
+        <translation>Server gambar Layout Inspector</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android %1 (API %2)</source>
+        <translation>Android %1 (API %2)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android API %1</source>
+        <translation>Android API %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android %1 (Preview)</source>
+        <translation>Android %1 (Pratinjau)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Installed</source>
+        <translation>Terpasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Update available</source>
+        <translation>Ada pembaruan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Not installed</source>
+        <translation>Belum terpasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>SDK Platforms</source>
+        <translation>Platform SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>SDK Tools</source>
+        <translation>SDK Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Update Sites</source>
+        <translation>Situs Pembaruan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Search packages…</source>
+        <translation>Cari paket…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Licenses Accepted</source>
+        <translation>Lisensi Disetujui</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Accept Licenses</source>
+        <translation>Setujui Lisensi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Update All</source>
+        <translation>Perbarui Semua</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Update %1 package(s)?</source>
+        <translation>Perbarui %1 paket?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Kryu downloads the newest revision of each and accepts their licenses. Running emulators may need a restart afterwards.</source>
+        <translation>Kryu mengunduh revisi terbaru masing-masing dan menyetujui lisensinya. Emulator yang sedang berjalan mungkin perlu dimulai ulang setelahnya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Refresh</source>
+        <translation>Muat ulang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Command-line tools are not installed.
+Open the Dashboard to download them.</source>
+        <translation>Command-line tools belum terpasang.
+Buka Dasbor untuk mengunduhnya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Loading package list from the SDK repository…</source>
+        <translation>Memuat daftar paket dari repositori SDK…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>No packages match “%1”.</source>
+        <translation>Tidak ada paket yang cocok dengan “%1”.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>No packages found. Press Refresh to query the repository.</source>
+        <translation>Tidak ada paket. Tekan Muat ulang untuk mengambil dari repositori.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Name</source>
+        <translation>Nama</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Version</source>
+        <translation>Versi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Size</source>
+        <translation>Ukuran</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%n package(s)</source>
+        <translation>
+            <numerusform>%n paket</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>On disk</source>
+        <translation>Di disk</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Download size</source>
+        <translation>Ukuran unduhan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%1 update(s)</source>
+        <translation>%1 pembaruan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%1 of %2 installed</source>
+        <translation>%1 dari %2 terpasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Your command-line tools are the new Android CLI, which only uses Google's repositories: custom sites below are saved but ignored. The update channel still applies. To use custom sites, install the classic command-line tools from the Dashboard: Kryu puts them in cmdline-tools/kryu and leaves Android Studio's copy untouched.</source>
+        <translation>Command-line tools Anda adalah Android CLI baru, yang hanya memakai repositori Google: situs kustom di bawah disimpan tetapi diabaikan. Kanal pembaruan tetap berlaku. Untuk memakai situs kustom, pasang command-line tools klasik dari Dasbor: Kryu menaruhnya di cmdline-tools/kryu dan tidak menyentuh salinan milik Android Studio.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Update channel</source>
+        <translation>Kanal pembaruan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Only stable releases.</source>
+        <translation>Hanya rilis stabil.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Stable and beta releases.</source>
+        <translation>Rilis stabil dan beta.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Stable, beta and dev releases.</source>
+        <translation>Rilis stabil, beta, dan dev.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Everything, including canary and preview builds.</source>
+        <translation>Semuanya, termasuk build canary dan preview.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Stable</source>
+        <translation>Stabil</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Beta</source>
+        <translation>Beta</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Dev</source>
+        <translation>Dev</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Canary</source>
+        <translation>Canary</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Google repositories</source>
+        <translation>Repositori Google</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Custom update sites</source>
+        <translation>Situs pembaruan kustom</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Add Site</source>
+        <translation>Tambah Situs</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>No custom sites. Add a repository XML URL, e.g. a company mirror.</source>
+        <translation>Belum ada situs kustom. Tambahkan URL XML repositori, mis. mirror perusahaan.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Edit</source>
+        <translation>Ubah</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Remove</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%1 to install</source>
+        <translation>%1 untuk dipasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%1 to update</source>
+        <translation>%1 untuk diperbarui</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%1 to remove</source>
+        <translation>%1 untuk dihapus</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Nothing selected</source>
+        <translation>Tidak ada yang dipilih</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Clear</source>
+        <translation>Bersihkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Remove Selected</source>
+        <translation>Hapus Terpilih</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Remove %1 package(s)?</source>
+        <translation>Hapus %1 paket?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>They are deleted from the SDK folder. Projects or emulators that use them stop working until you install them again.</source>
+        <translation>Paket dihapus dari folder SDK. Proyek atau emulator yang memakainya tidak akan jalan sampai Anda memasangnya lagi.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Update Selected</source>
+        <translation>Perbarui Terpilih</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Install &amp; Update</source>
+        <translation>Pasang &amp; Perbarui</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Install Selected</source>
+        <translation>Pasang Terpilih</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%1 package(s) are downloaded into the SDK folder; installing accepts their licenses.</source>
+        <translation>%1 paket diunduh ke folder SDK; memasangnya berarti menyetujui lisensinya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Download: about %1.</source>
+        <translation>Unduhan: sekitar %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Edit Update Site</source>
+        <translation>Ubah Situs Pembaruan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Add Update Site</source>
+        <translation>Tambah Situs Pembaruan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>e.g. Company mirror</source>
+        <translation>mis. Mirror perusahaan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Enter a full http(s) URL to a repository XML file.</source>
+        <translation>Masukkan URL http(s) lengkap ke berkas XML repositori.</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsPage</name>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>SDK &amp; Location</source>
+        <translation>SDK &amp; Lokasi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Android SDK Path</source>
+        <translation>Path Android SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Browse</source>
+        <translation>Telusuri</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java Home (JAVA_HOME)</source>
+        <translation>Java Home (JAVA_HOME)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Leave empty to use system Java</source>
+        <translation>Kosongkan untuk memakai Java sistem</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Detect</source>
+        <translation>Deteksi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Select a detected JDK… (%1 found)</source>
+        <translation>Pilih JDK yang terdeteksi… (%1 ditemukan)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Android tools</source>
+        <translation>Alat Android</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu</source>
+        <translation>Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>System</source>
+        <translation>Sistem</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Use sdkmanager/avdmanager/emulator/adb from PATH</source>
+        <translation>Pakai sdkmanager/avdmanager/emulator/adb dari PATH</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Download and manage tools inside the SDK path</source>
+        <translation>Unduh dan kelola alat di dalam path SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Appearance</source>
+        <translation>Tampilan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Theme</source>
+        <translation>Tema</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Follows your system's light or dark mode</source>
+        <translation>Mengikuti mode terang atau gelap sistem Anda</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Light</source>
+        <translation>Terang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Dark</source>
+        <translation>Gelap</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Accent</source>
+        <translation>Aksen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Baseline purple</source>
+        <translation>Ungu dasar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Indigo</source>
+        <translation>Indigo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Blue</source>
+        <translation>Biru</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Teal</source>
+        <translation>Teal</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Green</source>
+        <translation>Hijau</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Yellow</source>
+        <translation>Kuning</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Orange</source>
+        <translation>Oranye</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Deep orange</source>
+        <translation>Oranye tua</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Pink</source>
+        <translation>Merah muda</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Your system's accent color</source>
+        <translation>Warna aksen sistem Anda</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>System accent</source>
+        <translation>Aksen sistem</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Language</source>
+        <translation>Bahasa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Font</source>
+        <translation>Font</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>System default</source>
+        <translation>Bawaan sistem</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>File chooser</source>
+        <translation>Pemilih berkas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu's own dialog, matching the app's look</source>
+        <translation>Dialog milik Kryu, serasi dengan tampilan aplikasi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Your desktop's native dialog</source>
+        <translation>Dialog bawaan desktop Anda</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Command-line Tools</source>
+        <translation>Command-line Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>cmdline-tools download URL</source>
+        <translation>URL unduhan cmdline-tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Downloaded from dl.google.com when Command-line Tools are not installed yet.</source>
+        <translation>Diunduh dari dl.google.com bila Command-line Tools belum terpasang.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>About</source>
+        <translation>Tentang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Version %1</source>
+        <translation>Versi %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Manage the Android SDK &amp; emulators without Android Studio.
+Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</source>
+        <translation>Kelola Android SDK &amp; emulator tanpa Android Studio.
+Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Made by &lt;a href="https://github.com/Anifyuli"&gt;Anifyuli&lt;/a&gt; · &lt;a href="https://github.com/Anifyuli/kryu-android-sdk-manager"&gt;Source code on GitHub&lt;/a&gt; · MIT License</source>
+        <translation>Dibuat oleh &lt;a href="https://github.com/Anifyuli"&gt;Anifyuli&lt;/a&gt; · &lt;a href="https://github.com/Anifyuli/kryu-android-sdk-manager"&gt;Kode sumber di GitHub&lt;/a&gt; · Lisensi MIT</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Checking for updates…</source>
+        <translation>Memeriksa pembaruan…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu is up to date.</source>
+        <translation>Kryu sudah versi terbaru.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu %1 is available.</source>
+        <translation>Kryu %1 tersedia.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu %1 is available: update it with your package manager.</source>
+        <translation>Kryu %1 tersedia: perbarui lewat package manager Anda.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Downloading Kryu %1… %2%</source>
+        <translation>Mengunduh Kryu %1… %2%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Installing; Kryu restarts when done.</source>
+        <translation>Memasang; Kryu terbuka lagi setelah selesai.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update check failed: %1</source>
+        <translation>Pemeriksaan pembaruan gagal: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Updates come from GitHub Releases.</source>
+        <translation>Pembaruan berasal dari GitHub Releases.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu tells you when a new version is out.</source>
+        <translation>Kryu memberi tahu Anda saat ada versi baru.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>What's new</source>
+        <translation>Yang baru</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update now</source>
+        <translation>Perbarui sekarang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Check for updates</source>
+        <translation>Periksa pembaruan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Select Android SDK Path</source>
+        <translation>Pilih Path Android SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Select Java Home</source>
+        <translation>Pilih Java Home</translation>
+    </message>
+</context>
+<context>
+    <name>StarterPack</name>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Platform-Tools</source>
+        <translation>Platform-Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>adb and fastboot: the link to phones and emulators. Installs apps, shows logs (logcat) and runs shell commands. Kryu's Devices page needs it.</source>
+        <translation>adb dan fastboot: penghubung ke ponsel dan emulator. Memasang aplikasi, menampilkan log (logcat), dan menjalankan perintah shell. Halaman Perangkat di Kryu membutuhkannya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>SDK Platform · Android API %1</source>
+        <translation>SDK Platform · Android API %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>SDK Platform</source>
+        <translation>SDK Platform</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>The Android API your app is compiled against (compileSdk). Newer platforms add new features; your app can still run on older phones.</source>
+        <translation>API Android yang dipakai untuk mengompilasi aplikasi Anda (compileSdk). Platform yang lebih baru menambah fitur baru; aplikasi Anda tetap bisa jalan di ponsel lama.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Build-Tools %1</source>
+        <translation>Build-Tools %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Build-Tools</source>
+        <translation>Build-Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Turns code and resources into an installable APK or bundle: aapt2, d8, zipalign, apksigner. Gradle picks them up automatically.</source>
+        <translation>Mengubah kode dan resource menjadi APK atau bundle yang bisa dipasang: aapt2, d8, zipalign, apksigner. Gradle memakainya secara otomatis.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Android Emulator</source>
+        <translation>Android Emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Runs virtual Android phones and tablets on this computer. Optional: skip it if you test on a real phone (the system image and first emulator need it).</source>
+        <translation>Menjalankan ponsel dan tablet Android virtual di komputer ini. Opsional: lewati jika Anda menguji di ponsel sungguhan (system image dan emulator pertama membutuhkannya).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>System image · Android API %1 (%2)</source>
+        <translation>System image · Android API %1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>System image</source>
+        <translation>System image</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>The Android system an emulator boots, with Google Play, built for your computer's processor (%1).</source>
+        <translation>Sistem Android yang di-boot emulator, dengan Google Play, dibuat untuk prosesor komputer Anda (%1).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>My Phone</source>
+        <translation>Ponselku</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Select Android SDK Path</source>
+        <translation>Pilih Path Android SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Starter Pack</source>
+        <translation>Paket Pemula</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>What an Android app needs to build and run, explained. Untick anything you don't want.</source>
+        <translation>Penjelasan apa saja yang dibutuhkan aplikasi Android untuk di-build dan dijalankan. Hapus centang yang tidak Anda perlukan.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>SDK folder</source>
+        <translation>Folder SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Not set</source>
+        <translation>Belum diatur</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Everything below is downloaded here (a few GB). Android Studio can share the same folder.</source>
+        <translation>Semua di bawah diunduh ke sini (beberapa GB). Android Studio bisa memakai folder yang sama.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Change</source>
+        <translation>Ubah</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>First, Kryu downloads the Android command-line tools (sdkmanager, avdmanager): the installer for everything below.</source>
+        <translation>Pertama, Kryu mengunduh Android command-line tools (sdkmanager, avdmanager): pemasang untuk semua yang ada di bawah.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Downloading… %1%</source>
+        <translation>Mengunduh… %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Download</source>
+        <translation>Unduh</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Loading package list from the SDK repository…</source>
+        <translation>Memuat daftar paket dari repositori SDK…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Installed</source>
+        <translation>Terpasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Create my first emulator</source>
+        <translation>Buat emulator pertamaku</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>A phone called “My Phone” with the system image above. Start it from Emulators when everything is downloaded.</source>
+        <translation>Ponsel bernama “Ponselku” dengan system image di atas. Jalankan dari Emulator setelah semuanya terunduh.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Words you will see</source>
+        <translation>Istilah yang akan Anda temui</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>SDK</source>
+        <translation>SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Software Development Kit: the tools and libraries for building Android apps. Kryu keeps it in one folder (ANDROID_HOME).</source>
+        <translation>Software Development Kit: alat dan library untuk membuat aplikasi Android. Kryu menyimpannya dalam satu folder (ANDROID_HOME).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>API level</source>
+        <translation>Level API</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Android's version number for developers: Android 16 is API 36. Higher is newer.</source>
+        <translation>Nomor versi Android untuk developer: Android 16 adalah API 36. Makin tinggi makin baru.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>AVD</source>
+        <translation>AVD</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Android Virtual Device: one emulator setup (screen, RAM, Android version).</source>
+        <translation>Android Virtual Device: satu konfigurasi emulator (layar, RAM, versi Android).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>ABI</source>
+        <translation>ABI</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>The processor type a system image is built for: x86_64 for most PCs, arm64-v8a for Apple silicon and ARM laptops.</source>
+        <translation>Jenis prosesor yang menjadi target system image: x86_64 untuk kebanyakan PC, arm64-v8a untuk Apple silicon dan laptop ARM.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>adb</source>
+        <translation>adb</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Android Debug Bridge: talks to any phone or emulator with USB debugging on.</source>
+        <translation>Android Debug Bridge: berkomunikasi dengan ponsel atau emulator apa pun yang USB debugging-nya aktif.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>JDK</source>
+        <translation>JDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Java Development Kit: Gradle and the SDK tools need it (17 or newer). Install it from Tools if it's missing.</source>
+        <translation>Java Development Kit: dibutuhkan Gradle dan alat SDK (17 atau lebih baru). Pasang dari Alat jika belum ada.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Next: Environment writes ANDROID_HOME and PATH into your shells, so terminals and Gradle find the SDK.</source>
+        <translation>Berikutnya: Environment menulis ANDROID_HOME dan PATH ke shell Anda, agar terminal dan Gradle menemukan SDK.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Everything here is already installed.</source>
+        <translation>Semua di sini sudah terpasang.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>%n package(s) to download</source>
+        <translation>
+            <numerusform>%n paket untuk diunduh</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Not now</source>
+        <translation>Nanti saja</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Create Emulator</source>
+        <translation>Buat Emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Install</source>
+        <translation>Pasang</translation>
+    </message>
+</context>
+<context>
+    <name>SystemInfo</name>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>%1 ready</source>
+        <translation>%1 siap</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Acceleration not ready</source>
+        <translation>Akselerasi belum siap</translation>
+    </message>
+</context>
+<context>
+    <name>TaskPanel</name>
+    <message>
+        <location filename="../qml/components/TaskPanel.qml"/>
+        <source>Loading the package list</source>
+        <translation>Memuat daftar paket</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TaskPanel.qml"/>
+        <source>Installing %1</source>
+        <translation>Memasang %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TaskPanel.qml"/>
+        <source>Working on emulators</source>
+        <translation>Mengerjakan emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TaskPanel.qml"/>
+        <source>See Logs for the installer's output</source>
+        <translation>Lihat Log untuk keluaran installer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TaskPanel.qml"/>
+        <source>%1 more queued</source>
+        <translation>%1 lagi dalam antrean</translation>
+    </message>
+</context>
+<context>
+    <name>ToolDetector</name>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Another installation is still running.</source>
+        <translation>Instalasi lain masih berjalan.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Installing %1: %2</source>
+        <translation>Memasang %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>%1 cannot be installed with %2.</source>
+        <translation>%1 tidak bisa dipasang dengan %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Package manager (cmdline-tools)</source>
+        <translation>Package manager (cmdline-tools)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Emulator definitions (cmdline-tools)</source>
+        <translation>Definisi emulator (cmdline-tools)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Device bridge (platform-tools)</source>
+        <translation>Penghubung perangkat (platform-tools)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Bootloader tool (platform-tools)</source>
+        <translation>Alat bootloader (platform-tools)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Android Emulator</source>
+        <translation>Android Emulator</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Resource compiler (build-tools)</source>
+        <translation>Compiler resource (build-tools)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>APK signing (build-tools)</source>
+        <translation>Penandatanganan APK (build-tools)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>JDK runtime (Gradle needs JDK 17+)</source>
+        <translation>Runtime JDK (Gradle butuh JDK 17+)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>JDK compiler</source>
+        <translation>Compiler JDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Optional: projects ship ./gradlew</source>
+        <translation>Opsional: proyek sudah membawa ./gradlew</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Kotlin CLI</source>
+        <translation>CLI Kotlin</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Kotlin compiler</source>
+        <translation>Compiler Kotlin</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Flutter SDK</source>
+        <translation>Flutter SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Dart SDK</source>
+        <translation>Dart SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Node.js runtime</source>
+        <translation>Runtime Node.js</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Package manager</source>
+        <translation>Package manager</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Runs react-native / expo CLIs</source>
+        <translation>Menjalankan CLI react-native / expo</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Alternative package manager</source>
+        <translation>Package manager alternatif</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Alternative runtime</source>
+        <translation>Runtime alternatif</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>File watcher used by Metro</source>
+        <translation>Pemantau berkas yang dipakai Metro</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>.NET MAUI</source>
+        <translation>.NET MAUI</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Apache Cordova</source>
+        <translation>Apache Cordova</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Ionic / Capacitor</source>
+        <translation>Ionic / Capacitor</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Rust (Tauri, cargo-ndk)</source>
+        <translation>Rust (Tauri, cargo-ndk)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Go (gomobile)</source>
+        <translation>Go (gomobile)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Tool scan finished: %1 tools found.</source>
+        <translation>Pemindaian alat selesai: %1 alat ditemukan.</translation>
+    </message>
+</context>
+<context>
+    <name>ToolsPage</name>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Android SDK — primary tools</source>
+        <translation>Android SDK: alat utama</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Java &amp; Kotlin (native Android)</source>
+        <translation>Java &amp; Kotlin (Android native)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Flutter</source>
+        <translation>Flutter</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>React Native / JavaScript</source>
+        <translation>React Native / JavaScript</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Other frameworks</source>
+        <translation>Framework lain</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install %1?</source>
+        <translation>Pasang %1?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>%1 comes with this SDK package. It is downloaded into the SDK folder; installing accepts its license.</source>
+        <translation>%1 sudah termasuk dalam paket SDK ini. Paket diunduh ke folder SDK; memasangnya berarti menyetujui lisensinya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install</source>
+        <translation>Pasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Add %1 to the mise config?</source>
+        <translation>Tambahkan %1 ke config mise?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Kryu runs this command; mise install installs it later.</source>
+        <translation>Kryu menjalankan perintah ini; mise install memasangnya nanti.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Kryu runs this command. It may ask for your password in a separate window.</source>
+        <translation>Kryu menjalankan perintah ini. Mungkin akan diminta kata sandi di jendela terpisah.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Detected Toolchain</source>
+        <translation>Toolchain Terdeteksi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install with</source>
+        <translation>Pasang dengan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>%1 is not installed. Kryu will run its official installer:</source>
+        <translation>%1 belum terpasang. Kryu akan menjalankan installer resminya:</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>After installing mise, activate it in your shell (e.g. `mise activate fish`) so terminals see the tools too.</source>
+        <translation>Setelah memasang mise, aktifkan di shell Anda (mis. `mise activate fish`) agar terminal juga melihat alat-alatnya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Rescan</source>
+        <translation>Pindai Ulang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Only add to the mise config</source>
+        <translation>Hanya tambahkan ke config mise</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>%n tool(s) in your mise config are not installed yet.</source>
+        <translation>
+            <numerusform>%n alat di config mise Anda belum terpasang.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install records each tool in %1 without installing it; mise install sets them all up, here or on another computer.</source>
+        <translation>Pasang hanya mencatat tiap alat di %1 tanpa memasangnya; mise install menyiapkan semuanya, di sini atau di komputer lain.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Open config</source>
+        <translation>Buka config</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install all (mise install)</source>
+        <translation>Pasang semua (mise install)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install the tools in your mise config?</source>
+        <translation>Pasang alat yang ada di config mise Anda?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Kryu runs mise install, which installs every tool the config lists.</source>
+        <translation>Kryu menjalankan mise install, yang memasang semua alat yang tercantum di config.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>%1 / %2 found</source>
+        <translation>%1 / %2 ditemukan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>not found</source>
+        <translation>tidak ditemukan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>via mise</source>
+        <translation>lewat mise</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Installed by mise but not on PATH: activate mise in your shell, or apply Environment › mise.</source>
+        <translation>Dipasang lewat mise tetapi tidak ada di PATH: aktifkan mise di shell Anda, atau terapkan Environment › mise.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>In mise config</source>
+        <translation>Ada di config mise</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Installing…</source>
+        <translation>Memasang…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install via SDK</source>
+        <translation>Pasang lewat SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Add to config</source>
+        <translation>Tambah ke config</translation>
+    </message>
+</context>
+<context>
+    <name>Updater</name>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Cannot write %1</source>
+        <translation>Tidak dapat menulis %1</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Could not start the installer.</source>
+        <translation>Tidak dapat memulai installer.</translation>
+    </message>
+</context>
+</TS>

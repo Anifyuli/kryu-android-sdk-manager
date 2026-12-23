@@ -34,6 +34,25 @@ QString xdgConfigHome()
     return env.isEmpty() ? QDir::homePath() + QStringLiteral("/.config") : env;
 }
 
+// mise's global config dir: MISE_CONFIG_DIR, else $XDG_CONFIG_HOME/mise,
+// else ~/.config/mise (%USERPROFILE%\.config\mise on Windows too).
+QString miseConfigDir()
+{
+    const QString dir = qEnvironmentVariable("MISE_CONFIG_DIR");
+    return dir.isEmpty() ? xdgConfigHome() + QStringLiteral("/mise") : dir;
+}
+
+// TOML string: literal ('...', no escapes: Windows paths stay readable),
+// basic with escapes only when the value has a quote.
+QString tomlString(const QString &s)
+{
+    if (!s.contains(QLatin1Char('\'')) && !s.contains(QLatin1Char('\n')))
+        return QLatin1Char('\'') + s + QLatin1Char('\'');
+    QString e = s;
+    e.replace(QLatin1Char('\\'), QStringLiteral("\\\\")).replace(QLatin1Char('"'), QStringLiteral("\\\""));
+    return QLatin1Char('"') + e + QLatin1Char('"');
+}
+
 // Newest entry of a versioned directory ("ndk/26.1.10909125", ...).
 QString newestSubdir(const QString &dir)
 {
@@ -163,12 +182,16 @@ QVariantList EnvManager::shells() const
         {"zsh", "zsh", tr("Zsh")},
         {"fish", "fish", tr("Fish")},
         {"powershell", "pwsh", tr("PowerShell")},
+        // Not a shell: mise's [env], for every shell and tool mise activates.
+        {"mise", "mise", tr("mise (config)")},
     };
     QVariantList list;
     for (const Def &d : defs) {
         const QString id = QLatin1String(d.id);
         const QString profile = profilePathFor(id);
         bool installed = !QStandardPaths::findExecutable(QLatin1String(d.exe)).isEmpty();
+        if (id == QLatin1String("mise")) // a desktop-started app may lack mise on PATH
+            installed = installed || QFileInfo::exists(miseConfigDir());
 #ifdef Q_OS_WIN
         if (id == QLatin1String("powershell"))
             installed = true; // Windows PowerShell is always there
@@ -252,6 +275,8 @@ QString EnvManager::profilePathFor(const QString &shell) const
     }
     if (shell == QLatin1String("fish"))
         return xdgConfigHome() + QStringLiteral("/fish/config.fish");
+    if (shell == QLatin1String("mise")) // a file of Kryu's own, next to config.toml
+        return miseConfigDir() + QStringLiteral("/conf.d/kryu.toml");
     if (shell == QLatin1String("powershell")) {
 #ifdef Q_OS_WIN
         return QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation)
@@ -269,6 +294,20 @@ QString EnvManager::blockFor(const QString &shell) const
     const QStringList dirs = sdkPathDirs();
     QStringList lines{kBeginMark};
 
+    if (shell == QLatin1String("mise")) {
+        lines << QStringLiteral("# mise loads this with its global config; Kryu rewrites it on Apply.")
+              << QStringLiteral("[env]");
+        for (const EnvVar &v : vars)
+            lines << QStringLiteral("%1 = %2").arg(v.name, tomlString(v.value));
+        if (!dirs.isEmpty()) {
+            QStringList quoted;
+            for (const QString &d : dirs)
+                quoted << tomlString(d);
+            lines << QStringLiteral("_.path = [%1]").arg(quoted.join(QStringLiteral(", ")));
+        }
+        lines << kEndMark;
+        return lines.join(QLatin1Char('\n'));
+    }
     if (shell == QLatin1String("fish")) {
         for (const EnvVar &v : vars)
             lines << QStringLiteral("set -gx %1 %2").arg(v.name, shellQuote(v.value));

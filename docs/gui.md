@@ -30,7 +30,7 @@ what each part is for, and installs the ticked ones in one go:
 | Platform-Tools | `adb` and `fastboot`: install apps, read logs, run shell commands on phones and emulators. |
 | SDK Platform | The Android API your app compiles against (`compileSdk`). |
 | Build-Tools | `aapt2`, `d8`, `zipalign`, `apksigner`: turn code into an APK or bundle. |
-| Android Emulator | Runs virtual phones and tablets. |
+| Android Emulator | Runs virtual phones and tablets. Optional: untick it to test on a real phone only; the system image and first emulator are skipped with it. |
 | System image | The Android system an emulator boots, with Google Play, for your processor (x86_64 or arm64). |
 
 It picks the newest platform, Build-Tools and Google Play image your update
@@ -64,7 +64,14 @@ An overview of your Android setup:
 - **Emulators**: your virtual devices, or a shortcut to create one.
 - **Toolchain**: how many supporting tools were found.
 - **Development machine**: processor, memory, graphics, display, emulator
-  acceleration and disk space of the SDK drive.
+  acceleration and disk space of the SDK drive. *Graphics* names the GPU
+  Kryu renders on (the dGPU when you launch it there), with every GPU
+  underneath.
+- **Setup help** (next to the acceleration chip): what the emulator's own
+  check (`emulator -accel-check`) says, and the steps for your system: KVM
+  on Linux, Windows Hypervisor Platform or the Android Emulator hypervisor
+  driver on Windows, Hypervisor.framework on macOS. Commands have a copy
+  button; **Check again** reruns the check.
 - **Starter Pack** opens the guided setup described in
   [First start](#first-start).
 - **Refresh All** re-reads everything.
@@ -168,7 +175,11 @@ more about the device.
 ## Environment
 
 Writes the Android variables into your shell profiles: bash, zsh, fish and
-PowerShell.
+PowerShell. With [mise](https://mise.jdx.dev), the **mise (config)** target
+writes them as `[env]` into `conf.d/kryu.toml` in mise's global config folder
+(`~/.config/mise`, `%USERPROFILE%\.config\mise` on Windows, or
+`MISE_CONFIG_DIR`), so every shell and tool mise activates gets them, without
+a block in each profile. Your own `config.toml` is left alone.
 
 - The table shows `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `ANDROID_NDK_HOME`,
   `JAVA_HOME` and the `PATH` entries, whether each is set in this session,
@@ -191,13 +202,25 @@ applying.
 
 Checks the tools around the SDK, grouped by framework: adb, aapt2 and
 apksigner; Java, Kotlin and Gradle; Flutter and Dart; Node, npm, Yarn, pnpm,
-Bun and Watchman.
+Bun and Watchman. (Flutter versions are managed with mise or asdf.)
 
 - Missing SDK tools install through **SDK Packages** (**Install via SDK**).
 - Other tools install with the manager you choose under **Install with**:
   your system's (dnf, apt, zypper, pacman, Homebrew, MacPorts, winget,
-  Scoop, Chocolatey, Snap) or a version manager (mise, asdf, SDKMAN!). Kryu
-  shows the command and asks first.
+  Scoop, Chocolatey, Snap) or a version manager (mise, asdf, SDKMAN!). Only
+  the ones for your system are listed. Kryu shows the command and asks first.
+- mise and asdf can be installed from that list: mise with its official
+  installer (winget on Windows), asdf with Homebrew on a Mac that has it,
+  otherwise its release binary into `~/.local/bin` (asdf has no Windows
+  version).
+- When the chosen installer has no package for a tool, Kryu uses the next one
+  that does (Watchman on Fedora comes from mise, for example).
+- With mise, installing records the tool in mise's global `config.toml`
+  (`mise use -g`), so the config is the list of your tools. **Only add to the
+  mise config** records it without installing (**Add to config**); tools the
+  config lists but that aren't installed show *In mise config*, and **Install
+  all (mise install)** installs them. **Open config** opens the file. Copy it to
+  another computer and run `mise install` there for the same tools.
 - **Rescan** looks again.
 
 ## Logs
@@ -213,9 +236,19 @@ the list. Check here first when something does not work.
 - **Command-line Tools**: use Kryu's tools inside the SDK, or the
   `sdkmanager`/`avdmanager`/`emulator`/`adb` on your `PATH`; the download URL
   for the tools.
-- **Appearance**: theme (System, Light, Dark; the accent follows your system
-  color), font, and the file chooser (Kryu's own dialog or your desktop's).
-- **About**: version and the components Kryu uses.
+- **Appearance**: theme (System, Light, Dark), accent (your system's accent
+  color, followed live, or one of the Material 3 seed colors: baseline
+  purple, indigo, blue, teal, green, yellow, orange, deep orange, pink), language (System, English, Español, Português, 中文, 日本語, 한국어,
+  Bahasa Indonesia; switches at once), font, and the file chooser (Kryu's own
+  dialog or your desktop's).
+- **About**: version, author and a link to the source on GitHub, and
+  updates:
+  - Windows and macOS installers from GitHub Releases: **Check for updates**,
+    then **Update now** downloads the new version, closes Kryu, installs it
+    and starts it again. Kryu also offers a new version once at start.
+  - Linux packages (Copr, OBS): Kryu tells you when a new version is out;
+    update with your package manager.
+  - Built from source: no check; update with `git pull` and rebuild.
 
 The `kryu` command-line tool reads these same settings; see
 [cli.md](cli.md).

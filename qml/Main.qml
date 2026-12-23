@@ -37,8 +37,8 @@ ApplicationWindow {
     palette.button: Theme.surfaceContainerHigh
     palette.highlight: Theme.primary
     palette.highlightedText: Theme.textOnPrimary
-    palette.link: Theme.primary
-    palette.linkVisited: Theme.primary
+    palette.link: Theme.primaryText
+    palette.linkVisited: Theme.primaryText
     palette.mid: Theme.outline
     palette.midlight: Theme.outlineVariant
     palette.dark: Theme.outline
@@ -80,6 +80,8 @@ ApplicationWindow {
         // Qt sets palette/scheme slightly after construction on some platforms.
         Qt.callLater(window.applyTheme)
         Qt.callLater(window.maybeOfferStarter)
+        if (updater.supported)
+            updater.check()
     }
 
     Connections {
@@ -110,14 +112,91 @@ ApplicationWindow {
         category: "ui"
         property alias navCollapsed: window.navCollapsed
         property alias starterSeen: window.starterSeen
+        property alias updateOffered: window.updateOffered
     }
     property bool navCollapsed: false
     property bool starterSeen: false
+    property string updateOffered: "" // version already offered at startup
 
-    StarterPack { id: starterPack }
+    // Release builds look for a new version at start and offer it once per
+    // version (install on Windows/macOS, a notice on Linux); also in Settings › About.
+    Connections {
+        target: updater
+        function onChanged() {
+            if (updater.state === "available" && updater.latestVersion !== window.updateOffered) {
+                window.updateOffered = updater.latestVersion
+                AppState.confirmUpdate(updater.latestVersion)
+            }
+        }
+    }
+
+    // Pages are built on first visit. Dashboard, SDK Packages (selection,
+    // search) and Devices (live mirroring, console) then stay; the others are
+    // let go a minute after you leave them, and the memory goes back to the
+    // system. Coming back rebuilds them in a blink.
+    component LazyPage: Loader {
+        id: lazy
+        required property int page
+        property bool keep: false
+        readonly property bool current: AppState.currentPage === page
+        active: false
+        Component.onCompleted: active = current
+        onCurrentChanged: {
+            if (current) {
+                idle.stop()
+                active = true
+            } else if (!keep && active) {
+                idle.restart()
+            }
+        }
+        Timer {
+            id: idle
+            interval: 60000
+            onTriggered: { lazy.active = false; trimTimer.restart() }
+        }
+    }
+    Timer {
+        id: trimTimer
+        interval: 1000 // after the page is deleted
+        onTriggered: { gc(); systemInfo.releaseMemory() }
+    }
+
+    // Made when first needed: usually never after the first run, so the
+    // package-list bindings inside it don't rerun on every refresh.
+    property StarterPack starterPack: null
+    function starter() {
+        if (!starterPack)
+            starterPack = starterKind.createObject(window, { parent: Overlay.overlay })
+        return starterPack
+    }
+    Component { id: starterKind; StarterPack {} }
     Connections {
         target: AppState
-        function onOpenStarterPack() { starterPack.open() }
+        function onOpenStarterPack() { window.starter().open() }
+        function onUpdateRequested(version) {
+            if (!updater.canInstall) { // Linux: the package manager updates
+                AppState.confirm({
+                    title: qsTr("Kryu %1 is out").arg(version),
+                    text: qsTr("Update it the way you installed it:"),
+                    details: ["Fedora/EPEL:  sudo dnf upgrade kryu-android-sdk-manager",
+                              "openSUSE:     sudo zypper update kryu-android-sdk-manager",
+                              "Debian/Ubuntu: sudo apt update && sudo apt upgrade"],
+                    confirmText: qsTr("What's new"),
+                    glyph: Theme.iconCodes.download,
+                    onAccepted: () => Qt.openUrlExternally(updater.releaseUrl)
+                })
+                return
+            }
+            AppState.confirm({
+                title: qsTr("Update to Kryu %1?").arg(version),
+                text: qsTr("Kryu downloads the new version from GitHub Releases, closes, installs it and starts again."),
+                details: [Qt.platform.os === "windows" ? qsTr("Windows may ask for administrator rights.")
+                          : qsTr("The old app is moved to the Trash.")],
+                confirmText: qsTr("Update now"),
+                glyph: Theme.iconCodes.download,
+                onAccepted: () => updater.install()
+            })
+        }
         function onConfirmRequested(opts) {
             confirmDialog.heading = opts.title || ""
             confirmDialog.text = opts.text || ""
@@ -134,15 +213,15 @@ ApplicationWindow {
     // start until one is set up. Otherwise offer it once, on the first run,
     // when something essential (platform-tools, a platform, …) is missing.
     function maybeOfferStarter() {
-        if (starterPack.opened)
+        if (starterPack && starterPack.opened)
             return
         if (!sdkManager.cmdlineToolsInstalled) {
-            starterPack.open()
+            starter().open()
             return
         }
         if (starterSeen)
             return
-        if (!starterPack.listed)
+        if (!starter().listed)
             return // wait for the package list
         starterSeen = true
         if (starterPack.missing.some(i => i.key !== "image"))
@@ -293,7 +372,7 @@ ApplicationWindow {
                             Text {
                                 text: window.anyBusy ? qsTr("Working…")
                                       : sdkStatus.ready ? qsTr("SDK ready") : qsTr("Tools missing")
-                                color: window.anyBusy ? Theme.primary : Theme.textOnSurfaceVariant
+                                color: window.anyBusy ? Theme.primaryText : Theme.textOnSurfaceVariant
                                 font.pixelSize: Theme.fontSizeSmall
                             }
                             Text {
@@ -349,14 +428,16 @@ ApplicationWindow {
                 Layout.fillHeight: true
                 currentIndex: AppState.currentPage
 
-                DashboardPage {}
-                SdkPackagesPage {}
-                AvdPage {}
-                DevicesPage {}
-                EnvironmentPage {}
-                ToolsPage {}
-                LogsPage {}
-                SettingsPage {}
+                // Pages are built when first opened, then kept: unvisited
+                // ones cost no memory.
+                LazyPage { page: 0; keep: true; sourceComponent: Component { DashboardPage {} } }
+                LazyPage { page: 1; keep: true; sourceComponent: Component { SdkPackagesPage {} } }
+                LazyPage { page: 2; sourceComponent: Component { AvdPage {} } }
+                LazyPage { page: 3; keep: true; sourceComponent: Component { DevicesPage {} } }
+                LazyPage { page: 4; sourceComponent: Component { EnvironmentPage {} } }
+                LazyPage { page: 5; sourceComponent: Component { ToolsPage {} } }
+                LazyPage { page: 6; sourceComponent: Component { LogsPage {} } }
+                LazyPage { page: 7; sourceComponent: Component { SettingsPage {} } }
             }
         }
     }

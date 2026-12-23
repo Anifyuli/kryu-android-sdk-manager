@@ -179,7 +179,7 @@ Dialog {
         RowLayout { id: holder; spacing: 8 }
         Item { Layout.fillWidth: true }
     }
-    component Combo: ComboBox {
+    component Combo: MComboBox {
         Layout.preferredWidth: 220
     }
     component InfoRow: RowLayout {
@@ -370,7 +370,7 @@ Dialog {
                                 ColumnLayout {
                                     spacing: 4
                                     Label2 { text: qsTr("API"); font.pixelSize: Theme.fontSizeSmall }
-                                    ComboBox {
+                                    MComboBox {
                                         id: apiBox
                                         Layout.preferredWidth: 300
                                         model: wiz.apiLevels.map(a => wiz.apiLabel(a))
@@ -382,7 +382,7 @@ Dialog {
                                 ColumnLayout {
                                     spacing: 4
                                     Label2 { text: qsTr("Services"); font.pixelSize: Theme.fontSizeSmall }
-                                    ComboBox {
+                                    MComboBox {
                                         Layout.preferredWidth: 220
                                         model: [qsTr("All")].concat(wiz.servicesList)
                                         displayText: wiz.servicesFilter === "" ? qsTr("All") : wiz.servicesFilter
@@ -473,7 +473,7 @@ Dialog {
                                 spacing: 10
                                 Field {
                                     label: qsTr("Device skin")
-                                    ComboBox {
+                                    MComboBox {
                                         id: skinBox
                                         Layout.preferredWidth: 260
                                         model: wiz.frameOptions
@@ -519,17 +519,17 @@ Dialog {
                                 Field {
                                     label: qsTr("Internal storage")
                                     MTextField { id: storageField; text: "6"; Layout.preferredWidth: 120; Layout.maximumWidth: 120 }
-                                    ComboBox { id: storageUnit; model: ["GB", "MB"]; Layout.preferredWidth: 96 }
+                                    MComboBox { id: storageUnit; model: ["GB", "MB"]; Layout.preferredWidth: 96 }
                                 }
                                 Field {
                                     label: qsTr("Expanded storage")
-                                    ComboBox { id: sdBox; model: [qsTr("None"), qsTr("Custom"), qsTr("Existing image")]; Layout.preferredWidth: 170 }
+                                    MComboBox { id: sdBox; model: [qsTr("None"), qsTr("Custom"), qsTr("Existing image")]; Layout.preferredWidth: 170 }
                                 }
                                 Field {
                                     visible: sdBox.currentIndex === 1
                                     label: qsTr("SD card size")
                                     MTextField { id: sdField; text: "512"; Layout.preferredWidth: 120; Layout.maximumWidth: 120 }
-                                    ComboBox { id: sdUnit; model: ["MB", "GB"]; Layout.preferredWidth: 96 }
+                                    MComboBox { id: sdUnit; model: ["MB", "GB"]; Layout.preferredWidth: 96 }
                                 }
                                 Field {
                                     visible: sdBox.currentIndex === 2
@@ -555,7 +555,7 @@ Dialog {
                                 Field {
                                     label: qsTr("RAM")
                                     MTextField { id: ramField; text: "2"; Layout.preferredWidth: 120; Layout.maximumWidth: 120 }
-                                    ComboBox { id: ramUnit; model: ["GB", "MB"]; Layout.preferredWidth: 96 }
+                                    MComboBox { id: ramUnit; model: ["GB", "MB"]; Layout.preferredWidth: 96 }
                                 }
                                 Field {
                                     label: qsTr("VM heap size")

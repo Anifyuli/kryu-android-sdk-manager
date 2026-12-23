@@ -90,7 +90,7 @@ Item {
                         spacing: 16
                         Text {
                             text: modelData.name
-                            color: Theme.primary
+                            color: Theme.primaryText
                             font.family: Theme.monoFamily
                             font.pixelSize: Theme.fontSizeBody
                             Layout.preferredWidth: 180
@@ -128,7 +128,7 @@ Item {
                         spacing: 16
                         Text {
                             text: "PATH"
-                            color: Theme.primary
+                            color: Theme.primaryText
                             font.family: Theme.monoFamily
                             font.pixelSize: Theme.fontSizeBody
                             Layout.preferredWidth: 180
@@ -287,7 +287,7 @@ Item {
                         Layout.fillWidth: true
                     }
                     MSegmented {
-                        options: ["bash", "zsh", "fish", "powershell"]
+                        options: ["bash", "zsh", "fish", "powershell", "mise"]
                         currentIndex: Math.max(0, options.indexOf(page.previewShell))
                         onActivated: index => page.previewShell = options[index]
                     }

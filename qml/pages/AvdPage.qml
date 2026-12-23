@@ -311,7 +311,7 @@ Item {
                 spacing: 6
                 Layout.fillWidth: true
                 Text { text: qsTr("Graphics acceleration"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall }
-                ComboBox {
+                MComboBox {
                     id: gpuBox
                     Layout.fillWidth: true
                     model: page.gpuModes
@@ -322,7 +322,7 @@ Item {
                 spacing: 6
                 Layout.fillWidth: true
                 Text { text: qsTr("Device frame"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall }
-                ComboBox {
+                MComboBox {
                     id: editFrameBox
                     Layout.fillWidth: true
                     model: page.frameOptions
@@ -422,7 +422,7 @@ Item {
                               ? qsTr("Running as %1").arg(infoDialog.running.serial)
                                 + (infoDialog.running.battery !== undefined ? "  ·  " + qsTr("battery %1%").arg(infoDialog.running.battery) : "")
                               : qsTr("Stopped")
-                        color: infoDialog.running ? Theme.primary : Theme.textOnSurfaceVariant
+                        color: infoDialog.running ? Theme.primaryText : Theme.textOnSurfaceVariant
                         font.pixelSize: Theme.fontSizeSmall
                     }
                 }
@@ -457,7 +457,7 @@ Item {
                                 spacing: 6
                                 Text {
                                     text: modelData[0]
-                                    color: Theme.primary
+                                    color: Theme.primaryText
                                     font.pixelSize: Theme.fontSizeSmall; font.weight: Font.Medium
                                 }
                                 Repeater {

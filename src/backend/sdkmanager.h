@@ -7,6 +7,7 @@
 #include <QStringList>
 #include <QTimer>
 #include <QVariantList>
+#include <QVariantMap>
 #include <QVector>
 
 class AppSettings;
@@ -47,6 +48,10 @@ class SdkManager : public QObject
     Q_PROPERTY(QVariantList installed READ installed NOTIFY packagesChanged)
     Q_PROPERTY(QVariantList available READ available NOTIFY packagesChanged)
     Q_PROPERTY(QVariantList updates READ updates NOTIFY packagesChanged)
+    // Package sizes in bytes, keyed by path with ";" separators: download
+    // size from Google's repository XML, disk size of installed packages.
+    Q_PROPERTY(QVariantMap downloadSizes READ downloadSizes NOTIFY sizesChanged)
+    Q_PROPERTY(QVariantMap diskSizes READ diskSizes NOTIFY sizesChanged)
 
 public:
     SdkManager(AppSettings *settings, CommandRunner *runner, LogModel *log,
@@ -78,6 +83,9 @@ public:
     Q_INVOKABLE void update();
     Q_INVOKABLE void acceptLicenses();
     Q_INVOKABLE void installCmdlineTools();
+    // Starts filling downloadSizes/diskSizes (once; disk sizes follow later
+    // package changes). Only the SDK Packages page asks, so nothing else pays.
+    Q_INVOKABLE void loadSizes();
 
 signals:
     void sdkPathChanged();
@@ -87,6 +95,7 @@ signals:
     void downloadProgressChanged();
     void taskChanged();
     void sitesChanged();
+    void sizesChanged();
 
 private:
     void runSdkmanager(const QStringList &arguments, bool autoAcceptLicenses = false);
@@ -134,4 +143,13 @@ public:
     QString taskDetail() const { return m_taskDetail; }
     int taskProgress() const { return m_taskProgress; }
     int queuedTasks() const { return int(m_actionQueue.size()); }
+    QVariantMap downloadSizes() const { return m_downloadSizes; }
+    QVariantMap diskSizes() const { return m_diskSizes; }
+
+private:
+    void fetchDownloadSizes();
+    void measureInstalled();
+    QVariantMap m_downloadSizes;
+    QVariantMap m_diskSizes;
+    bool m_sizesFetched = false;
 };

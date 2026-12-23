@@ -82,7 +82,7 @@ Item {
                 font.weight: Font.DemiBold
                 Layout.fillWidth: true
             }
-            ComboBox {
+            MComboBox {
                 model: [qsTr("All Levels"), qsTr("Debug"), qsTr("Info"), qsTr("Warning"), qsTr("Error")]
                 currentIndex: 0
                 onActivated: function(index) { page.levelFilter = index - 1 }

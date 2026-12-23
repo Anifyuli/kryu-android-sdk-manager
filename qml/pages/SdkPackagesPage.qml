@@ -90,19 +90,26 @@ Item {
         for (const item of sdkManager.updates) add(item, "update")
         packages = merged
 
-        // Group the current tab.
+        // Group both tabs: the current one is shown, a search covers both.
+        allGroups = [groupTab(merged, 0), groupTab(merged, 1)]
+        groups = allGroups[tab]
+        flatten()
+    }
+
+    property var allGroups: [[], []]
+    function groupTab(merged, t) {
         const byKey = ({})
         for (const path in merged) {
             const api = apiOf(path)
-            if ((tab === 0) !== (api !== ""))
+            if ((t === 0) !== (api !== ""))
                 continue
-            const key = tab === 0 ? "api:" + api : segments(path)[0]
+            const key = t === 0 ? "api:" + api : segments(path)[0]
             if (!byKey[key]) {
                 byKey[key] = {
-                    key: key,
-                    label: tab === 0 ? apiLabel(api) : (toolLabels[key] || key),
-                    sortKey: tab === 0 ? -apiSortKey(api)
-                                       : (toolOrder.indexOf(key) < 0 ? 99 : toolOrder.indexOf(key)),
+                    key: key, tab: t,
+                    label: t === 0 ? apiLabel(api) : (toolLabels[key] || key),
+                    sortKey: t === 0 ? -apiSortKey(api)
+                                     : (toolOrder.indexOf(key) < 0 ? 99 : toolOrder.indexOf(key)),
                     children: []
                 }
             }
@@ -110,14 +117,13 @@ Item {
         }
         const list = Object.values(byKey)
         for (const g of list) {
-            if (tab === 0)
+            if (t === 0)
                 g.children.sort((a, b) => childRank(a.path) - childRank(b.path) || naturalCompare(a.path, b.path))
             else
                 g.children.sort((a, b) => naturalCompare(b.path, a.path)) // newest first
         }
         list.sort((a, b) => a.sortKey - b.sortKey || a.label.localeCompare(b.label))
-        groups = list
-        flatten()
+        return list
     }
 
     // Update channel filter (Android CLI lists every channel). Installed
@@ -133,27 +139,48 @@ Item {
         return ch === 1 ? !canary : !(canary || beta)
     }
 
-    function matches(pkg, needle) {
+    // Search: every word must appear in the package's path, name, version or
+    // group ("38", "build 36", "play arm64", "api 35"); separators ; / - _
+    // count as spaces. With no such match, words may be spelled with gaps
+    // ("bldtls" finds build-tools): a subsequence match.
+    function normalize(s) { return (s || "").toLowerCase().replace(/[;\/_\-:,()]+/g, " ") }
+    function subsequence(word, hay) {
+        let i = 0
+        for (let j = 0; j < hay.length && i < word.length; ++j)
+            if (hay[j] === word[i]) ++i
+        return i === word.length
+    }
+    function matches(pkg, group, words, fuzzy) {
         if (!inChannel(pkg)) return false
-        return needle === "" || (pkg.path + " " + pkg.description).toLowerCase().indexOf(needle) >= 0
+        if (words.length === 0) return true
+        const hay = normalize(pkg.path + " " + pkg.description + " " + pkg.version + " " + group.label)
+        return words.every(w => fuzzy ? subsequence(w, hay.replace(/ /g, "")) : hay.indexOf(w) >= 0)
     }
 
     function flatten() {
-        const needle = searchText.trim().toLowerCase()
+        const words = normalize(searchText).split(" ").filter(w => w !== "")
+        const searching = words.length > 0
+        const source = searching ? allGroups[0].concat(allGroups[1]) : groups
+        let out = collect(source, words, false, searching)
+        if (searching && out.length === 0)
+            out = collect(source, words, true, searching)
+        rows = out
+    }
+
+    function collect(source, words, fuzzy, searching) {
         const out = []
-        for (const g of groups) {
-            const kids = g.children.filter(c => matches(c, needle)
-                || (inChannel(c) && needle !== "" && g.label.toLowerCase().indexOf(needle) >= 0))
+        for (const g of source) {
+            const kids = g.children.filter(c => matches(c, g, words, fuzzy))
             if (kids.length === 0)
                 continue
             // Single-package tool families render as a plain top-level leaf.
-            if (tab === 1 && g.children.length === 1) {
+            if (g.tab === 1 && g.children.length === 1) {
                 out.push(Object.assign({ kind: "pkg", depth: 0, title: g.label }, kids[0]))
                 continue
             }
             const installed = g.children.filter(c => c.status !== "available").length
             const updates = g.children.filter(c => c.status === "update").length
-            const isOpen = needle !== "" || expanded[g.key] === true
+            const isOpen = searching || expanded[g.key] === true
             out.push({ kind: "group", key: g.key, title: g.label, depth: 0, open: isOpen,
                        paths: kids.map(c => c.path), total: g.children.length,
                        installed: installed, updates: updates })
@@ -161,7 +188,30 @@ Item {
                 for (const c of kids)
                     out.push(Object.assign({ kind: "pkg", depth: 1, title: c.description || c.path }, c))
         }
-        rows = out
+        return out
+    }
+
+    // Sizes: disk use when installed, download size otherwise.
+    // Each read of a C++ map property copies it whole into a new JS object:
+    // read the size maps once per change, not once per row.
+    readonly property var downloadSizes: sdkManager.downloadSizes
+    readonly property var diskSizes: sdkManager.diskSizes
+    function sizeKey(path) { return path.replace(/\//g, ";") }
+    function bytes(n) {
+        if (!(n > 0)) return ""
+        const units = ["B", "KB", "MB", "GB"]
+        let i = 0
+        while (n >= 1024 && i < units.length - 1) { n /= 1024; i++ }
+        return (i >= 2 ? n.toFixed(n < 10 ? 1 : 0) : Math.round(n)) + " " + units[i]
+    }
+    function sizeOf(pkg) {
+        const k = sizeKey(pkg.path)
+        return pkg.status === "installed" ? (page.diskSizes[k] || 0) : (page.downloadSizes[k] || 0)
+    }
+    function groupSize(paths) { // installed parts on disk
+        let n = 0
+        for (const p of paths) n += page.diskSizes[sizeKey(p)] || 0
+        return n
     }
 
     function toggleExpanded(key) {
@@ -211,7 +261,7 @@ Item {
         return qsTr("Not installed")
     }
 
-    Component.onCompleted: rebuild()
+    Component.onCompleted: { rebuild(); sdkManager.loadSizes() }
     onTabChanged: rebuild()
 
     Connections {
@@ -328,6 +378,7 @@ Item {
                     spacing: 12
                     Text { text: qsTr("Name"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.DemiBold; Layout.fillWidth: true }
                     Text { text: qsTr("Version"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.DemiBold; Layout.preferredWidth: 110 }
+                    Text { text: qsTr("Size"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.DemiBold; Layout.preferredWidth: 90 }
                     Text { text: qsTr("Status"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.DemiBold; Layout.preferredWidth: 130 }
                 }
                 MDivider { Layout.fillWidth: true }
@@ -435,6 +486,20 @@ Item {
                                 color: Theme.textOnSurfaceVariant
                                 font.pixelSize: Theme.fontSizeSmall
                                 elide: Text.ElideRight
+                            }
+
+                            // Installed: space on disk. Not installed: download.
+                            Text {
+                                Layout.preferredWidth: 90
+                                text: rowItem.isGroup ? page.bytes(page.groupSize(rowItem.modelData.paths))
+                                                      : page.bytes(page.sizeOf(rowItem.modelData))
+                                color: Theme.textOnSurfaceVariant
+                                font.pixelSize: Theme.fontSizeSmall
+                                ToolTip.visible: sizeHover.hovered && text !== ""
+                                ToolTip.delay: 400
+                                ToolTip.text: rowItem.isGroup || rowItem.modelData.status === "installed"
+                                              ? qsTr("On disk") : qsTr("Download size")
+                                HoverHandler { id: sizeHover }
                             }
 
                             Item {
@@ -719,10 +784,16 @@ Item {
                     enabled: !sdkManager.busy && page.selectedPaths(true).length > 0
                     onClicked: {
                         const paths = page.selectedPaths(true)
+                        let total = 0
+                        for (const p of paths) total += page.downloadSizes[page.sizeKey(p)] || 0
                         AppState.confirm({
                             title: text + "?",
-                            text: qsTr("%1 package(s) are downloaded into the SDK folder; installing accepts their licenses.").arg(paths.length),
-                            details: paths,
+                            text: qsTr("%1 package(s) are downloaded into the SDK folder; installing accepts their licenses.").arg(paths.length)
+                                  + (total > 0 ? " " + qsTr("Download: about %1.").arg(page.bytes(total)) : ""),
+                            details: paths.map(p => {
+                                const n = page.bytes(page.downloadSizes[page.sizeKey(p)] || 0)
+                                return n ? p + "  ·  " + n : p
+                            }),
                             confirmText: text,
                             glyph: Theme.iconCodes.download,
                             onAccepted: () => { sdkManager.installMany(paths); page.selected = ({}) }

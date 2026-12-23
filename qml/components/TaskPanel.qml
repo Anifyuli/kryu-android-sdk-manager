@@ -60,7 +60,7 @@ Rectangle {
             Text {
                 visible: panel.progress >= 0
                 text: panel.progress + "%"
-                color: Theme.primary
+                color: Theme.primaryText
                 font.pixelSize: Theme.fontSizeBody; font.weight: Font.Medium
             }
         }

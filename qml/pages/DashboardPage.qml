@@ -83,7 +83,7 @@ Item {
                 color: Theme.textOnPrimaryContainer
                 font.pixelSize: Theme.fontSizeBody
                 font.weight: Font.DemiBold
-                elide: Text.ElideRight
+                wrapMode: Text.Wrap
                 Layout.fillWidth: true
             }
             Text {
@@ -92,7 +92,7 @@ Item {
                 color: Theme.textOnPrimaryContainer
                 opacity: 0.75
                 font.pixelSize: Theme.fontSizeSmall
-                elide: Text.ElideRight
+                wrapMode: Text.Wrap
                 Layout.fillWidth: true
             }
         }
@@ -132,7 +132,7 @@ Item {
                     color: tile.ok ? Theme.textOnSurface : Theme.warning
                     font.pixelSize: 18
                     font.weight: Font.DemiBold
-                    elide: Text.ElideRight
+                    wrapMode: Text.Wrap
                     Layout.fillWidth: true
                 }
             }
@@ -145,11 +145,13 @@ Item {
             text: tile.detail
             color: Theme.textOnSurfaceVariant
             font.pixelSize: Theme.fontSizeSmall
-            elide: Text.ElideRight
+            wrapMode: Text.Wrap
             Layout.fillWidth: true
             Layout.leftMargin: 52 // align under the title
         }
     }
+
+    AccelHelp { id: accelHelp }
 
     Flickable {
         anchors.fill: parent
@@ -236,7 +238,7 @@ Item {
                             color: Theme.textOnPrimaryContainer
                             font.pixelSize: 22
                             font.weight: Font.DemiBold
-                            elide: Text.ElideRight
+                            wrapMode: Text.Wrap
                             Layout.fillWidth: true
                         }
                         Text {
@@ -244,9 +246,15 @@ Item {
                             color: Theme.textOnPrimaryContainer
                             opacity: 0.8
                             font.pixelSize: Theme.fontSizeSmall
-                            elide: Text.ElideRight
+                            wrapMode: Text.Wrap
                             Layout.fillWidth: true
                         }
+                    }
+                    MButton {
+                        text: qsTr("Setup help")
+                        glyph: Theme.iconCodes.help
+                        variant: "outlined"
+                        onClicked: accelHelp.open()
                     }
                     MChip {
                         readonly property bool ok: page.sys.accel ? page.sys.accel.ok : false
@@ -279,7 +287,11 @@ Item {
                     Spec {
                         glyph: Theme.iconCodes.gpu
                         label: qsTr("Graphics")
-                        value: (page.sys.gpus || []).join(", ")
+                        // The GPU Kryu renders on (dGPU when launched on it);
+                        // with several GPUs, all of them underneath.
+                        readonly property var all: page.sys.gpus || []
+                        value: page.sys.renderGpu || all.join(", ")
+                        detail: page.sys.renderGpu && all.length > 1 ? qsTr("GPUs: %1").arg(all.join(", ")) : ""
                     }
                     Spec {
                         glyph: Theme.iconCodes.storage

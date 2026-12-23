@@ -1,6 +1,8 @@
 #pragma once
 
 #include <QObject>
+#include <QPointer>
+#include <QProcess>
 #include <QVariantMap>
 
 class AppSettings;
@@ -17,6 +19,11 @@ public:
 
     QVariantMap info() const;
     Q_INVOKABLE void refresh();
+    // Hands freed heap memory back to the system (glibc keeps it otherwise).
+    Q_INVOKABLE void releaseMemory();
+    // The GPU the window renders on (dGPU when launched on it), from the
+    // scene graph: info()["renderGpu"].
+    void setRenderGpu(const QString &name);
 
 signals:
     void changed();
@@ -24,4 +31,7 @@ signals:
 private:
     AppSettings *m_settings;
     QVariantMap m_info;
+    QString m_renderGpu;
+    QPointer<QProcess> m_accelCheck;
+    void checkAcceleration();
 };

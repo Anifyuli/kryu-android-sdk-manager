@@ -1,0 +1,3928 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="pt_BR">
+<context>
+    <name>AccelHelp</name>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Turn on virtualization in the firmware</source>
+        <translation>Ative a virtualização no firmware</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Restart into the BIOS/UEFI settings and enable Intel Virtualization Technology (VT-x) or AMD SVM Mode. Task Manager › Performance › CPU shows “Virtualization: Enabled” when it is on.</source>
+        <translation>Reinicie nas configurações da BIOS/UEFI e ative Intel Virtualization Technology (VT-x) ou AMD SVM Mode. Gerenciador de Tarefas › Desempenho › CPU mostra “Virtualização: Habilitado” quando está ativa.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Turn on Windows Hypervisor Platform</source>
+        <translation>Ative a Plataforma do Hipervisor do Windows</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>In PowerShell as administrator (or Turn Windows features on or off), then restart:</source>
+        <translation>No PowerShell como administrador (ou em Ativar ou desativar recursos do Windows) e depois reinicie:</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Or: the Android Emulator hypervisor driver</source>
+        <translation>Ou: o driver de hipervisor do Android Emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Without Hyper-V, install “Android Emulator hypervisor driver” from SDK Packages › SDK Tools, then run this as administrator:</source>
+        <translation>Sem Hyper-V, instale “Android Emulator hypervisor driver” em Pacotes do SDK › Ferramentas do SDK e execute isto como administrador:</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Check</source>
+        <translation>Verificar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>The emulator's own test (Check again runs it too):</source>
+        <translation>O teste do próprio emulador (Verificar de novo também o executa):</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Nothing to install</source>
+        <translation>Nada para instalar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>The emulator uses Apple's Hypervisor.framework, built into macOS 11 and newer.</source>
+        <translation>O emulador usa o Hypervisor.framework da Apple, incluído no macOS 11 e posteriores.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Pick the right system image</source>
+        <translation>Escolha a imagem de sistema certa</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Apple silicon runs arm64-v8a images; Intel Macs run x86_64 images. Other ABIs are slow or don't start.</source>
+        <translation>Apple silicon executa imagens arm64-v8a; Macs com Intel executam imagens x86_64. Outras ABIs são lentas ou não iniciam.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Restart into the BIOS/UEFI settings and enable Intel VT-x or AMD-V (SVM Mode). This prints a number above 0 when it is on:</source>
+        <translation>Reinicie nas configurações da BIOS/UEFI e ative Intel VT-x ou AMD-V (SVM Mode). Isto mostra um número maior que 0 quando está ativa:</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Load KVM</source>
+        <translation>Carregar o KVM</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Most distributions load it by themselves. If /dev/kvm is missing (kvm_intel on Intel):</source>
+        <translation>A maioria das distribuições o carrega sozinha. Se /dev/kvm não existir (kvm_intel em Intel):</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Allow your user to use it</source>
+        <translation>Permita que seu usuário o use</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Then log out and back in:</source>
+        <translation>Depois saia da sessão e entre de novo:</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Emulator acceleration</source>
+        <translation>Aceleração do emulador</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>The emulator runs Android in a virtual machine; without the CPU's virtualization it is very slow or won't start.</source>
+        <translation>O emulador executa o Android em uma máquina virtual; sem a virtualização da CPU ele fica muito lento ou não inicia.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Emulator check: %1</source>
+        <translation>Verificação do emulador: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Install the Android Emulator (SDK Packages) for a full check.</source>
+        <translation>Instale o Android Emulator (Pacotes do SDK) para uma verificação completa.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Android's guide</source>
+        <translation>Guia do Android</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Check again</source>
+        <translation>Verificar de novo</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
+    <name>AdbManager</name>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>adb not found. Install Platform-Tools from SDK Packages.</source>
+        <translation>adb não encontrado. Instale o Platform-Tools em Pacotes do SDK.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>adb %1 failed: %2</source>
+        <translation>adb %1 falhou: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Pairing with %1 …</source>
+        <translation>Pareando com %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Connecting to %1 …</source>
+        <translation>Conectando a %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%1 may sleep again (original settings restored).</source>
+        <translation>%1 pode entrar em suspensão de novo (configurações originais restauradas).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%1 will stay awake until you turn Keep Awake off.</source>
+        <translation>%1 vai ficar ativo até você desligar Manter ativo.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>A command is still running.</source>
+        <translation>Um comando ainda está em execução.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>adb not found.
+</source>
+        <translation>adb não encontrado.
+</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>[exit %1]
+</source>
+        <translation>[saída %1]
+</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Stopping %1 …</source>
+        <translation>Parando %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Rebooting %1 …</source>
+        <translation>Reiniciando %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Installing %1 on %2 …</source>
+        <translation>Instalando %1 em %2 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Installed %1.</source>
+        <translation>%1 instalado.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Screenshot failed.</source>
+        <translation>Falha na captura de tela.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Screenshot saved to %1</source>
+        <translation>Captura salva em %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>scrcpy-server exited (%1): %2</source>
+        <translation>scrcpy-server encerrou (%1): %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>scrcpy-server did not accept the connection.</source>
+        <translation>scrcpy-server não aceitou a conexão.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Screen stream closed.</source>
+        <translation>A transmissão da tela foi fechada.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Video decoding failed: %1</source>
+        <translation>Falha na decodificação de vídeo: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Streaming the screen of %1.</source>
+        <translation>Transmitindo a tela de %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%1 Falling back to screenshots.</source>
+        <translation>%1 Usando capturas de tela.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Screen capture of %1 failed; mirroring stopped.</source>
+        <translation>A captura de tela de %1 falhou; o espelhamento parou.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Sound needs scrcpy. Install it from the Tools page or your package manager.</source>
+        <translation>O som precisa do scrcpy. Instale-o pela página Ferramentas ou pelo seu gerenciador de pacotes.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Sound from %1 stopped (exit %2). Needs Android 11 or newer.%3</source>
+        <translation>O som de %1 parou (saída %2). Requer Android 11 ou mais recente.%3</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Playing sound from %1 on this computer.</source>
+        <translation>Tocando o som de %1 neste computador.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>scrcpy not found. Install it from the Tools page or your package manager.</source>
+        <translation>scrcpy não encontrado. Instale-o pela página Ferramentas ou pelo seu gerenciador de pacotes.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>scrcpy started for %1.</source>
+        <translation>scrcpy iniciado para %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Failed to start scrcpy.</source>
+        <translation>Falha ao iniciar o scrcpy.</translation>
+    </message>
+</context>
+<context>
+    <name>AvdManager</name>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>A name and a system image are required.</source>
+        <translation>São necessários um nome e uma imagem de sistema.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>SD card image not found: %1</source>
+        <translation>Imagem de cartão SD não encontrada: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Downloading %1 before creating '%2' …</source>
+        <translation>Baixando %1 antes de criar “%2” …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Imported</source>
+        <translation>Importado</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Kryu</source>
+        <translation>Kryu</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>SDK</source>
+        <translation>SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Android Studio</source>
+        <translation>Android Studio</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Generic</source>
+        <translation>Genérico</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Skin source not found: %1</source>
+        <translation>Origem da skin não encontrada: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Could not extract %1 (is it a zip?).</source>
+        <translation>Não foi possível extrair %1 (é um zip?).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Imported device frame '%1'.</source>
+        <translation>Moldura de dispositivo “%1” importada.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>No emulator skin (a folder with a 'layout' file) found in %1.</source>
+        <translation>Nenhuma skin de emulador (uma pasta com um arquivo 'layout') encontrada em %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Android Open Source</source>
+        <translation>Android Open Source</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Google Play Store</source>
+        <translation>Google Play Store</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Google APIs</source>
+        <translation>Google APIs</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>AVD name and system image are required.</source>
+        <translation>São necessários o nome do AVD e uma imagem de sistema.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>avdmanager not found. Install command-line tools first.</source>
+        <translation>avdmanager não encontrado. Instale primeiro as ferramentas de linha de comando.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Another operation is running; AVD '%1' creation queued.</source>
+        <translation>Outra operação está em andamento; a criação do AVD “%1” foi para a fila.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Creating AVD '%1' …</source>
+        <translation>Criando o AVD “%1” …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Deleted AVD '%1'.</source>
+        <translation>AVD “%1” excluído.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Could not open config.ini for AVD '%1'.</source>
+        <translation>Não foi possível abrir o config.ini do AVD “%1”.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid value '%1' for %2.</source>
+        <translation>Valor inválido “%1” ignorado para %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid device frame: %1</source>
+        <translation>Moldura de dispositivo inválida ignorada: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Failed to write config.ini for AVD '%1'.</source>
+        <translation>Falha ao gravar o config.ini do AVD “%1”.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>AVD '%1' configuration updated.</source>
+        <translation>Configuração do AVD “%1” atualizada.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Emulator binary not found. Install the 'emulator' package.</source>
+        <translation>Binário do emulador não encontrado. Instale o pacote 'emulator'.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Launching emulator '%1' …</source>
+        <translation>Iniciando o emulador “%1” …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Failed to launch emulator '%1'.</source>
+        <translation>Falha ao iniciar o emulador “%1”.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Could not list device definitions.</source>
+        <translation>Não foi possível listar as definições de dispositivo.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>AVD '%1' created.</source>
+        <translation>AVD “%1” criado.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Failed to create AVD '%1' (exit %2).</source>
+        <translation>Falha ao criar o AVD “%1” (saída %2).</translation>
+    </message>
+</context>
+<context>
+    <name>AvdPage</name>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>No frame</source>
+        <translation>Sem moldura</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Emulator (AVD)</source>
+        <translation>Emulador (AVD)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Downloading image for %1…</source>
+        <translation>Baixando a imagem para %1…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Refresh</source>
+        <translation>Atualizar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Create Virtual Device</source>
+        <translation>Criar dispositivo virtual</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>No virtual device yet.
+Click “Create Virtual Device” to add one.</source>
+        <translation>Nenhum dispositivo virtual ainda.
+Clique em “Criar dispositivo virtual” para adicionar um.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Running</source>
+        <translation>Em execução</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Edit</source>
+        <translation>Editar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Start</source>
+        <translation>Iniciar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Delete</source>
+        <translation>Excluir</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stop the emulator before deleting it</source>
+        <translation>Pare o emulador antes de excluí-lo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Delete emulator '%1'?</source>
+        <translation>Excluir o emulador “%1”?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Its disk, snapshots and settings are deleted. This cannot be undone.</source>
+        <translation>O disco, os snapshots e as configurações dele são excluídos. Isso não pode ser desfeito.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Edit AVD</source>
+        <translation>Editar AVD</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Display name</source>
+        <translation>Nome de exibição</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>CPU cores</source>
+        <translation>Núcleos de CPU</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>e.g. 4</source>
+        <translation>ex.: 4</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>RAM (MB)</source>
+        <translation>RAM (MB)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>e.g. 2048</source>
+        <translation>ex.: 2048</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>VM heap (MB)</source>
+        <translation>Heap da VM (MB)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>e.g. 256</source>
+        <translation>ex.: 256</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Internal storage</source>
+        <translation>Armazenamento interno</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>e.g. 6G or 800M</source>
+        <translation>ex.: 6G ou 800M</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Graphics acceleration</source>
+        <translation>Aceleração gráfica</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Device frame</source>
+        <translation>Moldura do dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Enable hardware keyboard</source>
+        <translation>Ativar teclado físico</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Always cold boot (skip Quick Boot snapshot)</source>
+        <translation>Sempre inicialização a frio (sem snapshot do Quick Boot)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Hardware</source>
+        <translation>Hardware</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Device profile</source>
+        <translation>Perfil do dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Custom</source>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Screen</source>
+        <translation>Tela</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Orientation</source>
+        <translation>Orientação</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Landscape</source>
+        <translation>Paisagem</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Portrait</source>
+        <translation>Retrato</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Frame</source>
+        <translation>Moldura</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>None</source>
+        <translation>Nenhuma</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Keyboard input</source>
+        <translation>Entrada do teclado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Off — the emulator's side buttons won't respond</source>
+        <translation>Desativada: os botões laterais do emulador não respondem</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>On</source>
+        <translation>Ativada</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cameras</source>
+        <translation>Câmeras</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Front: %1  ·  Back: %2</source>
+        <translation>Frontal: %1  ·  Traseira: %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>System</source>
+        <translation>Sistema</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Target</source>
+        <translation>Destino</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>ABI</source>
+        <translation>ABI</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Image</source>
+        <translation>Imagem</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Boot</source>
+        <translation>Inicialização</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cold boot</source>
+        <translation>Inicialização a frio</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Quick boot (snapshot)</source>
+        <translation>Inicialização rápida (snapshot)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Performance</source>
+        <translation>Desempenho</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>RAM</source>
+        <translation>RAM</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>VM heap</source>
+        <translation>Heap da VM</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Graphics</source>
+        <translation>Gráficos</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Storage &amp; network</source>
+        <translation>Armazenamento e rede</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>SD card</source>
+        <translation>Cartão SD</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Yes</source>
+        <translation>Sim</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Network</source>
+        <translation>Rede</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>latency %1</source>
+        <translation>latência %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Running as %1</source>
+        <translation>Executando como %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>battery %1%</source>
+        <translation>bateria %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stopped</source>
+        <translation>Parado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Open folder</source>
+        <translation>Abrir pasta</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Import device frame (.zip)</source>
+        <translation>Importar moldura de dispositivo (.zip)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Zip archives (*.zip)</source>
+        <translation>Arquivos zip (*.zip)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Import device frame folder</source>
+        <translation>Importar pasta de moldura de dispositivo</translation>
+    </message>
+</context>
+<context>
+    <name>AvdWizard</name>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Add Device</source>
+        <translation>Adicionar dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Phone</source>
+        <translation>Telefone</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Tablet</source>
+        <translation>Tablet</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Wear OS</source>
+        <translation>Wear OS</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Desktop</source>
+        <translation>Área de trabalho</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>TV</source>
+        <translation>TV</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Automotive</source>
+        <translation>Automotivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>XR</source>
+        <translation>XR</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>API %1 · Android %2</source>
+        <translation>API %1 · Android %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>API %1</source>
+        <translation>API %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>No frame</source>
+        <translation>Sem moldura</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Optimal</source>
+        <translation>Ideal</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Form factor</source>
+        <translation>Formato</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Show obsolete profiles</source>
+        <translation>Mostrar perfis obsoletos</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Search for a device by name</source>
+        <translation>Pesquise um dispositivo pelo nome</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Play</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>API</source>
+        <translation>API</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Width</source>
+        <translation>Largura</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Height</source>
+        <translation>Altura</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Density</source>
+        <translation>Densidade</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Loading device profiles… (needs command-line tools)</source>
+        <translation>Carregando perfis de dispositivo… (requer as ferramentas de linha de comando)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Configure virtual device</source>
+        <translation>Configurar dispositivo virtual</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Device</source>
+        <translation>Dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Additional settings</source>
+        <translation>Configurações adicionais</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Select system image</source>
+        <translation>Selecionar imagem de sistema</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Use the filters to find the system image you prefer. The combination of device profile and system image is only an approximation of the equivalent physical hardware.</source>
+        <translation>Use os filtros para encontrar a imagem de sistema que preferir. A combinação de perfil de dispositivo e imagem de sistema é apenas uma aproximação do hardware físico equivalente.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Services</source>
+        <translation>Serviços</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>All</source>
+        <translation>Todos</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>System Image</source>
+        <translation>Imagem de sistema</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>ABI</source>
+        <translation>ABI</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Loading system images…</source>
+        <translation>Carregando imagens de sistema…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>No compatible system image.</source>
+        <translation>Nenhuma imagem de sistema compatível.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Show unsupported system images</source>
+        <translation>Mostrar imagens de sistema não suportadas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Device skin</source>
+        <translation>Skin do dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Import…</source>
+        <translation>Importar…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Camera</source>
+        <translation>Câmera</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Front</source>
+        <translation>Frontal</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Emulated</source>
+        <translation>Emulada</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>None</source>
+        <translation>Nenhuma</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Webcam</source>
+        <translation>Webcam</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Rear</source>
+        <translation>Traseira</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>VirtualScene</source>
+        <translation>VirtualScene</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Network</source>
+        <translation>Rede</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Speed</source>
+        <translation>Velocidade</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Full</source>
+        <translation>Completa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Latency</source>
+        <translation>Latência</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Startup</source>
+        <translation>Inicialização</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Orientation</source>
+        <translation>Orientação</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Portrait</source>
+        <translation>Retrato</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Landscape</source>
+        <translation>Paisagem</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Default boot</source>
+        <translation>Inicialização padrão</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Quick</source>
+        <translation>Rápida</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Cold</source>
+        <translation>A frio</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Enable keyboard input (also needed by the emulator's side buttons)</source>
+        <translation>Ativar entrada do teclado (também necessária para os botões laterais do emulador)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Storage</source>
+        <translation>Armazenamento</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Internal storage</source>
+        <translation>Armazenamento interno</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Expanded storage</source>
+        <translation>Armazenamento expandido</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Custom</source>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Existing image</source>
+        <translation>Imagem existente</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>SD card size</source>
+        <translation>Tamanho do cartão SD</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>SD card image</source>
+        <translation>Imagem do cartão SD</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>/path/to/sdcard.img</source>
+        <translation>/caminho/para/sdcard.img</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Browse…</source>
+        <translation>Procurar…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Emulated performance</source>
+        <translation>Desempenho emulado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>CPU cores</source>
+        <translation>Núcleos de CPU</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Graphics acceleration</source>
+        <translation>Aceleração gráfica</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Automatic</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Hardware</source>
+        <translation>Hardware</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Software</source>
+        <translation>Software</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>RAM</source>
+        <translation>RAM</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>VM heap size</source>
+        <translation>Tamanho do heap da VM</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Preferred ABI</source>
+        <translation>ABI preferida</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>The system image will be downloaded first</source>
+        <translation>A imagem de sistema será baixada primeiro</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>OEM</source>
+        <translation>OEM</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Supported API</source>
+        <translation>API suportada</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>API level</source>
+        <translation>Nível de API</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Translated ABI</source>
+        <translation>ABI traduzida</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Screen</source>
+        <translation>Tela</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Resolution</source>
+        <translation>Resolução</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source> profiles</source>
+        <translation> perfis</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Next</source>
+        <translation>Próximo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Finish</source>
+        <translation>Concluir</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Choose an SD card image</source>
+        <translation>Escolha uma imagem de cartão SD</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Disk images (*.img *.iso)</source>
+        <translation>Imagens de disco (*.img *.iso)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>All files (*)</source>
+        <translation>Todos os arquivos (*)</translation>
+    </message>
+</context>
+<context>
+    <name>CommandRunner</name>
+    <message>
+        <location filename="../src/backend/commandrunner.cpp"/>
+        <source>Another command is still running.</source>
+        <translation>Outro comando ainda está em execução.</translation>
+    </message>
+</context>
+<context>
+    <name>DashboardPage</name>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Dashboard</source>
+        <translation>Painel</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Your Android development environment at a glance</source>
+        <translation>Seu ambiente de desenvolvimento Android de relance</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Starter Pack</source>
+        <translation>Pacote inicial</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Refresh All</source>
+        <translation>Atualizar tudo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Development machine</source>
+        <translation>Máquina de desenvolvimento</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Setup help</source>
+        <translation>Ajuda de configuração</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Processor</source>
+        <translation>Processador</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 threads</source>
+        <translation>%1 threads</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Memory</source>
+        <translation>Memória</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 available</source>
+        <translation>%1 disponível</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Graphics</source>
+        <translation>Gráficos</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>GPUs: %1</source>
+        <translation>GPUs: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>SDK storage</source>
+        <translation>Armazenamento do SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 free</source>
+        <translation>%1 livre</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>of %1 on %2</source>
+        <translation>de %1 em %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Desktop</source>
+        <translation>Área de trabalho</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Display</source>
+        <translation>Tela</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Emulator acceleration</source>
+        <translation>Aceleração do emulador</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Runtime</source>
+        <translation>Runtime</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Disk usage · %1</source>
+        <translation>Uso de disco · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 used of %2 (%3%)</source>
+        <translation>%1 usado de %2 (%3%)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Android SDK</source>
+        <translation>Android SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Tools missing</source>
+        <translation>Faltam ferramentas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 installed</source>
+        <translation>%1 instalado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 update(s) available · %2</source>
+        <translation>%1 atualização(ões) disponível(is) · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Packages</source>
+        <translation>Pacotes</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Install Tools</source>
+        <translation>Instalar ferramentas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Location</source>
+        <translation>Local</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Emulators</source>
+        <translation>Emuladores</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%n AVD(s)</source>
+        <translation>
+            <numerusform>%n AVD</numerusform>
+            <numerusform>%n AVDs</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>No emulator yet — create one with a device frame.</source>
+        <translation>Nenhum emulador ainda: crie um com uma moldura de dispositivo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Create</source>
+        <translation>Criar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Manage</source>
+        <translation>Gerenciar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Java (JAVA_HOME)</source>
+        <translation>Java (JAVA_HOME)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Not configured</source>
+        <translation>Não configurado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Gradle needs JDK 17 or newer.</source>
+        <translation>O Gradle precisa do JDK 17 ou mais recente.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Detect</source>
+        <translation>Detectar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Choose</source>
+        <translation>Escolher</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Toolchain</source>
+        <translation>Ferramentas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 / %2 SDK tools</source>
+        <translation>%1 / %2 ferramentas do SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>%1 of %2 supporting tools found</source>
+        <translation>%1 de %2 ferramentas de apoio encontradas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Details</source>
+        <translation>Detalhes</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Downloading command-line tools… %1%</source>
+        <translation>Baixando as ferramentas de linha de comando… %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DashboardPage.qml"/>
+        <source>Select Android SDK Path</source>
+        <translation>Selecionar o caminho do SDK do Android</translation>
+    </message>
+</context>
+<context>
+    <name>DevicesPage</name>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>The device restarts; unsaved work in its apps is lost.</source>
+        <translation>O dispositivo reinicia; o trabalho não salvo nos apps é perdido.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>The device restarts into %1 and leaves Android until you boot it again.</source>
+        <translation>O dispositivo reinicia em %1 e sai do Android até você iniciá-lo de novo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Back</source>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Home</source>
+        <translation>Início</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Recent apps</source>
+        <translation>Apps recentes</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Volume down</source>
+        <translation>Diminuir volume</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Volume up</source>
+        <translation>Aumentar volume</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Power</source>
+        <translation>Liga/desliga</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Auto (match model)</source>
+        <translation>Automático (conforme o modelo)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>No frame</source>
+        <translation>Sem moldura</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Unauthorized: allow USB debugging on the device</source>
+        <translation>Não autorizado: permita a depuração USB no dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Offline</source>
+        <translation>Offline</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Android %1 (API %2)</source>
+        <translation>Android %1 (API %2)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>%1% battery</source>
+        <translation>%1% de bateria</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Devices</source>
+        <translation>Dispositivos</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pair</source>
+        <translation>Parear</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Connect</source>
+        <translation>Conectar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>adb not found. Install Android SDK Platform-Tools from SDK Packages.</source>
+        <translation>adb não encontrado. Instale o Android SDK Platform-Tools em Pacotes do SDK.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>No device connected.
+Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugging.</source>
+        <translation>Nenhum dispositivo conectado.
+Conecte um telefone com a depuração USB ativada ou use Parear / Conectar para a depuração sem fio.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Saved devices</source>
+        <translation>Dispositivos salvos</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Forget</source>
+        <translation>Esquecer</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Select a device</source>
+        <translation>Selecione um dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Saved</source>
+        <translation>Salvo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Save</source>
+        <translation>Salvar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Disconnect</source>
+        <translation>Desconectar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Stop Screen</source>
+        <translation>Parar tela</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Show Screen</source>
+        <translation>Mostrar tela</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pop Out</source>
+        <translation>Destacar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>scrcpy (no frame)</source>
+        <translation>scrcpy (sem moldura)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>scrcpy draws its own window, so it cannot show the device frame</source>
+        <translation>O scrcpy desenha a própria janela, então não pode mostrar a moldura do dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Staying Awake</source>
+        <translation>Mantendo ativo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Keep Awake</source>
+        <translation>Manter ativo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>The device never sleeps. Click to restore its original sleep settings.</source>
+        <translation>O dispositivo nunca entra em suspensão. Clique para restaurar as configurações de suspensão originais.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Stop the device from sleeping (stays on while powered, longest screen timeout). Your original settings are restored when you turn it off.</source>
+        <translation>Impede que o dispositivo entre em suspensão (fica ligado enquanto carrega, tempo de tela máximo). Suas configurações originais são restauradas ao desativar.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screen Off</source>
+        <translation>Tela desligada</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Turn Screen Off</source>
+        <translation>Desligar tela</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Keep mirroring and controlling the phone with its own screen dark (saves battery). Turned back on when mirroring stops.</source>
+        <translation>Continue espelhando e controlando o telefone com a tela dele apagada (economiza bateria). Ela volta a ligar quando o espelhamento termina.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Sound</source>
+        <translation>Som</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Playing the device's sound here. Click to stop.</source>
+        <translation>Tocando aqui o som do dispositivo. Clique para parar.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Play the device's sound on this computer (Android 11 or newer)</source>
+        <translation>Tocar o som do dispositivo neste computador (Android 11 ou mais recente)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screenshot</source>
+        <translation>Captura de tela</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Install APK…</source>
+        <translation>Instalar APK…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Reboot…</source>
+        <translation>Reiniciar…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Reboot</source>
+        <translation>Reiniciar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Reboot to recovery</source>
+        <translation>Reiniciar no recovery</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Reboot to bootloader</source>
+        <translation>Reiniciar no bootloader</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Frame</source>
+        <translation>Moldura</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Shown in a floating window</source>
+        <translation>Exibido em uma janela flutuante</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Bring Back</source>
+        <translation>Trazer de volta</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Open in a floating window</source>
+        <translation>Abrir em uma janela flutuante</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Live stream via scrcpy-server</source>
+        <translation>Transmissão ao vivo via scrcpy-server</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screenshot mode (slow): the stream failed, see Logs</source>
+        <translation>Modo de capturas (lento): a transmissão falhou, veja Logs</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screenshot mode (install scrcpy for a smooth stream)</source>
+        <translation>Modo de capturas (instale o scrcpy para uma transmissão fluida)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>ADB console</source>
+        <translation>Console ADB</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Clear</source>
+        <translation>Limpar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Packages</source>
+        <translation>Pacotes</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Logcat</source>
+        <translation>Logcat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Battery</source>
+        <translation>Bateria</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Properties</source>
+        <translation>Propriedades</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Storage</source>
+        <translation>Armazenamento</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Wireless (tcpip 5555)</source>
+        <translation>Sem fio (tcpip 5555)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>shell ls /sdcard   ·   install app.apk   ·   logcat -d</source>
+        <translation>shell ls /sdcard   ·   install app.apk   ·   logcat -d</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Run</source>
+        <translation>Executar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Device</source>
+        <translation>Dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Minimize</source>
+        <translation>Minimizar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Back to Kryu</source>
+        <translation>Voltar ao Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Power (hold for the power menu)</source>
+        <translation>Liga/desliga (segure para o menu de energia)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Take screenshot</source>
+        <translation>Fazer captura de tela</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Zoom in</source>
+        <translation>Aumentar zoom</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Zoom out</source>
+        <translation>Diminuir zoom</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rotate left</source>
+        <translation>Girar para a esquerda</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rotate right</source>
+        <translation>Girar para a direita</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>More</source>
+        <translation>Mais</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Sound on this computer</source>
+        <translation>Som neste computador</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Turn device screen off</source>
+        <translation>Desligar a tela do dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Keep screen awake</source>
+        <translation>Manter a tela ligada</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Open in scrcpy</source>
+        <translation>Abrir no scrcpy</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.</source>
+        <translation>Tempo desde que os dados de vídeo do dispositivo chegam a este computador até aparecerem na tela, e quadros exibidos por segundo. A codificação no dispositivo e a transferência USB somam-se a isso.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pair with wireless debugging</source>
+        <translation>Parear com depuração sem fio</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>On the device: Developer options › Wireless debugging › Pair device with pairing code. Enter the IP address &amp; port and the code shown there.</source>
+        <translation>No dispositivo: Opções do desenvolvedor › Depuração por Wi-Fi › Parear dispositivo com código de pareamento. Digite o endereço IP e a porta e o código exibidos lá.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>IP address &amp; port</source>
+        <translation>Endereço IP e porta</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pairing code</source>
+        <translation>Código de pareamento</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>After pairing, use Connect with the port shown on the Wireless debugging screen.</source>
+        <translation>Depois de parear, use Conectar com a porta exibida na tela de Depuração por Wi-Fi.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Connect to a device</source>
+        <translation>Conectar a um dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Save this device</source>
+        <translation>Salvar este dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Name (optional)</source>
+        <translation>Nome (opcional)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Save device</source>
+        <translation>Salvar dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Saved wireless devices can be reconnected from the list.</source>
+        <translation>Dispositivos sem fio salvos podem ser reconectados pela lista.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>The name is shown whenever this device is plugged in.</source>
+        <translation>O nome aparece sempre que este dispositivo for conectado.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Choose an APK to install</source>
+        <translation>Escolha um APK para instalar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Android packages (*.apk)</source>
+        <translation>Pacotes Android (*.apk)</translation>
+    </message>
+</context>
+<context>
+    <name>EnvManager</name>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Android SDK root</source>
+        <translation>Raiz do SDK do Android</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Android SDK root (legacy)</source>
+        <translation>Raiz do SDK do Android (legado)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>NDK for Flutter / React Native / CMake builds</source>
+        <translation>NDK para builds de Flutter / React Native / CMake</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Java home for Gradle/Android builds</source>
+        <translation>Java home para builds de Gradle/Android</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Bash</source>
+        <translation>Bash</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Zsh</source>
+        <translation>Zsh</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Fish</source>
+        <translation>Fish</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>PowerShell</source>
+        <translation>PowerShell</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>mise (config)</source>
+        <translation>mise (configuração)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Cannot write %1</source>
+        <translation>Não é possível gravar %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Unknown shell '%1'.</source>
+        <translation>Shell desconhecido “%1”.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
+        <source>Environment updated in %1</source>
+        <translation>Ambiente atualizado em %1</translation>
+    </message>
+</context>
+<context>
+    <name>EnvironmentPage</name>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Update %1 shell profile(s)?</source>
+        <translation>Atualizar %1 perfil(is) de shell?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Kryu writes ANDROID_HOME, PATH and the other variables between its own marker lines, replacing an earlier Kryu block. The rest of each file stays as it is. Open a new terminal afterwards.</source>
+        <translation>O Kryu escreve ANDROID_HOME, PATH e as outras variáveis entre as próprias linhas marcadoras, substituindo um bloco anterior do Kryu. O resto de cada arquivo fica como está. Abra um novo terminal depois.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Apply</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Active</source>
+        <translation>Ativa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Different value</source>
+        <translation>Valor diferente</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Not set in session</source>
+        <translation>Não definida na sessão</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Environment Variables</source>
+        <translation>Variáveis de ambiente</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Re-detect</source>
+        <translation>Detectar de novo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Values come from Settings. “Session” is what the environment Kryu was started from exports.</source>
+        <translation>Os valores vêm das Configurações. “Sessão” é o que o ambiente que iniciou o Kryu exporta.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>session: %1</source>
+        <translation>sessão: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>In PATH</source>
+        <translation>No PATH</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Not in PATH</source>
+        <translation>Fora do PATH</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Set the Android SDK path in Settings first.</source>
+        <translation>Defina primeiro o caminho do SDK do Android nas Configurações.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Also defined outside Kryu</source>
+        <translation>Também definida fora do Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>These lines may override or duplicate the managed block. Remove them if they point to a different SDK or JDK.</source>
+        <translation>Estas linhas podem sobrescrever ou duplicar o bloco gerenciado. Remova-as se apontarem para outro SDK ou JDK.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Apply to Shell</source>
+        <translation>Aplicar ao shell</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>An environment block is written between the '# &gt;&gt;&gt; kryu-android-sdk-manager &gt;&gt;&gt;' markers so it can be safely updated again.</source>
+        <translation>Um bloco de ambiente é escrito entre os marcadores '# &gt;&gt;&gt; kryu-android-sdk-manager &gt;&gt;&gt;' para poder ser atualizado de novo com segurança.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Login shell</source>
+        <translation>Shell de login</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Not installed</source>
+        <translation>Não instalado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Configured</source>
+        <translation>Configurado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Apply to Selected Shells</source>
+        <translation>Aplicar aos shells selecionados</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Apply to All Installed</source>
+        <translation>Aplicar a todos os instalados</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Script Preview</source>
+        <translation>Prévia do script</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+</context>
+<context>
+    <name>FramedScreen</name>
+    <message>
+        <location filename="../qml/components/FramedScreen.qml"/>
+        <source>Connecting to screen…</source>
+        <translation>Conectando à tela…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/FramedScreen.qml"/>
+        <source>Screenshot saved</source>
+        <translation>Captura salva</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/FramedScreen.qml"/>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+</context>
+<context>
+    <name>KryuFileChooser</name>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Home</source>
+        <translation>Início</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Desktop</source>
+        <translation>Área de trabalho</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Documents</source>
+        <translation>Documentos</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Downloads</source>
+        <translation>Downloads</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Pictures</source>
+        <translation>Imagens</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Android SDK</source>
+        <translation>Android SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>File system</source>
+        <translation>Sistema de arquivos</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Parent folder</source>
+        <translation>Pasta acima</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Hide hidden files</source>
+        <translation>Ocultar arquivos ocultos</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Show hidden files</source>
+        <translation>Mostrar arquivos ocultos</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Modified</source>
+        <translation>Modificado</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>No subfolders</source>
+        <translation>Sem subpastas</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>No matching files</source>
+        <translation>Nenhum arquivo corresponde</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Folder</source>
+        <translation>Pasta</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>File</source>
+        <translation>Arquivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Select Folder</source>
+        <translation>Selecionar pasta</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/KryuFileChooser.qml"/>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+</context>
+<context>
+    <name>LogsPage</name>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>DEBUG</source>
+        <translation>DEBUG</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>INFO</source>
+        <translation>INFO</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>WARN</source>
+        <translation>WARN</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>ERROR</source>
+        <translation>ERROR</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Activity Log</source>
+        <translation>Registro de atividades</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>All Levels</source>
+        <translation>Todos os níveis</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Debug</source>
+        <translation>Depuração</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Info</source>
+        <translation>Informação</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Warning</source>
+        <translation>Aviso</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Error</source>
+        <translation>Erro</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Clear</source>
+        <translation>Limpar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>No logs yet.</source>
+        <translation>Nenhum log ainda.</translation>
+    </message>
+</context>
+<context>
+    <name>MConfirmDialog</name>
+    <message>
+        <location filename="../qml/components/MConfirmDialog.qml"/>
+        <source>Continue</source>
+        <translation>Continuar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/MConfirmDialog.qml"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>Main</name>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Dashboard</source>
+        <translation>Painel</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>SDK Packages</source>
+        <translation>Pacotes do SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Emulators</source>
+        <translation>Emuladores</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Devices</source>
+        <translation>Dispositivos</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Environment</source>
+        <translation>Ambiente</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Tools</source>
+        <translation>Ferramentas</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Logs</source>
+        <translation>Logs</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Settings</source>
+        <translation>Configurações</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Kryu %1 is out</source>
+        <translation>Kryu %1 foi lançado</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Update it the way you installed it:</source>
+        <translation>Atualize da mesma forma que você instalou:</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>What's new</source>
+        <translation>Novidades</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Update to Kryu %1?</source>
+        <translation>Atualizar para o Kryu %1?</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Kryu downloads the new version from GitHub Releases, closes, installs it and starts again.</source>
+        <translation>O Kryu baixa a nova versão do GitHub Releases, fecha, instala e abre de novo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Windows may ask for administrator rights.</source>
+        <translation>O Windows pode pedir permissão de administrador.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>The old app is moved to the Trash.</source>
+        <translation>O app antigo é movido para a Lixeira.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Update now</source>
+        <translation>Atualizar agora</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Continue</source>
+        <translation>Continuar</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Show sidebar</source>
+        <translation>Mostrar barra lateral</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Collapse sidebar to icons</source>
+        <translation>Recolher a barra lateral para ícones</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>SDK Manager for Android</source>
+        <translation>Gerenciador do SDK para Android</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>SDK ready</source>
+        <translation>SDK pronto</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Tools missing</source>
+        <translation>Faltam ferramentas</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Working…</source>
+        <translation>Trabalhando…</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>KVM not available</source>
+        <translation>KVM indisponível</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Load the kvm module (kvm_intel or kvm_amd).</source>
+        <translation>Carregue o módulo kvm (kvm_intel ou kvm_amd).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Virtualization (VT-x/AMD-V) is off: turn it on in the firmware (BIOS/UEFI) settings.</source>
+        <translation>A virtualização (VT-x/AMD-V) está desativada: ative-a nas configurações do firmware (BIOS/UEFI).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>KVM: no permission</source>
+        <translation>KVM: sem permissão</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Add your user to the 'kvm' group, then log in again.</source>
+        <translation>Adicione seu usuário ao grupo 'kvm' e entre na sessão de novo.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>KVM ready</source>
+        <translation>KVM pronto</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Hypervisor.framework</source>
+        <translation>Hypervisor.framework</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>WHPX / AEHD (not verified)</source>
+        <translation>WHPX / AEHD (não verificado)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Enable Windows Hypervisor Platform, or install the Android Emulator hypervisor driver (AEHD).</source>
+        <translation>Ative a Plataforma do Hipervisor do Windows ou instale o driver de hipervisor do Android Emulator (AEHD).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Unknown</source>
+        <translation>Desconhecido</translation>
+    </message>
+</context>
+<context>
+    <name>SdkManager</name>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Android Repository</source>
+        <translation>Repositório do Android</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Google Add-ons</source>
+        <translation>Complementos do Google</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Android System Images</source>
+        <translation>Imagens de sistema do Android</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Google APIs System Images</source>
+        <translation>Imagens de sistema do Google APIs</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Google Play System Images</source>
+        <translation>Imagens de sistema do Google Play</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Android TV System Images</source>
+        <translation>Imagens de sistema do Android TV</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Wear OS System Images</source>
+        <translation>Imagens de sistema do Wear OS</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Android Automotive System Images</source>
+        <translation>Imagens de sistema do Android Automotive</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Invalid update site URL: %1</source>
+        <translation>URL de site de atualização inválida: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Cannot write %1</source>
+        <translation>Não é possível gravar %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Saved %1 update site(s) to %2</source>
+        <translation>%1 site(s) de atualização salvo(s) em %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Command-line tools not installed yet.</source>
+        <translation>As ferramentas de linha de comando ainda não estão instaladas.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Installing %1 …</source>
+        <translation>Instalando %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Uninstalling %1 …</source>
+        <translation>Desinstalando %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Checking for SDK updates …</source>
+        <translation>Procurando atualizações do SDK …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Accepting SDK licenses …</source>
+        <translation>Aceitando as licenças do SDK …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager not found. Install the command-line tools first.</source>
+        <translation>sdkmanager não encontrado. Instale primeiro as ferramentas de linha de comando.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Accepting licenses …</source>
+        <translation>Aceitando licenças …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Loading the package list</source>
+        <translation>Carregando a lista de pacotes</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Accepting SDK licenses</source>
+        <translation>Aceitando as licenças do SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Updating SDK packages</source>
+        <translation>Atualizando pacotes do SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Installing %1</source>
+        <translation>Instalando %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Removing %1</source>
+        <translation>Removendo %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Installing %1 packages</source>
+        <translation>Instalando %1 pacotes</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Removing %1 packages</source>
+        <translation>Removendo %1 pacotes</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Working on the SDK</source>
+        <translation>Trabalhando no SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Command-line tools installed.</source>
+        <translation>Ferramentas de linha de comando instaladas.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Failed to extract command-line tools (exit %1).</source>
+        <translation>Falha ao extrair as ferramentas de linha de comando (saída %1).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Package list refreshed: %1 installed, %2 available.</source>
+        <translation>Lista de pacotes atualizada: %1 instalados, %2 disponíveis.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager --list failed (exit %1).</source>
+        <translation>sdkmanager --list falhou (saída %1).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>License acceptance failed (exit %1).</source>
+        <translation>Falha ao aceitar as licenças (saída %1).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Failed (exit %1): %2</source>
+        <translation>Falhou (saída %1): %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Licenses accepted.</source>
+        <translation>Licenças aceitas.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Done: %1</source>
+        <translation>Concluído: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Invalid command-line tools URL.</source>
+        <translation>URL das ferramentas de linha de comando inválida.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Downloading command-line tools from %1 …</source>
+        <translation>Baixando as ferramentas de linha de comando de %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Downloading the command-line tools</source>
+        <translation>Baixando as ferramentas de linha de comando</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>%1 of %2 MB</source>
+        <translation>%1 de %2 MB</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Download failed.</source>
+        <translation>Falha no download.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Extracting command-line tools into %1 …</source>
+        <translation>Extraindo as ferramentas de linha de comando em %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Extracting the command-line tools</source>
+        <translation>Extraindo as ferramentas de linha de comando</translation>
+    </message>
+</context>
+<context>
+    <name>SdkPackagesPage</name>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android SDK Build-Tools</source>
+        <translation>Android SDK Build-Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>NDK (Side by side)</source>
+        <translation>NDK (lado a lado)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>NDK (legacy)</source>
+        <translation>NDK (legado)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android SDK Command-line Tools</source>
+        <translation>Android SDK Command-line Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android SDK Platform-Tools</source>
+        <translation>Android SDK Platform-Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android Emulator</source>
+        <translation>Android Emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Extras</source>
+        <translation>Extras</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Layout Inspector image server</source>
+        <translation>Servidor de imagens do Layout Inspector</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android %1 (API %2)</source>
+        <translation>Android %1 (API %2)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android API %1</source>
+        <translation>Android API %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Android %1 (Preview)</source>
+        <translation>Android %1 (prévia)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Installed</source>
+        <translation>Instalado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Update available</source>
+        <translation>Atualização disponível</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Not installed</source>
+        <translation>Não instalado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>SDK Platforms</source>
+        <translation>Plataformas do SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>SDK Tools</source>
+        <translation>Ferramentas do SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Update Sites</source>
+        <translation>Sites de atualização</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Search packages…</source>
+        <translation>Pesquisar pacotes…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Licenses Accepted</source>
+        <translation>Licenças aceitas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Accept Licenses</source>
+        <translation>Aceitar licenças</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Update All</source>
+        <translation>Atualizar tudo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Update %1 package(s)?</source>
+        <translation>Atualizar %1 pacote(s)?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Kryu downloads the newest revision of each and accepts their licenses. Running emulators may need a restart afterwards.</source>
+        <translation>O Kryu baixa a revisão mais recente de cada um e aceita as licenças. Emuladores em execução podem precisar ser reiniciados depois.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Refresh</source>
+        <translation>Atualizar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Command-line tools are not installed.
+Open the Dashboard to download them.</source>
+        <translation>As ferramentas de linha de comando não estão instaladas.
+Abra o Painel para baixá-las.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Loading package list from the SDK repository…</source>
+        <translation>Carregando a lista de pacotes do repositório do SDK…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>No packages match “%1”.</source>
+        <translation>Nenhum pacote corresponde a “%1”.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>No packages found. Press Refresh to query the repository.</source>
+        <translation>Nenhum pacote encontrado. Clique em Atualizar para consultar o repositório.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Version</source>
+        <translation>Versão</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%n package(s)</source>
+        <translation>
+            <numerusform>%n pacote</numerusform>
+            <numerusform>%n pacotes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>On disk</source>
+        <translation>No disco</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Download size</source>
+        <translation>Tamanho do download</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%1 update(s)</source>
+        <translation>%1 atualização(ões)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%1 of %2 installed</source>
+        <translation>%1 de %2 instalados</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Your command-line tools are the new Android CLI, which only uses Google's repositories: custom sites below are saved but ignored. The update channel still applies. To use custom sites, install the classic command-line tools from the Dashboard: Kryu puts them in cmdline-tools/kryu and leaves Android Studio's copy untouched.</source>
+        <translation>Suas ferramentas de linha de comando são a nova Android CLI, que só usa os repositórios do Google: os sites personalizados abaixo são salvos, mas ignorados. O canal de atualização continua valendo. Para usar sites personalizados, instale as ferramentas de linha de comando clássicas pelo Painel: o Kryu as coloca em cmdline-tools/kryu e não mexe na cópia do Android Studio.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Update channel</source>
+        <translation>Canal de atualização</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Only stable releases.</source>
+        <translation>Somente versões estáveis.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Stable and beta releases.</source>
+        <translation>Versões estáveis e beta.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Stable, beta and dev releases.</source>
+        <translation>Versões estáveis, beta e dev.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Everything, including canary and preview builds.</source>
+        <translation>Tudo, incluindo builds canary e preview.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Stable</source>
+        <translation>Estável</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Beta</source>
+        <translation>Beta</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Dev</source>
+        <translation>Dev</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Canary</source>
+        <translation>Canary</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Google repositories</source>
+        <translation>Repositórios do Google</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Custom update sites</source>
+        <translation>Sites de atualização personalizados</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Add Site</source>
+        <translation>Adicionar site</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>No custom sites. Add a repository XML URL, e.g. a company mirror.</source>
+        <translation>Nenhum site personalizado. Adicione a URL de um XML de repositório, ex.: um espelho da empresa.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Edit</source>
+        <translation>Editar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%1 to install</source>
+        <translation>%1 para instalar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%1 to update</source>
+        <translation>%1 para atualizar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%1 to remove</source>
+        <translation>%1 para remover</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Nothing selected</source>
+        <translation>Nada selecionado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Clear</source>
+        <translation>Limpar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Remove Selected</source>
+        <translation>Remover selecionados</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Remove %1 package(s)?</source>
+        <translation>Remover %1 pacote(s)?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>They are deleted from the SDK folder. Projects or emulators that use them stop working until you install them again.</source>
+        <translation>Eles são excluídos da pasta do SDK. Projetos ou emuladores que os usam param de funcionar até você instalá-los de novo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Update Selected</source>
+        <translation>Atualizar selecionados</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Install &amp; Update</source>
+        <translation>Instalar e atualizar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Install Selected</source>
+        <translation>Instalar selecionados</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>%1 package(s) are downloaded into the SDK folder; installing accepts their licenses.</source>
+        <translation>%1 pacote(s) são baixados na pasta do SDK; instalar aceita as licenças deles.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Download: about %1.</source>
+        <translation>Download: cerca de %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Edit Update Site</source>
+        <translation>Editar site de atualização</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Add Update Site</source>
+        <translation>Adicionar site de atualização</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>e.g. Company mirror</source>
+        <translation>ex.: Espelho da empresa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Enter a full http(s) URL to a repository XML file.</source>
+        <translation>Digite uma URL http(s) completa para um arquivo XML de repositório.</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsPage</name>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>SDK &amp; Location</source>
+        <translation>SDK e local</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Android SDK Path</source>
+        <translation>Caminho do SDK do Android</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Browse</source>
+        <translation>Procurar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java Home (JAVA_HOME)</source>
+        <translation>Java Home (JAVA_HOME)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Leave empty to use system Java</source>
+        <translation>Deixe vazio para usar o Java do sistema</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Detect</source>
+        <translation>Detectar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Select a detected JDK… (%1 found)</source>
+        <translation>Selecione um JDK detectado… (%1 encontrados)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Android tools</source>
+        <translation>Ferramentas do Android</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu</source>
+        <translation>Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>System</source>
+        <translation>Sistema</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Use sdkmanager/avdmanager/emulator/adb from PATH</source>
+        <translation>Usar sdkmanager/avdmanager/emulator/adb do PATH</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Download and manage tools inside the SDK path</source>
+        <translation>Baixar e gerenciar as ferramentas dentro do caminho do SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Appearance</source>
+        <translation>Aparência</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Theme</source>
+        <translation>Tema</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Follows your system's light or dark mode</source>
+        <translation>Segue o modo claro ou escuro do seu sistema</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Light</source>
+        <translation>Claro</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Dark</source>
+        <translation>Escuro</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Accent</source>
+        <translation>Destaque</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Baseline purple</source>
+        <translation>Roxo base</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Indigo</source>
+        <translation>Índigo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Blue</source>
+        <translation>Azul</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Teal</source>
+        <translation>Verde-azulado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Green</source>
+        <translation>Verde</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Yellow</source>
+        <translation>Amarelo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Orange</source>
+        <translation>Laranja</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Deep orange</source>
+        <translation>Laranja intenso</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Pink</source>
+        <translation>Rosa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Your system's accent color</source>
+        <translation>A cor de destaque do seu sistema</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>System accent</source>
+        <translation>Destaque do sistema</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Language</source>
+        <translation>Idioma</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Font</source>
+        <translation>Fonte</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>System default</source>
+        <translation>Padrão do sistema</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>File chooser</source>
+        <translation>Seletor de arquivos</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu's own dialog, matching the app's look</source>
+        <translation>A caixa de diálogo do próprio Kryu, com a aparência do app</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Your desktop's native dialog</source>
+        <translation>A caixa de diálogo nativa do seu desktop</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Command-line Tools</source>
+        <translation>Ferramentas de linha de comando</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>cmdline-tools download URL</source>
+        <translation>URL de download do cmdline-tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Downloaded from dl.google.com when Command-line Tools are not installed yet.</source>
+        <translation>Baixado de dl.google.com quando as ferramentas de linha de comando ainda não estão instaladas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>About</source>
+        <translation>Sobre</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Version %1</source>
+        <translation>Versão %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Manage the Android SDK &amp; emulators without Android Studio.
+Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</source>
+        <translation>Gerencie o SDK do Android e os emuladores sem o Android Studio.
+Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Made by &lt;a href="https://github.com/Anifyuli"&gt;Anifyuli&lt;/a&gt; · &lt;a href="https://github.com/Anifyuli/kryu-android-sdk-manager"&gt;Source code on GitHub&lt;/a&gt; · MIT License</source>
+        <translation>Feito por &lt;a href="https://github.com/Anifyuli"&gt;Anifyuli&lt;/a&gt; · &lt;a href="https://github.com/Anifyuli/kryu-android-sdk-manager"&gt;Código-fonte no GitHub&lt;/a&gt; · Licença MIT</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Checking for updates…</source>
+        <translation>Procurando atualizações…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu is up to date.</source>
+        <translation>O Kryu está atualizado.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu %1 is available.</source>
+        <translation>O Kryu %1 está disponível.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu %1 is available: update it with your package manager.</source>
+        <translation>O Kryu %1 está disponível: atualize-o com seu gerenciador de pacotes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Downloading Kryu %1… %2%</source>
+        <translation>Baixando o Kryu %1… %2%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Installing; Kryu restarts when done.</source>
+        <translation>Instalando; o Kryu reinicia ao terminar.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update check failed: %1</source>
+        <translation>Falha ao procurar atualizações: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Updates come from GitHub Releases.</source>
+        <translation>As atualizações vêm do GitHub Releases.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu tells you when a new version is out.</source>
+        <translation>O Kryu avisa quando sai uma nova versão.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>What's new</source>
+        <translation>Novidades</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update now</source>
+        <translation>Atualizar agora</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Check for updates</source>
+        <translation>Procurar atualizações</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Select Android SDK Path</source>
+        <translation>Selecionar o caminho do SDK do Android</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Select Java Home</source>
+        <translation>Selecionar Java Home</translation>
+    </message>
+</context>
+<context>
+    <name>StarterPack</name>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Platform-Tools</source>
+        <translation>Platform-Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>adb and fastboot: the link to phones and emulators. Installs apps, shows logs (logcat) and runs shell commands. Kryu's Devices page needs it.</source>
+        <translation>adb e fastboot: a ligação com telefones e emuladores. Instala apps, mostra logs (logcat) e executa comandos de shell. A página Dispositivos do Kryu precisa dele.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>SDK Platform · Android API %1</source>
+        <translation>SDK Platform · Android API %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>SDK Platform</source>
+        <translation>SDK Platform</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>The Android API your app is compiled against (compileSdk). Newer platforms add new features; your app can still run on older phones.</source>
+        <translation>A API do Android com a qual seu app é compilado (compileSdk). Plataformas mais novas trazem recursos novos; seu app ainda pode rodar em telefones antigos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Build-Tools %1</source>
+        <translation>Build-Tools %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Build-Tools</source>
+        <translation>Build-Tools</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Turns code and resources into an installable APK or bundle: aapt2, d8, zipalign, apksigner. Gradle picks them up automatically.</source>
+        <translation>Transforma código e recursos em um APK ou bundle instalável: aapt2, d8, zipalign, apksigner. O Gradle os usa automaticamente.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Android Emulator</source>
+        <translation>Android Emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Runs virtual Android phones and tablets on this computer. Optional: skip it if you test on a real phone (the system image and first emulator need it).</source>
+        <translation>Executa telefones e tablets Android virtuais neste computador. Opcional: pule se você testa em um telefone real (a imagem de sistema e o primeiro emulador precisam dele).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>System image · Android API %1 (%2)</source>
+        <translation>Imagem de sistema · Android API %1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>System image</source>
+        <translation>Imagem de sistema</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>The Android system an emulator boots, with Google Play, built for your computer's processor (%1).</source>
+        <translation>O sistema Android que um emulador inicia, com Google Play, feito para o processador do seu computador (%1).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>My Phone</source>
+        <translation>Meu telefone</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Select Android SDK Path</source>
+        <translation>Selecionar o caminho do SDK do Android</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Starter Pack</source>
+        <translation>Pacote inicial</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>What an Android app needs to build and run, explained. Untick anything you don't want.</source>
+        <translation>O que um app Android precisa para compilar e rodar, explicado. Desmarque o que você não quiser.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>SDK folder</source>
+        <translation>Pasta do SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Not set</source>
+        <translation>Não definida</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Everything below is downloaded here (a few GB). Android Studio can share the same folder.</source>
+        <translation>Tudo abaixo é baixado aqui (alguns GB). O Android Studio pode compartilhar a mesma pasta.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Change</source>
+        <translation>Alterar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>First, Kryu downloads the Android command-line tools (sdkmanager, avdmanager): the installer for everything below.</source>
+        <translation>Primeiro, o Kryu baixa as ferramentas de linha de comando do Android (sdkmanager, avdmanager): o instalador de tudo abaixo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Downloading… %1%</source>
+        <translation>Baixando… %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Download</source>
+        <translation>Baixar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Loading package list from the SDK repository…</source>
+        <translation>Carregando a lista de pacotes do repositório do SDK…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Installed</source>
+        <translation>Instalado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Create my first emulator</source>
+        <translation>Criar meu primeiro emulador</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>A phone called “My Phone” with the system image above. Start it from Emulators when everything is downloaded.</source>
+        <translation>Um telefone chamado “Meu telefone” com a imagem de sistema acima. Inicie-o em Emuladores quando tudo estiver baixado.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Words you will see</source>
+        <translation>Palavras que você vai ver</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>SDK</source>
+        <translation>SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Software Development Kit: the tools and libraries for building Android apps. Kryu keeps it in one folder (ANDROID_HOME).</source>
+        <translation>Software Development Kit: as ferramentas e bibliotecas para criar apps Android. O Kryu o mantém em uma pasta (ANDROID_HOME).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>API level</source>
+        <translation>Nível de API</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Android's version number for developers: Android 16 is API 36. Higher is newer.</source>
+        <translation>O número de versão do Android para desenvolvedores: Android 16 é a API 36. Quanto maior, mais novo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>AVD</source>
+        <translation>AVD</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Android Virtual Device: one emulator setup (screen, RAM, Android version).</source>
+        <translation>Android Virtual Device: a configuração de um emulador (tela, RAM, versão do Android).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>ABI</source>
+        <translation>ABI</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>The processor type a system image is built for: x86_64 for most PCs, arm64-v8a for Apple silicon and ARM laptops.</source>
+        <translation>O tipo de processador para o qual uma imagem de sistema é feita: x86_64 para a maioria dos PCs, arm64-v8a para Apple silicon e notebooks ARM.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>adb</source>
+        <translation>adb</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Android Debug Bridge: talks to any phone or emulator with USB debugging on.</source>
+        <translation>Android Debug Bridge: conversa com qualquer telefone ou emulador com a depuração USB ativada.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>JDK</source>
+        <translation>JDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Java Development Kit: Gradle and the SDK tools need it (17 or newer). Install it from Tools if it's missing.</source>
+        <translation>Java Development Kit: o Gradle e as ferramentas do SDK precisam dele (17 ou mais recente). Instale-o em Ferramentas se estiver faltando.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Next: Environment writes ANDROID_HOME and PATH into your shells, so terminals and Gradle find the SDK.</source>
+        <translation>Próximo passo: Ambiente escreve ANDROID_HOME e PATH nos seus shells, para que os terminais e o Gradle encontrem o SDK.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Everything here is already installed.</source>
+        <translation>Tudo aqui já está instalado.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>%n package(s) to download</source>
+        <translation>
+            <numerusform>%n pacote para baixar</numerusform>
+            <numerusform>%n pacotes para baixar</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Not now</source>
+        <translation>Agora não</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Create Emulator</source>
+        <translation>Criar emulador</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/StarterPack.qml"/>
+        <source>Install</source>
+        <translation>Instalar</translation>
+    </message>
+</context>
+<context>
+    <name>SystemInfo</name>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>%1 ready</source>
+        <translation>%1 pronto</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/systeminfo.cpp"/>
+        <source>Acceleration not ready</source>
+        <translation>Aceleração não está pronta</translation>
+    </message>
+</context>
+<context>
+    <name>TaskPanel</name>
+    <message>
+        <location filename="../qml/components/TaskPanel.qml"/>
+        <source>Loading the package list</source>
+        <translation>Carregando a lista de pacotes</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TaskPanel.qml"/>
+        <source>Installing %1</source>
+        <translation>Instalando %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TaskPanel.qml"/>
+        <source>Working on emulators</source>
+        <translation>Trabalhando nos emuladores</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TaskPanel.qml"/>
+        <source>See Logs for the installer's output</source>
+        <translation>Veja Logs para a saída do instalador</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TaskPanel.qml"/>
+        <source>%1 more queued</source>
+        <translation>mais %1 na fila</translation>
+    </message>
+</context>
+<context>
+    <name>ToolDetector</name>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Another installation is still running.</source>
+        <translation>Outra instalação ainda está em andamento.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Installing %1: %2</source>
+        <translation>Instalando %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>%1 cannot be installed with %2.</source>
+        <translation>%1 não pode ser instalado com %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Package manager (cmdline-tools)</source>
+        <translation>Gerenciador de pacotes (cmdline-tools)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Emulator definitions (cmdline-tools)</source>
+        <translation>Definições de emulador (cmdline-tools)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Device bridge (platform-tools)</source>
+        <translation>Ponte com dispositivos (platform-tools)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Bootloader tool (platform-tools)</source>
+        <translation>Ferramenta de bootloader (platform-tools)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Android Emulator</source>
+        <translation>Android Emulator</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Resource compiler (build-tools)</source>
+        <translation>Compilador de recursos (build-tools)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>APK signing (build-tools)</source>
+        <translation>Assinatura de APK (build-tools)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>JDK runtime (Gradle needs JDK 17+)</source>
+        <translation>Runtime do JDK (o Gradle precisa do JDK 17+)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>JDK compiler</source>
+        <translation>Compilador do JDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Optional: projects ship ./gradlew</source>
+        <translation>Opcional: os projetos trazem ./gradlew</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Kotlin CLI</source>
+        <translation>CLI do Kotlin</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Kotlin compiler</source>
+        <translation>Compilador do Kotlin</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Flutter SDK</source>
+        <translation>Flutter SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Dart SDK</source>
+        <translation>Dart SDK</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Node.js runtime</source>
+        <translation>Runtime do Node.js</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Package manager</source>
+        <translation>Gerenciador de pacotes</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Runs react-native / expo CLIs</source>
+        <translation>Executa as CLIs do react-native / expo</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Alternative package manager</source>
+        <translation>Gerenciador de pacotes alternativo</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Alternative runtime</source>
+        <translation>Runtime alternativo</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>File watcher used by Metro</source>
+        <translation>Observador de arquivos usado pelo Metro</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>.NET MAUI</source>
+        <translation>.NET MAUI</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Apache Cordova</source>
+        <translation>Apache Cordova</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Ionic / Capacitor</source>
+        <translation>Ionic / Capacitor</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Rust (Tauri, cargo-ndk)</source>
+        <translation>Rust (Tauri, cargo-ndk)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Go (gomobile)</source>
+        <translation>Go (gomobile)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Tool scan finished: %1 tools found.</source>
+        <translation>Verificação de ferramentas concluída: %1 ferramentas encontradas.</translation>
+    </message>
+</context>
+<context>
+    <name>ToolsPage</name>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Android SDK — primary tools</source>
+        <translation>Android SDK: ferramentas principais</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Java &amp; Kotlin (native Android)</source>
+        <translation>Java e Kotlin (Android nativo)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Flutter</source>
+        <translation>Flutter</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>React Native / JavaScript</source>
+        <translation>React Native / JavaScript</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Other frameworks</source>
+        <translation>Outros frameworks</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install %1?</source>
+        <translation>Instalar %1?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>%1 comes with this SDK package. It is downloaded into the SDK folder; installing accepts its license.</source>
+        <translation>%1 vem com este pacote do SDK. Ele é baixado na pasta do SDK; instalar aceita a licença dele.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install</source>
+        <translation>Instalar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Add %1 to the mise config?</source>
+        <translation>Adicionar %1 à configuração do mise?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Kryu runs this command; mise install installs it later.</source>
+        <translation>O Kryu executa este comando; o mise install o instala depois.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Kryu runs this command. It may ask for your password in a separate window.</source>
+        <translation>O Kryu executa este comando. Ele pode pedir sua senha em outra janela.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Detected Toolchain</source>
+        <translation>Ferramentas detectadas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install with</source>
+        <translation>Instalar com</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>%1 is not installed. Kryu will run its official installer:</source>
+        <translation>%1 não está instalado. O Kryu vai executar o instalador oficial:</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>After installing mise, activate it in your shell (e.g. `mise activate fish`) so terminals see the tools too.</source>
+        <translation>Depois de instalar o mise, ative-o no seu shell (ex.: `mise activate fish`) para que os terminais também vejam as ferramentas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Rescan</source>
+        <translation>Verificar de novo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Only add to the mise config</source>
+        <translation>Só adicionar à configuração do mise</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>%n tool(s) in your mise config are not installed yet.</source>
+        <translation>
+            <numerusform>%n ferramenta da sua configuração do mise ainda não está instalada.</numerusform>
+            <numerusform>%n ferramentas da sua configuração do mise ainda não estão instaladas.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install records each tool in %1 without installing it; mise install sets them all up, here or on another computer.</source>
+        <translation>Instalar registra cada ferramenta em %1 sem instalá-la; o mise install configura todas, aqui ou em outro computador.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Open config</source>
+        <translation>Abrir configuração</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install all (mise install)</source>
+        <translation>Instalar tudo (mise install)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install the tools in your mise config?</source>
+        <translation>Instalar as ferramentas da sua configuração do mise?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Kryu runs mise install, which installs every tool the config lists.</source>
+        <translation>O Kryu executa o mise install, que instala todas as ferramentas listadas na configuração.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>%1 / %2 found</source>
+        <translation>%1 / %2 encontradas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>not found</source>
+        <translation>não encontrado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>via mise</source>
+        <translation>via mise</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Installed by mise but not on PATH: activate mise in your shell, or apply Environment › mise.</source>
+        <translation>Instalado pelo mise, mas fora do PATH: ative o mise no seu shell ou aplique Ambiente › mise.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>In mise config</source>
+        <translation>Na configuração do mise</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Installing…</source>
+        <translation>Instalando…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Install via SDK</source>
+        <translation>Instalar pelo SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Add to config</source>
+        <translation>Adicionar à configuração</translation>
+    </message>
+</context>
+<context>
+    <name>Updater</name>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Cannot write %1</source>
+        <translation>Não é possível gravar %1</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Could not start the installer.</source>
+        <translation>Não foi possível iniciar o instalador.</translation>
+    </message>
+</context>
+</TS>
