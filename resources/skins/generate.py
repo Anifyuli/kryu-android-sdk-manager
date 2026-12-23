@@ -57,6 +57,7 @@ FRAMES = {
 }
 
 BTN = 10  # side buttons stick out this far
+INSET = 3  # mask overlap over the body window's edge, display px
 
 
 def s(v):
@@ -120,9 +121,14 @@ def make(name, display, bezel, body_r, screen_r, rim, front, cutouts, forehead=F
     back.putalpha(Image.composite(Image.new("L", back.size, 0), back.getchannel("A"), window))
     back.resize((w, h), Image.LANCZOS).save(out / "back.png", optimize=True)
 
-    mask = Image.new("RGBA", (s(dw), s(dh)), (0, 0, 0, 255))
+    # Outside the screen: the body's own front color, so the inset edge
+    # blends into light frames too (black showed as a line on white ones).
+    mask = Image.new("RGBA", (s(dw), s(dh)), front + (255,))
     m = ImageDraw.Draw(mask)
-    m.rounded_rectangle([0, 0, s(dw) - 1, s(dh) - 1], s(screen_r), fill=(0, 0, 0, 0))
+    # Inset a little: the mask's black must overlap the body window's
+    # anti-aliased edge, or the screen leaks through the seam at the corners.
+    m.rounded_rectangle([s(INSET), s(INSET), s(dw - INSET) - 1, s(dh - INSET) - 1],
+                        s(max(0, screen_r - INSET)), fill=(0, 0, 0, 0))
     black, lens, glint = (0, 0, 0, 255), (22, 26, 34, 255), (44, 58, 82, 255)
     for c in cutouts:
         kind = c[0]

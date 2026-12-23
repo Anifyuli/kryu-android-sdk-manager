@@ -143,6 +143,16 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Connected: %1 (%2)</source>
+        <translation>Terhubung: %1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Disconnected: %1</source>
+        <translation>Terputus: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Pairing with %1 …</source>
         <translation>Memasangkan dengan %1 …</translation>
     </message>
@@ -202,6 +212,11 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Cannot create the screenshot folder %1.</source>
+        <translation>Tidak bisa membuat folder screenshot %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screenshot failed.</source>
         <translation>Tangkapan layar gagal.</translation>
     </message>
@@ -209,6 +224,16 @@
         <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screenshot saved to %1</source>
         <translation>Tangkapan layar disimpan ke %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Streaming the screen of %1 from the emulator.</source>
+        <translation>Menayangkan layar %1 langsung dari emulator.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Emulator screen stream stopped: %1</source>
+        <translation>Stream layar emulator berhenti: %1</translation>
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
@@ -380,6 +405,11 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Downloading %1 before changing '%2' …</source>
+        <translation>Mengunduh %1 sebelum mengubah '%2' …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <source>Could not open config.ini for AVD '%1'.</source>
         <translation>Tidak dapat membuka config.ini untuk AVD '%1'.</translation>
     </message>
@@ -395,8 +425,33 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid boot option '%1'.</source>
+        <translation>Opsi boot tidak valid '%1' diabaikan.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Unknown device profile: %1</source>
+        <translation>Profil perangkat tidak dikenal: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid system image: %1</source>
+        <translation>System image tidak valid diabaikan: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Could not create the SD card (%1).</source>
+        <translation>Tidak bisa membuat kartu SD (%1).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <source>Failed to write config.ini for AVD '%1'.</source>
         <translation>Gagal menulis config.ini untuk AVD '%1'.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>New system image for '%1': its data was erased.</source>
+        <translation>System image baru untuk '%1': datanya dihapus.</translation>
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
@@ -407,6 +462,11 @@
         <location filename="../src/backend/avdmanager.cpp"/>
         <source>Emulator binary not found. Install the 'emulator' package.</source>
         <translation>Binary emulator tidak ditemukan. Pasang paket 'emulator'.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Launching emulator '%1' without a window; see it on the Devices page …</source>
+        <translation>Menjalankan emulator '%1' tanpa jendela; lihat di halaman Perangkat …</translation>
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
@@ -438,8 +498,23 @@
     <name>AvdPage</name>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
-        <source>No frame</source>
-        <translation>Tanpa bingkai</translation>
+        <source>More ways to start</source>
+        <translation>Cara mulai lainnya</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Start without a window (headless)</source>
+        <translation>Jalankan tanpa jendela (headless)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cold boot</source>
+        <translation>Cold boot</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cold boot without a window</source>
+        <translation>Cold boot tanpa jendela</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -470,6 +545,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stopping…</source>
+        <translation>Menghentikan…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Running</source>
         <translation>Berjalan</translation>
     </message>
@@ -477,6 +557,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Edit</source>
         <translation>Ubah</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stop the emulator before editing it</source>
+        <translation>Hentikan emulator sebelum mengeditnya</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -507,76 +592,6 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Its disk, snapshots and settings are deleted. This cannot be undone.</source>
         <translation>Disk, snapshot, dan pengaturannya ikut terhapus. Tindakan ini tidak bisa dibatalkan.</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Edit AVD</source>
-        <translation>Ubah AVD</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Display name</source>
-        <translation>Nama tampilan</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>CPU cores</source>
-        <translation>Inti CPU</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 4</source>
-        <translation>mis. 4</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>RAM (MB)</source>
-        <translation>RAM (MB)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 2048</source>
-        <translation>mis. 2048</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>VM heap (MB)</source>
-        <translation>VM heap (MB)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 256</source>
-        <translation>mis. 256</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Internal storage</source>
-        <translation>Penyimpanan internal</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 6G or 800M</source>
-        <translation>mis. 6G atau 800M</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Graphics acceleration</source>
-        <translation>Akselerasi grafis</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Device frame</source>
-        <translation>Bingkai perangkat</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Enable hardware keyboard</source>
-        <translation>Aktifkan keyboard fisik</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Always cold boot (skip Quick Boot snapshot)</source>
-        <translation>Selalu cold boot (lewati snapshot Quick Boot)</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -675,8 +690,8 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Cold boot</source>
-        <translation>Cold boot</translation>
+        <source>From snapshot %1</source>
+        <translation>Dari snapshot %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -687,6 +702,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Performance</source>
         <translation>Performa</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>CPU cores</source>
+        <translation>Inti CPU</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -707,6 +727,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Storage &amp; network</source>
         <translation>Penyimpanan &amp; jaringan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Internal storage</source>
+        <translation>Penyimpanan internal</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -768,6 +793,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     <name>AvdWizard</name>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Edit Device</source>
+        <translation>Edit Perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Add Device</source>
         <translation>Tambah Perangkat</translation>
     </message>
@@ -818,8 +848,33 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Custom</source>
+        <translation>Kustom</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>No frame</source>
         <translation>Tanpa bingkai</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Change the system image of '%1'?</source>
+        <translation>Ganti system image '%1'?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Its data (apps, files, snapshots) is erased; it starts like a new device.</source>
+        <translation>Datanya (aplikasi, file, snapshot) dihapus; ia mulai seperti perangkat baru.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>%1 is downloaded first.</source>
+        <translation>%1 diunduh dulu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Change and erase</source>
+        <translation>Ganti dan hapus</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -875,6 +930,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Loading device profiles… (needs command-line tools)</source>
         <translation>Memuat profil perangkat… (butuh command-line tools)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Edit virtual device</source>
+        <translation>Edit perangkat virtual</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1038,6 +1098,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>From a snapshot</source>
+        <translation>Dari snapshot</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Enable keyboard input (also needed by the emulator's side buttons)</source>
         <translation>Aktifkan input keyboard (juga dibutuhkan tombol samping emulator)</translation>
     </message>
@@ -1055,11 +1120,6 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Expanded storage</source>
         <translation>Penyimpanan tambahan</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdWizard.qml"/>
-        <source>Custom</source>
-        <translation>Kustom</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1115,6 +1175,16 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Software</source>
         <translation>Software</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Software (ANGLE)</source>
+        <translation>Software (ANGLE)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Off</source>
+        <translation>Mati</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1185,6 +1255,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Next</source>
         <translation>Berikutnya</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Save</source>
+        <translation>Simpan</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1534,10 +1609,8 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>No device connected.
-Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugging.</source>
-        <translation>Tidak ada perangkat terhubung.
-Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan untuk wireless debugging.</translation>
+        <source>No device connected.</source>
+        <translation>Tidak ada perangkat terhubung.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1546,13 +1619,38 @@ Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan unt
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Forget</source>
-        <translation>Lupakan</translation>
+        <source>Edit name and address</source>
+        <translation>Edit nama dan alamat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Forget this device</source>
+        <translation>Lupakan perangkat ini</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Select a device</source>
         <translation>Pilih perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>No device connected</source>
+        <translation>Tidak ada perangkat terhubung</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pick one from the list to see its screen, controls and ADB console.</source>
+        <translation>Pilih salah satu dari daftar untuk melihat layar, kontrol, dan konsol ADB-nya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Plug in a phone with USB debugging on, start an emulator, or use Pair / Connect for wireless debugging.</source>
+        <translation>Colokkan HP dengan USB debugging aktif, jalankan emulator, atau pakai Pasangkan / Hubungkan untuk wireless debugging.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rename this device</source>
+        <translation>Ganti nama perangkat ini</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1568,6 +1666,11 @@ Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan unt
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Disconnect</source>
         <translation>Putuskan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screen</source>
+        <translation>Layar</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1593,6 +1696,11 @@ Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan unt
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>scrcpy draws its own window, so it cannot show the device frame</source>
         <translation>scrcpy menggambar jendelanya sendiri, jadi tidak bisa menampilkan bingkai perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Controls</source>
+        <translation>Kontrol</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1631,6 +1739,11 @@ Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan unt
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Lock the device and turn its screen off, like its power button.</source>
+        <translation>Kunci perangkat dan matikan layarnya, seperti tombol power-nya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Sound</source>
         <translation>Suara</translation>
     </message>
@@ -1643,6 +1756,11 @@ Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan unt
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Play the device's sound on this computer (Android 11 or newer)</source>
         <translation>Putar suara perangkat di komputer ini (Android 11 atau lebih baru)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Tools</source>
+        <translation>Alat</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1716,8 +1834,8 @@ Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan unt
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Clear</source>
-        <translation>Bersihkan</translation>
+        <source>Clear the output</source>
+        <translation>Bersihkan output</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1748,6 +1866,11 @@ Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan unt
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Wireless (tcpip 5555)</source>
         <translation>Nirkabel (tcpip 5555)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pick a quick command or type one below; its output shows here.</source>
+        <translation>Pilih perintah cepat atau ketik di bawah; output-nya tampil di sini.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1881,13 +2004,33 @@ Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan unt
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Save device</source>
-        <translation>Simpan perangkat</translation>
+        <source>Edit saved device</source>
+        <translation>Edit perangkat tersimpan</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Name</source>
         <translation>Nama</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Address</source>
+        <translation>Alamat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rename device</source>
+        <translation>Ganti nama perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Kept for this phone over USB and wireless debugging. Reset goes back to its model name.</source>
+        <translation>Dipakai untuk HP ini lewat USB maupun wireless debugging. Reset kembali ke nama modelnya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Save device</source>
+        <translation>Simpan perangkat</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -2221,6 +2364,36 @@ Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan unt
     <name>LogsPage</name>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
+        <source>SDK</source>
+        <translation>SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Emulator</source>
+        <translation>Emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Devices</source>
+        <translation>Perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Tools</source>
+        <translation>Alat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Environment</source>
+        <translation>Environment</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>App</source>
+        <translation>Aplikasi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
         <source>DEBUG</source>
         <translation>DEBUG</translation>
     </message>
@@ -2243,6 +2416,16 @@ Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan unt
         <location filename="../qml/pages/LogsPage.qml"/>
         <source>Activity Log</source>
         <translation>Log Aktivitas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Search the log</source>
+        <translation>Cari di log</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>All Sources</source>
+        <translation>Semua Sumber</translation>
     </message>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
@@ -2273,6 +2456,11 @@ Colokkan ponsel dengan USB debugging aktif, atau pakai Pasangkan / Hubungkan unt
         <location filename="../qml/pages/LogsPage.qml"/>
         <source>Clear</source>
         <translation>Bersihkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Nothing matches the filters.</source>
+        <translation>Tidak ada yang cocok dengan filter.</translation>
     </message>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
@@ -3073,6 +3261,16 @@ Buka Dasbor untuk mengunduhnya.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Screenshot folder</source>
+        <translation>Folder screenshot</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Open</source>
+        <translation>Buka</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Android tools</source>
         <translation>Alat Android</translation>
     </message>
@@ -3307,6 +3505,11 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Check for updates</source>
         <translation>Periksa pembaruan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Select Screenshot Folder</source>
+        <translation>Pilih Folder Screenshot</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>

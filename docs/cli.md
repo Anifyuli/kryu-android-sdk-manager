@@ -67,7 +67,7 @@ the app does.
 | `kryu avd images` | System images, installed and downloadable. |
 | `kryu avd profiles` | Hardware profiles (`pixel_8`, `pixel_tablet`, …) for `--device`. |
 | `kryu avd create <name> --image <path> [--device <id>]` | Create a virtual device. The system image is downloaded first if needed; the hardware keyboard is on. |
-| `kryu avd start <name>` | Start the emulator (it keeps running after `kryu` exits). |
+| `kryu avd start <name> [--headless]` | Start the emulator (it keeps running after `kryu` exits). `--headless` runs it without a window: use it over adb, or watch it on Kryu's Devices page. |
 | `kryu avd stop <name>` | Stop a running emulator. |
 | `kryu avd delete <name>` | Delete a virtual device. Refused while it is running. |
 
@@ -84,7 +84,7 @@ the app does.
 | `kryu devices pair <host:port> <code>` | Pair with the code from *Developer options › Wireless debugging › Pair device with pairing code*. Then `connect` with the port shown on the Wireless debugging screen. |
 | `kryu devices disconnect <serial>` | Disconnect a Wi-Fi device. |
 | `kryu devices install <apk> [-s serial]` | Install (or reinstall) an APK. |
-| `kryu devices screenshot [-s serial]` | Save a screenshot to `Pictures/Kryu`. |
+| `kryu devices screenshot [-s serial]` | Save a screenshot to the folder set in Settings (default `Pictures/Kryu`). |
 | `kryu devices reboot [recovery \| bootloader] [-s serial]` | Reboot, optionally into recovery or the bootloader. |
 
 ## Output and exit codes

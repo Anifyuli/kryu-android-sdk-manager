@@ -39,6 +39,7 @@ Register-ArgumentCompleter -Native -CommandName kryu, kryu.exe -ScriptBlock {
         $key = ($pos | Select-Object -First 2) -join ' '
         if ($key -eq 'sdk list') { $candidates += '--available', '--updates' }
         if ($key -eq 'sdk starter') { $candidates += '--yes', '-y', '--no-emulator' }
+        if ($key -eq 'avd start') { $candidates += '--headless' }
         if ($key -eq 'avd create') { $candidates += '--image', '--device' }
     } elseif ($pos.Count -eq 0) {
         $candidates = 'sdk', 'avd', 'devices'

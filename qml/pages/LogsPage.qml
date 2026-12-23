@@ -7,7 +7,23 @@ Item {
     id: page
 
     property int levelFilter: -1 // -1 = all
+    property string sourceFilter: "" // "" = all
+    property string search: ""
     property bool autoScroll: true
+
+    // LogModel sources, as labels.
+    readonly property var sources: ["sdk", "emulator", "devices", "tools", "environment", "app"]
+    function sourceName(s) {
+        switch (s) {
+        case "sdk": return qsTr("SDK")
+        case "emulator": return qsTr("Emulator")
+        case "devices": return qsTr("Devices")
+        case "tools": return qsTr("Tools")
+        case "environment": return qsTr("Environment")
+        case "app": return qsTr("App")
+        }
+        return s
+    }
 
     function levelName(level) {
         switch (level) {
@@ -33,18 +49,23 @@ Item {
     readonly property int roleLevel: 257
     readonly property int roleMessage: 258
     readonly property int roleTime: 259
+    readonly property int roleSource: 260
 
     function filteredRows() {
         const out = []
+        const needle = search.trim().toLowerCase()
         for (let i = 0; i < logModel.rowCount(); i++) {
             const idx = logModel.index(i, 0)
             if (levelFilter >= 0 && logModel.data(idx, roleLevel) !== levelFilter)
                 continue
-            out.push({
-                time: logModel.data(idx, roleTime),
-                level: logModel.data(idx, roleLevel),
-                message: logModel.data(idx, roleMessage),
-            })
+            const source = logModel.data(idx, roleSource)
+            if (sourceFilter !== "" && source !== sourceFilter)
+                continue
+            const message = logModel.data(idx, roleMessage)
+            if (needle !== "" && message.toLowerCase().indexOf(needle) < 0)
+                continue
+            out.push({ time: logModel.data(idx, roleTime), level: logModel.data(idx, roleLevel),
+                       source: source, message: message })
         }
         return out
     }
@@ -59,6 +80,8 @@ Item {
 
     Component.onCompleted: rebuild()
     onLevelFilterChanged: rebuild()
+    onSourceFilterChanged: rebuild()
+    onSearchChanged: rebuild()
 
     Connections {
         target: logModel
@@ -81,6 +104,17 @@ Item {
                 font.pixelSize: Theme.fontSizeTitle
                 font.weight: Font.DemiBold
                 Layout.fillWidth: true
+            }
+            MTextField {
+                placeholderText: qsTr("Search the log")
+                Layout.preferredWidth: 220
+                onTextEdited: page.search = text
+            }
+            MComboBox {
+                Layout.preferredWidth: 170
+                model: [qsTr("All Sources")].concat(page.sources.map(s => page.sourceName(s)))
+                onActivated: index => page.sourceFilter = index === 0 ? "" : page.sources[index - 1]
+                displayText: currentText
             }
             MComboBox {
                 model: [qsTr("All Levels"), qsTr("Debug"), qsTr("Info"), qsTr("Warning"), qsTr("Error")]
@@ -145,6 +179,13 @@ Item {
                             Layout.preferredWidth: 56
                         }
                         Text {
+                            text: page.sourceName(modelData.source)
+                            color: Theme.textOnSurfaceVariant
+                            font.pixelSize: Theme.fontSizeSmall
+                            elide: Text.ElideRight
+                            Layout.preferredWidth: 84
+                        }
+                        Text {
                             text: modelData.message
                             color: Theme.textOnSurface
                             font.family: Theme.monoFamily
@@ -159,7 +200,7 @@ Item {
             Text {
                 anchors.centerIn: parent
                 visible: page.rows.length === 0
-                text: qsTr("No logs yet.")
+                text: logModel.rowCount() > 0 ? qsTr("Nothing matches the filters.") : qsTr("No logs yet.")
                 color: Theme.textOnSurfaceVariant
             }
         }

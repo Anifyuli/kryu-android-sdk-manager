@@ -73,6 +73,10 @@ Item {
         }
     }
 
+    // Typing goes to the device once its screen was clicked (stream only).
+    Keys.onPressed: e => { if (root.streaming && adbManager.keyboard(e.key, e.modifiers, e.text, true)) e.accepted = true }
+    Keys.onReleased: e => { if (root.streaming && adbManager.keyboard(e.key, e.modifiers, e.text, false)) e.accepted = true }
+
     // Natural aspect, for sizing a window around it.
     readonly property real aspect: boxW / boxH
     // Where the device (frame or bare screen) is drawn, in this item.
@@ -145,6 +149,7 @@ Item {
                     function px(x) { return Math.round(x / width * root.srcW) }
                     function py(y) { return Math.round(y / height * root.srcH) }
                     onPressed: m => {
+                        root.forceActiveFocus()
                         start = Qt.point(m.x, m.y); t0 = Date.now()
                         if (root.streaming) adbManager.touch(0, px(m.x), py(m.y), root.srcW, root.srcH)
                     }

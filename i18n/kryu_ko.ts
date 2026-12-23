@@ -143,6 +143,16 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Connected: %1 (%2)</source>
+        <translation>연결됨: %1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Disconnected: %1</source>
+        <translation>연결 끊김: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Pairing with %1 …</source>
         <translation>%1와(과) 페어링 중…</translation>
     </message>
@@ -202,6 +212,11 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Cannot create the screenshot folder %1.</source>
+        <translation>스크린샷 폴더 %1을(를) 만들 수 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screenshot failed.</source>
         <translation>스크린샷 실패.</translation>
     </message>
@@ -209,6 +224,16 @@
         <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screenshot saved to %1</source>
         <translation>스크린샷을 %1에 저장했습니다</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Streaming the screen of %1 from the emulator.</source>
+        <translation>에뮬레이터에서 %1의 화면을 스트리밍하는 중입니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Emulator screen stream stopped: %1</source>
+        <translation>에뮬레이터 화면 스트림이 중지됨: %1</translation>
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
@@ -380,6 +405,11 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Downloading %1 before changing '%2' …</source>
+        <translation>'%2'을(를) 변경하기 전에 %1 다운로드 중 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <source>Could not open config.ini for AVD '%1'.</source>
         <translation>AVD “%1”의 config.ini를 열 수 없습니다.</translation>
     </message>
@@ -395,8 +425,33 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid boot option '%1'.</source>
+        <translation>잘못된 부팅 옵션 '%1'을(를) 무시했습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Unknown device profile: %1</source>
+        <translation>알 수 없는 기기 프로필: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid system image: %1</source>
+        <translation>잘못된 시스템 이미지를 무시했습니다: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Could not create the SD card (%1).</source>
+        <translation>SD 카드를 만들 수 없습니다 (%1).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <source>Failed to write config.ini for AVD '%1'.</source>
         <translation>AVD “%1”의 config.ini를 쓰지 못했습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>New system image for '%1': its data was erased.</source>
+        <translation>'%1'의 새 시스템 이미지: 데이터가 지워졌습니다.</translation>
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
@@ -407,6 +462,11 @@
         <location filename="../src/backend/avdmanager.cpp"/>
         <source>Emulator binary not found. Install the 'emulator' package.</source>
         <translation>에뮬레이터 실행 파일을 찾을 수 없습니다. 'emulator' 패키지를 설치하세요.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Launching emulator '%1' without a window; see it on the Devices page …</source>
+        <translation>에뮬레이터 '%1'을(를) 창 없이 시작하는 중; 기기 페이지에서 보세요 …</translation>
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
@@ -438,8 +498,23 @@
     <name>AvdPage</name>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
-        <source>No frame</source>
-        <translation>프레임 없음</translation>
+        <source>More ways to start</source>
+        <translation>다른 시작 방법</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Start without a window (headless)</source>
+        <translation>창 없이 시작(헤드리스)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cold boot</source>
+        <translation>콜드 부팅</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cold boot without a window</source>
+        <translation>창 없이 콜드 부팅</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -470,6 +545,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stopping…</source>
+        <translation>중지하는 중…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Running</source>
         <translation>실행 중</translation>
     </message>
@@ -477,6 +557,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Edit</source>
         <translation>편집</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stop the emulator before editing it</source>
+        <translation>편집하기 전에 에뮬레이터를 중지하세요</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -507,76 +592,6 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Its disk, snapshots and settings are deleted. This cannot be undone.</source>
         <translation>디스크, 스냅샷, 설정이 삭제됩니다. 되돌릴 수 없습니다.</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Edit AVD</source>
-        <translation>AVD 편집</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Display name</source>
-        <translation>표시 이름</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>CPU cores</source>
-        <translation>CPU 코어</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 4</source>
-        <translation>예: 4</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>RAM (MB)</source>
-        <translation>RAM(MB)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 2048</source>
-        <translation>예: 2048</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>VM heap (MB)</source>
-        <translation>VM 힙(MB)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 256</source>
-        <translation>예: 256</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Internal storage</source>
-        <translation>내부 저장공간</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 6G or 800M</source>
-        <translation>예: 6G 또는 800M</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Graphics acceleration</source>
-        <translation>그래픽 가속</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Device frame</source>
-        <translation>기기 프레임</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Enable hardware keyboard</source>
-        <translation>하드웨어 키보드 사용</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Always cold boot (skip Quick Boot snapshot)</source>
-        <translation>항상 콜드 부팅(Quick Boot 스냅샷 건너뛰기)</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -675,8 +690,8 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Cold boot</source>
-        <translation>콜드 부팅</translation>
+        <source>From snapshot %1</source>
+        <translation>스냅샷 %1에서</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -687,6 +702,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Performance</source>
         <translation>성능</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>CPU cores</source>
+        <translation>CPU 코어</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -707,6 +727,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Storage &amp; network</source>
         <translation>저장공간 및 네트워크</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Internal storage</source>
+        <translation>내부 저장공간</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -768,6 +793,11 @@ Click “Create Virtual Device” to add one.</source>
     <name>AvdWizard</name>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Edit Device</source>
+        <translation>기기 편집</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Add Device</source>
         <translation>기기 추가</translation>
     </message>
@@ -818,8 +848,33 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>No frame</source>
         <translation>프레임 없음</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Change the system image of '%1'?</source>
+        <translation>'%1'의 시스템 이미지를 변경할까요?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Its data (apps, files, snapshots) is erased; it starts like a new device.</source>
+        <translation>데이터(앱, 파일, 스냅샷)가 지워지고 새 기기처럼 시작합니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>%1 is downloaded first.</source>
+        <translation>%1을(를) 먼저 다운로드합니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Change and erase</source>
+        <translation>변경 후 지우기</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -875,6 +930,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Loading device profiles… (needs command-line tools)</source>
         <translation>기기 프로필 불러오는 중…(명령줄 도구 필요)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Edit virtual device</source>
+        <translation>가상 기기 편집</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1038,6 +1098,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>From a snapshot</source>
+        <translation>스냅샷에서</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Enable keyboard input (also needed by the emulator's side buttons)</source>
         <translation>키보드 입력 사용(에뮬레이터 측면 버튼에도 필요)</translation>
     </message>
@@ -1055,11 +1120,6 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Expanded storage</source>
         <translation>확장 저장공간</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdWizard.qml"/>
-        <source>Custom</source>
-        <translation>사용자 지정</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1115,6 +1175,16 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Software</source>
         <translation>소프트웨어</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Software (ANGLE)</source>
+        <translation>소프트웨어 (ANGLE)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Off</source>
+        <translation>끄기</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1185,6 +1255,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Next</source>
         <translation>다음</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Save</source>
+        <translation>저장</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1534,10 +1609,8 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>No device connected.
-Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugging.</source>
-        <translation>연결된 기기가 없습니다.
-USB 디버깅을 켠 휴대전화를 연결하거나, 무선 디버깅은 페어링 / 연결을 사용하세요.</translation>
+        <source>No device connected.</source>
+        <translation>연결된 기기가 없습니다.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1546,13 +1619,38 @@ USB 디버깅을 켠 휴대전화를 연결하거나, 무선 디버깅은 페어
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Forget</source>
-        <translation>삭제</translation>
+        <source>Edit name and address</source>
+        <translation>이름과 주소 편집</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Forget this device</source>
+        <translation>이 기기 지우기</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Select a device</source>
         <translation>기기 선택</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>No device connected</source>
+        <translation>연결된 기기가 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pick one from the list to see its screen, controls and ADB console.</source>
+        <translation>목록에서 하나를 골라 화면, 제어, ADB 콘솔을 보세요.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Plug in a phone with USB debugging on, start an emulator, or use Pair / Connect for wireless debugging.</source>
+        <translation>USB 디버깅이 켜진 휴대폰을 연결하거나, 에뮬레이터를 시작하거나, 무선 디버깅은 페어링 / 연결을 사용하세요.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rename this device</source>
+        <translation>이 기기 이름 바꾸기</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1568,6 +1666,11 @@ USB 디버깅을 켠 휴대전화를 연결하거나, 무선 디버깅은 페어
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Disconnect</source>
         <translation>연결 해제</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screen</source>
+        <translation>화면</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1593,6 +1696,11 @@ USB 디버깅을 켠 휴대전화를 연결하거나, 무선 디버깅은 페어
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>scrcpy draws its own window, so it cannot show the device frame</source>
         <translation>scrcpy는 자체 창을 그리므로 기기 프레임을 표시할 수 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Controls</source>
+        <translation>제어</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1631,6 +1739,11 @@ USB 디버깅을 켠 휴대전화를 연결하거나, 무선 디버깅은 페어
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Lock the device and turn its screen off, like its power button.</source>
+        <translation>전원 버튼처럼 기기를 잠그고 화면을 끕니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Sound</source>
         <translation>소리</translation>
     </message>
@@ -1643,6 +1756,11 @@ USB 디버깅을 켠 휴대전화를 연결하거나, 무선 디버깅은 페어
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Play the device's sound on this computer (Android 11 or newer)</source>
         <translation>기기 소리를 이 컴퓨터에서 재생(Android 11 이상)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Tools</source>
+        <translation>도구</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1716,8 +1834,8 @@ USB 디버깅을 켠 휴대전화를 연결하거나, 무선 디버깅은 페어
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Clear</source>
-        <translation>지우기</translation>
+        <source>Clear the output</source>
+        <translation>출력 지우기</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1748,6 +1866,11 @@ USB 디버깅을 켠 휴대전화를 연결하거나, 무선 디버깅은 페어
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Wireless (tcpip 5555)</source>
         <translation>무선(tcpip 5555)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pick a quick command or type one below; its output shows here.</source>
+        <translation>빠른 명령을 고르거나 아래에 입력하면 출력이 여기에 표시됩니다.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1881,13 +2004,33 @@ USB 디버깅을 켠 휴대전화를 연결하거나, 무선 디버깅은 페어
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Save device</source>
-        <translation>기기 저장</translation>
+        <source>Edit saved device</source>
+        <translation>저장된 기기 편집</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Name</source>
         <translation>이름</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Address</source>
+        <translation>주소</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rename device</source>
+        <translation>기기 이름 바꾸기</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Kept for this phone over USB and wireless debugging. Reset goes back to its model name.</source>
+        <translation>USB와 무선 디버깅 모두에서 이 휴대폰에 유지됩니다. 재설정하면 모델 이름으로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Save device</source>
+        <translation>기기 저장</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -2221,6 +2364,36 @@ USB 디버깅을 켠 휴대전화를 연결하거나, 무선 디버깅은 페어
     <name>LogsPage</name>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
+        <source>SDK</source>
+        <translation>SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Emulator</source>
+        <translation>에뮬레이터</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Devices</source>
+        <translation>기기</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Tools</source>
+        <translation>도구</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Environment</source>
+        <translation>환경</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>App</source>
+        <translation>앱</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
         <source>DEBUG</source>
         <translation>DEBUG</translation>
     </message>
@@ -2243,6 +2416,16 @@ USB 디버깅을 켠 휴대전화를 연결하거나, 무선 디버깅은 페어
         <location filename="../qml/pages/LogsPage.qml"/>
         <source>Activity Log</source>
         <translation>활동 로그</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Search the log</source>
+        <translation>로그 검색</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>All Sources</source>
+        <translation>모든 소스</translation>
     </message>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
@@ -2273,6 +2456,11 @@ USB 디버깅을 켠 휴대전화를 연결하거나, 무선 디버깅은 페어
         <location filename="../qml/pages/LogsPage.qml"/>
         <source>Clear</source>
         <translation>지우기</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Nothing matches the filters.</source>
+        <translation>필터와 일치하는 항목이 없습니다.</translation>
     </message>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
@@ -3073,6 +3261,16 @@ Open the Dashboard to download them.</source>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Screenshot folder</source>
+        <translation>스크린샷 폴더</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Open</source>
+        <translation>열기</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Android tools</source>
         <translation>Android 도구</translation>
     </message>
@@ -3307,6 +3505,11 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Check for updates</source>
         <translation>업데이트 확인</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Select Screenshot Folder</source>
+        <translation>스크린샷 폴더 선택</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>

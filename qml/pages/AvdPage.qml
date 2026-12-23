@@ -6,32 +6,42 @@ import Kryu
 Item {
     id: page
 
-    readonly property var frameOptions: [{ label: qsTr("No frame"), path: "", source: "" }]
-                                        .concat(avdManager.skins)
-
-    function frameIndex(path) {
-        for (let i = 0; i < frameOptions.length; i++)
-            if (frameOptions[i].path === path) return i
-        return 0
-    }
-
-    property string editingAvd: ""
-    property var editConfig: ({})
-
     function refresh() {
         sdkManager.refresh()
         avdManager.refresh()
     }
 
-    readonly property var gpuModes: ["auto", "host", "swiftshader_indirect", "angle_indirect", "off"]
-
-    function openEditor(name) {
-        editingAvd = name
-        editConfig = avdManager.avdConfig(name)
-        editDialog.open()
-    }
+    // Same form as "Create Virtual Device", like Android Studio's Edit.
+    function openEditor(name) { wizard.openEdit(name) }
 
     Component.onCompleted: refresh()
+
+    // The arrow next to Start: other ways to start, like Android Studio's.
+    // Headless runs it in the background (watch it on the Devices page).
+    component StartMenuButton: MButton {
+        id: startMore
+        property string avd
+        glyph: Theme.iconCodes.expandMore
+        variant: "filled"
+        implicitWidth: implicitHeight
+        horizontalPadding: 0
+        ToolTip.visible: hovered && !startMenu.visible
+        ToolTip.text: qsTr("More ways to start")
+        onClicked: startMenu.popup(startMore, 0, startMore.height)
+        Menu {
+            id: startMenu
+            // As wide as its longest entry (Menu's default cuts it off).
+            width: {
+                let w = 0
+                for (let i = 0; i < count; ++i)
+                    w = Math.max(w, itemAt(i).implicitWidth)
+                return w + leftPadding + rightPadding
+            }
+            MenuItem { text: qsTr("Start without a window (headless)"); onTriggered: avdManager.launchAvd(startMore.avd, true) }
+            MenuItem { text: qsTr("Cold boot"); onTriggered: avdManager.launchAvd(startMore.avd, false, true) }
+            MenuItem { text: qsTr("Cold boot without a window"); onTriggered: avdManager.launchAvd(startMore.avd, true, true) }
+        }
+    }
 
     RowLayout {
         anchors.fill: parent
@@ -103,6 +113,9 @@ Item {
                         required property int index
                         // The adb device for this AVD while it runs, else null.
                         readonly property var running: adbManager.devices.find(d => d.avdName === modelData.name) || null
+                        // Launched and not booted yet: a ring turns around its icon.
+                        readonly property bool starting: avdManager.starting.includes(modelData.name)
+                        readonly property bool stopping: running !== null && adbManager.stopping.includes(running.serial)
                         width: avdGrid.cellWidth
                         height: avdGrid.cellHeight
                     Rectangle {
@@ -144,6 +157,12 @@ Item {
                                         font.family: Theme.iconFontFamily
                                         font.pixelSize: 18
                                     }
+                                    BusyIndicator {
+                                        anchors.centerIn: parent
+                                        width: 42; height: 42; padding: 0
+                                        running: card.starting || card.stopping
+                                        visible: running
+                                    }
                                 }
                                 Text {
                                     text: modelData.displayName || modelData.name
@@ -170,7 +189,7 @@ Item {
                                         }
                                         Text {
                                             id: runLabel
-                                            text: qsTr("Running")
+                                            text: card.stopping ? qsTr("Stopping…") : qsTr("Running")
                                             color: Theme.textOnPrimaryContainer
                                             font.pixelSize: Theme.fontSizeSmall
                                         }
@@ -190,20 +209,28 @@ Item {
                                     text: qsTr("Edit")
                                     glyph: Theme.iconCodes.edit
                                     variant: "outlined"
+                                    enabled: card.running === null && !card.starting
+                                    ToolTip.visible: hovered && !enabled
+                                    ToolTip.text: qsTr("Stop the emulator before editing it")
                                     onClicked: page.openEditor(modelData.name)
                                 }
-                                MButton {
-                                    text: card.running ? qsTr("Stop") : qsTr("Start")
-                                    glyph: card.running ? Theme.iconCodes.stop : Theme.iconCodes.play
-                                    variant: card.running ? "tonal" : "filled"
-                                    onClicked: card.running ? adbManager.stopEmulator(card.running.serial)
-                                                            : avdManager.launchAvd(modelData.name)
+                                Row { // Start + its arrow, as one split button
+                                    spacing: 2
+                                    MButton {
+                                        text: card.running ? qsTr("Stop") : qsTr("Start")
+                                        glyph: card.running ? Theme.iconCodes.stop : Theme.iconCodes.play
+                                        variant: card.running ? "tonal" : "filled"
+                                        enabled: card.running !== null ? !card.stopping : !card.starting
+                                        onClicked: card.running ? adbManager.stopEmulator(card.running.serial)
+                                                                : avdManager.launchAvd(modelData.name)
+                                    }
+                                    StartMenuButton { visible: card.running === null; enabled: !card.starting; avd: modelData.name }
                                 }
                                 MButton {
                                     text: qsTr("Delete")
                                     glyph: Theme.iconCodes.delete
                                     variant: "outlined"
-                                    enabled: card.running === null
+                                    enabled: card.running === null && !card.starting
                                     ToolTip.visible: hovered && !enabled
                                     ToolTip.text: qsTr("Stop the emulator before deleting it")
                                     onClicked: {
@@ -231,129 +258,14 @@ Item {
         onImportFrameRequested: skinZipDialog.open()
     }
 
-    Dialog {
-        id: editDialog
-        modal: true
-        anchors.centerIn: Overlay.overlay
-        title: qsTr("Edit AVD") + (page.editingAvd !== "" ? " — " + page.editingAvd : "")
-        width: 520
-        standardButtons: Dialog.Save | Dialog.Cancel
-        onAccepted: {
-            avdManager.updateAvdConfig(page.editingAvd, {
-                displayName: nameField.text.trim(),
-                cores: coresField.text.trim(),
-                ramSize: ramField.text.trim(),
-                heapSize: heapField.text.trim(),
-                dataPartition: dataField.text.trim(),
-                gpuMode: gpuBox.currentText,
-                keyboard: kbSwitch.checked ? "yes" : "no",
-                coldBoot: coldSwitch.checked ? "yes" : "no",
-                skin: page.frameOptions[editFrameBox.currentIndex].path
-            })
-        }
-
-        contentItem: ColumnLayout {
-            spacing: 12
-
-            Text {
-                visible: text !== ""
-                text: [page.editConfig.device, page.editConfig.abi, page.editConfig.image]
-                      .filter(s => s && s !== "").join("  ·  ")
-                color: Theme.textOnSurfaceVariant
-                font.pixelSize: Theme.fontSizeSmall
-                elide: Text.ElideMiddle
-                Layout.fillWidth: true
-            }
-
-            MTextField {
-                id: nameField
-                label: qsTr("Display name")
-                // Prefill with the current name (display name, else AVD id).
-                text: page.editConfig.displayName || page.editingAvd
-                Layout.fillWidth: true
-            }
-            GridLayout {
-                columns: 2
-                columnSpacing: 12
-                rowSpacing: 12
-                Layout.fillWidth: true
-                MTextField {
-                    id: coresField
-                    label: qsTr("CPU cores")
-                    placeholderText: qsTr("e.g. 4")
-                    text: page.editConfig.cores || ""
-                    Layout.fillWidth: true
-                }
-                MTextField {
-                    id: ramField
-                    label: qsTr("RAM (MB)")
-                    placeholderText: qsTr("e.g. 2048")
-                    text: page.editConfig.ramSize || ""
-                    Layout.fillWidth: true
-                }
-                MTextField {
-                    id: heapField
-                    label: qsTr("VM heap (MB)")
-                    placeholderText: qsTr("e.g. 256")
-                    text: page.editConfig.heapSize || ""
-                    Layout.fillWidth: true
-                }
-                MTextField {
-                    id: dataField
-                    label: qsTr("Internal storage")
-                    placeholderText: qsTr("e.g. 6G or 800M")
-                    text: page.editConfig.dataPartition || ""
-                    Layout.fillWidth: true
-                }
-            }
-
-            ColumnLayout {
-                spacing: 6
-                Layout.fillWidth: true
-                Text { text: qsTr("Graphics acceleration"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall }
-                MComboBox {
-                    id: gpuBox
-                    Layout.fillWidth: true
-                    model: page.gpuModes
-                    currentIndex: Math.max(0, page.gpuModes.indexOf(page.editConfig.gpuMode))
-                }
-            }
-            ColumnLayout {
-                spacing: 6
-                Layout.fillWidth: true
-                Text { text: qsTr("Device frame"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall }
-                MComboBox {
-                    id: editFrameBox
-                    Layout.fillWidth: true
-                    model: page.frameOptions
-                    textRole: "label"
-                    currentIndex: page.frameIndex(page.editConfig.skin || "")
-                    delegate: ItemDelegate {
-                        required property var modelData
-                        width: editFrameBox.width
-                        text: modelData.source !== "" ? modelData.label + "  ·  " + modelData.source : modelData.label
-                    }
-                }
-            }
-            Switch {
-                id: kbSwitch
-                text: qsTr("Enable hardware keyboard")
-                checked: page.editConfig.keyboard !== "no"
-            }
-            Switch {
-                id: coldSwitch
-                text: qsTr("Always cold boot (skip Quick Boot snapshot)")
-                checked: page.editConfig.coldBoot === "yes"
-            }
-        }
-    }
-
     // ---------------- AVD details ----------------
     Dialog {
         id: infoDialog
         property var avd: ({})
         property var cfg: ({})
         readonly property var running: avd.name ? adbManager.devices.find(d => d.avdName === avd.name) || null : null
+        readonly property bool starting: !!avd.name && avdManager.starting.includes(avd.name)
+        readonly property bool stopping: running !== null && adbManager.stopping.includes(running.serial)
         function show(a) { avd = a; cfg = avdManager.avdConfig(a.name); open() }
         function size(v, unit) {   // "2048" / "2G" / "6442450944" -> readable
             if (!v) return ""
@@ -375,7 +287,9 @@ Item {
                 [qsTr("Target"), avd.target],
                 [qsTr("ABI"), avd.abi],
                 [qsTr("Image"), avd.tag],
-                [qsTr("Boot"), cfg.coldBoot === "yes" ? qsTr("Cold boot") : qsTr("Quick boot (snapshot)")]]],
+                [qsTr("Boot"), cfg.boot === "cold" ? qsTr("Cold boot")
+                               : cfg.boot === "snapshot" ? qsTr("From snapshot %1").arg(cfg.snapshot)
+                               : qsTr("Quick boot (snapshot)")]]],
             [qsTr("Performance"), [
                 [qsTr("CPU cores"), cfg.cores],
                 [qsTr("RAM"), size(avd.ramSize, "MB")],
@@ -407,6 +321,12 @@ Item {
                         text: Theme.deviceGlyph(infoDialog.avd.type)
                         color: Theme.textOnSecondaryContainer
                         font.family: Theme.iconFontFamily; font.pixelSize: 28
+                    }
+                    BusyIndicator {
+                        anchors.centerIn: parent
+                        width: 66; height: 66; padding: 0
+                        running: infoDialog.starting || infoDialog.stopping
+                        visible: running
                     }
                 }
                 ColumnLayout {
@@ -507,14 +427,24 @@ Item {
                     text: qsTr("Edit")
                     glyph: Theme.iconCodes.edit
                     variant: "outlined"
+                    enabled: infoDialog.running === null && !infoDialog.starting
                     onClicked: { infoDialog.close(); page.openEditor(infoDialog.avd.name) }
                 }
-                MButton {
-                    text: infoDialog.running ? qsTr("Stop") : qsTr("Start")
-                    glyph: infoDialog.running ? Theme.iconCodes.stop : Theme.iconCodes.play
-                    variant: infoDialog.running ? "tonal" : "filled"
-                    onClicked: infoDialog.running ? adbManager.stopEmulator(infoDialog.running.serial)
-                                                  : avdManager.launchAvd(infoDialog.avd.name)
+                Row {
+                    spacing: 2
+                    MButton {
+                        text: infoDialog.running ? qsTr("Stop") : qsTr("Start")
+                        glyph: infoDialog.running ? Theme.iconCodes.stop : Theme.iconCodes.play
+                        variant: infoDialog.running ? "tonal" : "filled"
+                        enabled: infoDialog.running !== null ? !infoDialog.stopping : !infoDialog.starting
+                        onClicked: infoDialog.running ? adbManager.stopEmulator(infoDialog.running.serial)
+                                                      : avdManager.launchAvd(infoDialog.avd.name)
+                    }
+                    StartMenuButton {
+                        visible: infoDialog.running === null
+                        enabled: !infoDialog.starting
+                        avd: infoDialog.avd.name || ""
+                    }
                 }
             }
         }

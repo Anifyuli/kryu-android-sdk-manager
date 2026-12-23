@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QVariantMap>
 #include <QString>
+#include <QTimer>
 #include <QStringList>
 #include <QUrl>
 #include <QVariantList>
@@ -30,6 +31,8 @@ class AvdManager : public QObject
     Q_PROPERTY(QVariantList imageCatalog READ imageCatalog NOTIFY systemImagesChanged)
     // Name of an AVD waiting for its system image download, "" if none.
     Q_PROPERTY(QString pendingCreate READ pendingCreate NOTIFY pendingCreateChanged)
+    // AVDs launched by Kryu that have not finished booting yet.
+    Q_PROPERTY(QStringList starting READ starting NOTIFY startingChanged)
     // Device frames (emulator skins): { name, label, path, source }
     Q_PROPERTY(QVariantList skins READ skins NOTIFY skinsChanged)
 
@@ -44,6 +47,7 @@ public:
     QVariantList skins() const;
     QVariantList imageCatalog() const;
     QString pendingCreate() const { return m_pendingCreate.value(QStringLiteral("name")).toString(); }
+    QStringList starting() const { return m_starting; }
 
     Q_INVOKABLE QString avdHome() const;
     Q_INVOKABLE QString avdmanagerPath() const;
@@ -58,11 +62,19 @@ public:
     Q_INVOKABLE bool importSkin(const QUrl &source);
     Q_INVOKABLE QString userSkinsDir() const;
     Q_INVOKABLE void deleteAvd(const QString &name);
-    Q_INVOKABLE void launchAvd(const QString &name);
+    // headless: no emulator window (-no-window); view it on the Devices page.
+    // coldBoot: this once, skip the Quick Boot snapshot (-no-snapshot-load).
+    Q_INVOKABLE void launchAvd(const QString &name, bool headless = false, bool coldBoot = false);
     // Read/write the editable hardware fields of an AVD's config.ini,
     // similar to the "Edit" dialog in Android Studio.
     Q_INVOKABLE QVariantMap avdConfig(const QString &name) const;
+    // Besides avdConfig keys, props may hold: boot (quick|cold|snapshot) +
+    // snapshot, device (profile id: screen and maker follow it), image
+    // (system image path: the AVD's data is erased; downloaded first when
+    // missing) and sdcard ("" none, "<n>M|G" new card, or an image file).
     Q_INVOKABLE bool updateAvdConfig(const QString &name, const QVariantMap &props);
+    // Saved emulator snapshots of an AVD, for "boot from snapshot".
+    Q_INVOKABLE QStringList avdSnapshots(const QString &name) const;
     // Re-reads the AVD folders only (refresh() also runs avdmanager).
     void scanAvds();
 
@@ -73,6 +85,7 @@ signals:
     void devicesChanged();
     void skinsChanged();
     void pendingCreateChanged();
+    void startingChanged();
 
 private:
     void scanSkins();
@@ -99,6 +112,13 @@ private:
     QString m_deviceCatalogJar;
     QVariantMap m_createConfig; // applied to config.ini once avdmanager finishes
     QVariantMap m_pendingCreate; // waiting for a system image download
+    QVariantMap m_pendingEdit;
+    // Emulator output: each launch writes to a file, followed into the log.
+    QHash<QString, qint64> m_emulatorLogs; // file -> bytes already read
+    QStringList m_starting;
+    void setStarting(const QString &name, bool on);
+    QTimer m_emulatorTail;
+    void readEmulatorLogs();   // { name, props }: an image change waiting for its download
     QString m_createSdcard;      // avdmanager -c: "" none, "512M" new, or image path
     QString m_pendingAction;
     // When our runner is busy (e.g. creating an AVD) we defer requests

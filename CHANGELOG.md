@@ -6,6 +6,46 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Type on the mirrored device with your keyboard (text, Enter, Backspace,
+  arrows, Ctrl shortcuts), on the Devices page and in the pop-out window.
+- Emulators: **Edit** is the Create form, filled in, like Android Studio's:
+  change the system image (data erased, downloaded first if missing), the
+  hardware profile, boot from a chosen snapshot, cameras, network,
+  orientation, SD card and preferred ABI too.
+- Start an emulator without a window (headless), or cold boot it, from the
+  arrow next to Start; `kryu avd start <name> --headless`. Headless uses the
+  host GPU when graphics is Automatic. A ring turns around the emulator's
+  icon until it has booted, and while it shuts down.
+- Settings: choose the screenshot folder (default `Pictures/Kryu`), also
+  used by `kryu devices screenshot`.
+- Rename any phone (pencil next to its name), kept by its hardware serial
+  over USB and wireless debugging; edit a saved device's name and address.
+- Logs: every line names its source (SDK, Emulator, Devices, Tools,
+  Environment, App), with a source filter and search; emulator output, devices
+  connecting and disconnecting, and Qt/QML warnings are logged too.
+
+### Changed
+- Devices: actions in three labelled rows (Screen, Controls, Tools), small
+  quick-command chips over a larger ADB console, a centred empty state with
+  an icon, and **Turn Screen Off** always there (locks the device when its
+  screen isn't mirrored).
+- Emulators mirror straight from the emulator (its gRPC endpoint, as Android
+  Studio's embedded emulator): 60 fps instead of ~15, with touch, wheel, keys
+  and typing; Rotate turns the emulated device. Falls back to scrcpy when the
+  emulator has no gRPC endpoint.
+- The keys under the mirrored screen are all the same grey.
+
+### Fixed
+- Kryu's frames: no screen showing through at the rounded corners, and no
+  dark line inside light frames.
+- Keep Awake no longer leaves a phone with no screen timeout (shown as empty
+  in its Settings) after the cable is pulled, Wi-Fi drops or Kryu closes: the
+  phone puts its own timeout back after 30 s without Kryu, and Kryu does too
+  when the phone comes back.
+- Screen Off follows the phone: pressing its power button turns the switch
+  back off in Kryu.
+
 ## [0.4.1] - 2026-12-23
 
 ### Added

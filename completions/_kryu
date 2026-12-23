@@ -60,7 +60,8 @@ _kryu() {
     'sdk starter') extra=('(-y --yes)'{-y,--yes}'[do not ask]' '--no-emulator[skip the emulator and system image]') ;;
     'sdk install'|'sdk uninstall') extra=('*:package path:') ;;
     'avd create') extra=('--image=[system image path]:image path:' '--device=[hardware profile id]:profile id:' '1:name:') ;;
-    'avd start'|'avd stop'|'avd delete') extra=('1:virtual device:_kryu_avds') ;;
+    'avd start') extra=('--headless[no emulator window]' '1:virtual device:_kryu_avds') ;;
+    'avd stop'|'avd delete') extra=('1:virtual device:_kryu_avds') ;;
     'devices disconnect') extra=('1:serial:_kryu_serials') ;;
     'devices install') extra=('1:APK file:_files -g "*.apk(-.)"') ;;
     'devices reboot') extra=('1:mode:(recovery bootloader)') ;;

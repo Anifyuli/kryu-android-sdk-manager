@@ -143,6 +143,16 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Connected: %1 (%2)</source>
+        <translation>已连接：%1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Disconnected: %1</source>
+        <translation>已断开：%1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Pairing with %1 …</source>
         <translation>正在与 %1 配对…</translation>
     </message>
@@ -202,6 +212,11 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Cannot create the screenshot folder %1.</source>
+        <translation>无法创建截图文件夹 %1。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screenshot failed.</source>
         <translation>截图失败。</translation>
     </message>
@@ -209,6 +224,16 @@
         <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screenshot saved to %1</source>
         <translation>截图已保存到 %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Streaming the screen of %1 from the emulator.</source>
+        <translation>正在从模拟器传输 %1 的屏幕。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Emulator screen stream stopped: %1</source>
+        <translation>模拟器屏幕传输已停止：%1</translation>
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
@@ -380,6 +405,11 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Downloading %1 before changing '%2' …</source>
+        <translation>正在下载 %1，然后更改“%2”…</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <source>Could not open config.ini for AVD '%1'.</source>
         <translation>无法打开 AVD“%1”的 config.ini。</translation>
     </message>
@@ -395,8 +425,33 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid boot option '%1'.</source>
+        <translation>已忽略无效的启动选项“%1”。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Unknown device profile: %1</source>
+        <translation>未知的设备配置：%1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid system image: %1</source>
+        <translation>已忽略无效的系统映像：%1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Could not create the SD card (%1).</source>
+        <translation>无法创建 SD 卡 (%1)。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <source>Failed to write config.ini for AVD '%1'.</source>
         <translation>写入 AVD“%1”的 config.ini 失败。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>New system image for '%1': its data was erased.</source>
+        <translation>“%1”使用了新的系统映像：其数据已清除。</translation>
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
@@ -407,6 +462,11 @@
         <location filename="../src/backend/avdmanager.cpp"/>
         <source>Emulator binary not found. Install the 'emulator' package.</source>
         <translation>未找到模拟器程序。请安装 'emulator' 软件包。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Launching emulator '%1' without a window; see it on the Devices page …</source>
+        <translation>正在以无窗口方式启动模拟器“%1”；请在“设备”页查看…</translation>
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
@@ -438,8 +498,23 @@
     <name>AvdPage</name>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
-        <source>No frame</source>
-        <translation>无外框</translation>
+        <source>More ways to start</source>
+        <translation>更多启动方式</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Start without a window (headless)</source>
+        <translation>无窗口启动（headless）</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cold boot</source>
+        <translation>冷启动</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cold boot without a window</source>
+        <translation>无窗口冷启动</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -470,6 +545,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stopping…</source>
+        <translation>正在停止…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Running</source>
         <translation>运行中</translation>
     </message>
@@ -477,6 +557,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Edit</source>
         <translation>编辑</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stop the emulator before editing it</source>
+        <translation>请先停止模拟器再编辑</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -507,76 +592,6 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Its disk, snapshots and settings are deleted. This cannot be undone.</source>
         <translation>它的磁盘、快照和设置都会被删除，且无法撤销。</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Edit AVD</source>
-        <translation>编辑 AVD</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Display name</source>
-        <translation>显示名称</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>CPU cores</source>
-        <translation>CPU 核心数</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 4</source>
-        <translation>例如 4</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>RAM (MB)</source>
-        <translation>内存 (MB)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 2048</source>
-        <translation>例如 2048</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>VM heap (MB)</source>
-        <translation>VM 堆 (MB)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 256</source>
-        <translation>例如 256</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Internal storage</source>
-        <translation>内部存储</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 6G or 800M</source>
-        <translation>例如 6G 或 800M</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Graphics acceleration</source>
-        <translation>图形加速</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Device frame</source>
-        <translation>设备外框</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Enable hardware keyboard</source>
-        <translation>启用硬件键盘</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Always cold boot (skip Quick Boot snapshot)</source>
-        <translation>总是冷启动（跳过快速启动快照）</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -675,8 +690,8 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Cold boot</source>
-        <translation>冷启动</translation>
+        <source>From snapshot %1</source>
+        <translation>从快照 %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -687,6 +702,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Performance</source>
         <translation>性能</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>CPU cores</source>
+        <translation>CPU 核心数</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -707,6 +727,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Storage &amp; network</source>
         <translation>存储与网络</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Internal storage</source>
+        <translation>内部存储</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -768,6 +793,11 @@ Click “Create Virtual Device” to add one.</source>
     <name>AvdWizard</name>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Edit Device</source>
+        <translation>编辑设备</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Add Device</source>
         <translation>添加设备</translation>
     </message>
@@ -818,8 +848,33 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>No frame</source>
         <translation>无外框</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Change the system image of '%1'?</source>
+        <translation>要更改“%1”的系统映像吗？</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Its data (apps, files, snapshots) is erased; it starts like a new device.</source>
+        <translation>其数据（应用、文件、快照）将被清除；它会像新设备一样启动。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>%1 is downloaded first.</source>
+        <translation>将先下载 %1。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Change and erase</source>
+        <translation>更改并清除</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -875,6 +930,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Loading device profiles… (needs command-line tools)</source>
         <translation>正在加载设备配置…（需要命令行工具）</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Edit virtual device</source>
+        <translation>编辑虚拟设备</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1038,6 +1098,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>From a snapshot</source>
+        <translation>从快照</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Enable keyboard input (also needed by the emulator's side buttons)</source>
         <translation>启用键盘输入（模拟器侧边按钮也需要）</translation>
     </message>
@@ -1055,11 +1120,6 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Expanded storage</source>
         <translation>扩展存储</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdWizard.qml"/>
-        <source>Custom</source>
-        <translation>自定义</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1115,6 +1175,16 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Software</source>
         <translation>软件</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Software (ANGLE)</source>
+        <translation>软件 (ANGLE)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Off</source>
+        <translation>关闭</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1185,6 +1255,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Next</source>
         <translation>下一步</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Save</source>
+        <translation>保存</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1534,10 +1609,8 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>No device connected.
-Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugging.</source>
-        <translation>未连接设备。
-请插入已开启 USB 调试的手机，或使用“配对 / 连接”进行无线调试。</translation>
+        <source>No device connected.</source>
+        <translation>未连接设备。</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1546,13 +1619,38 @@ Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugg
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Forget</source>
-        <translation>忘记</translation>
+        <source>Edit name and address</source>
+        <translation>编辑名称和地址</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Forget this device</source>
+        <translation>忘记此设备</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Select a device</source>
         <translation>选择设备</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>No device connected</source>
+        <translation>未连接设备</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pick one from the list to see its screen, controls and ADB console.</source>
+        <translation>从列表中选择一个，查看其屏幕、控制和 ADB 控制台。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Plug in a phone with USB debugging on, start an emulator, or use Pair / Connect for wireless debugging.</source>
+        <translation>插入已开启 USB 调试的手机、启动模拟器，或使用“配对 / 连接”进行无线调试。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rename this device</source>
+        <translation>重命名此设备</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1568,6 +1666,11 @@ Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugg
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Disconnect</source>
         <translation>断开连接</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screen</source>
+        <translation>屏幕</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1593,6 +1696,11 @@ Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugg
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>scrcpy draws its own window, so it cannot show the device frame</source>
         <translation>scrcpy 自己绘制窗口，因此无法显示设备外框</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Controls</source>
+        <translation>控制</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1631,6 +1739,11 @@ Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugg
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Lock the device and turn its screen off, like its power button.</source>
+        <translation>锁定设备并关闭屏幕，就像按电源键。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Sound</source>
         <translation>声音</translation>
     </message>
@@ -1643,6 +1756,11 @@ Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugg
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Play the device's sound on this computer (Android 11 or newer)</source>
         <translation>在这台电脑上播放设备声音（Android 11 或更高版本）</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Tools</source>
+        <translation>工具</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1716,8 +1834,8 @@ Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugg
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Clear</source>
-        <translation>清空</translation>
+        <source>Clear the output</source>
+        <translation>清除输出</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1748,6 +1866,11 @@ Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugg
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Wireless (tcpip 5555)</source>
         <translation>无线 (tcpip 5555)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pick a quick command or type one below; its output shows here.</source>
+        <translation>选择一个快捷命令或在下方输入；输出显示在这里。</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1881,13 +2004,33 @@ Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugg
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Save device</source>
-        <translation>保存设备</translation>
+        <source>Edit saved device</source>
+        <translation>编辑已保存的设备</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Name</source>
         <translation>名称</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Address</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rename device</source>
+        <translation>重命名设备</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Kept for this phone over USB and wireless debugging. Reset goes back to its model name.</source>
+        <translation>通过 USB 和无线调试都保留给这台手机。重置会恢复为型号名称。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Save device</source>
+        <translation>保存设备</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -2221,6 +2364,36 @@ Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugg
     <name>LogsPage</name>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
+        <source>SDK</source>
+        <translation>SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Emulator</source>
+        <translation>模拟器</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Devices</source>
+        <translation>设备</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Tools</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Environment</source>
+        <translation>环境</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>App</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
         <source>DEBUG</source>
         <translation>DEBUG</translation>
     </message>
@@ -2243,6 +2416,16 @@ Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugg
         <location filename="../qml/pages/LogsPage.qml"/>
         <source>Activity Log</source>
         <translation>活动日志</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Search the log</source>
+        <translation>搜索日志</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>All Sources</source>
+        <translation>所有来源</translation>
     </message>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
@@ -2273,6 +2456,11 @@ Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugg
         <location filename="../qml/pages/LogsPage.qml"/>
         <source>Clear</source>
         <translation>清空</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Nothing matches the filters.</source>
+        <translation>没有符合筛选条件的内容。</translation>
     </message>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
@@ -3073,6 +3261,16 @@ Open the Dashboard to download them.</source>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Screenshot folder</source>
+        <translation>截图文件夹</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Open</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Android tools</source>
         <translation>Android 工具</translation>
     </message>
@@ -3307,6 +3505,11 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Check for updates</source>
         <translation>检查更新</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Select Screenshot Folder</source>
+        <translation>选择截图文件夹</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>

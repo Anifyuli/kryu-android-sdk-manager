@@ -5,6 +5,7 @@ import Kryu
 
 // "Add Device" wizard modelled on Android Studio's Device Manager:
 // step 0 picks a hardware profile, step 1 configures image + settings.
+// openEdit() reuses it for an existing AVD, filled from its config.ini.
 Dialog {
     id: wiz
 
@@ -15,9 +16,15 @@ Dialog {
     width: Math.min(1120, Overlay.overlay ? Overlay.overlay.width - 48 : 1120)
     height: Math.min(780, Overlay.overlay ? Overlay.overlay.height - 48 : 780)
     padding: 0
-    title: qsTr("Add Device")
+    title: editing ? qsTr("Edit Device") : qsTr("Add Device")
 
     property int step: 0
+
+    // ---- Edit mode ----
+    property string editName: ""      // AVD id; "" = creating
+    readonly property bool editing: editName !== ""
+    property var editCfg: ({})        // avdManager.avdConfig(editName)
+    property var snapshots: []
 
     // ---- Step 0 state ----
     property string category: "phone"
@@ -96,6 +103,8 @@ Dialog {
             || rows.find(i => abiSupported(i.abi)) || rows[0] || null
     }
     onImageRowsChanged: {
+        // Editing keeps the AVD's image until another one is clicked.
+        if (editing) return
         if (!image || !imageRows.some(i => i.path === image.path)) image = recommended(imageRows)
     }
 
@@ -105,13 +114,100 @@ Dialog {
         return ver ? qsTr("API %1 · Android %2").arg(api).arg(ver) : qsTr("API %1").arg(api)
     }
 
+    readonly property var gpuValues: ["auto", "host", "swiftshader_indirect", "angle_indirect", "off"]
+    readonly property var defaults: ({ cameraFront: "emulated", cameraBack: "virtualscene", netSpeed: "full",
+                                       netLatency: "none", boot: "quick", keyboard: "yes", dataPartition: "6G",
+                                       sdcard: "", cores: "4", gpuMode: "auto", ramSize: "2G", heapSize: "256" })
+
+    // "6G" / "800M" / "2048" (MB) / "6442450944" (bytes) -> [number, unit index GB=0 MB=1].
+    function sizeParts(v, bareUnit) {
+        const m = /^(\d+)\s*([KMG]?)B?$/.exec(String(v || "").trim())
+        if (!m) return null
+        let mb = m[2] === "G" ? m[1] * 1024 : m[2] === "M" ? +m[1] : m[2] === "K" ? m[1] / 1024
+               : bareUnit === "MB" ? +m[1] : m[1] / 1048576
+        mb = Math.round(mb)
+        return mb >= 1024 && mb % 1024 === 0 ? [mb / 1024, 0] : [mb, 1]
+    }
+
+    // Puts an avdConfig()-shaped object into the settings fields.
+    function fill(c) {
+        const pick = (list, v) => Math.max(0, list.indexOf(v))
+        frontBox.currentIndex = /^webcam/.test(c.cameraFront) ? 2 : pick(["emulated", "none"], c.cameraFront)
+        backBox.currentIndex = /^webcam/.test(c.cameraBack) ? 3 : pick(["virtualscene", "emulated", "none"], c.cameraBack)
+        speedBox.currentIndex = pick(["full", "lte", "hsdpa", "umts", "edge", "gprs", "gsm"], c.netSpeed)
+        latencyBox.currentIndex = pick(["none", "umts", "edge", "gprs"], c.netLatency)
+        orientationBox.currentIndex = c.orientation === "landscape" ? 1 : 0
+        bootBox.currentIndex = c.boot === "cold" ? 1 : c.boot === "snapshot" && snapshots.length ? 2 : 0
+        snapBox.currentIndex = Math.max(0, snapshots.indexOf(c.snapshot))
+        kbCheck.checked = c.keyboard !== "no"
+        const st = sizeParts(c.dataPartition, "bytes") || [6, 0]
+        storageField.text = st[0]; storageUnit.currentIndex = st[1]
+        const sd = String(c.sdcard || "")
+        sdBox.currentIndex = sd === "" ? 0 : /^\d+[MG]$/.test(sd) ? 1 : 2
+        const sp = sizeParts(sd, "MB")
+        sdField.text = sp ? sp[0] : 512
+        sdUnit.currentIndex = sp && sp[1] === 0 ? 1 : 0
+        sdPath.text = sdBox.currentIndex === 2 ? sd : ""
+        coresBox.currentIndex = Math.min(coresBox.count - 1, Math.max(0, (parseInt(c.cores) || 4) - 1))
+        gpuBox.currentIndex = pick(gpuValues, c.gpuMode)
+        const ram = sizeParts(c.ramSize, "MB") || [2, 0]
+        ramField.text = ram[0]; ramUnit.currentIndex = ram[1]
+        heapField.text = parseInt(c.heapSize) || 256
+        abiBox.currentIndex = Math.max(0, abiOptions.indexOf(c.preferredAbi || ""))
+    }
+
     function openFresh() {
+        editName = ""; editCfg = ({}); snapshots = []
         step = 0; configTab = 0; search = ""; device = null; image = null
-        apiFilter = ""; servicesFilter = ""
+        apiFilter = ""; servicesFilter = ""; showUnsupported = false
+        fill(defaults)
         open()
     }
 
+    function openEdit(name) {
+        const c = avdManager.avdConfig(name)
+        const avd = avdManager.avds.find(a => a.name === name) || {}
+        editName = name; editCfg = c; snapshots = avdManager.avdSnapshots(name)
+        step = 1; configTab = 0; search = ""; servicesFilter = ""
+        // A profile Kryu doesn't list (custom hardware) stays as it is.
+        device = { id: c.device, name: c.device || qsTr("Custom"), category: avd.type || "phone", minApi: 0, stub: true }
+        category = device.category
+        image = null
+        apiFilter = ""
+        matchEdit()
+        nameField.text = c.displayName || name
+        const skinIdx = frameOptions.findIndex(f => f.path === c.skin)
+        skinBox.currentIndex = skinIdx >= 0 ? skinIdx : 0
+        fill(c)
+        open()
+    }
+
+    // The AVD's profile and image, once their lists are loaded (they may
+    // still be loading when the editor opens). Never undoes a user's pick.
+    function matchEdit() {
+        if (!editing) return
+        if (device && device.stub) {
+            const real = avdManager.devices.find(d => d.id === editCfg.device)
+            if (real) { device = real; category = real.category }
+        }
+        if (!image) {
+            const img = avdManager.imageCatalog.find(i => i.path === editCfg.imagePath)
+            if (img) {
+                apiFilter = img.api
+                showUnsupported = !abiSupported(img.abi)
+                image = img
+                abiBox.currentIndex = Math.max(0, abiOptions.indexOf(editCfg.preferredAbi || ""))
+            }
+        }
+    }
+    Connections {
+        target: avdManager
+        function onSystemImagesChanged() { wiz.matchEdit() }
+        function onDevicesChanged() { wiz.matchEdit() }
+    }
+
     function goConfigure() {
+        if (editing) { step = 1; return } // a new profile keeps the AVD's other settings
         nameField.text = device.name
         const skinIdx = frameOptions.findIndex(f => f.name === device.skin)
         skinBox.currentIndex = skinIdx >= 0 ? skinIdx : 0
@@ -124,6 +220,7 @@ Dialog {
                                         .concat(avdManager.skins)
 
     function finish() {
+        const boot = ["quick", "cold", "snapshot"][bootBox.currentIndex]
         const cfg = {
             skin: frameOptions[skinBox.currentIndex].path,
             cameraFront: ["emulated", "none", "webcam0"][frontBox.currentIndex],
@@ -131,19 +228,41 @@ Dialog {
             netSpeed: ["full", "lte", "hsdpa", "umts", "edge", "gprs", "gsm"][speedBox.currentIndex],
             netLatency: ["none", "umts", "edge", "gprs"][latencyBox.currentIndex],
             orientation: orientationBox.currentIndex === 0 ? "portrait" : "landscape",
-            coldBoot: bootBox.currentIndex === 1 ? "yes" : "no",
+            boot: boot,
+            snapshot: boot === "snapshot" ? snapshots[snapBox.currentIndex] : "",
             dataPartition: storageField.text.trim() + (storageUnit.currentIndex === 0 ? "G" : "M"),
             cores: String(coresBox.currentIndex + 1),
-            gpuMode: ["auto", "host", "swiftshader_indirect"][gpuBox.currentIndex],
+            gpuMode: gpuValues[gpuBox.currentIndex],
             ramSize: String(parseInt(ramField.text) * (ramUnit.currentIndex === 0 ? 1024 : 1)),
             heapSize: heapField.text.trim(),
             keyboard: kbCheck.checked ? "yes" : "no"
         }
-        if (abiBox.currentIndex > 0) cfg.preferredAbi = abiOptions[abiBox.currentIndex]
+        cfg.preferredAbi = abiBox.currentIndex > 0 ? abiOptions[abiBox.currentIndex] : ""
         const sdcard = sdBox.currentIndex === 1 ? sdField.text.trim() + (sdUnit.currentIndex === 0 ? "M" : "G")
                      : sdBox.currentIndex === 2 ? sdPath.text.trim() : ""
-        avdManager.createVirtualDevice({ name: nameField.text.trim(), image: image.path,
-                                         device: device.id, config: cfg, sdcard: sdcard })
+        if (!editing) {
+            avdManager.createVirtualDevice({ name: nameField.text.trim(), image: image.path,
+                                             device: device.id, config: cfg, sdcard: sdcard })
+            close()
+            return
+        }
+        cfg.displayName = nameField.text.trim()
+        if (sdcard !== (editCfg.sdcard || "")) cfg.sdcard = sdcard
+        if (device.id !== editCfg.device && avdManager.devices.some(d => d.id === device.id)) cfg.device = device.id
+        const name = editName
+        if (image && image.path !== editCfg.imagePath) {
+            cfg.image = image.path
+            AppState.confirm({
+                title: qsTr("Change the system image of '%1'?").arg(cfg.displayName),
+                text: qsTr("Its data (apps, files, snapshots) is erased; it starts like a new device.")
+                      + (image.installed ? "" : "\n" + qsTr("%1 is downloaded first.").arg(image.path)),
+                confirmText: qsTr("Change and erase"),
+                danger: true,
+                onAccepted: () => { avdManager.updateAvdConfig(name, cfg); wiz.close() }
+            })
+            return
+        }
+        avdManager.updateAvdConfig(name, cfg)
         close()
     }
 
@@ -328,7 +447,7 @@ Dialog {
                     Layout.margins: 20
                     spacing: 12
                     Text {
-                        text: qsTr("Configure virtual device")
+                        text: wiz.editing ? qsTr("Edit virtual device") : qsTr("Configure virtual device")
                         color: Theme.textOnSurface
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
@@ -506,13 +625,17 @@ Dialog {
                                 }
                                 Field {
                                     label: qsTr("Default boot")
-                                    Combo { id: bootBox; model: [qsTr("Quick"), qsTr("Cold")] }
+                                    Combo {
+                                        id: bootBox
+                                        model: [qsTr("Quick"), qsTr("Cold")].concat(wiz.snapshots.length ? [qsTr("From a snapshot")] : [])
+                                    }
+                                    Combo { id: snapBox; visible: bootBox.currentIndex === 2; model: wiz.snapshots }
                                 }
                                 // Off = no virtual key device: the emulator's own
                                 // Power/Volume/Back buttons stop working.
                                 RowLayout {
                                     spacing: 8
-                                    MCheckbox { id: kbCheck; checked: true; onToggled: checked = !checked }
+                                    MCheckbox { id: kbCheck; onToggled: checked = !checked }
                                     Label2 { text: qsTr("Enable keyboard input (also needed by the emulator's side buttons)"); font.pixelSize: Theme.fontSizeSmall }
                                 }
                                 Section { text: qsTr("Storage") }
@@ -550,7 +673,7 @@ Dialog {
                                 }
                                 Field {
                                     label: qsTr("Graphics acceleration")
-                                    Combo { id: gpuBox; model: [qsTr("Automatic"), qsTr("Hardware"), qsTr("Software")] }
+                                    Combo { id: gpuBox; model: [qsTr("Automatic"), qsTr("Hardware"), qsTr("Software"), qsTr("Software (ANGLE)"), qsTr("Off")] }
                                 }
                                 Field {
                                     label: qsTr("RAM")
@@ -695,7 +818,7 @@ Dialog {
             }
             MButton {
                 visible: wiz.step === 1
-                text: qsTr("Finish")
+                text: wiz.editing ? qsTr("Save") : qsTr("Finish")
                 enabled: wiz.canFinish && !avdManager.busy
                 onClicked: wiz.finish()
             }

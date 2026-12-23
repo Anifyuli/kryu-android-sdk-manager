@@ -1,4 +1,6 @@
 #include <QApplication>
+#include <QPointer>
+#include <cstdio>
 #include <functional>
 #include <QEvent>
 #include <QCommandLineParser>
@@ -187,6 +189,8 @@ int main(int argc, char *argv[])
             static const char *levels[] = {"DEBUG", "INFO", "WARN", "ERROR"};
             for (int row = first; row <= last; ++row) {
                 const QModelIndex i = logModel.index(row);
+                if (logModel.data(i, LogModel::SourceRole).toString() == QLatin1String("app"))
+                    continue; // Qt already printed it
                 const int level = qBound(0, logModel.data(i, LogModel::LevelRole).toInt(), 3);
                 fprintf(stderr, "[%s] %-5s %s\n",
                         qPrintable(logModel.data(i, LogModel::TimeRole).toString()), levels[level],
@@ -195,6 +199,25 @@ int main(int argc, char *argv[])
             fflush(stderr);
         });
     }
+    // Qt and QML warnings go to the Logs page too (source "app"), from any
+    // thread, and still to the terminal.
+    static QPointer<LogModel> qtLog = &logModel;
+    static QtMessageHandler previousHandler = qInstallMessageHandler(
+        [](QtMsgType type, const QMessageLogContext &ctx, const QString &msg) {
+            // Qt returns null for its own default handler: print as it would.
+            if (previousHandler)
+                previousHandler(type, ctx, msg);
+            else
+                fprintf(stderr, "%s\n", qPrintable(qFormatLogMessage(type, ctx, msg)));
+            if (type == QtDebugMsg || !qtLog)
+                return;
+            const int level = type == QtInfoMsg ? LogModel::DebugLevel
+                            : type == QtWarningMsg ? LogModel::WarningLevel : LogModel::ErrorLevel;
+            QMetaObject::invokeMethod(qtLog, [level, msg] {
+                if (qtLog)
+                    qtLog->add(level, msg, QStringLiteral("app"));
+            }, Qt::QueuedConnection);
+        });
     SdkManager sdkManager(&settings, &runner, &logModel);
     AvdManager avdManager(&settings, &sdkManager, &avdRunner, &logModel);
     EnvManager envManager(&settings, &logModel);

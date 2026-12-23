@@ -95,6 +95,29 @@ Item {
                     }
 
                     RowLayout {
+                        spacing: 10
+                        MTextField {
+                            label: qsTr("Screenshot folder")
+                            placeholderText: appSettings.screenshotFolder()
+                            text: appSettings.screenshotDir
+                            onTextEdited: appSettings.screenshotDir = text
+                            Layout.fillWidth: true
+                        }
+                        MButton {
+                            text: qsTr("Browse")
+                            variant: "tonal"
+                            Layout.alignment: Qt.AlignBottom
+                            onClicked: shotDialog.open()
+                        }
+                        MButton {
+                            text: qsTr("Open")
+                            variant: "outlined"
+                            Layout.alignment: Qt.AlignBottom
+                            onClicked: appSettings.openScreenshotFolder()
+                        }
+                    }
+
+                    RowLayout {
                         spacing: 16
                         Text {
                             text: qsTr("Android tools")
@@ -402,6 +425,16 @@ Item {
                     }
                 }
             }
+        }
+    }
+
+    MFolderDialog {
+        id: shotDialog
+        title: qsTr("Select Screenshot Folder")
+        currentFolder: appSettings.toUrl(appSettings.screenshotFolder())
+        onAccepted: {
+            const folder = appSettings.toLocalPath(selectedFolder)
+            if (folder !== "") appSettings.screenshotDir = folder
         }
     }
 

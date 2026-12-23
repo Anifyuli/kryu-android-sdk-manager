@@ -46,6 +46,7 @@ _kryu()
             "sdk list") opts+=" --available --updates" ;;
             "sdk starter") opts+=" --yes -y --no-emulator" ;;
             "avd create") opts+=" --image --device" ;;
+            "avd start") opts+=" --headless" ;;
         esac
         COMPREPLY=($(compgen -W "$opts" -- "$cur"))
         return

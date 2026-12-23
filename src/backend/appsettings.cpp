@@ -2,11 +2,13 @@
 
 #include <QColor>
 
+#include <QDesktopServices>
 #include <QDir>
 #include <QFileInfo>
 #include <QFontDatabase>
 #include <QProcessEnvironment>
 #include <QSettings>
+#include <QStandardPaths>
 
 namespace {
 constexpr auto kOrg = "Kryu";
@@ -113,6 +115,7 @@ void AppSettings::load()
     m_channel = qBound(0, settings.value(QStringLiteral("channel"), 0).toInt(), 3);
     const QString accent = settings.value(QStringLiteral("accent")).toString();
     m_accent = QColor::isValidColorName(accent) ? QColor(accent).name() : QString();
+    m_screenshotDir = settings.value(QStringLiteral("screenshotDir")).toString();
     m_fileChooser = settings.value(QStringLiteral("fileChooser")).toString() == QLatin1String("kryu")
                         ? QStringLiteral("kryu") : QStringLiteral("system");
 }
@@ -132,6 +135,33 @@ void AppSettings::save()
     settings.setValue(QStringLiteral("channel"), m_channel);
     settings.setValue(QStringLiteral("fileChooser"), m_fileChooser);
     settings.setValue(QStringLiteral("accent"), m_accent);
+    settings.setValue(QStringLiteral("screenshotDir"), m_screenshotDir);
+}
+
+QString AppSettings::screenshotFolder() const
+{
+    if (!m_screenshotDir.trimmed().isEmpty())
+        return m_screenshotDir;
+    QString dir = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
+    if (dir.isEmpty())
+        dir = QDir::homePath();
+    return QDir::cleanPath(dir + QStringLiteral("/Kryu"));
+}
+
+void AppSettings::openScreenshotFolder() const
+{
+    const QString dir = screenshotFolder();
+    QDir().mkpath(dir);
+    QDesktopServices::openUrl(QUrl::fromLocalFile(dir));
+}
+
+void AppSettings::setScreenshotDir(const QString &dir)
+{
+    if (m_screenshotDir == dir)
+        return;
+    m_screenshotDir = dir;
+    save();
+    emit screenshotDirChanged();
 }
 
 QString AppSettings::sdkPath() const { return m_sdkPath; }

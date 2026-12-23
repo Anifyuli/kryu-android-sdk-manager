@@ -21,6 +21,7 @@ QVariant LogModel::data(const QModelIndex &index, int role) const
     case LevelRole: return entry.level;
     case MessageRole: return entry.message;
     case TimeRole: return entry.time;
+    case SourceRole: return entry.source;
     }
     return {};
 }
@@ -31,10 +32,11 @@ QHash<int, QByteArray> LogModel::roleNames() const
         {LevelRole, "level"},
         {MessageRole, "message"},
         {TimeRole, "time"},
+        {SourceRole, "source"},
     };
 }
 
-void LogModel::add(int level, const QString &message)
+void LogModel::add(int level, const QString &message, const QString &source)
 {
     if (m_entries.size() >= kMaxEntries) {
         beginRemoveRows({}, 0, 0);
@@ -43,7 +45,7 @@ void LogModel::add(int level, const QString &message)
     }
     const int row = m_entries.size();
     beginInsertRows({}, row, row);
-    m_entries.append({level, message, QDateTime::currentDateTime().toString(QStringLiteral("HH:mm:ss"))});
+    m_entries.append({level, message, QDateTime::currentDateTime().toString(QStringLiteral("HH:mm:ss")), source});
     endInsertRows();
 }
 

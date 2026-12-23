@@ -16,6 +16,8 @@
 #include <QStandardPaths>
 #include <QTextStream>
 
+static const QString kLogSource = QStringLiteral("environment"); // Logs page source
+
 namespace {
 const QString kBeginMark = QStringLiteral("# >>> kryu-android-sdk-manager >>>");
 const QString kEndMark = QStringLiteral("# <<< kryu-android-sdk-manager <<<");
@@ -379,7 +381,7 @@ bool EnvManager::upsertBlock(const QString &path, const QString &block)
     QDir().mkpath(QFileInfo(path).absolutePath());
     QFile file(path);
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)) {
-        m_log->error(tr("Cannot write %1").arg(path));
+        m_log->error(kLogSource, tr("Cannot write %1").arg(path));
         return false;
     }
     file.write(content.toUtf8());
@@ -390,11 +392,11 @@ void EnvManager::applyToShell(const QString &shell)
 {
     const QString path = profilePathFor(shell);
     if (path.isEmpty()) {
-        m_log->warning(tr("Unknown shell '%1'.").arg(shell));
+        m_log->warning(kLogSource, tr("Unknown shell '%1'.").arg(shell));
         return;
     }
     if (upsertBlock(path, blockFor(shell)))
-        m_log->info(tr("Environment updated in %1").arg(path));
+        m_log->info(kLogSource, tr("Environment updated in %1").arg(path));
     emit changed();
 }
 

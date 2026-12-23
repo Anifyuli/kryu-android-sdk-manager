@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QHash>
+#include <QSet>
 #include <QImage>
 #include <QMutex>
 #include <QObject>
@@ -15,6 +16,7 @@ class LogModel;
 class QProcess;
 class QTcpSocket;
 class StreamDecoder;
+class EmulatorGrpc;
 
 // Latest screen capture per device serial, served to QML as
 // image://adbscreen/<serial>?<frame-number>.
@@ -38,6 +40,8 @@ class AdbManager : public QObject
     // { serial, state, model, manufacturer, android, sdk, abi, width,
     //   height, density, battery, wireless, emulator, saved, name }
     Q_PROPERTY(QVariantList devices READ devices NOTIFY devicesChanged)
+    // Emulator serials asked to stop that adb still lists.
+    Q_PROPERTY(QStringList stopping READ stopping NOTIFY stoppingChanged)
     // Saved devices: { address, name, model }
     Q_PROPERTY(QVariantList saved READ saved NOTIFY savedChanged)
     // Polls `adb devices` while true (set by the Devices page).
@@ -85,6 +89,9 @@ public:
     // Saved devices (persisted in settings).
     Q_INVOKABLE void saveDevice(const QString &address, const QString &name, const QString &model);
     Q_INVOKABLE void forgetDevice(const QString &address);
+    // Your own name for a phone, kept by its hardware serial (ro.serialno),
+    // so it follows the phone over USB and every wireless address. "" resets.
+    Q_INVOKABLE void renameDevice(const QString &serial, const QString &name);
     // Frame (skin path) remembered per device, "" = none.
     Q_INVOKABLE QString frameFor(const QString &serial) const;
     Q_INVOKABLE void setFrameFor(const QString &serial, const QString &skinPath);
@@ -102,6 +109,7 @@ public:
     Q_INVOKABLE void cancelCommand();
     // Shut a running emulator down (adb emu kill).
     Q_INVOKABLE void stopEmulator(const QString &serial);
+    QStringList stopping() const { return m_stopping; }
     Q_INVOKABLE void reboot(const QString &serial, const QString &mode);
     Q_INVOKABLE void installApk(const QString &serial, const QString &apkPath);
     Q_INVOKABLE void screenshot(const QString &serial);
@@ -114,6 +122,9 @@ public:
     // Turn the device's display off/on while the stream keeps running.
     Q_INVOKABLE void setScreenOff(bool off);
     bool screenOff() const { return m_screenOff; }
+    // Keyboard to the mirrored device (stream only). Returns false for keys
+    // the device doesn't take, so the window can still use them.
+    Q_INVOKABLE bool keyboard(int qtKey, int modifiers, const QString &text, bool down);
     Q_INVOKABLE void keyEvent(const QString &serial, const QString &key);
     // Press and release like a physical button, so holding works (power
     // menu on a long Power press, etc.). heldMs is used without a stream.
@@ -143,6 +154,7 @@ public:
 
 signals:
     void devicesChanged();
+    void stoppingChanged();
     void savedChanged();
     void activeChanged();
     void mirroringChanged();
@@ -177,12 +189,16 @@ private:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
     AppSettings *m_settings;
+    QStringList m_stopping;
+    void setStopping(const QString &serial, bool on);
     LogModel *m_log;
     AdbScreenProvider *m_screens;
     QTimer m_poll;
     bool m_active = false;
     bool m_polling = false;
     QVariantList m_devices;
+    QSet<QString> m_known; // serials seen on the last poll
+    bool m_polledOnce = false;
     QHash<QString, QVariantMap> m_details; // by serial
     QProcess *m_console = nullptr;
     QHash<QString, QProcess *> m_audio; // by serial
@@ -191,10 +207,21 @@ private:
     int m_frame = 0;
     QString m_mirrorMode;
     bool m_screenOff = false;
+    // While Kryu keeps the screen off: Android turns it on again when the
+    // device sleeps or wakes (power button), so watch for that.
+    QTimer m_wakeWatch;
+    QTimer m_awakeBeat; // tells Keep Awake watchdogs on devices Kryu is still here
+    QString m_wakefulness;
+    void watchWakefulness();
+    void restoreAwake(const QString &serial);
+    bool startEmulatorStream(const QString &serial);
+    void turnEmulator(const QString &serial, int quarters);
     QProcess *m_server = nullptr;
     QTcpSocket *m_videoSock = nullptr;
     QTcpSocket *m_controlSock = nullptr;
     StreamDecoder *m_decoder = nullptr;
+    EmulatorGrpc *m_emu = nullptr; // emulator frames and input over its gRPC endpoint
+    QSet<QString> m_noEmuStream;   // emulators whose gRPC stream failed: scrcpy instead
     QThread m_decodeThread;
     quint16 m_forwardPort = 0;
     QString m_streamSerial;

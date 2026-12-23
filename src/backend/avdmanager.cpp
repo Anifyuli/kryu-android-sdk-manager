@@ -20,6 +20,8 @@
 #include <QTextStream>
 #include <QXmlStreamReader>
 
+static const QString kLogSource = QStringLiteral("emulator"); // Logs page source
+
 AvdManager::AvdManager(AppSettings *settings, SdkManager *sdk, CommandRunner *runner,
                        LogModel *log, QObject *parent)
     : QObject(parent)
@@ -28,6 +30,8 @@ AvdManager::AvdManager(AppSettings *settings, SdkManager *sdk, CommandRunner *ru
     , m_runner(runner)
     , m_log(log)
 {
+    m_emulatorTail.setInterval(1500);
+    connect(&m_emulatorTail, &QTimer::timeout, this, &AvdManager::readEmulatorLogs);
     connect(m_runner, &CommandRunner::commandFinished, this, &AvdManager::onRunnerFinished);
     connect(m_sdk, &SdkManager::packagesChanged, this, &AvdManager::rebuildSystemImages);
     connect(m_settings, &AppSettings::sdkPathChanged, this, &AvdManager::refresh);
@@ -157,7 +161,7 @@ void AvdManager::createVirtualDevice(const QVariantMap &spec)
     const QString display = spec.value(QStringLiteral("name")).toString().trimmed();
     const QString image = spec.value(QStringLiteral("image")).toString();
     if (display.isEmpty() || image.isEmpty()) {
-        m_log->warning(tr("A name and a system image are required."));
+        m_log->warning(kLogSource, tr("A name and a system image are required."));
         return;
     }
     // AVD id like Studio: display name with unsupported characters -> '_',
@@ -174,7 +178,7 @@ void AvdManager::createVirtualDevice(const QVariantMap &spec)
     const QString sdcard = spec.value(QStringLiteral("sdcard")).toString().trimmed();
     if (!sdcard.isEmpty() && !QRegularExpression(QStringLiteral("^[0-9]+[KMG]$")).match(sdcard).hasMatch()
         && !QFileInfo(sdcard).isFile()) {
-        m_log->error(tr("SD card image not found: %1").arg(sdcard));
+        m_log->error(kLogSource, tr("SD card image not found: %1").arg(sdcard));
         return;
     }
     config.insert(QStringLiteral("sdCard"), sdcard.isEmpty() ? QStringLiteral("no") : QStringLiteral("yes"));
@@ -186,7 +190,7 @@ void AvdManager::createVirtualDevice(const QVariantMap &spec)
         m_pendingCreate = {{"name", id}, {"image", image}, {"sdcard", sdcard},
                            {"device", spec.value(QStringLiteral("device"))}, {"config", config}};
         emit pendingCreateChanged();
-        m_log->info(tr("Downloading %1 before creating '%2' …").arg(image, display));
+        m_log->info(kLogSource, tr("Downloading %1 before creating '%2' …").arg(image, display));
         // ponytail: if the download fails the request stays pending until the
         // next successful install of that image or an app restart.
         m_sdk->install(image);
@@ -338,7 +342,7 @@ bool AvdManager::importSkin(const QUrl &source)
     const QString path = source.isLocalFile() ? source.toLocalFile() : source.toString();
     const QFileInfo info(path);
     if (!info.exists()) {
-        m_log->error(tr("Skin source not found: %1").arg(path));
+        m_log->error(kLogSource, tr("Skin source not found: %1").arg(path));
         return false;
     }
     QDir().mkpath(userSkinsDir());
@@ -359,7 +363,7 @@ bool AvdManager::importSkin(const QUrl &source)
                                                                    QStringLiteral("-d"), tempDir});
 #endif
         if (rc != 0) {
-            m_log->error(tr("Could not extract %1 (is it a zip?).").arg(path));
+            m_log->error(kLogSource, tr("Could not extract %1 (is it a zip?).").arg(path));
             QDir(tempDir).removeRecursively();
             return false;
         }
@@ -400,13 +404,13 @@ bool AvdManager::importSkin(const QUrl &source)
         }
         if (ok) {
             ++copied;
-            m_log->info(tr("Imported device frame '%1'.").arg(name));
+            m_log->info(kLogSource, tr("Imported device frame '%1'.").arg(name));
         }
     }
     if (!tempDir.isEmpty())
         QDir(tempDir).removeRecursively();
     if (copied == 0) {
-        m_log->error(tr("No emulator skin (a folder with a 'layout' file) found in %1.").arg(path));
+        m_log->error(kLogSource, tr("No emulator skin (a folder with a 'layout' file) found in %1.").arg(path));
         return false;
     }
     scanSkins();
@@ -576,6 +580,17 @@ void AvdManager::rebuildSystemImages()
             break;
         }
     }
+    const QVariantMap edit = m_pendingEdit;
+    const QString editImage = edit.value(QStringLiteral("props")).toMap().value(QStringLiteral("image")).toString();
+    if (!editImage.isEmpty()) {
+        for (const QVariant &v : std::as_const(m_systemImages)) {
+            if (v.toMap().value(QStringLiteral("path")).toString() == editImage) {
+                m_pendingEdit.clear();
+                updateAvdConfig(edit.value(QStringLiteral("name")).toString(), edit.value(QStringLiteral("props")).toMap());
+                break;
+            }
+        }
+    }
 }
 
 void AvdManager::startDevicesList()
@@ -734,14 +749,14 @@ void AvdManager::createAvd(const QString &name, const QString &systemImage,
     if (m_createConfig.isEmpty())
         m_createConfig.insert(QStringLiteral("skin"), skinPath);
     if (name.trimmed().isEmpty() || systemImage.isEmpty()) {
-        m_log->warning(tr("AVD name and system image are required."));
+        m_log->warning(kLogSource, tr("AVD name and system image are required."));
         m_createConfig.clear();
         m_createSdcard.clear();
         return;
     }
     const QString tool = avdmanagerPath();
     if (tool.isEmpty()) {
-        m_log->error(tr("avdmanager not found. Install command-line tools first."));
+        m_log->error(kLogSource, tr("avdmanager not found. Install command-line tools first."));
         m_createConfig.clear();
         m_createSdcard.clear();
         return;
@@ -768,12 +783,12 @@ void AvdManager::createAvd(const QString &name, const QString &systemImage,
         m_deferredArgs.clear();
         m_deferredWorkDir = m_settings->sdkPath();
         m_deferredDoneAction = QStringLiteral("create:%1").arg(name);
-        m_log->info(tr("Another operation is running; AVD '%1' creation queued.").arg(name));
+        m_log->info(kLogSource, tr("Another operation is running; AVD '%1' creation queued.").arg(name));
         return;
     }
     m_pendingAction = QStringLiteral("create:%1").arg(name);
     m_runner->runShell(command, m_settings->sdkPath());
-    m_log->info(tr("Creating AVD '%1' …").arg(name));
+    m_log->info(kLogSource, tr("Creating AVD '%1' …").arg(name));
 }
 
 QString AvdManager::avdPathFor(const QString &name) const
@@ -800,7 +815,7 @@ void AvdManager::deleteAvd(const QString &name)
         return;
     QFile::remove(avdHome() + QLatin1Char('/') + name + QStringLiteral(".ini"));
     QDir(avdPathFor(name)).removeRecursively();
-    m_log->info(tr("Deleted AVD '%1'.").arg(name));
+    m_log->info(kLogSource, tr("Deleted AVD '%1'.").arg(name));
     scanAvds();
 }
 
@@ -865,14 +880,55 @@ QVariantMap AvdManager::avdConfig(const QString &name) const
     result.insert(QStringLiteral("abi"), ini.value(QStringLiteral("abi.type")));
     result.insert(QStringLiteral("image"),
                   QFileInfo(ini.value(QStringLiteral("image.sysdir.1"))).path());
+    // For the editor: image as an SDK package path, boot mode, SD card.
+    QString sysdir = ini.value(QStringLiteral("image.sysdir.1"));
+    while (sysdir.endsWith(QLatin1Char('/')))
+        sysdir.chop(1);
+    result.insert(QStringLiteral("imagePath"), sysdir); // as in imageCatalog: system-images/android-36/…
+    const auto yes = [&ini](const char *key) { return ini.value(QLatin1String(key)) == QLatin1String("yes"); };
+    result.insert(QStringLiteral("boot"), yes("fastboot.forceChosenSnapshotBoot") ? QStringLiteral("snapshot")
+                                          : yes("fastboot.forceColdBoot")         ? QStringLiteral("cold")
+                                                                                  : QStringLiteral("quick"));
+    result.insert(QStringLiteral("snapshot"), ini.value(QStringLiteral("fastboot.chosenSnapshotFile")));
+    QString sdcard; // "" none, "512M", or an image path
+    if (ini.value(QStringLiteral("hw.sdCard")) != QLatin1String("no")) {
+        sdcard = ini.value(QStringLiteral("sdcard.path"));
+        if (sdcard.isEmpty())
+            sdcard = ini.value(QStringLiteral("sdcard.size")).remove(QLatin1Char(' ')).remove(QLatin1Char('B'));
+    }
+    result.insert(QStringLiteral("sdcard"), sdcard);
     return result;
+}
+
+QStringList AvdManager::avdSnapshots(const QString &name) const
+{
+    QStringList out;
+    const QDir dir(avdPathFor(name) + QStringLiteral("/snapshots"));
+    for (const QString &snap : dir.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
+        if (QFileInfo::exists(dir.filePath(snap + QStringLiteral("/snapshot.pb"))))
+            out << snap;
+    return out;
 }
 
 bool AvdManager::updateAvdConfig(const QString &name, const QVariantMap &props)
 {
-    QFile config(avdPathFor(name) + QStringLiteral("/config.ini"));
+    // A new system image that isn't installed: download it, then apply all.
+    const QString image = props.value(QStringLiteral("image")).toString();
+    if (!image.isEmpty()) {
+        bool installed = false;
+        for (const QVariant &v : std::as_const(m_systemImages))
+            installed |= v.toMap().value(QStringLiteral("path")).toString() == image;
+        if (!installed) {
+            m_pendingEdit = {{"name", name}, {"props", props}};
+            m_log->info(kLogSource, tr("Downloading %1 before changing '%2' …").arg(image, name));
+            m_sdk->install(image);
+            return true;
+        }
+    }
+    const QString avdDir = avdPathFor(name);
+    QFile config(avdDir + QStringLiteral("/config.ini"));
     if (!config.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        m_log->error(tr("Could not open config.ini for AVD '%1'.").arg(name));
+        m_log->error(kLogSource, tr("Could not open config.ini for AVD '%1'.").arg(name));
         return false;
     }
     QStringList lines = QString::fromUtf8(config.readAll()).split(QLatin1Char('\n'));
@@ -890,6 +946,12 @@ bool AvdManager::updateAvdConfig(const QString &name, const QVariantMap &props)
         }
         lines << prefix + value;
     };
+    auto removeKey = [&lines](const QString &key) {
+        lines.removeIf([&key](const QString &line) {
+            return line.startsWith(key + QLatin1Char('=')) || line.startsWith(key + QStringLiteral(" ="));
+        });
+    };
+    const QRegularExpression safeName(QStringLiteral("^[A-Za-z0-9._ -]{1,100}$"));
 
     for (const AvdField &f : kAvdFields) {
         const QString value = props.value(QLatin1String(f.name)).toString().trimmed();
@@ -897,7 +959,7 @@ bool AvdManager::updateAvdConfig(const QString &name, const QVariantMap &props)
             continue;
         const QRegularExpression re(QStringLiteral("^(?:%1)$").arg(QLatin1String(f.pattern)));
         if (!re.match(value).hasMatch()) {
-            m_log->warning(tr("Ignored invalid value '%1' for %2.").arg(value, QLatin1String(f.key)));
+            m_log->warning(kLogSource, tr("Ignored invalid value '%1' for %2.").arg(value, QLatin1String(f.key)));
             continue;
         }
         setKey(QLatin1String(f.key), value);
@@ -916,35 +978,219 @@ bool AvdManager::updateAvdConfig(const QString &name, const QVariantMap &props)
             setKey(QStringLiteral("skin.dynamic"), QStringLiteral("yes"));
             setKey(QStringLiteral("showDeviceFrame"), QStringLiteral("yes"));
         } else {
-            m_log->warning(tr("Ignored invalid device frame: %1").arg(skin));
+            m_log->warning(kLogSource, tr("Ignored invalid device frame: %1").arg(skin));
+        }
+    }
+
+    // Preferred ABI given but empty: "Optimal", let the emulator pick.
+    if (props.contains(QStringLiteral("preferredAbi")) && props.value(QStringLiteral("preferredAbi")).toString().isEmpty())
+        removeKey(QStringLiteral("abi.type.preferred"));
+
+    // Boot: Quick (snapshot), Cold, or a chosen snapshot, like Studio.
+    const QString boot = props.value(QStringLiteral("boot")).toString();
+    const QString snapshot = props.value(QStringLiteral("snapshot")).toString();
+    if (boot == QLatin1String("quick") || boot == QLatin1String("cold")
+        || (boot == QLatin1String("snapshot") && avdSnapshots(name).contains(snapshot))) {
+        const auto yn = [](bool b) { return b ? QStringLiteral("yes") : QStringLiteral("no"); };
+        setKey(QStringLiteral("fastboot.forceFastBoot"), yn(boot == QLatin1String("quick")));
+        setKey(QStringLiteral("fastboot.forceColdBoot"), yn(boot == QLatin1String("cold")));
+        setKey(QStringLiteral("fastboot.forceChosenSnapshotBoot"), yn(boot == QLatin1String("snapshot")));
+        if (boot == QLatin1String("snapshot"))
+            setKey(QStringLiteral("fastboot.chosenSnapshotFile"), snapshot);
+    } else if (!boot.isEmpty()) {
+        m_log->warning(kLogSource, tr("Ignored invalid boot option '%1'.").arg(boot));
+    }
+
+    // Hardware profile: the screen and maker follow it.
+    const QString deviceId = props.value(QStringLiteral("device")).toString();
+    if (!deviceId.isEmpty()) {
+        const QVariantMap dev = m_deviceCatalog.value(deviceId);
+        if (dev.isEmpty() || !safeName.match(deviceId).hasMatch()) {
+            m_log->warning(kLogSource, tr("Unknown device profile: %1").arg(deviceId));
+        } else {
+            setKey(QStringLiteral("hw.device.name"), deviceId);
+            const QString oem = dev.value(QStringLiteral("oem")).toString();
+            if (safeName.match(oem).hasMatch())
+                setKey(QStringLiteral("hw.device.manufacturer"), oem);
+            for (const char *k : {"width", "height", "density"}) {
+                const int v = dev.value(QLatin1String(k)).toInt();
+                if (v > 0)
+                    setKey(QStringLiteral("hw.lcd.") + QLatin1String(k), QString::number(v));
+            }
+            removeKey(QStringLiteral("hw.device.hash2")); // belonged to the old profile
+        }
+    }
+
+    // System image: its data no longer fits, so it is erased below.
+    bool wipe = false;
+    if (!image.isEmpty()) {
+        const QStringList parts = image.split(QRegularExpression(QStringLiteral("[;/]")));
+        if (parts.size() != 4 || parts.at(0) != QLatin1String("system-images")
+            || !QRegularExpression(QStringLiteral("^[A-Za-z0-9._;/-]+$")).match(image).hasMatch()) {
+            m_log->warning(kLogSource, tr("Ignored invalid system image: %1").arg(image));
+        } else {
+            QString services;
+            for (const QVariant &v : std::as_const(m_imageCatalog))
+                if (v.toMap().value(QStringLiteral("path")).toString() == image)
+                    services = v.toMap().value(QStringLiteral("services")).toString();
+            setKey(QStringLiteral("image.sysdir.1"), parts.mid(0, 4).join(QLatin1Char('/')) + QLatin1Char('/'));
+            setKey(QStringLiteral("target"), parts.at(1));
+            setKey(QStringLiteral("tag.id"), parts.at(2));
+            setKey(QStringLiteral("tag.ids"), parts.at(2));
+            if (!services.isEmpty()) {
+                setKey(QStringLiteral("tag.display"), services);
+                setKey(QStringLiteral("tag.displaynames"), services);
+            }
+            setKey(QStringLiteral("abi.type"), parts.at(3));
+            setKey(QStringLiteral("PlayStore.enabled"), parts.at(2).contains(QLatin1String("playstore"))
+                                                            ? QStringLiteral("yes") : QStringLiteral("no"));
+            wipe = true;
+        }
+    }
+
+    // Expanded storage: "" none, "<n>M|G" a new card, or an image file.
+    if (props.contains(QStringLiteral("sdcard"))) {
+        const QString sd = props.value(QStringLiteral("sdcard")).toString().trimmed();
+        const QString current = avdConfig(name).value(QStringLiteral("sdcard")).toString();
+        if (sd.isEmpty()) {
+            setKey(QStringLiteral("hw.sdCard"), QStringLiteral("no"));
+        } else if (QRegularExpression(QStringLiteral("^[0-9]{1,6}[MG]$")).match(sd).hasMatch()) {
+            const QString card = avdDir + QStringLiteral("/sdcard.img");
+            if (sd != current || !QFileInfo::exists(card)) {
+                QString mksdcard = QFileInfo(m_sdk->emulatorPath()).absolutePath() + QStringLiteral("/mksdcard");
+#ifdef Q_OS_WIN
+                mksdcard += QStringLiteral(".exe");
+#endif
+                QProcess mk;
+                mk.start(mksdcard, {sd, card});
+                if (!mk.waitForFinished(120000) || mk.exitCode() != 0) {
+                    m_log->error(kLogSource, tr("Could not create the SD card (%1).").arg(mksdcard));
+                } else {
+                    setKey(QStringLiteral("sdcard.size"), sd);
+                    setKey(QStringLiteral("hw.sdCard"), QStringLiteral("yes"));
+                    removeKey(QStringLiteral("sdcard.path"));
+                }
+            } else {
+                setKey(QStringLiteral("hw.sdCard"), QStringLiteral("yes"));
+                removeKey(QStringLiteral("sdcard.path"));
+            }
+        } else if (QFileInfo(sd).isFile() && !sd.contains(QLatin1Char('\n'))) {
+            setKey(QStringLiteral("sdcard.path"), QDir::cleanPath(sd));
+            setKey(QStringLiteral("hw.sdCard"), QStringLiteral("yes"));
+        } else {
+            m_log->error(kLogSource, tr("SD card image not found: %1").arg(sd));
         }
     }
 
     if (!config.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text)
         || config.write((lines.join(QLatin1Char('\n')) + QLatin1Char('\n')).toUtf8()) < 0) {
-        m_log->error(tr("Failed to write config.ini for AVD '%1'.").arg(name));
+        m_log->error(kLogSource, tr("Failed to write config.ini for AVD '%1'.").arg(name));
         return false;
     }
     config.close();
-    m_log->info(tr("AVD '%1' configuration updated.").arg(name));
+    if (wipe) {
+        const QDir dir(avdDir);
+        for (const QString &f : dir.entryList({QStringLiteral("userdata-qemu.img*"), QStringLiteral("cache.img*"),
+                                               QStringLiteral("encryptionkey.img*")}, QDir::Files))
+            QFile::remove(dir.filePath(f));
+        QDir(avdDir + QStringLiteral("/snapshots")).removeRecursively();
+        m_log->info(kLogSource, tr("New system image for '%1': its data was erased.").arg(name));
+    }
+    m_log->info(kLogSource, tr("AVD '%1' configuration updated.").arg(name));
     scanAvds();
     return true;
 }
 
-void AvdManager::launchAvd(const QString &name)
+void AvdManager::launchAvd(const QString &name, bool headless, bool coldBoot)
 {
     if (name.isEmpty())
         return;
     const QString emulator = m_sdk->emulatorPath();
     if (emulator.isEmpty()) {
-        m_log->error(tr("Emulator binary not found. Install the 'emulator' package."));
+        m_log->error(kLogSource, tr("Emulator binary not found. Install the 'emulator' package."));
         return;
     }
-    const bool ok = QProcess::startDetached(emulator, {QStringLiteral("-avd"), name});
-    if (ok)
-        m_log->info(tr("Launching emulator '%1' …").arg(name));
+    QStringList args{QStringLiteral("-avd"), name};
+    if (headless) {
+        args << QStringLiteral("-no-window");
+        // Without a window "auto" picks software rendering (swangle +
+        // lavapipe): every frame then costs CPU, and mirroring crawls.
+        // ponytail: a host without a usable GPU must set Software in Edit.
+        const QString gpu = avdConfig(name).value(QStringLiteral("gpuMode")).toString();
+        if (gpu.isEmpty() || gpu == QLatin1String("auto"))
+            args << QStringLiteral("-gpu") << QStringLiteral("host");
+    }
+    if (coldBoot)
+        args << QStringLiteral("-no-snapshot-load");
+    // Detached (it outlives Kryu), its output going to a file that the Logs
+    // page follows.
+    const QString logDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/logs");
+    QDir().mkpath(logDir);
+    const QString logFile = logDir + QStringLiteral("/emulator-") + name + QStringLiteral(".log");
+    QFile::remove(logFile);
+    QProcess proc;
+    proc.setProgram(emulator);
+    proc.setArguments(args);
+    proc.setStandardOutputFile(logFile, QIODevice::Append);
+    proc.setStandardErrorFile(logFile, QIODevice::Append);
+    const bool ok = proc.startDetached();
+    if (ok) {
+        m_emulatorLogs.insert(logFile, 0);
+        m_emulatorTail.start();
+        setStarting(name, true);
+        // ponytail: a crash without FATAL in the log ends "starting" only here.
+        QTimer::singleShot(180000, this, [this, name] { setStarting(name, false); });
+    }
+    if (ok && headless)
+        m_log->info(kLogSource, tr("Launching emulator '%1' without a window; see it on the Devices page …").arg(name));
+    else if (ok)
+        m_log->info(kLogSource, tr("Launching emulator '%1' …").arg(name));
     else
-        m_log->error(tr("Failed to launch emulator '%1'.").arg(name));
+        m_log->error(kLogSource, tr("Failed to launch emulator '%1'.").arg(name));
+}
+
+void AvdManager::setStarting(const QString &name, bool on)
+{
+    if (m_starting.contains(name) == on)
+        return;
+    if (on)
+        m_starting.append(name);
+    else
+        m_starting.removeAll(name);
+    emit startingChanged();
+}
+
+void AvdManager::readEmulatorLogs()
+{
+    for (auto it = m_emulatorLogs.begin(); it != m_emulatorLogs.end(); ++it) {
+        QFile f(it.key());
+        if (f.size() <= it.value() || !f.open(QIODevice::ReadOnly))
+            continue;
+        f.seek(it.value());
+        QByteArray chunk = f.readAll();
+        const int end = chunk.lastIndexOf('\n') + 1; // whole lines only
+        if (end == 0)
+            continue;
+        it.value() += end;
+        chunk.truncate(end);
+        // "emulator-Pixel_8.log" -> "Pixel_8"
+        const QString avd = QFileInfo(it.key()).completeBaseName().mid(9);
+        for (const QString &raw : QString::fromUtf8(chunk).split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+            // The emulator writes "LEVEL   | message".
+            static const QRegularExpression re(QStringLiteral("^(VERBOSE|DEBUG|INFO|WARNING|ERROR|FATAL)\\s*\\|\\s*(.*)$"));
+            const auto m = re.match(raw.trimmed());
+            const QString kind = m.hasMatch() ? m.captured(1) : QString();
+            const QString msg = QStringLiteral("[%1] %2").arg(avd, m.hasMatch() ? m.captured(2) : raw.trimmed());
+            if (kind == QLatin1String("FATAL") || msg.contains(QLatin1String("Boot completed")))
+                setStarting(avd, false);
+            if (kind == QLatin1String("ERROR") || kind == QLatin1String("FATAL"))
+                m_log->error(kLogSource, msg);
+            else if (kind == QLatin1String("WARNING"))
+                m_log->warning(kLogSource, msg);
+            else
+                m_log->debug(kLogSource, msg); // chatty: INFO and untagged lines
+        }
+    }
 }
 
 void AvdManager::onRunnerFinished(int exitCode, const QString &output)
@@ -955,20 +1201,20 @@ void AvdManager::onRunnerFinished(int exitCode, const QString &output)
         if (exitCode == 0)
             parseDevices(output);
         else
-            m_log->warning(tr("Could not list device definitions."));
+            m_log->warning(kLogSource, tr("Could not list device definitions."));
         return;
     }
     if (action.startsWith(QLatin1String("create:"))) {
         const QString name = action.mid(7);
         if (exitCode == 0) {
-            m_log->info(tr("AVD '%1' created.").arg(name));
+            m_log->info(kLogSource, tr("AVD '%1' created.").arg(name));
             // Frame and hardware options go to config.ini (avdmanager
             // --skin only knows platform skins by name).
             if (!m_createConfig.isEmpty())
                 updateAvdConfig(name, m_createConfig);
             scanAvds();
         } else {
-            m_log->error(tr("Failed to create AVD '%1' (exit %2).").arg(name).arg(exitCode));
+            m_log->error(kLogSource, tr("Failed to create AVD '%1' (exit %2).").arg(name).arg(exitCode));
         }
         m_createConfig.clear();
     }

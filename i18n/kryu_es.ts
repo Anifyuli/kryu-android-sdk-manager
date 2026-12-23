@@ -143,6 +143,16 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Connected: %1 (%2)</source>
+        <translation>Conectado: %1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Disconnected: %1</source>
+        <translation>Desconectado: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Pairing with %1 …</source>
         <translation>Vinculando con %1 …</translation>
     </message>
@@ -202,6 +212,11 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Cannot create the screenshot folder %1.</source>
+        <translation>No se puede crear la carpeta de capturas %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screenshot failed.</source>
         <translation>Falló la captura de pantalla.</translation>
     </message>
@@ -209,6 +224,16 @@
         <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screenshot saved to %1</source>
         <translation>Captura guardada en %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Streaming the screen of %1 from the emulator.</source>
+        <translation>Transmitiendo la pantalla de %1 desde el emulador.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Emulator screen stream stopped: %1</source>
+        <translation>Se detuvo la transmisión de pantalla del emulador: %1</translation>
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
@@ -380,6 +405,11 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Downloading %1 before changing '%2' …</source>
+        <translation>Descargando %1 antes de cambiar '%2' …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <source>Could not open config.ini for AVD '%1'.</source>
         <translation>No se pudo abrir config.ini del AVD «%1».</translation>
     </message>
@@ -395,8 +425,33 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid boot option '%1'.</source>
+        <translation>Se ignoró la opción de arranque no válida '%1'.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Unknown device profile: %1</source>
+        <translation>Perfil de dispositivo desconocido: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid system image: %1</source>
+        <translation>Se ignoró la imagen del sistema no válida: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Could not create the SD card (%1).</source>
+        <translation>No se pudo crear la tarjeta SD (%1).</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <source>Failed to write config.ini for AVD '%1'.</source>
         <translation>No se pudo escribir config.ini del AVD «%1».</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>New system image for '%1': its data was erased.</source>
+        <translation>Nueva imagen del sistema para '%1': se borraron sus datos.</translation>
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
@@ -407,6 +462,11 @@
         <location filename="../src/backend/avdmanager.cpp"/>
         <source>Emulator binary not found. Install the 'emulator' package.</source>
         <translation>No se encontró el binario del emulador. Instala el paquete 'emulator'.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Launching emulator '%1' without a window; see it on the Devices page …</source>
+        <translation>Iniciando el emulador '%1' sin ventana; míralo en la página Dispositivos …</translation>
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
@@ -438,8 +498,23 @@
     <name>AvdPage</name>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
-        <source>No frame</source>
-        <translation>Sin marco</translation>
+        <source>More ways to start</source>
+        <translation>Más formas de iniciar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Start without a window (headless)</source>
+        <translation>Iniciar sin ventana (headless)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cold boot</source>
+        <translation>Arranque en frío</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cold boot without a window</source>
+        <translation>Arranque en frío sin ventana</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -470,6 +545,11 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stopping…</source>
+        <translation>Deteniendo…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Running</source>
         <translation>En ejecución</translation>
     </message>
@@ -477,6 +557,11 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Edit</source>
         <translation>Editar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stop the emulator before editing it</source>
+        <translation>Detén el emulador antes de editarlo</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -507,76 +592,6 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Its disk, snapshots and settings are deleted. This cannot be undone.</source>
         <translation>Se eliminan su disco, sus instantáneas y sus ajustes. No se puede deshacer.</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Edit AVD</source>
-        <translation>Editar AVD</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Display name</source>
-        <translation>Nombre visible</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>CPU cores</source>
-        <translation>Núcleos de CPU</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 4</source>
-        <translation>p. ej. 4</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>RAM (MB)</source>
-        <translation>RAM (MB)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 2048</source>
-        <translation>p. ej. 2048</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>VM heap (MB)</source>
-        <translation>Montón de la VM (MB)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 256</source>
-        <translation>p. ej. 256</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Internal storage</source>
-        <translation>Almacenamiento interno</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 6G or 800M</source>
-        <translation>p. ej. 6G u 800M</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Graphics acceleration</source>
-        <translation>Aceleración gráfica</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Device frame</source>
-        <translation>Marco del dispositivo</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Enable hardware keyboard</source>
-        <translation>Activar teclado físico</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Always cold boot (skip Quick Boot snapshot)</source>
-        <translation>Arranque en frío siempre (sin instantánea de Quick Boot)</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -675,8 +690,8 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Cold boot</source>
-        <translation>Arranque en frío</translation>
+        <source>From snapshot %1</source>
+        <translation>Desde la instantánea %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -687,6 +702,11 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Performance</source>
         <translation>Rendimiento</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>CPU cores</source>
+        <translation>Núcleos de CPU</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -707,6 +727,11 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Storage &amp; network</source>
         <translation>Almacenamiento y red</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Internal storage</source>
+        <translation>Almacenamiento interno</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -768,6 +793,11 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     <name>AvdWizard</name>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Edit Device</source>
+        <translation>Editar dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Add Device</source>
         <translation>Añadir dispositivo</translation>
     </message>
@@ -818,8 +848,33 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Custom</source>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>No frame</source>
         <translation>Sin marco</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Change the system image of '%1'?</source>
+        <translation>¿Cambiar la imagen del sistema de '%1'?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Its data (apps, files, snapshots) is erased; it starts like a new device.</source>
+        <translation>Se borran sus datos (apps, archivos, instantáneas); arranca como un dispositivo nuevo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>%1 is downloaded first.</source>
+        <translation>Primero se descarga %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Change and erase</source>
+        <translation>Cambiar y borrar</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -875,6 +930,11 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Loading device profiles… (needs command-line tools)</source>
         <translation>Cargando perfiles de dispositivo… (requiere las herramientas de línea de comandos)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Edit virtual device</source>
+        <translation>Editar dispositivo virtual</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1038,6 +1098,11 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>From a snapshot</source>
+        <translation>Desde una instantánea</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Enable keyboard input (also needed by the emulator's side buttons)</source>
         <translation>Activar entrada de teclado (también la necesitan los botones laterales del emulador)</translation>
     </message>
@@ -1055,11 +1120,6 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Expanded storage</source>
         <translation>Almacenamiento ampliado</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdWizard.qml"/>
-        <source>Custom</source>
-        <translation>Personalizado</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1115,6 +1175,16 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Software</source>
         <translation>Software</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Software (ANGLE)</source>
+        <translation>Software (ANGLE)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Off</source>
+        <translation>Desactivado</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1185,6 +1255,11 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Next</source>
         <translation>Siguiente</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Save</source>
+        <translation>Guardar</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1535,10 +1610,8 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>No device connected.
-Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugging.</source>
-        <translation>No hay ningún dispositivo conectado.
-Conecta un teléfono con la depuración USB activada, o usa Vincular / Conectar para la depuración inalámbrica.</translation>
+        <source>No device connected.</source>
+        <translation>No hay ningún dispositivo conectado.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1547,13 +1620,38 @@ Conecta un teléfono con la depuración USB activada, o usa Vincular / Conectar 
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Forget</source>
-        <translation>Olvidar</translation>
+        <source>Edit name and address</source>
+        <translation>Editar nombre y dirección</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Forget this device</source>
+        <translation>Olvidar este dispositivo</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Select a device</source>
         <translation>Selecciona un dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>No device connected</source>
+        <translation>No hay ningún dispositivo conectado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pick one from the list to see its screen, controls and ADB console.</source>
+        <translation>Elige uno de la lista para ver su pantalla, controles y consola ADB.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Plug in a phone with USB debugging on, start an emulator, or use Pair / Connect for wireless debugging.</source>
+        <translation>Conecta un teléfono con la depuración USB activada, inicia un emulador o usa Emparejar / Conectar para la depuración inalámbrica.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rename this device</source>
+        <translation>Cambiar el nombre de este dispositivo</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1569,6 +1667,11 @@ Conecta un teléfono con la depuración USB activada, o usa Vincular / Conectar 
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Disconnect</source>
         <translation>Desconectar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screen</source>
+        <translation>Pantalla</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1594,6 +1697,11 @@ Conecta un teléfono con la depuración USB activada, o usa Vincular / Conectar 
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>scrcpy draws its own window, so it cannot show the device frame</source>
         <translation>scrcpy dibuja su propia ventana, así que no puede mostrar el marco del dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Controls</source>
+        <translation>Controles</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1632,6 +1740,11 @@ Conecta un teléfono con la depuración USB activada, o usa Vincular / Conectar 
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Lock the device and turn its screen off, like its power button.</source>
+        <translation>Bloquea el dispositivo y apaga su pantalla, como su botón de encendido.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Sound</source>
         <translation>Sonido</translation>
     </message>
@@ -1644,6 +1757,11 @@ Conecta un teléfono con la depuración USB activada, o usa Vincular / Conectar 
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Play the device's sound on this computer (Android 11 or newer)</source>
         <translation>Reproduce el sonido del dispositivo en este equipo (Android 11 o posterior)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Tools</source>
+        <translation>Herramientas</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1717,8 +1835,8 @@ Conecta un teléfono con la depuración USB activada, o usa Vincular / Conectar 
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Clear</source>
-        <translation>Limpiar</translation>
+        <source>Clear the output</source>
+        <translation>Borrar la salida</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1749,6 +1867,11 @@ Conecta un teléfono con la depuración USB activada, o usa Vincular / Conectar 
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Wireless (tcpip 5555)</source>
         <translation>Inalámbrico (tcpip 5555)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pick a quick command or type one below; its output shows here.</source>
+        <translation>Elige un comando rápido o escribe uno abajo; su salida aparece aquí.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1882,13 +2005,33 @@ Conecta un teléfono con la depuración USB activada, o usa Vincular / Conectar 
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Save device</source>
-        <translation>Guardar dispositivo</translation>
+        <source>Edit saved device</source>
+        <translation>Editar dispositivo guardado</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Name</source>
         <translation>Nombre</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Address</source>
+        <translation>Dirección</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rename device</source>
+        <translation>Cambiar nombre del dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Kept for this phone over USB and wireless debugging. Reset goes back to its model name.</source>
+        <translation>Se conserva para este teléfono por USB y depuración inalámbrica. Restablecer vuelve al nombre del modelo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Save device</source>
+        <translation>Guardar dispositivo</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -2222,6 +2365,36 @@ Conecta un teléfono con la depuración USB activada, o usa Vincular / Conectar 
     <name>LogsPage</name>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
+        <source>SDK</source>
+        <translation>SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Emulator</source>
+        <translation>Emulador</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Devices</source>
+        <translation>Dispositivos</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Tools</source>
+        <translation>Herramientas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Environment</source>
+        <translation>Entorno</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>App</source>
+        <translation>App</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
         <source>DEBUG</source>
         <translation>DEBUG</translation>
     </message>
@@ -2244,6 +2417,16 @@ Conecta un teléfono con la depuración USB activada, o usa Vincular / Conectar 
         <location filename="../qml/pages/LogsPage.qml"/>
         <source>Activity Log</source>
         <translation>Registro de actividad</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Search the log</source>
+        <translation>Buscar en el registro</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>All Sources</source>
+        <translation>Todas las fuentes</translation>
     </message>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
@@ -2274,6 +2457,11 @@ Conecta un teléfono con la depuración USB activada, o usa Vincular / Conectar 
         <location filename="../qml/pages/LogsPage.qml"/>
         <source>Clear</source>
         <translation>Limpiar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Nothing matches the filters.</source>
+        <translation>Nada coincide con los filtros.</translation>
     </message>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
@@ -3075,6 +3263,16 @@ Abre el Panel para descargarlas.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Screenshot folder</source>
+        <translation>Carpeta de capturas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Android tools</source>
         <translation>Herramientas de Android</translation>
     </message>
@@ -3309,6 +3507,11 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Check for updates</source>
         <translation>Buscar actualizaciones</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Select Screenshot Folder</source>
+        <translation>Seleccionar carpeta de capturas</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>

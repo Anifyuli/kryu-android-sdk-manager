@@ -17,6 +17,8 @@
 #include <QProcess>
 #include <QStandardPaths>
 
+static const QString kLogSource = QStringLiteral("tools"); // Logs page source
+
 namespace {
 // Per-tool install recipes. Empty = not offered by that installer.
 //   mise:   argument of `mise use -g`        asdf: "plugin version"
@@ -214,19 +216,19 @@ ToolDetector::ToolDetector(AppSettings *settings, LogModel *log, QObject *parent
             const QString line = m_outputBuffer.left(idx).section(QLatin1Char('\r'), -1).trimmed();
             m_outputBuffer.remove(0, idx + 1);
             if (!line.isEmpty())
-                m_log->info(line);
+                m_log->info(kLogSource, line);
         }
     });
-    connect(&m_runner, &CommandRunner::processError, m_log, &LogModel::error);
+    connect(&m_runner, &CommandRunner::processError, m_log, [this](const QString &m) { m_log->error(kLogSource, m); });
     connect(&m_runner, &CommandRunner::commandFinished, this, [this](int exitCode, const QString &) {
         const QString tool = m_installing;
         m_installing.clear();
         m_outputBuffer.clear();
         emit installingChanged();
         if (exitCode == 0)
-            m_log->info(tr("Installed %1.").arg(tool));
+            m_log->info(kLogSource, tr("Installed %1.").arg(tool));
         else
-            m_log->error(tr("Installing %1 failed (exit %2). See the log above.").arg(tool).arg(exitCode));
+            m_log->error(kLogSource, tr("Installing %1 failed (exit %2). See the log above.").arg(tool).arg(exitCode));
         refresh();
     });
 }
@@ -401,12 +403,12 @@ QString ToolDetector::installCommandWith(const QString &tool, const QString &id)
 void ToolDetector::runInstall(const QString &label, const QString &command)
 {
     if (!m_installing.isEmpty() || m_runner.busy()) {
-        m_log->warning(tr("Another installation is still running."));
+        m_log->warning(kLogSource, tr("Another installation is still running."));
         return;
     }
     m_installing = label;
     emit installingChanged();
-    m_log->info(tr("Installing %1: %2").arg(label, command));
+    m_log->info(kLogSource, tr("Installing %1: %2").arg(label, command));
     m_runner.runShell(command, QDir::homePath());
 }
 
@@ -414,7 +416,7 @@ void ToolDetector::install(const QString &tool)
 {
     const QString command = installCommand(tool);
     if (command.isEmpty()) {
-        m_log->warning(tr("%1 cannot be installed with %2.").arg(tool, installer()));
+        m_log->warning(kLogSource, tr("%1 cannot be installed with %2.").arg(tool, installer()));
         return;
     }
     runInstall(tool, command);
@@ -672,7 +674,7 @@ void ToolDetector::refresh()
     emit scanningChanged();
     emit toolsChanged();
     scanMiseConfig();
-    m_log->info(tr("Tool scan finished: %1 tools found.")
+    m_log->info(kLogSource, tr("Tool scan finished: %1 tools found.")
                     .arg(std::count_if(m_tools.begin(), m_tools.end(),
                                        [](const QVariant &v) {
                                            return v.toMap().value(QStringLiteral("installed")).toBool();

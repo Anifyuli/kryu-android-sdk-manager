@@ -143,6 +143,16 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Connected: %1 (%2)</source>
+        <translation>接続: %1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Disconnected: %1</source>
+        <translation>切断: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Pairing with %1 …</source>
         <translation>%1 とペア設定中…</translation>
     </message>
@@ -202,6 +212,11 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Cannot create the screenshot folder %1.</source>
+        <translation>スクリーンショットのフォルダー %1 を作成できません。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screenshot failed.</source>
         <translation>スクリーンショットに失敗しました。</translation>
     </message>
@@ -209,6 +224,16 @@
         <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screenshot saved to %1</source>
         <translation>スクリーンショットを %1 に保存しました</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Streaming the screen of %1 from the emulator.</source>
+        <translation>エミュレーターから %1 の画面をストリーミングしています。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Emulator screen stream stopped: %1</source>
+        <translation>エミュレーターの画面ストリームが停止しました: %1</translation>
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
@@ -380,6 +405,11 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Downloading %1 before changing '%2' …</source>
+        <translation>%1 をダウンロードしてから「%2」を変更します…</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <source>Could not open config.ini for AVD '%1'.</source>
         <translation>AVD「%1」の config.ini を開けませんでした。</translation>
     </message>
@@ -395,8 +425,33 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid boot option '%1'.</source>
+        <translation>無効な起動オプション「%1」を無視しました。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Unknown device profile: %1</source>
+        <translation>不明なデバイスプロファイル: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Ignored invalid system image: %1</source>
+        <translation>無効なシステムイメージを無視しました: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Could not create the SD card (%1).</source>
+        <translation>SD カードを作成できませんでした (%1)。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <source>Failed to write config.ini for AVD '%1'.</source>
         <translation>AVD「%1」の config.ini を書き込めませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>New system image for '%1': its data was erased.</source>
+        <translation>「%1」の新しいシステムイメージ: データは消去されました。</translation>
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
@@ -407,6 +462,11 @@
         <location filename="../src/backend/avdmanager.cpp"/>
         <source>Emulator binary not found. Install the 'emulator' package.</source>
         <translation>エミュレーターの実行ファイルが見つかりません。'emulator' パッケージをインストールしてください。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Launching emulator '%1' without a window; see it on the Devices page …</source>
+        <translation>エミュレーター「%1」をウィンドウなしで起動しています。デバイスページで表示できます…</translation>
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
@@ -438,8 +498,23 @@
     <name>AvdPage</name>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
-        <source>No frame</source>
-        <translation>フレームなし</translation>
+        <source>More ways to start</source>
+        <translation>その他の起動方法</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Start without a window (headless)</source>
+        <translation>ウィンドウなしで起動（ヘッドレス）</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cold boot</source>
+        <translation>コールド ブート</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Cold boot without a window</source>
+        <translation>ウィンドウなしでコールドブート</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -470,6 +545,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stopping…</source>
+        <translation>停止中…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Running</source>
         <translation>実行中</translation>
     </message>
@@ -477,6 +557,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Edit</source>
         <translation>編集</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Stop the emulator before editing it</source>
+        <translation>編集する前にエミュレーターを停止してください</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -507,76 +592,6 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Its disk, snapshots and settings are deleted. This cannot be undone.</source>
         <translation>ディスク、スナップショット、設定が削除されます。元に戻せません。</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Edit AVD</source>
-        <translation>AVD を編集</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Display name</source>
-        <translation>表示名</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>CPU cores</source>
-        <translation>CPU コア数</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 4</source>
-        <translation>例: 4</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>RAM (MB)</source>
-        <translation>RAM (MB)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 2048</source>
-        <translation>例: 2048</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>VM heap (MB)</source>
-        <translation>VM ヒープ (MB)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 256</source>
-        <translation>例: 256</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Internal storage</source>
-        <translation>内部ストレージ</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>e.g. 6G or 800M</source>
-        <translation>例: 6G または 800M</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Graphics acceleration</source>
-        <translation>グラフィックス アクセラレーション</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Device frame</source>
-        <translation>デバイス フレーム</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Enable hardware keyboard</source>
-        <translation>ハードウェア キーボードを有効にする</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Always cold boot (skip Quick Boot snapshot)</source>
-        <translation>常にコールド ブート (Quick Boot スナップショットを使わない)</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -675,8 +690,8 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
-        <source>Cold boot</source>
-        <translation>コールド ブート</translation>
+        <source>From snapshot %1</source>
+        <translation>スナップショット %1 から</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -687,6 +702,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Performance</source>
         <translation>パフォーマンス</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>CPU cores</source>
+        <translation>CPU コア数</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -707,6 +727,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Storage &amp; network</source>
         <translation>ストレージとネットワーク</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
+        <source>Internal storage</source>
+        <translation>内部ストレージ</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
@@ -768,6 +793,11 @@ Click “Create Virtual Device” to add one.</source>
     <name>AvdWizard</name>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Edit Device</source>
+        <translation>デバイスを編集</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Add Device</source>
         <translation>デバイスを追加</translation>
     </message>
@@ -818,8 +848,33 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>No frame</source>
         <translation>フレームなし</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Change the system image of '%1'?</source>
+        <translation>「%1」のシステムイメージを変更しますか？</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Its data (apps, files, snapshots) is erased; it starts like a new device.</source>
+        <translation>データ（アプリ、ファイル、スナップショット）は消去され、新しいデバイスとして起動します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>%1 is downloaded first.</source>
+        <translation>先に %1 をダウンロードします。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Change and erase</source>
+        <translation>変更して消去</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -875,6 +930,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Loading device profiles… (needs command-line tools)</source>
         <translation>デバイス プロファイルを読み込み中… (コマンドライン ツールが必要)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Edit virtual device</source>
+        <translation>仮想デバイスを編集</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1038,6 +1098,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>From a snapshot</source>
+        <translation>スナップショットから</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Enable keyboard input (also needed by the emulator's side buttons)</source>
         <translation>キーボード入力を有効にする (エミュレーターのサイドボタンにも必要)</translation>
     </message>
@@ -1055,11 +1120,6 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Expanded storage</source>
         <translation>拡張ストレージ</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AvdWizard.qml"/>
-        <source>Custom</source>
-        <translation>カスタム</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1115,6 +1175,16 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Software</source>
         <translation>ソフトウェア</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Software (ANGLE)</source>
+        <translation>ソフトウェア (ANGLE)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Off</source>
+        <translation>オフ</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1185,6 +1255,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Next</source>
         <translation>次へ</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <source>Save</source>
+        <translation>保存</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
@@ -1534,10 +1609,8 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>No device connected.
-Plug in a phone with USB debugging on, or use Pair / Connect for wireless debugging.</source>
-        <translation>接続されたデバイスがありません。
-USB デバッグを有効にしたスマートフォンを接続するか、ワイヤレス デバッグにはペア設定 / 接続を使ってください。</translation>
+        <source>No device connected.</source>
+        <translation>デバイスが接続されていません。</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1546,13 +1619,38 @@ USB デバッグを有効にしたスマートフォンを接続するか、ワ�
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Forget</source>
-        <translation>登録を解除</translation>
+        <source>Edit name and address</source>
+        <translation>名前とアドレスを編集</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Forget this device</source>
+        <translation>このデバイスを削除</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Select a device</source>
         <translation>デバイスを選択</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>No device connected</source>
+        <translation>デバイスが接続されていません</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pick one from the list to see its screen, controls and ADB console.</source>
+        <translation>リストから選ぶと、画面、操作、ADB コンソールが表示されます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Plug in a phone with USB debugging on, start an emulator, or use Pair / Connect for wireless debugging.</source>
+        <translation>USB デバッグを有効にしたスマホを接続するか、エミュレーターを起動するか、ワイヤレスデバッグにはペア設定 / 接続を使います。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rename this device</source>
+        <translation>このデバイスの名前を変更</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1568,6 +1666,11 @@ USB デバッグを有効にしたスマートフォンを接続するか、ワ�
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Disconnect</source>
         <translation>切断</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Screen</source>
+        <translation>画面</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1593,6 +1696,11 @@ USB デバッグを有効にしたスマートフォンを接続するか、ワ�
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>scrcpy draws its own window, so it cannot show the device frame</source>
         <translation>scrcpy は独自のウィンドウを描画するため、デバイス フレームを表示できません</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Controls</source>
+        <translation>操作</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1631,6 +1739,11 @@ USB デバッグを有効にしたスマートフォンを接続するか、ワ�
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Lock the device and turn its screen off, like its power button.</source>
+        <translation>電源ボタンのようにデバイスをロックして画面をオフにします。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Sound</source>
         <translation>サウンド</translation>
     </message>
@@ -1643,6 +1756,11 @@ USB デバッグを有効にしたスマートフォンを接続するか、ワ�
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Play the device's sound on this computer (Android 11 or newer)</source>
         <translation>デバイスのサウンドをこのコンピューターで再生 (Android 11 以降)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Tools</source>
+        <translation>ツール</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1716,8 +1834,8 @@ USB デバッグを有効にしたスマートフォンを接続するか、ワ�
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Clear</source>
-        <translation>クリア</translation>
+        <source>Clear the output</source>
+        <translation>出力を消去</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1748,6 +1866,11 @@ USB デバッグを有効にしたスマートフォンを接続するか、ワ�
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Wireless (tcpip 5555)</source>
         <translation>ワイヤレス (tcpip 5555)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pick a quick command or type one below; its output shows here.</source>
+        <translation>クイックコマンドを選ぶか下に入力すると、出力がここに表示されます。</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1881,13 +2004,33 @@ USB デバッグを有効にしたスマートフォンを接続するか、ワ�
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Save device</source>
-        <translation>デバイスを保存</translation>
+        <source>Edit saved device</source>
+        <translation>保存済みデバイスを編集</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Name</source>
         <translation>名前</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Address</source>
+        <translation>アドレス</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Rename device</source>
+        <translation>デバイス名を変更</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Kept for this phone over USB and wireless debugging. Reset goes back to its model name.</source>
+        <translation>USB でもワイヤレスデバッグでもこのスマホに使われます。リセットするとモデル名に戻ります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Save device</source>
+        <translation>デバイスを保存</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -2221,6 +2364,36 @@ USB デバッグを有効にしたスマートフォンを接続するか、ワ�
     <name>LogsPage</name>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
+        <source>SDK</source>
+        <translation>SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Emulator</source>
+        <translation>エミュレーター</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Devices</source>
+        <translation>デバイス</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Tools</source>
+        <translation>ツール</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Environment</source>
+        <translation>環境</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>App</source>
+        <translation>アプリ</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
         <source>DEBUG</source>
         <translation>DEBUG</translation>
     </message>
@@ -2243,6 +2416,16 @@ USB デバッグを有効にしたスマートフォンを接続するか、ワ�
         <location filename="../qml/pages/LogsPage.qml"/>
         <source>Activity Log</source>
         <translation>アクティビティ ログ</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Search the log</source>
+        <translation>ログを検索</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>All Sources</source>
+        <translation>すべてのソース</translation>
     </message>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
@@ -2273,6 +2456,11 @@ USB デバッグを有効にしたスマートフォンを接続するか、ワ�
         <location filename="../qml/pages/LogsPage.qml"/>
         <source>Clear</source>
         <translation>クリア</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LogsPage.qml"/>
+        <source>Nothing matches the filters.</source>
+        <translation>フィルターに一致するものはありません。</translation>
     </message>
     <message>
         <location filename="../qml/pages/LogsPage.qml"/>
@@ -3073,6 +3261,16 @@ Open the Dashboard to download them.</source>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Screenshot folder</source>
+        <translation>スクリーンショットのフォルダー</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Open</source>
+        <translation>開く</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Android tools</source>
         <translation>Android ツール</translation>
     </message>
@@ -3307,6 +3505,11 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Check for updates</source>
         <translation>更新を確認</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Select Screenshot Folder</source>
+        <translation>スクリーンショットのフォルダーを選択</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>

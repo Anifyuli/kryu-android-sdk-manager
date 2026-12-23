@@ -42,7 +42,7 @@ static const char *kUsage = R"(Commands:
   avd images                           system images (installed and downloadable)
   avd profiles                         hardware profiles for --device
   avd create <name> --image <path> [--device <id>]
-  avd start <name>
+  avd start <name> [--headless]        --headless: no emulator window
   avd stop <name>
   avd delete <name>
   devices [list]                       connected phones and emulators
@@ -50,7 +50,7 @@ static const char *kUsage = R"(Commands:
   devices pair <host:port> <code>
   devices disconnect <serial>
   devices install <apk> [-s serial]
-  devices screenshot [-s serial]       saved to Pictures/Kryu
+  devices screenshot [-s serial]       to the Settings folder (Pictures/Kryu)
   devices reboot [recovery | bootloader] [-s serial]
 
 Installing accepts the SDK licenses, as the app does. Settings (SDK path,
@@ -319,7 +319,8 @@ int main(int argc, char *argv[])
     const QCommandLineOption updatesOpt(QStringLiteral("updates"), QStringLiteral("sdk list: updates only."));
     const QCommandLineOption yesOpt({QStringLiteral("y"), QStringLiteral("yes")}, QStringLiteral("sdk starter: don't ask."));
     const QCommandLineOption noEmuOpt(QStringLiteral("no-emulator"), QStringLiteral("sdk starter: skip the emulator, its system image and the first AVD."));
-    parser.addOptions({jsonOpt, verboseOpt, serialOpt, imageOpt, deviceOpt, availableOpt, updatesOpt, yesOpt, noEmuOpt});
+    const QCommandLineOption headlessOpt(QStringLiteral("headless"), QStringLiteral("avd start: no emulator window."));
+    parser.addOptions({jsonOpt, verboseOpt, serialOpt, imageOpt, deviceOpt, availableOpt, updatesOpt, yesOpt, noEmuOpt, headlessOpt});
     parser.process(app);
     if (parser.isSet(versionOpt))
         parser.showVersion();
@@ -452,7 +453,7 @@ int main(int argc, char *argv[])
         } else if (cmd == QLatin1String("start")) {
             if (rest.isEmpty())
                 return usageError(QStringLiteral("Name the AVD to start."));
-            cli.avd.launchAvd(rest.first());
+            cli.avd.launchAvd(rest.first(), parser.isSet(headlessOpt));
         } else if (cmd == QLatin1String("stop")) {
             if (rest.isEmpty())
                 return usageError(QStringLiteral("Name the AVD to stop."));

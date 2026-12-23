@@ -14,14 +14,15 @@ Item {
     property bool muted: false // grey icon, like the emulator's own toolbar
     property bool danger: false // destructive action: error colour
     property real glyphRotation: 0
-    property int horizontalPadding: variant === "text" ? 12 : 20
+    property bool compact: false // small chip-like button (quick actions)
+    property int horizontalPadding: compact ? 12 : variant === "text" ? 12 : 20
     signal clicked()
 
     readonly property bool hovered: hoverHandler.hovered
     readonly property bool pressed: tapHandler.pressed
 
-    implicitWidth: Math.max(64, row.implicitWidth + horizontalPadding * 2)
-    implicitHeight: Theme.controlHeight
+    implicitWidth: Math.max(compact ? 0 : 64, row.implicitWidth + horizontalPadding * 2)
+    implicitHeight: compact ? 32 : Theme.controlHeight
     Layout.alignment: Qt.AlignVCenter
 
     readonly property color contentColor: {
@@ -68,7 +69,7 @@ Item {
             text: root.busy ? Theme.iconCodes.refresh : root.glyph
             color: root.contentColor
             font.family: Theme.iconFontFamily
-            font.pixelSize: 18
+            font.pixelSize: root.compact ? 16 : 18
             rotation: root.glyphRotation
             RotationAnimator on rotation {
                 running: root.busy
@@ -79,7 +80,7 @@ Item {
             visible: root.text !== "" // icon-only buttons stay centered
             text: root.text
             color: root.contentColor
-            font.pixelSize: Theme.fontSizeBody
+            font.pixelSize: root.compact ? Theme.fontSizeSmall : Theme.fontSizeBody
             font.weight: Font.Medium
             elide: Text.ElideRight
             Layout.maximumWidth: 320

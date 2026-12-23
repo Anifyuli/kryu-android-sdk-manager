@@ -1,4 +1,5 @@
 #include "adbmanager.h"
+#include "emulatorgrpc.h"
 
 #include "appsettings.h"
 #include "logmodel.h"
@@ -38,6 +39,8 @@ extern "C" {
 #include <chrono>
 #include <utility>
 #include <functional>
+
+static const QString kLogSource = QStringLiteral("devices"); // Logs page source
 
 // ---------------- AdbScreenProvider ----------------
 
@@ -299,6 +302,16 @@ AdbManager::AdbManager(AppSettings *settings, LogModel *log, AdbScreenProvider *
     m_poll.setInterval(3000);
     connect(&m_poll, &QTimer::timeout, this, &AdbManager::refresh);
     connect(&m_statsTimer, &QTimer::timeout, this, &AdbManager::publishStats);
+    m_wakeWatch.setInterval(2000);
+    connect(&m_wakeWatch, &QTimer::timeout, this, &AdbManager::watchWakefulness);
+    m_awakeBeat.setInterval(10000);
+    connect(&m_awakeBeat, &QTimer::timeout, this, [this] {
+        for (const QString &serial : std::as_const(m_known))
+            if (isKeptAwake(serial))
+                runAdb({QStringLiteral("-s"), serial, QStringLiteral("shell"),
+                        QStringLiteral("touch /data/local/tmp/kryu-awake")});
+    });
+    m_awakeBeat.start();
 }
 
 AdbManager::~AdbManager()
@@ -349,7 +362,7 @@ void AdbManager::runAdb(const QStringList &args, const std::function<void(const 
 {
     const QString adb = adbPath();
     if (adb.isEmpty()) {
-        m_log->error(tr("adb not found. Install Platform-Tools from SDK Packages."));
+        m_log->error(kLogSource, tr("adb not found. Install Platform-Tools from SDK Packages."));
         return;
     }
     auto *p = new QProcess(this);
@@ -361,7 +374,7 @@ void AdbManager::runAdb(const QStringList &args, const std::function<void(const 
         const QString out = QString::fromUtf8(p->readAll());
         p->deleteLater();
         if (code != 0 || status != QProcess::NormalExit) {
-            m_log->error(tr("adb %1 failed: %2").arg(args.join(QLatin1Char(' ')), out.trimmed()));
+            m_log->error(kLogSource, tr("adb %1 failed: %2").arg(args.join(QLatin1Char(' ')), out.trimmed()));
             return;
         }
         if (done)
@@ -392,6 +405,7 @@ void AdbManager::parseDevices(const QString &output)
 {
     // "<serial>  device product:x model:Pixel_7 device:y transport_id:3"
     const QVariantList savedList = saved();
+    const QVariantMap names = store().value(QStringLiteral("adb/names")).toMap();
     QVariantList list;
     QSet<QString> seen;
     for (const QString &raw : output.split(QLatin1Char('\n'))) {
@@ -422,14 +436,34 @@ void AdbManager::parseDevices(const QString &output)
                 name = m.value(QStringLiteral("name")).toString();
             }
         }
+        // A name given with Rename wins, on any connection.
+        const QString hw = d.value(QStringLiteral("hwSerial")).toString();
+        if (!hw.isEmpty() && names.contains(hw)) {
+            name = names.value(hw).toString();
+            d.insert(QStringLiteral("renamed"), true);
+        }
         d.insert(QStringLiteral("name"), name.isEmpty() ? serial : name);
         list.append(d);
+        if (m_polledOnce && !m_known.contains(serial))
+            m_log->info(kLogSource, tr("Connected: %1 (%2)").arg(name.isEmpty() ? serial : name, serial));
+        // Keep Awake lasts one connection: back after a cable pull, a Wi-Fi
+        // drop or a Kryu restart, put the device's own settings back.
+        if (!m_known.contains(serial) && d.value(QStringLiteral("state")) == QLatin1String("device"))
+            restoreAwake(serial);
         if (d.value(QStringLiteral("state")) == QLatin1String("device") && !m_details.contains(serial))
             fetchDetails(serial);
     }
     // Forget details of devices that went away (they may come back changed).
     for (auto it = m_details.begin(); it != m_details.end();)
         it = seen.contains(it.key()) ? std::next(it) : m_details.erase(it);
+    for (const QString &serial : std::as_const(m_known))
+        if (!seen.contains(serial))
+            m_log->info(kLogSource, tr("Disconnected: %1").arg(serial));
+    for (const QString &serial : QStringList(m_stopping))
+        if (!seen.contains(serial))
+            setStopping(serial, false);
+    m_known = seen; // devices on the last poll (m_devices is cleared to force a refresh)
+    m_polledOnce = true;
     if (list != m_devices) {
         m_devices = list;
         emit devicesChanged();
@@ -443,13 +477,15 @@ void AdbManager::fetchDetails(const QString &serial)
     m_details.insert(serial, {}); // fetch once
     const QString script = QStringLiteral(
         "getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; "
-        "getprop ro.build.version.sdk; getprop ro.product.cpu.abi; echo __WM__; wm size; wm density; "
+        "getprop ro.build.version.sdk; getprop ro.product.cpu.abi; getprop ro.serialno; "
+        "echo __WM__; wm size; wm density; "
         "dumpsys battery | grep -m1 level");
     runAdb({QStringLiteral("-s"), serial, QStringLiteral("shell"), script}, [this, serial](const QString &out) {
         const QStringList lines = out.split(QLatin1Char('\n'));
         QVariantMap d;
         const QStringList keys = {QStringLiteral("manufacturer"), QStringLiteral("model"),
-                                  QStringLiteral("android"), QStringLiteral("sdk"), QStringLiteral("abi")};
+                                  QStringLiteral("android"), QStringLiteral("sdk"), QStringLiteral("abi"),
+                                  QStringLiteral("hwSerial")};
         for (int i = 0; i < keys.size() && i < lines.size(); ++i)
             d.insert(keys.at(i), lines.at(i).trimmed());
         // `wm size` prints "Physical size: WxH" and maybe "Override size: WxH" (last wins).
@@ -488,22 +524,22 @@ void AdbManager::fetchDetails(const QString &serial)
 
 void AdbManager::pair(const QString &address, const QString &code)
 {
-    m_log->info(tr("Pairing with %1 …").arg(address));
+    m_log->info(kLogSource, tr("Pairing with %1 …").arg(address));
     runAdb({QStringLiteral("pair"), address.trimmed(), code.trimmed()}, [this](const QString &out) {
-        m_log->info(out.trimmed());
+        m_log->info(kLogSource, out.trimmed());
         refresh();
     });
 }
 
 void AdbManager::connectDevice(const QString &address)
 {
-    m_log->info(tr("Connecting to %1 …").arg(address));
+    m_log->info(kLogSource, tr("Connecting to %1 …").arg(address));
     runAdb({QStringLiteral("connect"), address.trimmed()}, [this](const QString &out) {
         // adb connect exits 0 even on "failed to connect".
         if (out.contains(QLatin1String("failed")) || out.contains(QLatin1String("cannot")))
-            m_log->error(out.trimmed());
+            m_log->error(kLogSource, out.trimmed());
         else
-            m_log->info(out.trimmed());
+            m_log->info(kLogSource, out.trimmed());
         refresh();
     });
 }
@@ -511,7 +547,7 @@ void AdbManager::connectDevice(const QString &address)
 void AdbManager::disconnectDevice(const QString &serial)
 {
     runAdb({QStringLiteral("disconnect"), serial}, [this](const QString &out) {
-        m_log->info(out.trimmed());
+        m_log->info(kLogSource, out.trimmed());
         refresh();
     });
 }
@@ -540,6 +576,25 @@ void AdbManager::saveDevice(const QString &address, const QString &name, const Q
     store().setValue(QStringLiteral("adb/saved"), list);
     emit savedChanged();
     m_devices.clear(); // re-apply saved names on the next poll
+    refresh();
+}
+
+void AdbManager::renameDevice(const QString &serial, const QString &name)
+{
+    QString hw;
+    for (const QVariant &v : std::as_const(m_devices))
+        if (v.toMap().value(QStringLiteral("serial")).toString() == serial)
+            hw = v.toMap().value(QStringLiteral("hwSerial")).toString();
+    if (hw.isEmpty())
+        hw = serial; // details not read yet: the adb serial will do
+    QVariantMap names = store().value(QStringLiteral("adb/names")).toMap();
+    const QString clean = name.trimmed().left(80);
+    if (clean.isEmpty())
+        names.remove(hw);
+    else
+        names.insert(hw, clean);
+    store().setValue(QStringLiteral("adb/names"), names);
+    m_devices.clear(); // re-apply names on the next poll
     refresh();
 }
 
@@ -574,52 +629,86 @@ static QString awakeKey(const QString &serial)
 
 bool AdbManager::isKeptAwake(const QString &serial) const
 {
-    return store().contains(awakeKey(serial) + QStringLiteral("/timeout"));
+    // "/timeout": a record from Kryu 0.4.1 and older, which kept the
+    // originals here instead of on the device.
+    return store().contains(awakeKey(serial) + QStringLiteral("/on"))
+        || store().contains(awakeKey(serial) + QStringLiteral("/timeout"));
+}
+
+// Keep Awake keeps the device's own values on the device, in
+// /data/local/tmp/kryu-awake.orig ("<stay_on_while_plugged_in> <timeout>"),
+// so they come back whatever adb serial (USB, wireless) it shows up as.
+// A watchdog there restores them by itself once Kryu's heartbeat
+// (m_awakeBeat touching kryu-awake) stops for 30 s: cable pulled, Wi-Fi gone,
+// Kryu closed, when adb can no longer reach the device. kryu-awake.log says
+// what it did.
+// ponytail: a device reboot kills the watchdog; Kryu restores on the next
+// connection.
+static const QString kAwake = QStringLiteral("d=/data/local/tmp/kryu-awake; ");
+static const QString kAwakeStopWatchdog = QStringLiteral(
+    "p=$(cat $d.pid 2>/dev/null); [ -n \"$p\" ] && grep -q kryu-awake /proc/$p/cmdline 2>/dev/null && kill $p; ");
+// Used inside the watchdog's single quotes too: no ' here.
+static const QString kAwakeRestore = QStringLiteral(
+    "if [ -f $d.orig ]; then read s t < $d.orig; "
+    "settings put global stay_on_while_plugged_in $s; settings put system screen_off_timeout $t; "
+    "echo \"$(date) restored $s $t ($1)\" >> $d.log; fi; rm -f $d $d.pid $d.orig; ");
+
+// First sight of a device: Keep Awake lasts one connection. Also covers a
+// watchdog lost to a reboot, or Keep Awake left on under another serial.
+void AdbManager::restoreAwake(const QString &serial)
+{
+    if (isKeptAwake(serial)) {
+        setKeepAwake(serial, false);
+        return;
+    }
+    runAdb({QStringLiteral("-s"), serial, QStringLiteral("shell"),
+            kAwake + QStringLiteral("[ -f $d.orig ] || exit 0; p=$(cat $d.pid 2>/dev/null); "
+                                    "[ -n \"$p\" ] && grep -q kryu-awake /proc/$p/cmdline 2>/dev/null && exit 0; "
+                                    "set -- reconnect; ") + kAwakeRestore});
 }
 
 void AdbManager::setKeepAwake(const QString &serial, bool on)
 {
-    static const QRegularExpression number(QStringLiteral("^-?\\d+$"));
+    static const QRegularExpression number(QStringLiteral("^\\d+$"));
     const QString key = awakeKey(serial);
     if (!on) {
-        if (!isKeptAwake(serial))
-            return;
-        // Restore exactly what the device had before.
+        // An old record's originals, for a device that has no .orig.
         const QString stay = store().value(key + QStringLiteral("/stayOn")).toString();
         const QString timeout = store().value(key + QStringLiteral("/timeout")).toString();
-        if (!number.match(stay).hasMatch() || !number.match(timeout).hasMatch())
-            return;
+        QString legacy;
+        if (number.match(stay).hasMatch() && number.match(timeout).hasMatch()
+            && timeout.toLongLong() < 2147483647)
+            legacy = QStringLiteral("[ -f $d.orig ] || echo '%1 %2' > $d.orig; ").arg(stay, timeout);
         runAdb({QStringLiteral("-s"), serial, QStringLiteral("shell"),
-                QStringLiteral("settings put global stay_on_while_plugged_in %1 && "
-                               "settings put system screen_off_timeout %2").arg(stay, timeout)},
+                kAwake + kAwakeStopWatchdog + legacy + QStringLiteral("set -- Kryu; ") + kAwakeRestore},
                [this, serial, key](const QString &) {
             store().remove(key);
-            m_log->info(tr("%1 may sleep again (original settings restored).").arg(serial));
+            m_log->info(kLogSource, tr("%1 may sleep again (original settings restored).").arg(serial));
             emit keepAwakeChanged(serial);
         });
         return;
     }
     if (isKeptAwake(serial))
         return;
-    // Save the originals first (only once), then keep it awake.
-    runAdb({QStringLiteral("-s"), serial, QStringLiteral("shell"),
-            QStringLiteral("settings get global stay_on_while_plugged_in; settings get system screen_off_timeout")},
-           [this, serial, key](const QString &out) {
-        const QStringList v = out.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
-        QString stay = v.value(0).trimmed(), timeout = v.value(1).trimmed();
-        if (!number.match(stay).hasMatch())
-            stay = QStringLiteral("0"); // "null": never set
-        if (!number.match(timeout).hasMatch())
-            timeout = QStringLiteral("60000");
-        runAdb({QStringLiteral("-s"), serial, QStringLiteral("shell"),
-                // 7 = AC | USB | wireless; the timeout is Integer.MAX_VALUE ms.
-                QStringLiteral("svc power stayon true && settings put system screen_off_timeout 2147483647")},
-               [this, serial, key, stay, timeout](const QString &) {
-            store().setValue(key + QStringLiteral("/stayOn"), stay);
-            store().setValue(key + QStringLiteral("/timeout"), timeout);
-            m_log->info(tr("%1 will stay awake until you turn Keep Awake off.").arg(serial));
-            emit keepAwakeChanged(serial);
-        });
+    const QString script = kAwake + kAwakeStopWatchdog + QStringLiteral(
+        // Save the device's own values once. 2147483647 (and stay-on 7) is
+        // Keep Awake itself, left by an older Kryu: not the device's own.
+        "if [ ! -f $d.orig ]; then "
+        "s=$(settings get global stay_on_while_plugged_in); t=$(settings get system screen_off_timeout); "
+        "case \"$s\" in ''|*[!0-9]*|7) s=0;; esac; "
+        "case \"$t\" in ''|*[!0-9]*|2147483647) t=60000;; esac; "
+        "echo \"$s $t\" > $d.orig; fi; "
+        // 7 = AC | USB | wireless; the timeout is Integer.MAX_VALUE ms.
+        "svc power stayon true; settings put system screen_off_timeout 2147483647; touch $d; "
+        // Own session (setsid, when the device has it): not killed with the
+        // adb shell's process group when the cable is pulled.
+        "$(command -v setsid) nohup sh -c 'd=/data/local/tmp/kryu-awake; echo $$ > $d.pid; "
+        "while [ -e $d ] && [ $(( $(date +%s) - $(stat -c %Y $d) )) -lt 30 ]; do sleep 5; done; ")
+        + kAwakeRestore + QStringLiteral("' kryu-awake watchdog >/dev/null 2>&1 &");
+    runAdb({QStringLiteral("-s"), serial, QStringLiteral("shell"), script}, [this, serial, key](const QString &) {
+        store().setValue(key + QStringLiteral("/on"), true);
+        m_log->info(kLogSource, tr("%1 will stay awake until you turn Keep Awake off.").arg(serial));
+        emit keepAwakeChanged(serial);
     });
 }
 
@@ -696,7 +785,7 @@ QVariantMap AdbManager::skinLayout(const QString &skinPath) const
 void AdbManager::runCommand(const QString &serial, const QString &commandLine)
 {
     if (m_console) {
-        m_log->warning(tr("A command is still running."));
+        m_log->warning(kLogSource, tr("A command is still running."));
         return;
     }
     QStringList args = QProcess::splitCommand(commandLine.trimmed());
@@ -745,8 +834,22 @@ void AdbManager::stopEmulator(const QString &serial)
 {
     if (!serial.startsWith(QLatin1String("emulator-")))
         return;
+    setStopping(serial, true);
+    // ponytail: fixed 60 s cap in case adb keeps listing a hung emulator.
+    QTimer::singleShot(60000, this, [this, serial] { setStopping(serial, false); });
     runAdb({QStringLiteral("-s"), serial, QStringLiteral("emu"), QStringLiteral("kill")},
-           [this, serial](const QString &) { m_log->info(tr("Stopping %1 …").arg(serial)); });
+           [this, serial](const QString &) { m_log->info(kLogSource, tr("Stopping %1 …").arg(serial)); });
+}
+
+void AdbManager::setStopping(const QString &serial, bool on)
+{
+    if (m_stopping.contains(serial) == on)
+        return;
+    if (on)
+        m_stopping.append(serial);
+    else
+        m_stopping.removeAll(serial);
+    emit stoppingChanged();
 }
 
 void AdbManager::reboot(const QString &serial, const QString &mode)
@@ -754,25 +857,25 @@ void AdbManager::reboot(const QString &serial, const QString &mode)
     QStringList args{QStringLiteral("-s"), serial, QStringLiteral("reboot")};
     if (mode == QLatin1String("recovery") || mode == QLatin1String("bootloader"))
         args << mode;
-    runAdb(args, [this, serial](const QString &) { m_log->info(tr("Rebooting %1 …").arg(serial)); });
+    runAdb(args, [this, serial](const QString &) { m_log->info(kLogSource, tr("Rebooting %1 …").arg(serial)); });
 }
 
 void AdbManager::installApk(const QString &serial, const QString &apkPath)
 {
-    m_log->info(tr("Installing %1 on %2 …").arg(QFileInfo(apkPath).fileName(), serial));
+    m_log->info(kLogSource, tr("Installing %1 on %2 …").arg(QFileInfo(apkPath).fileName(), serial));
     runAdb({QStringLiteral("-s"), serial, QStringLiteral("install"), QStringLiteral("-r"), apkPath},
            [this, apkPath](const QString &) {
-               m_log->info(tr("Installed %1.").arg(QFileInfo(apkPath).fileName()));
+               m_log->info(kLogSource, tr("Installed %1.").arg(QFileInfo(apkPath).fileName()));
            }, 300000);
 }
 
 void AdbManager::screenshot(const QString &serial)
 {
-    QString dir = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
-    if (dir.isEmpty())
-        dir = QDir::homePath();
-    dir += QStringLiteral("/Kryu");
-    QDir().mkpath(dir);
+    const QString dir = m_settings->screenshotFolder();
+    if (!QDir().mkpath(dir)) {
+        m_log->error(kLogSource, tr("Cannot create the screenshot folder %1.").arg(dir));
+        return;
+    }
     const QString file = QStringLiteral("%1/%2-%3.png").arg(dir, QString(serial).replace(QRegularExpression(QStringLiteral("[^A-Za-z0-9._-]")), QStringLiteral("_")),
                                                             QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss")));
     auto *p = new QProcess(this);
@@ -781,10 +884,10 @@ void AdbManager::screenshot(const QString &serial)
         p->deleteLater();
         QFile out(file);
         if (code != 0 || png.isEmpty() || !out.open(QIODevice::WriteOnly) || out.write(png) != png.size()) {
-            m_log->error(tr("Screenshot failed."));
+            m_log->error(kLogSource, tr("Screenshot failed."));
             return;
         }
-        m_log->info(tr("Screenshot saved to %1").arg(file));
+        m_log->info(kLogSource, tr("Screenshot saved to %1").arg(file));
         emit screenshotSaved(serial, file);
     });
     p->start(adbPath(), {QStringLiteral("-s"), serial, QStringLiteral("exec-out"), QStringLiteral("screencap"),
@@ -807,6 +910,16 @@ static int keyCode(const QString &key)
 
 bool AdbManager::sendKey(const QString &serial, const QString &key, int action)
 {
+    if (m_emu && serial == m_mirrorSerial) {
+        static const QHash<QString, QString> names = {
+            {"KEYCODE_HOME", "GoHome"}, {"KEYCODE_BACK", "GoBack"}, {"KEYCODE_VOLUME_UP", "AudioVolumeUp"},
+            {"KEYCODE_VOLUME_DOWN", "AudioVolumeDown"}, {"KEYCODE_POWER", "Power"}, {"KEYCODE_APP_SWITCH", "AppSwitch"}};
+        const QString name = names.value(key);
+        if (name.isEmpty())
+            return false;
+        m_emu->key(name, action == 0 ? EmulatorGrpc::KeyDown : EmulatorGrpc::KeyUp);
+        return true;
+    }
     const int code = keyCode(key);
     if (!m_streamLive || serial != m_mirrorSerial || code <= 0)
         return false;
@@ -867,6 +980,8 @@ void AdbManager::startMirror(const QString &serial)
 {
     stopMirror();
     m_mirrorSerial = serial;
+    if (startEmulatorStream(serial))
+        return;
     // Smooth H.264 stream when scrcpy-server is available, else screencap.
     if (StreamDecoder::available() && !scrcpyServerPath().isEmpty() && !scrcpyVersion().isEmpty()) {
         m_mirrorMode = QStringLiteral("stream");
@@ -877,6 +992,60 @@ void AdbManager::startMirror(const QString &serial)
         emit mirroringChanged();
         captureNext();
     }
+}
+
+// An emulator mirrors best through its own gRPC endpoint: frames straight
+// from the emulator, no video encoding in the guest (scrcpy gets ~15 fps
+// there, this the display's 60).
+bool AdbManager::startEmulatorStream(const QString &serial)
+{
+    int port = 0;
+    QByteArray token;
+    if (m_noEmuStream.contains(serial) || !EmulatorGrpc::locate(serial, &port, &token))
+        return false;
+    m_mirrorMode = QStringLiteral("stream");
+    m_streamSerial = serial;
+    emit mirroringChanged();
+    m_emu = new EmulatorGrpc(port, token, this);
+    connect(m_emu, &EmulatorGrpc::frame, this, [this](const QImage &img) {
+        if (m_mirrorSerial.isEmpty())
+            return;
+        if (!m_streamLive) {
+            m_streamLive = true;
+            m_stats = {};
+            m_statsTimer.start(1000);
+            m_log->info(kLogSource, tr("Streaming the screen of %1 from the emulator.").arg(m_mirrorSerial));
+            emit mirroringChanged();
+        }
+        m_frameArrived = m_frameReceived = monoMs();
+        m_stats.received++;
+        if (m_inputSent > 0) {
+            m_stats.input += m_frameArrived - m_inputSent;
+            m_stats.inputs++;
+            m_inputSent = 0;
+        }
+        m_screens->store(m_mirrorSerial, img);
+        emit frameReady(m_mirrorSerial, ++m_frame);
+    });
+    connect(m_emu, &EmulatorGrpc::closed, this, [this](const QString &why) {
+        const QString serial = m_mirrorSerial;
+        const bool wasLive = m_streamLive;
+        stopStream();
+        if (serial.isEmpty())
+            return;
+        m_log->warning(kLogSource, tr("Emulator screen stream stopped: %1").arg(why));
+        // Never got going (old emulator, no gRPC): try scrcpy instead.
+        if (!wasLive) {
+            m_noEmuStream.insert(serial);
+            m_mirrorSerial.clear();
+            m_mirrorMode.clear();
+            startMirror(serial);
+        } else {
+            stopMirror();
+        }
+    });
+    m_emu->start();
+    return true;
 }
 
 void AdbManager::stopMirror()
@@ -975,7 +1144,10 @@ void AdbManager::startStream(const QString &serial)
                 QStringLiteral("raw_stream=true"), QStringLiteral("send_frame_meta=true"),
                 QStringLiteral("audio=false"),
                 QStringLiteral("control=true"), QStringLiteral("max_size=1280"),
-                QStringLiteral("video_bit_rate=8000000"),
+                // Emulators encode in software on their vCPUs: a lighter
+                // stream keeps the frame rate up.
+                serial.startsWith(QLatin1String("emulator-")) ? QStringLiteral("video_bit_rate=4000000")
+                                                              : QStringLiteral("video_bit_rate=8000000"),
                 QStringLiteral("cleanup=true")});
             QTimer::singleShot(400, this, [this] { connectStream(0); });
         });
@@ -1053,7 +1225,7 @@ void AdbManager::connectStream(int attempt)
             m_decodeThread.start(QThread::HighestPriority);
             m_stats = {};
             m_statsTimer.start(1000);
-            m_log->info(tr("Streaming the screen of %1.").arg(m_mirrorSerial));
+            m_log->info(kLogSource, tr("Streaming the screen of %1.").arg(m_mirrorSerial));
             emit mirroringChanged();
             // Hand the socket to the decoder thread.
             m_decoder->push(bytes);
@@ -1084,6 +1256,11 @@ void AdbManager::stopStream()
 {
     setScreenOff(false); // never leave the device dark
     m_streamLive = false;
+    if (m_emu) {
+        m_emu->disconnect(this);
+        m_emu->deleteLater();
+        m_emu = nullptr;
+    }
     m_statsTimer.stop();
     m_inputSent = 0;
     m_statFps = 0;
@@ -1121,7 +1298,7 @@ void AdbManager::fallbackToScreencap(const QString &why)
 {
     if (m_mirrorSerial.isEmpty() || m_mirrorMode != QLatin1String("stream"))
         return;
-    m_log->warning(tr("%1 Falling back to screenshots.").arg(why));
+    m_log->warning(kLogSource, tr("%1 Falling back to screenshots.").arg(why));
     stopStream();
     m_mirrorMode = QStringLiteral("screencap");
     emit mirroringChanged();
@@ -1141,6 +1318,12 @@ void AdbManager::touch(int action, int x, int y, int w, int h)
 {
     if (action < 0 || action > 2 || w <= 0 || h <= 0)
         return;
+    if (m_emu) {
+        if (m_inputSent == 0)
+            m_inputSent = monoMs();
+        m_emu->touch(action, x, y, w, h);
+        return;
+    }
     if (!m_streamLive) { // screencap mode: taps only
         if (action == 1)
             tap(m_mirrorSerial, x * 1.0, y * 1.0);
@@ -1223,6 +1406,10 @@ void AdbManager::scroll(int x, int y, int w, int h, qreal vertical, qreal horizo
 {
     if (!m_streamLive || w <= 0 || h <= 0)
         return;
+    if (m_emu) { // 120 per wheel notch, as Qt
+        m_emu->wheel(x, y, w, h, qRound(horizontal * 120), qRound(vertical * 120));
+        return;
+    }
     // i16 fixed point in [-1, 1].
     const auto fp = [](qreal v) {
         v = qBound<qreal>(-1.0, v, 1.0);
@@ -1259,7 +1446,7 @@ void AdbManager::captureNext()
             emit frameReady(serial, ++m_frame);
             captureNext();
         } else {
-            m_log->error(tr("Screen capture of %1 failed; mirroring stopped.").arg(serial));
+            m_log->error(kLogSource, tr("Screen capture of %1 failed; mirroring stopped.").arg(serial));
             stopMirror();
         }
     });
@@ -1269,6 +1456,16 @@ void AdbManager::captureNext()
 
 void AdbManager::rotate(const QString &serial, int direction)
 {
+    if (m_emu && serial == m_mirrorSerial) {
+        // Turn the emulated device itself (its sensor), as Android Studio
+        // does: the emulator then sends upright frames. Locking the display
+        // rotation instead would show them sideways. Each "emu rotate" turns
+        // it a quarter clockwise; left (direction > 0) is three of them.
+        runAdb({QStringLiteral("-s"), serial, QStringLiteral("shell"),
+                QStringLiteral("cmd window user-rotation free 2>/dev/null; settings put system accelerometer_rotation 1")},
+               [this, serial, direction](const QString &) { turnEmulator(serial, direction > 0 ? 3 : 1); });
+        return;
+    }
     const int d = direction > 0 ? 1 : 3;
     runAdb({QStringLiteral("-s"), serial, QStringLiteral("shell"),
             QStringLiteral("r=$(cmd window user-rotation 2>/dev/null | grep -oE 'lock [0-3]' | cut -d' ' -f2); "
@@ -1285,6 +1482,21 @@ void AdbManager::rotate(const QString &serial, int direction)
            });
 }
 
+void AdbManager::turnEmulator(const QString &serial, int quarters)
+{
+    if (quarters > 0) {
+        runAdb({QStringLiteral("-s"), serial, QStringLiteral("emu"), QStringLiteral("rotate")},
+               [this, serial, quarters](const QString &) { turnEmulator(serial, quarters - 1); });
+        return;
+    }
+    runAdb({QStringLiteral("-s"), serial, QStringLiteral("shell"),
+            QStringLiteral("sleep 1; dumpsys input | grep -m1 -oE 'SurfaceOrientation: [0-3]'")},
+           [this, serial](const QString &out) {
+               if (!out.trimmed().isEmpty())
+                   emit rotationChanged(serial, out.trimmed().right(1).toInt());
+           });
+}
+
 void AdbManager::setScreenOff(bool off)
 {
     if (off == m_screenOff || !m_streamLive)
@@ -1295,7 +1507,99 @@ void AdbManager::setScreenOff(bool off)
     if (!sendControl(msg))
         return;
     m_screenOff = off;
+    m_wakefulness.clear();
+    if (off)
+        m_wakeWatch.start();
+    else
+        m_wakeWatch.stop();
     emit screenOffChanged();
+}
+
+void AdbManager::watchWakefulness()
+{
+    if (!m_screenOff || !m_streamLive)
+        return m_wakeWatch.stop();
+    runAdb({QStringLiteral("-s"), m_streamSerial, QStringLiteral("shell"),
+            QStringLiteral("dumpsys power | grep -m1 -oE 'mWakefulness=[A-Za-z]+'")},
+           [this](const QString &out) {
+               const QString now = out.trimmed();
+               if (!m_screenOff || now.isEmpty())
+                   return;
+               if (m_wakefulness.isEmpty()) {
+                   m_wakefulness = now;
+               } else if (now != m_wakefulness) { // slept or woke: Android owns the screen again
+                   m_wakeWatch.stop();
+                   m_screenOff = false;
+                   emit screenOffChanged();
+               }
+           });
+}
+
+bool AdbManager::keyboard(int qtKey, int modifiers, const QString &text, bool down)
+{
+    if (!m_streamLive)
+        return false;
+    const bool chord = modifiers & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier);
+    if (m_emu) {
+        // ASCII text is typed as is; other keys by their W3C names. The
+        // emulator types non-ASCII text as nothing.
+        if (!chord && !text.isEmpty() && text.at(0).isPrint()) {
+            if (down && text.at(0).unicode() < 0x7f)
+                m_emu->text(text);
+            return true;
+        }
+        static const QHash<int, QString> names = {
+            {Qt::Key_Return, "Enter"}, {Qt::Key_Enter, "Enter"}, {Qt::Key_Backspace, "Backspace"},
+            {Qt::Key_Delete, "Delete"}, {Qt::Key_Tab, "Tab"}, {Qt::Key_Escape, "Escape"},
+            {Qt::Key_Left, "ArrowLeft"}, {Qt::Key_Up, "ArrowUp"}, {Qt::Key_Right, "ArrowRight"},
+            {Qt::Key_Down, "ArrowDown"}, {Qt::Key_Home, "Home"}, {Qt::Key_End, "End"},
+            {Qt::Key_PageUp, "PageUp"}, {Qt::Key_PageDown, "PageDown"},
+            {Qt::Key_Control, "Control"}, {Qt::Key_Alt, "Alt"}};
+        QString name = names.value(qtKey);
+        if (name.isEmpty() && qtKey >= Qt::Key_A && qtKey <= Qt::Key_Z)
+            name = QChar('a' + (qtKey - Qt::Key_A)); // Ctrl+A/C/V/X/Z
+        else if (name.isEmpty() && qtKey >= Qt::Key_0 && qtKey <= Qt::Key_9)
+            name = QChar('0' + (qtKey - Qt::Key_0));
+        if (name.isEmpty())
+            return false;
+        m_emu->key(name, down ? EmulatorGrpc::KeyDown : EmulatorGrpc::KeyUp);
+        return true;
+    }
+    // Printable text goes as text: the device's keyboard layout doesn't matter.
+    if (!chord && !text.isEmpty() && text.at(0).isPrint()) {
+        if (!down)
+            return true;
+        const QByteArray utf8 = text.toUtf8();
+        QByteArray msg(5, '\0');
+        msg[0] = 1; // INJECT_TEXT
+        qToBigEndian<quint32>(utf8.size(), msg.data() + 1);
+        return sendControl(msg + utf8);
+    }
+    static const QHash<int, int> keys = {
+        {Qt::Key_Return, 66}, {Qt::Key_Enter, 66}, {Qt::Key_Backspace, 67}, {Qt::Key_Delete, 112},
+        {Qt::Key_Tab, 61}, {Qt::Key_Escape, 111}, {Qt::Key_Space, 62},
+        {Qt::Key_Left, 21}, {Qt::Key_Up, 19}, {Qt::Key_Right, 22}, {Qt::Key_Down, 20},
+        {Qt::Key_Home, 122}, {Qt::Key_End, 123}, {Qt::Key_PageUp, 92}, {Qt::Key_PageDown, 93}};
+    int code = keys.value(qtKey);
+    if (!code && qtKey >= Qt::Key_A && qtKey <= Qt::Key_Z)
+        code = 29 + (qtKey - Qt::Key_A); // KEYCODE_A..Z, for Ctrl+A/C/V/X/Z
+    else if (!code && qtKey >= Qt::Key_0 && qtKey <= Qt::Key_9)
+        code = 7 + (qtKey - Qt::Key_0);
+    if (!code)
+        return false;
+    quint32 meta = 0;
+    if (modifiers & Qt::ShiftModifier)
+        meta |= 0x41; // META_SHIFT_ON | LEFT
+    if (modifiers & Qt::ControlModifier)
+        meta |= 0x3000; // META_CTRL_ON | LEFT
+    if (modifiers & Qt::AltModifier)
+        meta |= 0x12; // META_ALT_ON | LEFT
+    QByteArray msg(14, '\0');
+    msg[0] = 0; // INJECT_KEYCODE
+    msg[1] = char(down ? 0 : 1);
+    qToBigEndian<quint32>(code, msg.data() + 2);
+    qToBigEndian<quint32>(meta, msg.data() + 10); // after repeat (u32, 0)
+    return sendControl(msg);
 }
 
 void AdbManager::setAudio(const QString &serial, bool on)
@@ -1314,7 +1618,7 @@ void AdbManager::setAudio(const QString &serial, bool on)
     }
     const QString scrcpy = QStandardPaths::findExecutable(QStringLiteral("scrcpy"));
     if (scrcpy.isEmpty()) {
-        m_log->error(tr("Sound needs scrcpy. Install it from the Tools page or your package manager."));
+        m_log->error(kLogSource, tr("Sound needs scrcpy. Install it from the Tools page or your package manager."));
         return;
     }
     // A second, audio-only scrcpy next to our video stream.
@@ -1328,7 +1632,7 @@ void AdbManager::setAudio(const QString &serial, bool on)
             return;
         m_audio.remove(serial);
         const QString out = QString::fromUtf8(p->readAll()).trimmed();
-        m_log->warning(tr("Sound from %1 stopped (exit %2). Needs Android 11 or newer.%3")
+        m_log->warning(kLogSource, tr("Sound from %1 stopped (exit %2). Needs Android 11 or newer.%3")
                            .arg(serial).arg(code).arg(out.isEmpty() ? QString() : QStringLiteral("\n") + out.right(400)));
         p->deleteLater();
         emit audioChanged(serial);
@@ -1336,7 +1640,7 @@ void AdbManager::setAudio(const QString &serial, bool on)
     m_audio.insert(serial, p);
     p->start(scrcpy, {QStringLiteral("-s"), serial, QStringLiteral("--no-video"), QStringLiteral("--no-control"),
                       QStringLiteral("--no-window")});
-    m_log->info(tr("Playing sound from %1 on this computer.").arg(serial));
+    m_log->info(kLogSource, tr("Playing sound from %1 on this computer.").arg(serial));
     emit audioChanged(serial);
 }
 
@@ -1344,7 +1648,7 @@ void AdbManager::launchScrcpy(const QString &serial)
 {
     const QString scrcpy = QStandardPaths::findExecutable(QStringLiteral("scrcpy"));
     if (scrcpy.isEmpty()) {
-        m_log->error(tr("scrcpy not found. Install it from the Tools page or your package manager."));
+        m_log->error(kLogSource, tr("scrcpy not found. Install it from the Tools page or your package manager."));
         return;
     }
     // scrcpy finds adb through $ADB.
@@ -1355,12 +1659,13 @@ void AdbManager::launchScrcpy(const QString &serial)
     p.setProgram(scrcpy);
     p.setArguments({QStringLiteral("-s"), serial});
     if (p.startDetached())
-        m_log->info(tr("scrcpy started for %1.").arg(serial));
+        m_log->info(kLogSource, tr("scrcpy started for %1.").arg(serial));
     else
-        m_log->error(tr("Failed to start scrcpy."));
+        m_log->error(kLogSource, tr("Failed to start scrcpy."));
 }
 
 #include "adbmanager.moc"
+
 
 void AdbManager::frameShown()
 {

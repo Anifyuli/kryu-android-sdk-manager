@@ -28,6 +28,8 @@ class AppSettings : public QObject
     Q_PROPERTY(QString fileChooser READ fileChooser WRITE setFileChooser NOTIFY fileChooserChanged)
     // Accent color "#rrggbb", or "" for the system's.
     Q_PROPERTY(QString accent READ accent WRITE setAccent NOTIFY accentChanged)
+    // Where screenshots go; "" means screenshotFolder()'s default, Pictures/Kryu.
+    Q_PROPERTY(QString screenshotDir READ screenshotDir WRITE setScreenshotDir NOTIFY screenshotDirChanged)
 
 public:
     explicit AppSettings(QObject *parent = nullptr);
@@ -71,6 +73,10 @@ public:
     void setFileChooser(const QString &chooser);
     QString accent() const { return m_accent; }
     void setAccent(const QString &accent);
+    QString screenshotDir() const { return m_screenshotDir; }
+    Q_INVOKABLE QString screenshotFolder() const;
+    Q_INVOKABLE void openScreenshotFolder() const; // creates it first
+    void setScreenshotDir(const QString &dir);
 
 signals:
     void sdkPathChanged();
@@ -84,6 +90,7 @@ signals:
     void channelChanged();
     void fileChooserChanged();
     void accentChanged();
+    void screenshotDirChanged();
 
 private:
     void load();
@@ -98,6 +105,7 @@ private:
     QString m_fontFamily;
     QString m_toolsSource;
     QString m_installer;
+    QString m_screenshotDir;
     int m_channel = 0;
     QString m_fileChooser = QStringLiteral("system");
     QString m_accent;

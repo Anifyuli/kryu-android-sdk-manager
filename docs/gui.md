@@ -100,12 +100,21 @@ Laid out like Android Studio's SDK Manager:
 Each virtual device has a card with its frame, Android version and ABI.
 
 - **Start / Stop**: a running emulator shows a *Running* chip and its
-  serial. **Delete** works once it is stopped.
+  serial. A ring turns around its icon while it boots or shuts down.
+  **Edit** and **Delete** work once it is stopped.
+- The arrow next to **Start** has more ways to start: **without a window
+  (headless)**, which runs it in the background so you watch and control it
+  on the Devices page (or over adb), **Cold boot**, and both. Headless uses
+  the host GPU when graphics is Automatic. `kryu avd start <name> --headless`
+  does the same from a terminal.
 - Click a card for **details**: hardware, system, performance, storage and
   network, the AVD folder (**Open folder**), plus **Edit** and Start/Stop.
-- **Edit** changes display name, frame, orientation, cameras, network, boot
-  mode (Quick boot or Cold boot), CPU cores, RAM, VM heap, internal storage,
-  SD card, graphics acceleration and the hardware keyboard.
+- **Edit** opens the same form as Create Virtual Device, filled in, like
+  Android Studio's: name, system image (the device's data is erased; a
+  missing image is downloaded first), hardware profile (**Previous**), frame,
+  orientation, cameras, network, boot (Quick, Cold, or a saved snapshot),
+  storage and SD card, CPU cores, RAM, VM heap, graphics, preferred ABI and
+  keyboard input.
 - **Import device frame** adds a skin from a folder or a `.zip`.
 
 ### Create Virtual Device
@@ -134,16 +143,23 @@ version, battery and screen size.
   address & port and the code, then **Connect** with the port shown on the
   Wireless debugging screen.
 - **Save device** keeps a Wi-Fi device in *Saved devices* to reconnect in one
-  click; **Forget** removes it.
+  click; the pencil edits its name and address (the wireless port changes
+  when debugging is turned off and on), the cross forgets it.
+- The pencil next to a device's name **renames** it. The name belongs to the
+  phone itself (its hardware serial), so it stays over USB and every wireless
+  address; **Reset** goes back to the model name.
 
 ### Mirroring and control
 
 Select a device to see its screen inside a device frame. With
 [scrcpy](https://github.com/Genymobile/scrcpy) installed the screen is a live,
-low-latency stream; without it Kryu falls back to slower screenshots.
+low-latency stream; without it Kryu falls back to slower screenshots. An
+emulator's screen comes straight from the emulator (at 60 fps, like Android
+Studio's embedded emulator), scrcpy or not.
 
-- Click, drag and scroll on the screen to control the device; keyboard keys
-  are sent too.
+- Click, drag and scroll on the screen to control the device. After a click
+  on the screen (or in the pop-out window) your keyboard types on the
+  device: text, Enter, Backspace, arrows, Tab, Esc and Ctrl shortcuts.
 - **Frame** picks a frame: matched to the model, one from your SDK or
   Android Studio, Kryu's own phone/tablet/foldable frames, or none.
 - **Pop Out** opens the device in its own floating window with an
@@ -159,18 +175,24 @@ low-latency stream; without it Kryu falls back to slower screenshots.
   Studio. **Bring Back** returns the screen to the page.
 - **Sound** plays the device's audio on the computer (Android 11+, needs
   scrcpy).
-- **Screen Off** (phones) keeps mirroring while the phone's own screen stays
-  dark; it turns back on when mirroring stops.
-- **Keep Awake** stops the device from sleeping while it is plugged in.
+- **Turn Screen Off**: while the screen is mirrored, Kryu keeps mirroring
+  with the phone's own screen dark; it turns back on when mirroring stops,
+  and Kryu notices when the phone's power button turns it on again. Without
+  mirroring it locks the device, like its power button.
+- **Keep Awake** stops the device from sleeping while it is connected. When
+  it disconnects (cable pulled, Wi-Fi gone, Kryu closed) the device gets its
+  own screen timeout back by itself within 30 seconds.
 - **Open in scrcpy** uses scrcpy's own window (no frame).
 
 ### Actions
 
-**Install APK…**, **Screenshot** (saved to `Pictures/Kryu`, with an *Open*
-link), **Reboot…** (normal, recovery, bootloader), **Disconnect**, and an
-**ADB console** for commands such as `shell ls /sdcard`, `install app.apk`
-or `logcat -d`. The **Properties**, **Packages** and **Logcat** tabs show
-more about the device.
+The buttons come in three rows: **Screen** (show, pop out, scrcpy),
+**Controls** (keep awake, screen off, sound) and **Tools** (**Screenshot**,
+saved to `Pictures/Kryu` with an *Open* link; **Install APK…**; **Reboot…**:
+normal, recovery, bootloader). **Disconnect** is next to a wireless device's
+name. The **ADB console** runs commands such as `shell ls /sdcard`,
+`install app.apk` or `logcat -d`; the chips above it (Packages, Logcat,
+Battery, Properties, Storage, Wireless) run common ones.
 
 ## Environment
 
@@ -225,14 +247,18 @@ Bun and Watchman. (Flutter versions are managed with mise or asdf.)
 
 ## Logs
 
-Everything Kryu runs and reports: downloads, `sdkmanager`, `avdmanager`,
-`adb`, mirroring. Filter by level (Debug, Info, Warning, Error) or **Clear**
-the list. Check here first when something does not work.
+Everything Kryu runs and reports, each line with its source: **SDK**
+(downloads, `sdkmanager`), **Emulator** (`avdmanager`, and the output of
+emulators Kryu starts), **Devices** (`adb`, mirroring, devices connecting and
+disconnecting), **Tools**, **Environment** and **App** (Qt and QML warnings).
+Search the text, filter by source or level (Debug, Info, Warning, Error), or
+**Clear** the list. Check here first when something does not work.
 
 ## Settings
 
 - **SDK & Location**: Android SDK path (**Detect** or **Browse**), Java Home
-  (empty uses the system Java, or pick a detected JDK).
+  (empty uses the system Java, or pick a detected JDK), and the screenshot
+  folder (empty uses `Pictures/Kryu`; **Open** shows it).
 - **Command-line Tools**: use Kryu's tools inside the SDK, or the
   `sdkmanager`/`avdmanager`/`emulator`/`adb` on your `PATH`; the download URL
   for the tools.

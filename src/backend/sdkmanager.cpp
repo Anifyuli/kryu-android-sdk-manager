@@ -22,6 +22,8 @@
 #include <QThreadPool>
 #include <QXmlStreamReader>
 
+static const QString kLogSource = QStringLiteral("sdk"); // Logs page source
+
 SdkManager::SdkManager(AppSettings *settings, CommandRunner *runner, LogModel *log,
                        QObject *parent)
     : QObject(parent)
@@ -271,7 +273,7 @@ bool SdkManager::setUserSites(const QVariantList &sites)
         const QUrl parsed(url, QUrl::StrictMode);
         if (!parsed.isValid() || (parsed.scheme() != QLatin1String("https") && parsed.scheme() != QLatin1String("http"))
             || parsed.host().isEmpty() || url.contains(QLatin1Char('\n'))) {
-            m_log->error(tr("Invalid update site URL: %1").arg(url));
+            m_log->error(kLogSource, tr("Invalid update site URL: %1").arg(url));
             return false;
         }
         name.remove(QLatin1Char('\n')).remove(QLatin1Char('\r'));
@@ -286,11 +288,11 @@ bool SdkManager::setUserSites(const QVariantList &sites)
     QFile file(path);
     if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text)
         || file.write((lines.join(QLatin1Char('\n')) + QLatin1Char('\n')).toUtf8()) < 0) {
-        m_log->error(tr("Cannot write %1").arg(path));
+        m_log->error(kLogSource, tr("Cannot write %1").arg(path));
         return false;
     }
     file.close();
-    m_log->info(tr("Saved %1 update site(s) to %2").arg(sites.size()).arg(path));
+    m_log->info(kLogSource, tr("Saved %1 update site(s) to %2").arg(sites.size()).arg(path));
     emit sitesChanged();
     m_refreshTimer.start();
     return true;
@@ -425,7 +427,7 @@ void SdkManager::refresh()
         m_parsedUpdates.clear();
         emit packagesChanged();
         emit statusChanged();
-        m_log->info(tr("Command-line tools not installed yet."));
+        m_log->info(kLogSource, tr("Command-line tools not installed yet."));
         return;
     }
     // Several pages trigger refresh() on completion; if a list refresh is
@@ -451,7 +453,7 @@ void SdkManager::install(const QString &path)
 {
     if (path.isEmpty())
         return;
-    m_log->info(tr("Installing %1 …").arg(path));
+    m_log->info(kLogSource, tr("Installing %1 …").arg(path));
     enqueueAction(QStringLiteral("install:%1").arg(path), {path}, true);
 }
 
@@ -459,7 +461,7 @@ void SdkManager::uninstall(const QString &path)
 {
     if (path.isEmpty())
         return;
-    m_log->info(tr("Uninstalling %1 …").arg(path));
+    m_log->info(kLogSource, tr("Uninstalling %1 …").arg(path));
     enqueueAction(QStringLiteral("uninstall:%1").arg(path),
                   {QStringLiteral("--uninstall"), path}, false);
 }
@@ -468,7 +470,7 @@ void SdkManager::installMany(const QStringList &paths)
 {
     if (paths.isEmpty())
         return;
-    m_log->info(titleFor(QStringLiteral("installBatch"), paths) + QStringLiteral(" …"));
+    m_log->info(kLogSource, titleFor(QStringLiteral("installBatch"), paths) + QStringLiteral(" …"));
     enqueueAction(QStringLiteral("installBatch"), paths, true);
 }
 
@@ -476,7 +478,7 @@ void SdkManager::uninstallMany(const QStringList &paths)
 {
     if (paths.isEmpty())
         return;
-    m_log->info(titleFor(QStringLiteral("uninstallBatch"), paths) + QStringLiteral(" …"));
+    m_log->info(kLogSource, titleFor(QStringLiteral("uninstallBatch"), paths) + QStringLiteral(" …"));
     QStringList args = {QStringLiteral("--uninstall")};
     args += paths;
     enqueueAction(QStringLiteral("uninstallBatch"), args, false);
@@ -522,13 +524,13 @@ void SdkManager::startNextAction()
 
 void SdkManager::update()
 {
-    m_log->info(tr("Checking for SDK updates …"));
+    m_log->info(kLogSource, tr("Checking for SDK updates …"));
     enqueueAction(QStringLiteral("update"), {QStringLiteral("--update")}, true);
 }
 
 void SdkManager::acceptLicenses()
 {
-    m_log->info(tr("Accepting SDK licenses …"));
+    m_log->info(kLogSource, tr("Accepting SDK licenses …"));
     // Empty done-action: the license step is the whole job.
     enqueueAction(QString(), {}, true);
 }
@@ -537,7 +539,7 @@ void SdkManager::runSdkmanager(const QStringList &arguments, bool autoAcceptLice
 {
     const QString tool = sdkmanagerPath();
     if (tool.isEmpty()) {
-        m_log->error(tr("sdkmanager not found. Install the command-line tools first."));
+        m_log->error(kLogSource, tr("sdkmanager not found. Install the command-line tools first."));
         m_pendingAction.clear();
         m_actionQueue.clear();
         setTask({});
@@ -809,11 +811,11 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
         m_extractingTools = false;
         QFile::remove(m_downloadFilePath);
         if (exitCode == 0 && output.contains(QLatin1String("KRYU_TOOLS_OK"))) {
-            m_log->info(tr("Command-line tools installed."));
+            m_log->info(kLogSource, tr("Command-line tools installed."));
             emit statusChanged();
             refresh();
         } else {
-            m_log->error(tr("Failed to extract command-line tools (exit %1).").arg(exitCode));
+            m_log->error(kLogSource, tr("Failed to extract command-line tools (exit %1).").arg(exitCode));
         }
         return;
     }
@@ -832,11 +834,11 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
         if (exitCode == 0) {
             parsePackageList(output);
             applyParsedPackages();
-            m_log->info(tr("Package list refreshed: %1 installed, %2 available.")
+            m_log->info(kLogSource, tr("Package list refreshed: %1 installed, %2 available.")
                             .arg(m_parsedInstalled.size())
                             .arg(m_parsedAvailable.size()));
         } else {
-            m_log->error(tr("sdkmanager --list failed (exit %1).").arg(exitCode));
+            m_log->error(kLogSource, tr("sdkmanager --list failed (exit %1).").arg(exitCode));
         }
         // A queued refresh may sit behind real actions; keep the queue moving
         // (startNextAction only runs when the queue is non-empty to avoid a
@@ -851,7 +853,7 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
         emit statusChanged();
     if (action == QLatin1String("licenses") && !m_doneAction.isEmpty()) {
         if (exitCode != 0) {
-            m_log->error(tr("License acceptance failed (exit %1).").arg(exitCode));
+            m_log->error(kLogSource, tr("License acceptance failed (exit %1).").arg(exitCode));
             m_doneAction.clear();
             m_nextArgs.clear();
             startNextAction();
@@ -867,13 +869,13 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
     }
 
     if (exitCode != 0) {
-        m_log->error(tr("Failed (exit %1): %2").arg(exitCode).arg(finishedTitle));
+        m_log->error(kLogSource, tr("Failed (exit %1): %2").arg(exitCode).arg(finishedTitle));
         startNextAction();
         return;
     }
 
     if (action == QLatin1String("licenses")) {
-        m_log->info(tr("Licenses accepted."));
+        m_log->info(kLogSource, tr("Licenses accepted."));
         startNextAction();
         return;
     }
@@ -881,7 +883,7 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
     if (action.startsWith(QLatin1String("install:")) || action.startsWith(QLatin1String("uninstall:"))
         || action == QLatin1String("update") || action == QLatin1String("installBatch")
         || action == QLatin1String("uninstallBatch")) {
-        m_log->info(tr("Done: %1").arg(finishedTitle));
+        m_log->info(kLogSource, tr("Done: %1").arg(finishedTitle));
         startNextAction();
     }
 }
@@ -890,14 +892,14 @@ void SdkManager::installCmdlineTools()
 {
     const QUrl url(m_settings->cmdlineToolsUrl());
     if (!url.isValid()) {
-        m_log->error(tr("Invalid command-line tools URL."));
+        m_log->error(kLogSource, tr("Invalid command-line tools URL."));
         return;
     }
     m_downloadFilePath = QDir::temp().filePath(QStringLiteral("kryu-cmdline-tools.zip"));
     QFile::remove(m_downloadFilePath);
     auto *file = new QFile(m_downloadFilePath);
     if (!file->open(QIODevice::WriteOnly)) {
-        m_log->error(tr("Cannot write %1").arg(m_downloadFilePath));
+        m_log->error(kLogSource, tr("Cannot write %1").arg(m_downloadFilePath));
         delete file;
         return;
     }
@@ -915,7 +917,7 @@ void SdkManager::installCmdlineTools()
         delete file;
         onDownloadFinished();
     });
-    m_log->info(tr("Downloading command-line tools from %1 …").arg(url.toString()));
+    m_log->info(kLogSource, tr("Downloading command-line tools from %1 …").arg(url.toString()));
     setTask(tr("Downloading the command-line tools"), url.fileName(), 0);
 }
 
@@ -941,7 +943,7 @@ void SdkManager::onDownloadFinished()
     emit downloadProgressChanged();
 
     if (!ok) {
-        m_log->error(tr("Download failed."));
+        m_log->error(kLogSource, tr("Download failed."));
         QFile::remove(m_downloadFilePath);
         setTask({});
         return;
@@ -952,7 +954,7 @@ void SdkManager::onDownloadFinished()
     // package.xml); replacing or pre-creating it breaks Studio's SDK Manager.
     const QString sdk = m_settings->sdkPath();
     m_extractingTools = true;
-    m_log->info(tr("Extracting command-line tools into %1 …").arg(sdk));
+    m_log->info(kLogSource, tr("Extracting command-line tools into %1 …").arg(sdk));
     setTask(tr("Extracting the command-line tools"), sdk);
 
 #ifdef Q_OS_WIN
