@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(kryu-android-sdk-manager
-    VERSION 0.2.0
+    VERSION 0.2.1
     DESCRIPTION "Android SDK & emulator manager without Android Studio"
     LANGUAGES CXX
 )

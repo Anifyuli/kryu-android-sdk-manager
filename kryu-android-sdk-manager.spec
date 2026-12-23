@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.2.0
+Version:        0.2.1
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -64,6 +64,10 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.2.1-1
+- Shown name is now "Kryu: SDK Manager for Android"
+- Credit the app icon's sources
+
 * Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.2.0-1
 - New kryu command-line tool (sdk, avd, devices)
 - Pop-out device window gets its own taskbar entry

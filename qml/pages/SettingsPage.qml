@@ -256,7 +256,7 @@ Item {
                             spacing: 2
                             Layout.fillWidth: true
                             Text {
-                                text: "Kryu: Android SDK Manager"
+                                text: "Kryu: SDK Manager for Android"
                                 color: Theme.textOnSurface
                                 font.pixelSize: 16
                                 font.weight: Font.DemiBold

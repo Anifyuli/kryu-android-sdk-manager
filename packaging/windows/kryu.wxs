@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  WiX v4+ installer for Kryu Android SDK Manager.
+  WiX v4+ installer for Kryu: SDK Manager for Android.
   Build (see .github/workflows/release.yml):
     wix build packaging/windows/kryu.wxs -arch x64 \
-      -d ProductVersion=0.2.0 -d PayloadDir=<deployed-files-dir> \
+      -d ProductVersion=0.2.1 -d PayloadDir=<deployed-files-dir> \
       -out kryu-android-sdk-manager-windows-x64.msi
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="Kryu Android SDK Manager"
+  <Package Name="Kryu: SDK Manager for Android"
            Manufacturer="Kryu"
            Version="$(var.ProductVersion)"
            UpgradeCode="3f8b2c1d-4e5a-4b6c-9d0e-1a2b3c4d5e6f"
@@ -29,7 +29,7 @@
     <StandardDirectory Id="DesktopFolder">
       <Component Id="DesktopShortcut" Directory="DesktopFolder">
         <Shortcut Id="DesktopShortcutLink"
-                  Name="Kryu Android SDK Manager"
+                  Name="Kryu: SDK Manager for Android"
                   Target="[INSTALLFOLDER]kryu-android-sdk-manager.exe"
                   WorkingDirectory="INSTALLFOLDER" />
         <RegistryValue Root="HKLM"
@@ -45,7 +45,7 @@
       <Directory Id="StartMenuDir" Name="Kryu">
         <Component Id="StartMenuShortcut" Directory="StartMenuDir">
           <Shortcut Id="StartMenuShortcutLink"
-                    Name="Kryu Android SDK Manager"
+                    Name="Kryu: SDK Manager for Android"
                     Target="[INSTALLFOLDER]kryu-android-sdk-manager.exe"
                     WorkingDirectory="INSTALLFOLDER" />
           <RemoveFolder Id="StartMenuDir" On="uninstall" />
@@ -59,7 +59,7 @@
       </Directory>
     </StandardDirectory>
 
-    <Feature Id="Product" Title="Kryu Android SDK Manager" Level="1"
+    <Feature Id="Product" Title="Kryu: SDK Manager for Android" Level="1"
              AllowAdvertise="no" InstallDefault="local" AllowAbsent="no">
       <ComponentGroupRef Id="AppFiles" />
       <ComponentRef Id="DesktopShortcut" />

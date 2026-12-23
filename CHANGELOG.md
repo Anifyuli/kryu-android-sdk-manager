@@ -4,6 +4,13 @@ All notable changes to Kryu are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-23
+
+### Changed
+- Shown name is now "Kryu: SDK Manager for Android", following Google's
+  brand guidelines. Package names, commands and settings stay the same.
+- The app icon's sources and licenses are listed in THIRD-PARTY-NOTICES.md.
+
 ## [0.2.0] - 2026-12-23
 
 ### Added
@@ -73,5 +80,6 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.2.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.1.0

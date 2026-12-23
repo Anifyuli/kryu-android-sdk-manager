@@ -32,6 +32,8 @@ int main(int argc, char *argv[])
     // QApplication (not QGuiApplication): desktop platform themes (KDE, GTK)
     // only provide native file dialogs to widget-based applications.
     QApplication app(argc, argv);
+    // Internal name: the data folder (user skins) and settings are named
+    // after it, so it stays as is; the shown name is "Kryu: SDK Manager for Android".
     QGuiApplication::setApplicationName(QStringLiteral("Kryu Android SDK Manager"));
     QGuiApplication::setApplicationVersion(QStringLiteral(KRYU_VERSION));
     QGuiApplication::setOrganizationName(QStringLiteral("Kryu"));

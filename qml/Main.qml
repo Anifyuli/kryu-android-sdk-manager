@@ -14,7 +14,7 @@ ApplicationWindow {
     minimumWidth: 1024
     minimumHeight: 640
     visible: true
-    title: "Kryu: Android SDK Manager"
+    title: "Kryu: SDK Manager for Android"
     color: Theme.background
 
     // Material style draws ComboBox, Dialog, menus and popups from these, not
@@ -172,7 +172,7 @@ ApplicationWindow {
                             font.weight: Font.DemiBold
                         }
                         Text {
-                            text: qsTr("Android SDK Manager")
+                            text: qsTr("SDK Manager for Android")
                             color: Theme.textOnSurfaceVariant
                             font.pixelSize: 11
                         }

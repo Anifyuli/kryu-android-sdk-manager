@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to attach the files to (e.g. v0.2.0); empty = artifacts only"
+        description: "Release tag to attach the files to (e.g. v0.2.1); empty = artifacts only"
         required: false
 
 permissions:
@@ -160,8 +160,8 @@ jobs:
           <dict>
             <key>CFBundleExecutable</key><string>${{ env.APP_NAME }}</string>
             <key>CFBundleIdentifier</key><string>dev.kryu.android-sdk-manager</string>
-            <key>CFBundleName</key><string>Kryu Android SDK Manager</string>
-            <key>CFBundleDisplayName</key><string>Kryu Android SDK Manager</string>
+            <key>CFBundleName</key><string>Kryu: SDK Manager for Android</string>
+            <key>CFBundleDisplayName</key><string>Kryu: SDK Manager for Android</string>
             <key>CFBundlePackageType</key><string>APPL</string>
             <key>CFBundleShortVersionString</key><string>$VERSION</string>
             <key>CFBundleVersion</key><string>$VERSION</string>
@@ -174,7 +174,7 @@ jobs:
           mkdir -p dmgroot dist
           cp -R "$APP" dmgroot/
           ln -s /Applications dmgroot/Applications
-          hdiutil create -volname "Kryu Android SDK Manager" \
+          hdiutil create -volname "Kryu" \
             -srcfolder dmgroot -ov -format UDZO \
             "dist/${{ env.APP_NAME }}-macos-universal.dmg"
 

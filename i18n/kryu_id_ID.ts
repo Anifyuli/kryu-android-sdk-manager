@@ -449,8 +449,8 @@ Buat baru di panel kanan.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="118"/>
-        <source>Android SDK Manager</source>
-        <translation>Android SDK Manager</translation>
+        <source>SDK Manager for Android</source>
+        <translation>Pengelola SDK untuk Android</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="157"/>

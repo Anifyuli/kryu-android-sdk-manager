@@ -13,6 +13,19 @@ License: Apache-2.0
  On Debian systems, the full text of the Apache License 2.0 can be found in
  /usr/share/common-licenses/Apache-2.0.
 
+Files: resources/icons/kryu.svg resources/icons/png/*
+Copyright: 2026 Anifyuli
+           StoiCreator via IconScout (gear, IconScout Digital License)
+           Google LLC (Android robot)
+License: CC-BY-3.0 and IconScout-Digital-License
+ Gear: "Free Setting 3D Icon" by StoiCreator,
+ https://iconscout.com/free-3d-icon/free-setting-3d-icon_15184636, free to use
+ under the IconScout Digital License.
+ .
+ The Android robot is reproduced or modified from work created and shared by
+ Google and used according to terms described in the Creative Commons 3.0
+ Attribution License: https://creativecommons.org/licenses/by/3.0/legalcode
+
 License: MIT
  Permission is hereby granted, free of charge, to any person obtaining a copy
  of this software and associated documentation files (the "Software"), to deal

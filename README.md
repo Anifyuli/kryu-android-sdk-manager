@@ -2,7 +2,7 @@
   <img src="resources/icons/png/kryu-128.png" width="96" alt="Kryu icon">
 </p>
 
-<h1 align="center">Kryu: Android SDK Manager</h1>
+<h1 align="center">Kryu: SDK Manager for Android</h1>
 
 <p align="center">
   Manage the Android SDK, emulators and devices without Android Studio.<br>
@@ -213,6 +213,13 @@ Kryu is released under the [MIT License](LICENSE).
 The bundled Material Icons font is under the
 [Apache License 2.0](LICENSES/Apache-2.0.txt); see
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+The app icon is not under the MIT License: it combines a 3D gear by
+StoiCreator (IconScout, Digital License) with the Android robot, which is
+reproduced or modified from work created and shared by Google and used
+according to terms described in the
+[Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/).
+See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the icon's sources.
 
 Android is a trademark of Google LLC. Kryu is not affiliated with or endorsed
 by Google.
