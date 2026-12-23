@@ -38,12 +38,13 @@ Register-ArgumentCompleter -Native -CommandName kryu, kryu.exe -ScriptBlock {
         $candidates = '--help', '--version', '-V', '--json', '--verbose', '-v', '-s', '--serial'
         $key = ($pos | Select-Object -First 2) -join ' '
         if ($key -eq 'sdk list') { $candidates += '--available', '--updates' }
+        if ($key -eq 'sdk starter') { $candidates += '--yes', '-y', '--no-emulator' }
         if ($key -eq 'avd create') { $candidates += '--image', '--device' }
     } elseif ($pos.Count -eq 0) {
         $candidates = 'sdk', 'avd', 'devices'
     } elseif ($pos.Count -eq 1) {
         $candidates = switch ($pos[0]) {
-            'sdk' { 'list', 'install', 'uninstall', 'update', 'licenses', 'setup' }
+            'sdk' { 'list', 'install', 'uninstall', 'update', 'licenses', 'setup', 'starter' }
             'avd' { 'list', 'images', 'profiles', 'create', 'start', 'stop', 'delete' }
             { $_ -in 'devices', 'device' } { 'list', 'connect', 'pair', 'disconnect', 'install', 'screenshot', 'reboot' }
         }

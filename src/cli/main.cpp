@@ -5,6 +5,8 @@
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QProcess>
+#include <QRegularExpression>
+#include <QSysInfo>
 #include <QTextStream>
 #include <QTimer>
 
@@ -25,6 +27,8 @@ static const char *kUsage = R"(Commands:
   sdk update                           update every installed package
   sdk licenses                         accept the SDK licenses
   sdk setup                            download the command-line tools
+  sdk starter [--yes] [--no-emulator]  set up what an Android app needs, with
+                                       a first emulator (start here)
   avd list                             virtual devices and whether they run
   avd images                           system images (installed and downloadable)
   avd profiles                         hardware profiles for --device
@@ -143,6 +147,133 @@ struct Cli {
     }
 };
 
+// Starter Pack, as in the app: newest Google Play image for this CPU, the
+// platform of the same API (else the newest), newest stable Build-Tools.
+static int starter(Cli &cli, bool yes, bool emulator)
+{
+    if (!cli.sdk.cmdlineToolsInstalled()) {
+        err << "Downloading the Android command-line tools first (the installer for the rest).\n";
+        cli.sdk.installCmdlineTools();
+        cli.wait();
+        if (!cli.sdk.cmdlineToolsInstalled())
+            return 1;
+    }
+    cli.sdk.refresh();
+    cli.avd.refresh(); // hardware profiles
+    cli.wait();
+    cli.avd.scanAvds();
+
+    QStringList installed, all;
+    for (const QVariant &v : cli.sdk.installed())
+        installed << v.toMap().value(QStringLiteral("path")).toString();
+    all = installed;
+    for (const QVariant &v : cli.sdk.available())
+        all << v.toMap().value(QStringLiteral("path")).toString();
+
+    const QString arch = QSysInfo::currentCpuArchitecture();
+    const QString abi = arch.contains(QLatin1String("arm")) ? QStringLiteral("arm64-v8a") : QStringLiteral("x86_64");
+    // Highest score wins; score() gets the match.
+    auto pick = [&](const QRegularExpression &re, auto score) {
+        QString best;
+        double bestScore = -1;
+        for (const QString &p : all) {
+            const auto m = re.match(p);
+            if (m.hasMatch() && score(m) > bestScore) {
+                best = p;
+                bestScore = score(m);
+            }
+        }
+        return best;
+    };
+    auto num = [](const QRegularExpressionMatch &m) { return m.captured(1).toDouble(); };
+    const QString image = pick(QRegularExpression(QStringLiteral("^system-images[;/]android-(\\d+(?:\\.\\d+)?)[;/]google_apis_playstore[;/]")
+                                                  + QRegularExpression::escape(abi) + QStringLiteral("$")), num);
+    const QString api = QRegularExpression(QStringLiteral("android-([\\d.]+)")).match(image).captured(1);
+    const QRegularExpression platformRe(QStringLiteral("^platforms[;/]android-(\\d+(?:\\.\\d+)?)$"));
+    QString platform;
+    for (const QString &p : all)
+        if (!api.isEmpty() && platformRe.match(p).captured(1) == api)
+            platform = p;
+    if (platform.isEmpty())
+        platform = pick(platformRe, num);
+    const QString buildTools = pick(QRegularExpression(QStringLiteral("^build-tools[;/](\\d+)\\.(\\d+)\\.(\\d+)$")),
+                                    [](const QRegularExpressionMatch &m) {
+        return m.captured(1).toDouble() * 1e6 + m.captured(2).toDouble() * 1e3 + m.captured(3).toDouble();
+    });
+    auto has = [&](const QString &p) { return all.contains(p) ? p : QString(); };
+
+    struct Item { QString name, path, why; };
+    const QList<Item> items = {
+        {QStringLiteral("Platform-Tools"), has(QStringLiteral("platform-tools")),
+         QStringLiteral("adb and fastboot: the link to phones and emulators (install apps, logcat, shell).")},
+        {QStringLiteral("SDK Platform"), platform,
+         QStringLiteral("The Android API your app is compiled against (compileSdk).")},
+        {QStringLiteral("Build-Tools"), buildTools,
+         QStringLiteral("Turns code and resources into an APK or bundle (aapt2, d8, zipalign, apksigner).")},
+        {QStringLiteral("Emulator"), has(QStringLiteral("emulator")),
+         QStringLiteral("Runs virtual Android phones on this computer.")},
+        {QStringLiteral("System image"), image,
+         QStringLiteral("The Android an emulator boots, with Google Play, for this CPU (%1).").arg(abi)},
+    };
+
+    QStringList toInstall;
+    QVariantList rows;
+    for (const Item &i : items) {
+        const bool done = !i.path.isEmpty() && installed.contains(i.path);
+        if (!i.path.isEmpty() && !done)
+            toInstall << i.path;
+        rows << QVariantMap{{"part", i.name}, {"package", i.path.isEmpty() ? QStringLiteral("(not offered)") : i.path},
+                            {"status", done ? QStringLiteral("installed") : i.path.isEmpty() ? QString() : QStringLiteral("to install")},
+                            {"why", i.why}};
+    }
+    QString deviceId;
+    for (const QVariant &v : cli.avd.devices()) {
+        const QString id = v.toMap().value(QStringLiteral("id")).toString();
+        for (const char *want : {"medium_phone", "pixel_9", "pixel_8", "pixel_7"})
+            if (id == QLatin1String(want) && deviceId.isEmpty())
+                deviceId = id;
+    }
+    const bool makeAvd = emulator && !image.isEmpty() && cli.avd.avds().isEmpty();
+    if (makeAvd)
+        toInstall.removeAll(image); // creating the AVD downloads it
+
+    cli.table(rows, {QStringLiteral("part"), QStringLiteral("package"), QStringLiteral("status"), QStringLiteral("why")});
+    if (cli.json)
+        return 0;
+    if (makeAvd)
+        out << "\nAlso creates an emulator \"My Phone\" (" << (deviceId.isEmpty() ? QStringLiteral("default device") : deviceId)
+            << ", " << image << ").\n";
+    if (toInstall.isEmpty() && !makeAvd) {
+        out << "\nEverything is in place.\n";
+        return 0;
+    }
+    out << "\nInstalling accepts the Android SDK licenses.";
+    out.flush();
+    if (!yes) {
+        out << " Continue? [Y/n] ";
+        out.flush();
+        const QString answer = QTextStream(stdin).readLine().trimmed().toLower();
+        if (!answer.isEmpty() && !answer.startsWith(QLatin1Char('y')))
+            return 0;
+    } else {
+        out << '\n';
+    }
+    out.flush();
+    if (!toInstall.isEmpty()) {
+        cli.sdk.installMany(toInstall);
+        cli.wait();
+    }
+    if (makeAvd && cli.errors == 0) {
+        cli.avd.createVirtualDevice({{"name", QStringLiteral("My Phone")}, {"image", image},
+                                     {"device", deviceId}, {"config", QVariantMap{{"keyboard", "yes"}}}});
+        cli.wait();
+    }
+    if (cli.errors == 0)
+        out << "\nDone. Next: run 'kryu avd start My_Phone', and point ANDROID_HOME at "
+            << cli.settings.sdkPath() << " (the Kryu app's Environment page does that).\n";
+    return cli.errors > 0 ? 1 : 0;
+}
+
 static int usageError(const QString &msg)
 {
     err << msg << "\nRun 'kryu --help' for the commands.\n";
@@ -174,7 +305,9 @@ int main(int argc, char *argv[])
                                        QStringLiteral("id"));
     const QCommandLineOption availableOpt(QStringLiteral("available"), QStringLiteral("sdk list: packages not installed."));
     const QCommandLineOption updatesOpt(QStringLiteral("updates"), QStringLiteral("sdk list: updates only."));
-    parser.addOptions({jsonOpt, verboseOpt, serialOpt, imageOpt, deviceOpt, availableOpt, updatesOpt});
+    const QCommandLineOption yesOpt({QStringLiteral("y"), QStringLiteral("yes")}, QStringLiteral("sdk starter: don't ask."));
+    const QCommandLineOption noEmuOpt(QStringLiteral("no-emulator"), QStringLiteral("sdk starter: no first emulator."));
+    parser.addOptions({jsonOpt, verboseOpt, serialOpt, imageOpt, deviceOpt, availableOpt, updatesOpt, yesOpt, noEmuOpt});
     parser.process(app);
     if (parser.isSet(versionOpt))
         parser.showVersion();
@@ -228,6 +361,8 @@ int main(int argc, char *argv[])
         } else if (cmd == QLatin1String("licenses")) {
             cli.sdk.acceptLicenses();
             cli.wait();
+        } else if (cmd == QLatin1String("starter")) {
+            return starter(cli, parser.isSet(yesOpt), !parser.isSet(noEmuOpt));
         } else if (cmd == QLatin1String("setup")) {
             cli.sdk.installCmdlineTools();
             cli.wait();

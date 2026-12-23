@@ -44,6 +44,7 @@ _kryu()
         local opts="--help --version -V --json --verbose -v -s --serial"
         case "${pos[0]} ${pos[1]}" in
             "sdk list") opts+=" --available --updates" ;;
+            "sdk starter") opts+=" --yes -y --no-emulator" ;;
             "avd create") opts+=" --image --device" ;;
         esac
         COMPREPLY=($(compgen -W "$opts" -- "$cur"))
@@ -54,7 +55,7 @@ _kryu()
         0) COMPREPLY=($(compgen -W "sdk avd devices" -- "$cur")) ;;
         1)
             case ${pos[0]} in
-                sdk) COMPREPLY=($(compgen -W "list install uninstall update licenses setup" -- "$cur")) ;;
+                sdk) COMPREPLY=($(compgen -W "list install uninstall update licenses setup starter" -- "$cur")) ;;
                 avd) COMPREPLY=($(compgen -W "list images profiles create start stop delete" -- "$cur")) ;;
                 devices|device) COMPREPLY=($(compgen -W "list connect pair disconnect install screenshot reboot" -- "$cur")) ;;
             esac ;;

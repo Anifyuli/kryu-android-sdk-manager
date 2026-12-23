@@ -37,7 +37,7 @@ _kryu() {
       sdk) _values command \
              'list[installed packages]' 'install[install packages]' \
              'uninstall[remove packages]' 'update[update installed packages]' \
-             'licenses[accept SDK licenses]' 'setup[download the command-line tools]' ;;
+             'licenses[accept SDK licenses]' 'setup[download the command-line tools]' 'starter[set up what an app needs, with a first emulator]' ;;
       avd) _values command \
              'list[virtual devices and status]' 'images[system images]' \
              'profiles[hardware profiles]' 'create[create a virtual device]' \
@@ -57,6 +57,7 @@ _kryu() {
   [[ $group == device ]] && group=devices
   case "$group $words[2]" in
     'sdk list') extra=('--available[packages not installed]' '--updates[updates only]') ;;
+    'sdk starter') extra=('(-y --yes)'{-y,--yes}'[do not ask]' '--no-emulator[no first emulator]') ;;
     'sdk install'|'sdk uninstall') extra=('*:package path:') ;;
     'avd create') extra=('--image=[system image path]:image path:' '--device=[hardware profile id]:profile id:' '1:name:') ;;
     'avd start'|'avd stop'|'avd delete') extra=('1:virtual device:_kryu_avds') ;;

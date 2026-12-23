@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `kryu sdk starter`: the Starter Pack on the command line. It shows what an
+  app needs and why, asks, installs it and creates a first emulator
+  (`--yes`, `--no-emulator`, `--json` for the plan only).
+
 ## [0.3.0] - 2026-12-23
 
 ### Fixed
