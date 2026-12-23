@@ -1,3 +1,16 @@
+kryu-android-sdk-manager (0.4.1-1) unstable; urgency=medium
+
+  * Windows and macOS builds update themselves from GitHub Releases; Linux packages show a notice.
+  * Seven languages (English, Spanish, Portuguese, Chinese, Japanese, Korean, Indonesian), switched live.
+  * mise, declaratively: environment variables and tools in mise's config.
+  * Starter Pack: the emulator is optional; asdf and Watchman install; fvm removed.
+  * SDK package search across both tabs with fuzzy matching; package sizes.
+  * Accent picker with Material 3 colors; tidier Settings; readable button text.
+  * Emulator acceleration check with setup help per OS; Dashboard shows the GPU in use.
+  * Less memory: idle pages are released.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Wed, 23 Dec 2026 19:57:06 +0700
+
 kryu-android-sdk-manager (0.4.0-1) unstable; urgency=medium
 
   * Progress panel for downloads, installs and updates; progress in kryu too.

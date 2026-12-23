@@ -6,6 +6,8 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-23
+
 ### Added
 - Updates: the Windows and macOS installers from GitHub Releases check for a
   new version, then download and install it (`.msi`, portable `.zip` or
@@ -197,6 +199,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.4.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.4.1
 [0.4.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.4.0
 [0.3.2]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.3.2
 [0.3.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.3.1

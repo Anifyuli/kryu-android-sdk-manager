@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.4.0
+Version:        0.4.1
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -73,6 +73,16 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.4.1-1
+- Windows and macOS builds update themselves from GitHub Releases; Linux packages show a notice
+- Seven languages (English, Spanish, Portuguese, Chinese, Japanese, Korean, Indonesian), switched live
+- mise, declaratively: environment variables and tools in mise's config
+- Starter Pack: the emulator is optional; asdf and Watchman install; fvm removed
+- SDK package search across both tabs with fuzzy matching; package sizes
+- Accent picker with Material 3 colors; tidier Settings; readable button text
+- Emulator acceleration check with setup help per OS; Dashboard shows the GPU in use
+- Less memory: idle pages are released
+
 * Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.4.0-1
 - Progress panel for downloads, installs and updates; progress in kryu too
 - Confirmation before updating, installing, removing, rebooting and deleting
