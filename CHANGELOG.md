@@ -6,6 +6,8 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-23
+
 ### Added
 - `kryu sdk starter`: the Starter Pack on the command line. It shows what an
   app needs and why, asks, installs it and creates a first emulator
@@ -111,6 +113,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.3.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.3.1
 [0.3.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.3.0
 [0.2.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.2.0
