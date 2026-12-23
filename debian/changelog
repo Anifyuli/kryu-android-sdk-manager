@@ -1,3 +1,9 @@
+kryu-android-sdk-manager (0.3.2-1) unstable; urgency=high
+
+  * Fix the installed app failing to start (Module "Kryu" contains no type named "Main").
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Thu, 24 Dec 2026 01:00:00 +0700
+
 kryu-android-sdk-manager (0.3.1-1) unstable; urgency=medium
 
   * kryu sdk starter: the Starter Pack on the command line.

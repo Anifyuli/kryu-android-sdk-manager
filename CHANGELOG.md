@@ -6,6 +6,13 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-23
+
+### Fixed
+- The installed app failed to start with `Module "Kryu" contains no type
+  named "Main"`: it only found its QML module when started from the build
+  folder. Affected the Linux packages and the macOS app.
+
 ## [0.3.1] - 2026-12-23
 
 ### Added
@@ -113,6 +120,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.3.2]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.3.2
 [0.3.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.3.1
 [0.3.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.3.0
 [0.2.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.2.1

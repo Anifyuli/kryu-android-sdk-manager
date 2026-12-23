@@ -200,6 +200,11 @@ int main(int argc, char *argv[])
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
                      [] { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
 
+    // The module is compiled in under qrc:/Kryu (RESOURCE_PREFIX /), which
+    // is not a default import path. Without this, an installed binary finds
+    // no Kryu/qmldir (a build-tree one only works because Kryu/ sits next to
+    // the executable).
+    engine.addImportPath(QStringLiteral("qrc:/"));
     engine.loadFromModule(QStringLiteral("Kryu"), QStringLiteral("Main"));
 
     return QCoreApplication::exec();

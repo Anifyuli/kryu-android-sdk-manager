@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.3.1
+Version:        0.3.2
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -73,6 +73,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.3.2-1
+- Fix the installed app failing to start (Module "Kryu" contains no type named "Main")
+
 * Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.3.1-1
 - kryu sdk starter: the Starter Pack on the command line
 
