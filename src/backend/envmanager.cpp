@@ -388,6 +388,14 @@ bool EnvManager::upsertBlock(const QString &path, const QString &block)
 
 void EnvManager::applyToShell(const QString &shell)
 {
+#ifdef KRYU_NIX_MANAGED
+    // Declarative Nix build: the Nix configuration sets the variables
+    // (environment.variables / home.sessionVariables); shell profiles are
+    // not Kryu's to edit here.
+    m_log->warning(tr("Environment is managed by your Nix configuration; "
+                      "change programs.kryu-android-sdk-manager and rebuild instead."));
+    return;
+#else
     const QString path = profilePathFor(shell);
     if (path.isEmpty()) {
         m_log->warning(tr("Unknown shell '%1'.").arg(shell));
@@ -396,6 +404,7 @@ void EnvManager::applyToShell(const QString &shell)
     if (upsertBlock(path, blockFor(shell)))
         m_log->info(tr("Environment updated in %1").arg(path));
     emit changed();
+#endif
 }
 
 void EnvManager::applyAll()

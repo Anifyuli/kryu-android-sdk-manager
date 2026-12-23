@@ -198,6 +198,15 @@ Item {
                     font.weight: Font.DemiBold
                 }
                 Text {
+                    visible: appSettings.nixManaged
+                    text: qsTr("This Kryu build is managed by your Nix configuration: the variables come from programs.kryu-android-sdk-manager (environment.variables / home.sessionVariables), so Kryu does not edit shell profiles. Change the configuration and rebuild instead.")
+                    color: Theme.textOnSurfaceVariant
+                    font.pixelSize: Theme.fontSizeSmall
+                    wrapMode: Text.WordWrap
+                    Layout.fillWidth: true
+                    Layout.bottomMargin: 6
+                }
+                Text {
                     text: qsTr("An environment block is written between the '# >>> kryu-android-sdk-manager >>>' markers so it can be safely updated again.")
                     color: Theme.textOnSurfaceVariant
                     font.pixelSize: Theme.fontSizeSmall
@@ -250,6 +259,7 @@ Item {
                     }
                 }
                 RowLayout {
+                    visible: !appSettings.nixManaged
                     spacing: 12
                     Layout.topMargin: 6
                     MButton {

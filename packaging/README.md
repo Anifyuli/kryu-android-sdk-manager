@@ -5,10 +5,12 @@
 | GitHub Releases | Windows `.msi`/`.zip` (x64, arm64), macOS universal `.dmg` | `.github/workflows/release.yml` on a `v*` tag |
 | Fedora Copr — [anifyuliansyah/kryu-android-sdk-manager](https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/) | RPM for Fedora and EPEL | Copr SCM package + GitHub webhook, `.copr/Makefile` |
 | openSUSE Build Service — [home:shukaku](https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager) | openSUSE Tumbleweed/Slowroll/Leap, Debian, Ubuntu | `packaging/obs/_service` |
+| Nix flake | Imperative and declarative (managed) builds, NixOS/darwin/home-manager modules | `flake.nix` + `packaging/nix/`, built by the user's Nix |
 
 ## Making a release
 
-1. Bump the version in `CMakeLists.txt`, `kryu-android-sdk-manager.spec`,
+1. Bump the version in `VERSION` (read by CMake and `packaging/nix/package.nix`),
+   `kryu-android-sdk-manager.spec`,
    `packaging/opensuse/kryu-android-sdk-manager.spec`,
    `packaging/obs/kryu-android-sdk-manager.dsc` (`Version` and
    `DEBTRANSFORM-TAR`) and `debian/changelog`; add a `CHANGELOG.md` section.

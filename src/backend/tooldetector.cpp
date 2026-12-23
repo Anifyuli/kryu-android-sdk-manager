@@ -34,6 +34,8 @@ struct Recipe {
     const char *pacman = "";
     const char *zypper = "";
     const char *snap = "";
+    // Nix (NixOS and other Nix installs): nixpkgs attribute for the profile
+    const char *nix = "";
     // macOS (brew also runs on Linux)
     const char *brew = "";
     const char *port = "";
@@ -44,50 +46,52 @@ struct Recipe {
 };
 constexpr Recipe kJava = {.tool = "java", .mise = "java@temurin-21", .asdf = "java latest:temurin-21",
     .sdkman = "java", .dnf = "java-21-openjdk-devel", .apt = "openjdk-21-jdk", .pacman = "jdk21-openjdk",
-    .zypper = "java-21-openjdk-devel", .brew = "--cask temurin@21", .port = "openjdk21-temurin",
+    .zypper = "java-21-openjdk-devel", .nix = "jdk21", .brew = "--cask temurin@21", .port = "openjdk21-temurin",
     .winget = "EclipseAdoptium.Temurin.21.JDK", .scoop = "java/temurin21-jdk", .choco = "temurin21"};
 constexpr Recipe kNode = {.tool = "node", .mise = "node@lts", .asdf = "nodejs lts",
     .dnf = "nodejs npm", .apt = "nodejs npm", .pacman = "nodejs npm", .zypper = "nodejs npm",
-    .snap = "node --classic", .brew = "node", .port = "nodejs22 npm10",
+    .snap = "node --classic", .nix = "nodejs", .brew = "node", .port = "nodejs22 npm10",
     .winget = "OpenJS.NodeJS.LTS", .scoop = "nodejs-lts", .choco = "nodejs-lts"};
 constexpr Recipe kKotlin = {.tool = "kotlin", .mise = "kotlin@latest", .asdf = "kotlin latest",
-    .sdkman = "kotlin", .pacman = "kotlin", .snap = "kotlin --classic", .brew = "kotlin",
+    .sdkman = "kotlin", .pacman = "kotlin", .snap = "kotlin --classic", .nix = "kotlin", .brew = "kotlin",
     .port = "kotlin", .scoop = "kotlin", .choco = "kotlinc"};
 constexpr Recipe kRecipes[] = {
     kJava,
     [] { Recipe r = kJava; r.tool = "javac"; return r; }(),
     {.tool = "gradle", .mise = "gradle@latest", .asdf = "gradle latest", .sdkman = "gradle",
-     .pacman = "gradle", .snap = "gradle --classic", .brew = "gradle", .port = "gradle",
+     .pacman = "gradle", .snap = "gradle --classic", .nix = "gradle", .brew = "gradle", .port = "gradle",
      .scoop = "gradle", .choco = "gradle"},
     kKotlin,
     [] { Recipe r = kKotlin; r.tool = "kotlinc"; return r; }(),
     {.tool = "flutter", .mise = "flutter@latest", .asdf = "flutter latest",
-     .snap = "flutter --classic", .brew = "--cask flutter", .scoop = "extras/flutter", .choco = "flutter"},
-    {.tool = "dart", .mise = "dart@latest", .asdf = "dart latest", .pacman = "dart",
+     .snap = "flutter --classic", .nix = "flutter", .brew = "--cask flutter", .scoop = "extras/flutter",
+     .choco = "flutter"},
+    {.tool = "dart", .mise = "dart@latest", .asdf = "dart latest", .pacman = "dart", .nix = "dart",
      .brew = "dart-lang/dart/dart", .winget = "Google.DartSDK", .scoop = "dart", .choco = "dart-sdk"},
     kNode,
     [] { Recipe r = kNode; r.tool = "npm"; return r; }(),
     [] { Recipe r = kNode; r.tool = "npx"; return r; }(),
     {.tool = "yarn", .mise = "yarn@latest", .asdf = "yarn latest", .dnf = "yarnpkg", .pacman = "yarn",
-     .brew = "yarn", .port = "yarn", .winget = "Yarn.Yarn", .scoop = "yarn", .choco = "yarn"},
-    {.tool = "pnpm", .mise = "pnpm@latest", .asdf = "pnpm latest", .pacman = "pnpm", .brew = "pnpm",
-     .winget = "pnpm.pnpm", .scoop = "pnpm", .choco = "pnpm"},
-    {.tool = "bun", .mise = "bun@latest", .asdf = "bun latest", .brew = "oven-sh/bun/bun",
+     .nix = "yarn", .brew = "yarn", .port = "yarn", .winget = "Yarn.Yarn", .scoop = "yarn",
+     .choco = "yarn"},
+    {.tool = "pnpm", .mise = "pnpm@latest", .asdf = "pnpm latest", .pacman = "pnpm", .nix = "pnpm",
+     .brew = "pnpm", .winget = "pnpm.pnpm", .scoop = "pnpm", .choco = "pnpm"},
+    {.tool = "bun", .mise = "bun@latest", .asdf = "bun latest", .nix = "bun", .brew = "oven-sh/bun/bun",
      .winget = "Oven-sh.Bun", .scoop = "bun"},
     // Fedora/openSUSE don't package it; mise takes Meta's release build.
     {.tool = "watchman", .mise = "github:facebook/watchman@latest", .apt = "watchman",
-     .brew = "watchman", .port = "watchman"},
+     .nix = "watchman", .brew = "watchman", .port = "watchman"},
     {.tool = "dotnet", .mise = "dotnet@latest", .asdf = "dotnet-core latest", .dnf = "dotnet-sdk-8.0",
      .apt = "dotnet-sdk-8.0", .pacman = "dotnet-sdk", .snap = "dotnet-sdk --classic",
-     .brew = "--cask dotnet-sdk", .winget = "Microsoft.DotNet.SDK.8", .scoop = "dotnet-sdk",
-     .choco = "dotnet-sdk"},
+     .nix = "dotnet-sdk", .brew = "--cask dotnet-sdk", .winget = "Microsoft.DotNet.SDK.8",
+     .scoop = "dotnet-sdk", .choco = "dotnet-sdk"},
     {.tool = "cordova", .mise = "npm:cordova@latest"},
     {.tool = "ionic", .mise = "npm:@ionic/cli@latest"},
     {.tool = "cargo", .mise = "rust@latest", .asdf = "rust latest", .dnf = "cargo", .apt = "cargo",
-     .pacman = "rust", .zypper = "cargo", .brew = "rust", .port = "rust", .winget = "Rustlang.Rustup",
-     .scoop = "rustup", .choco = "rustup.install"},
+     .pacman = "rust", .zypper = "cargo", .nix = "rustup", .brew = "rust", .port = "rust",
+     .winget = "Rustlang.Rustup", .scoop = "rustup", .choco = "rustup.install"},
     {.tool = "go", .mise = "go@latest", .asdf = "golang latest", .dnf = "golang", .apt = "golang-go",
-     .pacman = "go", .zypper = "go", .snap = "go --classic", .brew = "go", .port = "go",
+     .pacman = "go", .zypper = "go", .snap = "go --classic", .nix = "go", .brew = "go", .port = "go",
      .winget = "GoLang.Go", .scoop = "go", .choco = "golang"},
 };
 
@@ -103,7 +107,8 @@ const char *packageFor(const Recipe &r, const QString &pm)
 {
     static const QHash<QString, const char *Recipe::*> fields = {
         {"dnf", &Recipe::dnf}, {"apt", &Recipe::apt}, {"pacman", &Recipe::pacman},
-        {"zypper", &Recipe::zypper}, {"snap", &Recipe::snap}, {"brew", &Recipe::brew},
+        {"zypper", &Recipe::zypper}, {"snap", &Recipe::snap}, {"nix", &Recipe::nix},
+        {"brew", &Recipe::brew},
         {"port", &Recipe::port}, {"winget", &Recipe::winget}, {"scoop", &Recipe::scoop},
         {"choco", &Recipe::choco}};
     const auto field = fields.value(pm);
@@ -118,8 +123,14 @@ QStringList osPackageManagers()
 #elif defined(Q_OS_MACOS)
     return {QStringLiteral("brew"), QStringLiteral("port")};
 #else
-    return {QStringLiteral("dnf"), QStringLiteral("apt"), QStringLiteral("pacman"),
-            QStringLiteral("zypper"), QStringLiteral("snap"), QStringLiteral("brew")};
+    QStringList managers = {QStringLiteral("dnf"), QStringLiteral("apt"), QStringLiteral("pacman"),
+                            QStringLiteral("zypper"), QStringLiteral("snap"), QStringLiteral("brew")};
+#ifndef KRYU_NIX_MANAGED
+    // Imperative builds offer Nix too; the declarative Nix build's tools
+    // belong to the Nix configuration (see installers()).
+    managers << QStringLiteral("nix");
+#endif
+    return managers;
 #endif
 }
 
@@ -128,7 +139,7 @@ QString pmLabel(const QString &pm)
     static const QHash<QString, QString> labels = {
         {"brew", "Homebrew"}, {"port", "MacPorts"}, {"winget", "winget"}, {"scoop", "Scoop"},
         {"choco", "Chocolatey"}, {"apt", "APT"}, {"dnf", "DNF"}, {"pacman", "pacman"},
-        {"zypper", "zypper"}, {"snap", "Snap"}};
+        {"zypper", "zypper"}, {"snap", "Snap"}, {"nix", "Nix"}};
     return labels.value(pm, pm);
 }
 
@@ -147,6 +158,10 @@ QStringList extraBinDirs()
         dataDir("MISE_DATA_DIR", QStringLiteral("/.local/share/mise")) + QStringLiteral("/shims"),
         dataDir("ASDF_DATA_DIR", QStringLiteral("/.asdf")) + QStringLiteral("/shims"),
         home + QStringLiteral("/.local/bin"),
+        home + QStringLiteral("/.nix-profile/bin"),
+        dataDir("XDG_STATE_HOME", QStringLiteral("/.local/state"))
+            + QStringLiteral("/nix/profiles/profile/bin"),
+        QStringLiteral("/nix/var/nix/profiles/default/bin"),
         home + QStringLiteral("/.cargo/bin"),
         home + QStringLiteral("/go/bin"),
         home + QStringLiteral("/.pub-cache/bin"),
@@ -164,7 +179,8 @@ QStringList extraBinDirs()
     dirs << QStringLiteral("/opt/homebrew/bin") << QStringLiteral("/usr/local/bin")
          << QStringLiteral("/opt/local/bin");
 #else
-    dirs << QStringLiteral("/snap/bin") << QStringLiteral("/home/linuxbrew/.linuxbrew/bin");
+    dirs << QStringLiteral("/snap/bin") << QStringLiteral("/home/linuxbrew/.linuxbrew/bin")
+         << QStringLiteral("/run/current-system/sw/bin");
 #endif
     const QDir sdkman(dataDir("SDKMAN_DIR", QStringLiteral("/.sdkman")) + QStringLiteral("/candidates"));
     for (const QString &c : sdkman.entryList(QDir::Dirs | QDir::NoDotAndDotDot))
@@ -245,6 +261,14 @@ QStringList ToolDetector::systemPackageManagers() const
 QVariantList ToolDetector::installers() const
 {
     QVariantList list;
+#ifdef KRYU_NIX_MANAGED
+    // Declarative Nix build: the Nix configuration owns the tools. Offer no
+    // imperative installer; installCommand() stays empty, so the Tools page
+    // only reports what the configuration provides.
+    list << QVariantMap{{"id", "nix"}, {"label", tr("Nix (managed by your configuration)")},
+                        {"available", true}, {"bootstrap", QString()}, {"system", true}};
+    return list;
+#endif
 #ifdef Q_OS_WIN
     const QString miseBootstrap = QStringLiteral("winget install -e --accept-source-agreements "
                                                  "--accept-package-agreements --id jdx.mise");
@@ -394,6 +418,12 @@ QString ToolDetector::installCommandWith(const QString &tool, const QString &id)
     if (id == QLatin1String("pacman")) return QStringLiteral("pkexec pacman -S --needed --noconfirm %1").arg(p);
     if (id == QLatin1String("zypper")) return QStringLiteral("pkexec zypper --non-interactive install %1").arg(p);
     if (id == QLatin1String("snap")) return QStringLiteral("pkexec snap install %1").arg(p);
+#ifndef KRYU_NIX_MANAGED
+    // Per-user profile: no root, so no pkexec (NixOS and other Nix installs).
+    // Compiled out of the declarative Nix build.
+    if (id == QLatin1String("nix"))
+        return QStringLiteral("%1 profile install nixpkgs#%2").arg(shQuote(exe), p);
+#endif
 #endif
     return {};
 }
@@ -574,8 +604,17 @@ void ToolDetector::probe(const QString &group, const QString &name, const QStrin
 {
     // Existence check only — running `<tool> --version` synchronously on the
     // GUI thread can block for seconds (e.g. flutter --version).
+#ifdef KRYU_NIX_MANAGED
+    // Declarative build: missing tools come from the Nix configuration.
+    const Recipe *r = recipeFor(name);
+    const QString shownHint = r && *r->nix
+        ? hint + tr(" Add %1 to programs.kryu-android-sdk-manager.tools and rebuild.").arg(QLatin1String(r->nix))
+        : hint;
+#else
+    const QString shownHint = hint;
+#endif
     m_tools.append(QVariantMap{{"group", group}, {"name", name}, {"path", path},
-                               {"installed", !path.isEmpty()}, {"hint", hint},
+                               {"installed", !path.isEmpty()}, {"hint", shownHint},
                                {"primary", group == QLatin1String("Android SDK")},
                                {"installable", !installCommand(name).isEmpty()},
                                {"version", QString()}});

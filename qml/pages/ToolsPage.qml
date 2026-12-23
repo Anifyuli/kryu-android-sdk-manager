@@ -82,6 +82,7 @@ Item {
             }
             MSegmented {
                 readonly property var ids: toolDetector.installers.map(i => i.id)
+                enabled: !appSettings.nixManaged
                 options: toolDetector.installers.map(i => ({ label: i.label, unavailable: !i.available }))
                 currentIndex: Math.max(0, ids.indexOf(toolDetector.installer))
                 onActivated: index => {
@@ -109,6 +110,19 @@ Item {
                 variant: "tonal"
                 busy: toolDetector.scanning
                 onClicked: toolDetector.refresh()
+            }
+        }
+
+        // Declarative Nix build: the Nix configuration owns the tools.
+        MCard {
+            visible: appSettings.nixManaged
+            Layout.fillWidth: true
+            padding: 14
+            Text {
+                text: qsTr("Kryu is managed by your Nix configuration. Tools are installed declaratively: add a package to programs.kryu-android-sdk-manager.tools (or home.packages) and rebuild — Kryu compiles without imperative installers.")
+                color: Theme.textOnSurface
+                font.pixelSize: Theme.fontSizeBody
+                wrapMode: Text.Wrap; Layout.fillWidth: true
             }
         }
 

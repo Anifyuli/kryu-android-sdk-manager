@@ -28,6 +28,15 @@ class AppSettings : public QObject
     Q_PROPERTY(QString fileChooser READ fileChooser WRITE setFileChooser NOTIFY fileChooserChanged)
     // Accent color "#rrggbb", or "" for the system's.
     Q_PROPERTY(QString accent READ accent WRITE setAccent NOTIFY accentChanged)
+    // Declarative Nix build (KRYU_NIX_MANAGED): tools and environment come
+    // from the NixOS/darwin/home-manager configuration, not from Kryu.
+    Q_PROPERTY(bool nixManaged READ nixManaged CONSTANT)
+    // Environment overrides (KRYU_SDK_PATH, …) from the Nix module: the
+    // matching field is pinned and read-only in the UI. Fixed at startup.
+    Q_PROPERTY(bool sdkPathOverridden READ sdkPathOverridden CONSTANT)
+    Q_PROPERTY(bool javaHomeOverridden READ javaHomeOverridden CONSTANT)
+    Q_PROPERTY(bool installerOverridden READ installerOverridden CONSTANT)
+    Q_PROPERTY(bool toolsSourceOverridden READ toolsSourceOverridden CONSTANT)
 
 public:
     explicit AppSettings(QObject *parent = nullptr);
@@ -72,6 +81,19 @@ public:
     QString accent() const { return m_accent; }
     void setAccent(const QString &accent);
 
+    bool nixManaged() const
+    {
+#ifdef KRYU_NIX_MANAGED
+        return true;
+#else
+        return false;
+#endif
+    }
+    bool sdkPathOverridden() const { return m_sdkPathOverridden; }
+    bool javaHomeOverridden() const { return m_javaHomeOverridden; }
+    bool installerOverridden() const { return m_installerOverridden; }
+    bool toolsSourceOverridden() const { return m_toolsSourceOverridden; }
+
 signals:
     void sdkPathChanged();
     void javaHomeChanged();
@@ -101,4 +123,8 @@ private:
     int m_channel = 0;
     QString m_fileChooser = QStringLiteral("system");
     QString m_accent;
+    bool m_sdkPathOverridden = false;
+    bool m_javaHomeOverridden = false;
+    bool m_installerOverridden = false;
+    bool m_toolsSourceOverridden = false;
 };
