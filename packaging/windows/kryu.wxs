@@ -28,8 +28,9 @@
 
     <StandardDirectory Id="DesktopFolder">
       <Component Id="DesktopShortcut" Directory="DesktopFolder">
+        <!-- Shortcut names are file names: no ":" allowed. -->
         <Shortcut Id="DesktopShortcutLink"
-                  Name="Kryu: SDK Manager for Android"
+                  Name="Kryu - SDK Manager for Android"
                   Target="[INSTALLFOLDER]kryu-android-sdk-manager.exe"
                   WorkingDirectory="INSTALLFOLDER" />
         <RegistryValue Root="HKLM"
@@ -45,7 +46,7 @@
       <Directory Id="StartMenuDir" Name="Kryu">
         <Component Id="StartMenuShortcut" Directory="StartMenuDir">
           <Shortcut Id="StartMenuShortcutLink"
-                    Name="Kryu: SDK Manager for Android"
+                    Name="Kryu - SDK Manager for Android"
                     Target="[INSTALLFOLDER]kryu-android-sdk-manager.exe"
                     WorkingDirectory="INSTALLFOLDER" />
           <RemoveFolder Id="StartMenuDir" On="uninstall" />
