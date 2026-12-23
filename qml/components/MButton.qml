@@ -12,6 +12,7 @@ Item {
     property string variant: "filled" // filled | tonal | outlined | text
     property bool busy: false
     property bool muted: false // grey icon, like the emulator's own toolbar
+    property bool danger: false // destructive action: error colour
     property real glyphRotation: 0
     property int horizontalPadding: variant === "text" ? 12 : 20
     signal clicked()
@@ -25,9 +26,9 @@ Item {
 
     readonly property color contentColor: {
         if (!enabled) return Qt.rgba(Theme.textOnSurface.r, Theme.textOnSurface.g, Theme.textOnSurface.b, 0.38)
-        if (variant === "filled") return Theme.textOnPrimary
+        if (variant === "filled") return danger ? Theme.white : Theme.textOnPrimary
         if (variant === "tonal") return Theme.textOnSecondaryContainer
-        return muted ? Theme.textOnSurfaceVariant : Theme.primary
+        return muted ? Theme.textOnSurfaceVariant : danger ? Theme.error : Theme.primary
     }
 
     // Fill + state layer in one rectangle (no overlapping children eating
@@ -43,7 +44,7 @@ Item {
                 base = (root.variant === "filled" || root.variant === "tonal")
                        ? Qt.rgba(Theme.textOnSurface.r, Theme.textOnSurface.g, Theme.textOnSurface.b, 0.12)
                        : Qt.rgba(0, 0, 0, 0)
-            else if (root.variant === "filled") base = Theme.primary
+            else if (root.variant === "filled") base = root.danger ? Theme.error : Theme.primary
             else if (root.variant === "tonal") base = Theme.secondaryContainer
             else base = Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0)
             if (!root.enabled) return base

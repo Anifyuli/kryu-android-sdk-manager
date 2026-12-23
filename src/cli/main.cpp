@@ -10,6 +10,15 @@
 #include <QTextStream>
 #include <QTimer>
 
+#include <cstdio>
+#ifdef Q_OS_WIN
+#include <io.h>
+#define isatty _isatty
+#define fileno _fileno
+#else
+#include <unistd.h>
+#endif
+
 #include "backend/adbmanager.h"
 #include "backend/appsettings.h"
 #include "backend/avdmanager.h"
@@ -340,6 +349,30 @@ int main(int argc, char *argv[])
             err << tag << cli.log.data(i, LogModel::MessageRole).toString() << '\n';
             err.flush();
         }
+    });
+    // Progress of SDK work on stderr: one line redrawn in a terminal, a new
+    // line per change of title otherwise (logs, pipes).
+    QObject::connect(&cli.sdk, &SdkManager::taskChanged, &app, [&cli] {
+        static QString lastTitle;
+        static const bool tty = isatty(fileno(stderr));
+        const QString title = cli.sdk.taskTitle();
+        if (title.isEmpty() || cli.json) {
+            if (tty && !lastTitle.isEmpty())
+                err << '\n';
+            lastTitle.clear();
+            err.flush();
+            return;
+        }
+        const int p = cli.sdk.taskProgress();
+        QString line = (p >= 0 ? QStringLiteral("[%1%] ").arg(p, 3) : QStringLiteral("[ … ] ")) + title;
+        if (!cli.sdk.taskDetail().isEmpty())
+            line += QStringLiteral(" · ") + cli.sdk.taskDetail();
+        if (tty)
+            err << '\r' << line.left(118).leftJustified(118);
+        else if (title != lastTitle)
+            err << line << '\n';
+        lastTitle = title;
+        err.flush();
     });
     auto done = [&] { return cli.errors > 0 ? 1 : 0; };
 

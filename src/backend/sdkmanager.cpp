@@ -48,7 +48,10 @@ SdkManager::SdkManager(AppSettings *settings, CommandRunner *runner, LogModel *l
 bool SdkManager::usesAndroidCli() const
 {
     // The new wrapper is a shell script that forwards to `android sdk`.
-    QFile script(sdkmanagerPath());
+    const QString path = sdkmanagerPath();
+    if (path.isEmpty()) // no command-line tools yet
+        return false;
+    QFile script(path);
     if (!script.open(QIODevice::ReadOnly))
         return false;
     return script.read(64 * 1024).contains("run_android_cli");
@@ -349,7 +352,7 @@ void SdkManager::installMany(const QStringList &paths)
 {
     if (paths.isEmpty())
         return;
-    m_log->info(tr("Installing %1 packages …").arg(paths.size()));
+    m_log->info(titleFor(QStringLiteral("installBatch"), paths) + QStringLiteral(" …"));
     enqueueAction(QStringLiteral("installBatch"), paths, true);
 }
 
@@ -357,7 +360,7 @@ void SdkManager::uninstallMany(const QStringList &paths)
 {
     if (paths.isEmpty())
         return;
-    m_log->info(tr("Uninstalling %1 packages …").arg(paths.size()));
+    m_log->info(titleFor(QStringLiteral("uninstallBatch"), paths) + QStringLiteral(" …"));
     QStringList args = {QStringLiteral("--uninstall")};
     args += paths;
     enqueueAction(QStringLiteral("uninstallBatch"), args, false);
@@ -369,6 +372,7 @@ void SdkManager::enqueueAction(const QString &doneAction, const QStringList &arg
     if (m_runner->busy() || !m_pendingAction.isEmpty()) {
         m_actionQueue.append(QVariantMap{{"action", doneAction}, {"args", args},
                                          {"licenses", needsLicenses}});
+        emit taskChanged(); // queuedTasks
         return;
     }
     beginAction(doneAction, args, needsLicenses);
@@ -420,18 +424,80 @@ void SdkManager::runSdkmanager(const QStringList &arguments, bool autoAcceptLice
         m_log->error(tr("sdkmanager not found. Install the command-line tools first."));
         m_pendingAction.clear();
         m_actionQueue.clear();
+        setTask({});
         return;
     }
     m_autoAcceptLicenses = autoAcceptLicenses;
     m_pendingOutput.clear();
+    if (m_pendingAction == QLatin1String("licenses"))
+        setTask(titleFor(m_doneAction, m_nextArgs), tr("Accepting licenses …"));
+    else
+        setTask(titleFor(m_pendingAction, arguments));
     QStringList args = arguments;
     if (m_settings->channel() > 0 && !args.contains(QStringLiteral("--licenses")))
         args << QStringLiteral("--channel=%1").arg(m_settings->channel());
     m_runner->run(tool, args, m_settings->sdkPath());
 }
 
+void SdkManager::setTask(const QString &title, const QString &detail, int progress)
+{
+    if (title == m_taskTitle && detail == m_taskDetail && progress == m_taskProgress)
+        return;
+    m_taskTitle = title;
+    m_taskDetail = title.isEmpty() ? QString() : detail;
+    m_taskProgress = title.isEmpty() ? -1 : progress;
+    emit taskChanged();
+}
+
+QString SdkManager::titleFor(const QString &action, const QStringList &args) const
+{
+    QStringList paths = args;
+    paths.removeAll(QStringLiteral("--uninstall"));
+    const auto what = [&](const QString &one, const QString &many) {
+        return paths.size() == 1 ? one.arg(paths.first()) : many.arg(paths.size());
+    };
+    if (action == QLatin1String("list"))
+        return tr("Loading the package list");
+    if (action.isEmpty() || action == QLatin1String("licenses"))
+        return tr("Accepting SDK licenses");
+    if (action == QLatin1String("update"))
+        return tr("Updating SDK packages");
+    if (action.startsWith(QLatin1String("install:")))
+        return tr("Installing %1").arg(action.mid(8));
+    if (action.startsWith(QLatin1String("uninstall:")))
+        return tr("Removing %1").arg(action.mid(10));
+    if (action == QLatin1String("installBatch"))
+        return what(tr("Installing %1"), tr("Installing %1 packages"));
+    if (action == QLatin1String("uninstallBatch"))
+        return what(tr("Removing %1"), tr("Removing %1 packages"));
+    return tr("Working on the SDK");
+}
+
 void SdkManager::onRunnerOutput(const QString &text)
 {
+    // sdkmanager redraws "[====    ] 45% Downloading x.zip..." with \r; the
+    // newest piece of a chunk is the current state.
+    // (--list prints the package table: no detail there.)
+    if (!m_taskTitle.isEmpty() && !m_extractingTools && m_pendingAction != QLatin1String("list")) {
+        static const QRegularExpression bar(QStringLiteral("^\\[[=\\s]*\\]\\s*"));
+        static const QRegularExpression pct(QStringLiteral("(\\d{1,3})%\\s*(.*)$"));
+        const QStringList parts = text.split(QRegularExpression(QStringLiteral("[\\r\\n]")), Qt::SkipEmptyParts);
+        for (auto it = parts.crbegin(); it != parts.crend(); ++it) {
+            QString line = it->trimmed();
+            line.remove(bar);
+            if (line.isEmpty())
+                continue;
+            const auto m = pct.match(line);
+            if (m.hasMatch()) {
+                const QString what = m.captured(2).trimmed();
+                setTask(m_taskTitle, what.isEmpty() ? m_taskDetail : what, qBound(0, m.captured(1).toInt(), 100));
+            } else if (!line.contains(QLatin1String("(y/N)"), Qt::CaseInsensitive)
+                       && !line.startsWith(QLatin1String("Warning"))) {
+                setTask(m_taskTitle, line.left(160), m_taskProgress);
+            }
+            break;
+        }
+    }
     if (!m_autoAcceptLicenses)
         return;
     m_pendingOutput += text;
@@ -621,6 +687,8 @@ void SdkManager::applyParsedPackages()
 
 void SdkManager::onRunnerFinished(int exitCode, const QString &output)
 {
+    const QString finishedTitle = m_taskTitle;
+    setTask({}); // the next action, if any, sets its own
     if (m_extractingTools) {
         m_extractingTools = false;
         QFile::remove(m_downloadFilePath);
@@ -683,7 +751,7 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
     }
 
     if (exitCode != 0) {
-        m_log->error(tr("Command failed (exit %1): %2").arg(exitCode).arg(action));
+        m_log->error(tr("Failed (exit %1): %2").arg(exitCode).arg(finishedTitle));
         startNextAction();
         return;
     }
@@ -697,7 +765,7 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
     if (action.startsWith(QLatin1String("install:")) || action.startsWith(QLatin1String("uninstall:"))
         || action == QLatin1String("update") || action == QLatin1String("installBatch")
         || action == QLatin1String("uninstallBatch")) {
-        m_log->info(tr("Done: %1").arg(action));
+        m_log->info(tr("Done: %1").arg(finishedTitle));
         startNextAction();
     }
 }
@@ -732,6 +800,7 @@ void SdkManager::installCmdlineTools()
         onDownloadFinished();
     });
     m_log->info(tr("Downloading command-line tools from %1 …").arg(url.toString()));
+    setTask(tr("Downloading the command-line tools"), url.fileName(), 0);
 }
 
 void SdkManager::onDownloadProgress(qint64 received, qint64 total)
@@ -740,6 +809,7 @@ void SdkManager::onDownloadProgress(qint64 received, qint64 total)
     if (progress != m_downloadProgress) {
         m_downloadProgress = progress;
         emit downloadProgressChanged();
+        setTask(m_taskTitle, tr("%1 of %2 MB").arg(received / 1048576).arg(total / 1048576), progress);
     }
 }
 
@@ -757,6 +827,7 @@ void SdkManager::onDownloadFinished()
     if (!ok) {
         m_log->error(tr("Download failed."));
         QFile::remove(m_downloadFilePath);
+        setTask({});
         return;
     }
 
@@ -766,6 +837,7 @@ void SdkManager::onDownloadFinished()
     const QString sdk = m_settings->sdkPath();
     m_extractingTools = true;
     m_log->info(tr("Extracting command-line tools into %1 …").arg(sdk));
+    setTask(tr("Extracting the command-line tools"), sdk);
 
 #ifdef Q_OS_WIN
     // PowerShell Expand-Archive; the zip contains a top-level "cmdline-tools" dir.

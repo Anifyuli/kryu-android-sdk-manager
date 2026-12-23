@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.3.2
+Version:        0.4.0
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -73,6 +73,12 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.4.0-1
+- Progress panel for downloads, installs and updates; progress in kryu too
+- Confirmation before updating, installing, removing, rebooting and deleting
+- Consistent status pills; installed SDK groups stand out
+- No QFSFileEngine warnings without an SDK
+
 * Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.3.2-1
 - Fix the installed app failing to start (Module "Kryu" contains no type named "Main")
 

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(kryu-android-sdk-manager
-    VERSION 0.3.2
+    VERSION 0.4.0
     DESCRIPTION "Android SDK & emulator manager without Android Studio"
     LANGUAGES CXX
 )
@@ -97,6 +97,8 @@ qt_add_qml_module(kryu-android-sdk-manager
         qml/components/MCheckbox.qml
         qml/components/MSegmented.qml
         qml/components/MToolTip.qml
+        qml/components/MConfirmDialog.qml
+        qml/components/TaskPanel.qml
         qml/components/MFileDialog.qml
         qml/components/MFolderDialog.qml
         qml/components/KryuFileChooser.qml

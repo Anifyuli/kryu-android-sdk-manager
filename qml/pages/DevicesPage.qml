@@ -10,6 +10,20 @@ Item {
     id: page
 
     property string selSerial: ""
+
+    function confirmReboot(mode, label) {
+        const serial = page.selSerial
+        AppState.confirm({
+            title: label + "?",
+            text: mode === "" ? qsTr("The device restarts; unsaved work in its apps is lost.")
+                              : qsTr("The device restarts into %1 and leaves Android until you boot it again.").arg(mode),
+            details: [page.dev ? [page.dev.manufacturer, page.dev.model, serial].filter(x => x).join(" · ") : serial],
+            confirmText: label,
+            glyph: Theme.iconCodes.power,
+            danger: mode !== "",
+            onAccepted: () => adbManager.reboot(serial, mode)
+        })
+    }
     readonly property var dev: adbManager.devices.find(d => d.serial === selSerial) || null
     readonly property bool online: dev !== null && dev.state === "device"
 
@@ -415,9 +429,9 @@ Item {
                         onClicked: rebootMenu.popup(rebootBtn, 0, rebootBtn.height)
                         Menu {
                             id: rebootMenu
-                            MenuItem { text: qsTr("Reboot"); onTriggered: adbManager.reboot(page.selSerial, "") }
-                            MenuItem { text: qsTr("Reboot to recovery"); onTriggered: adbManager.reboot(page.selSerial, "recovery") }
-                            MenuItem { text: qsTr("Reboot to bootloader"); onTriggered: adbManager.reboot(page.selSerial, "bootloader") }
+                            MenuItem { text: qsTr("Reboot"); onTriggered: page.confirmReboot("", text) }
+                            MenuItem { text: qsTr("Reboot to recovery"); onTriggered: page.confirmReboot("recovery", text) }
+                            MenuItem { text: qsTr("Reboot to bootloader"); onTriggered: page.confirmReboot("bootloader", text) }
                         }
                     }
                 }

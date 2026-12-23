@@ -37,6 +37,13 @@ class SdkManager : public QObject
     // User update sites from repositories.cfg: { name, url, enabled }
     Q_PROPERTY(QVariantList userSites READ userSites NOTIFY sitesChanged)
     Q_PROPERTY(int downloadProgress READ downloadProgress NOTIFY downloadProgressChanged)
+    // What the SDK is doing now, for the progress panel: a title ("Installing
+    // platforms/android-36"), the latest sdkmanager line, its percentage (-1
+    // when unknown) and how many actions wait behind it. Empty title = idle.
+    Q_PROPERTY(QString taskTitle READ taskTitle NOTIFY taskChanged)
+    Q_PROPERTY(QString taskDetail READ taskDetail NOTIFY taskChanged)
+    Q_PROPERTY(int taskProgress READ taskProgress NOTIFY taskChanged)
+    Q_PROPERTY(int queuedTasks READ queuedTasks NOTIFY taskChanged)
     Q_PROPERTY(QVariantList installed READ installed NOTIFY packagesChanged)
     Q_PROPERTY(QVariantList available READ available NOTIFY packagesChanged)
     Q_PROPERTY(QVariantList updates READ updates NOTIFY packagesChanged)
@@ -78,6 +85,7 @@ signals:
     void statusChanged();
     void packagesChanged();
     void downloadProgressChanged();
+    void taskChanged();
     void sitesChanged();
 
 private:
@@ -92,6 +100,8 @@ private:
     void enqueueAction(const QString &doneAction, const QStringList &args, bool needsLicenses);
     void beginAction(const QString &doneAction, const QStringList &args, bool needsLicenses);
     void startNextAction();
+    void setTask(const QString &title, const QString &detail = {}, int progress = -1);
+    QString titleFor(const QString &action, const QStringList &args) const;
 
     AppSettings *m_settings;
     CommandRunner *m_runner;
@@ -114,4 +124,14 @@ private:
     QString m_downloadFilePath;
     int m_downloadProgress = -1;
     bool m_extractingTools = false;
+
+    QString m_taskTitle;
+    QString m_taskDetail;
+    int m_taskProgress = -1;
+
+public:
+    QString taskTitle() const { return m_taskTitle; }
+    QString taskDetail() const { return m_taskDetail; }
+    int taskProgress() const { return m_taskProgress; }
+    int queuedTasks() const { return int(m_actionQueue.size()); }
 };

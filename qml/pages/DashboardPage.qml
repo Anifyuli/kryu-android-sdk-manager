@@ -250,10 +250,8 @@ Item {
                     }
                     MChip {
                         readonly property bool ok: page.sys.accel ? page.sys.accel.ok : false
-                        glyph: ok ? Theme.iconCodes.checkCircle : Theme.iconCodes.warningIcon
                         text: page.sys.accel ? page.sys.accel.label : ""
-                        chipColor: ok ? Theme.successContainer : Theme.warningContainer
-                        textColor: ok ? Theme.textOnSuccessContainer : Theme.textOnTertiaryContainer
+                        tone: ok ? "success" : "warning"
                         ToolTip.visible: accelHover.hovered && page.sys.accel && page.sys.accel.hint !== ""
                         ToolTip.text: page.sys.accel ? page.sys.accel.hint : ""
                         HoverHandler { id: accelHover }

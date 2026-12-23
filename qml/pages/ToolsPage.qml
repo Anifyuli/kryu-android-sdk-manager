@@ -32,10 +32,29 @@ Item {
     function installSdkTool(name) {
         if (name === "sdkmanager" || name === "avdmanager")
             sdkManager.installCmdlineTools()
-        else if (page.sdkPackageFor[name])
-            sdkManager.install(page.sdkPackageFor[name])
-        else // aapt2 / apksigner live in build-tools: pick a version there
+        else if (page.sdkPackageFor[name]) {
+            const pkg = page.sdkPackageFor[name]
+            AppState.confirm({
+                title: qsTr("Install %1?").arg(pkg),
+                text: qsTr("%1 comes with this SDK package. It is downloaded into the SDK folder; installing accepts its license.").arg(name),
+                details: [pkg],
+                confirmText: qsTr("Install"),
+                glyph: Theme.iconCodes.download,
+                onAccepted: () => sdkManager.install(pkg)
+            })
+        } else // aapt2 / apksigner live in build-tools: pick a version there
             AppState.currentPage = 1
+    }
+
+    function installTool(name) {
+        AppState.confirm({
+            title: qsTr("Install %1?").arg(name),
+            text: qsTr("Kryu runs this command. It may ask for your password in a separate window."),
+            details: [toolDetector.installCommand(name)],
+            confirmText: qsTr("Install"),
+            glyph: Theme.iconCodes.download,
+            onAccepted: () => toolDetector.install(name)
+        })
     }
 
 
@@ -68,8 +87,15 @@ Item {
                     if (inst.available)
                         appSettings.installer = inst.id
                     else if (inst.bootstrap !== "") {
-                        bootstrapDialog.installer = inst
-                        bootstrapDialog.open()
+                        AppState.confirm({
+                            title: qsTr("Install %1?").arg(inst.label),
+                            text: qsTr("%1 is not installed. Kryu will run its official installer:").arg(inst.label)
+                                  + (inst.id === "mise" ? " " + qsTr("After installing mise, activate it in your shell (e.g. `mise activate fish`) so terminals see the tools too.") : ""),
+                            details: [inst.bootstrap],
+                            confirmText: qsTr("Install"),
+                            glyph: Theme.iconCodes.download,
+                            onAccepted: () => toolDetector.bootstrapInstaller(inst.id)
+                        })
                     } else {
                         currentIndex = Math.max(0, ids.indexOf(toolDetector.installer))
                     }
@@ -171,7 +197,7 @@ Item {
                                     busy: toolDetector.installing === modelData.name
                                     enabled: sdk ? !sdkManager.busy : toolDetector.installing === ""
                                     onClicked: sdk ? page.installSdkTool(modelData.name)
-                                                   : toolDetector.install(modelData.name)
+                                                   : page.installTool(modelData.name)
                                     ToolTip.visible: hovered && !sdk
                                     ToolTip.delay: 500
                                     ToolTip.text: sdk ? "" : toolDetector.installCommand(modelData.name)
@@ -180,43 +206,6 @@ Item {
                         }
                     }
                 }
-            }
-        }
-    }
-
-    Dialog {
-        id: bootstrapDialog
-        property var installer: ({ label: "", bootstrap: "" })
-        modal: true
-        anchors.centerIn: Overlay.overlay
-        width: 520
-        title: qsTr("Install %1?").arg(installer.label)
-        standardButtons: Dialog.Ok | Dialog.Cancel
-        onAccepted: toolDetector.bootstrapInstaller(installer.id)
-
-        contentItem: ColumnLayout {
-            spacing: 10
-            Text {
-                text: qsTr("%1 is not installed. Kryu will run its official installer:").arg(bootstrapDialog.installer.label)
-                color: Theme.textOnSurface
-                wrapMode: Text.WordWrap
-                Layout.fillWidth: true
-            }
-            Text {
-                text: bootstrapDialog.installer.bootstrap
-                color: Theme.primary
-                font.family: Theme.monoFamily
-                font.pixelSize: Theme.fontSizeSmall
-                wrapMode: Text.WrapAnywhere
-                Layout.fillWidth: true
-            }
-            Text {
-                text: qsTr("After installing mise, activate it in your shell (e.g. `mise activate fish`) so terminals see the tools too.")
-                visible: bootstrapDialog.installer.id === "mise"
-                color: Theme.textOnSurfaceVariant
-                font.pixelSize: Theme.fontSizeSmall
-                wrapMode: Text.WordWrap
-                Layout.fillWidth: true
             }
         }
     }

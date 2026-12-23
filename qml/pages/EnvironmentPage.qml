@@ -6,6 +6,18 @@ import Kryu
 Item {
     id: page
 
+    // Shell profiles are the user's files: say which ones change.
+    function confirmApply(shells, apply) {
+        AppState.confirm({
+            title: qsTr("Update %1 shell profile(s)?").arg(shells.length),
+            text: qsTr("Kryu writes ANDROID_HOME, PATH and the other variables between its own marker lines, replacing an earlier Kryu block. The rest of each file stays as it is. Open a new terminal afterwards."),
+            details: shells.map(s => s.label + ":  " + s.profile),
+            confirmText: qsTr("Apply"),
+            glyph: Theme.iconCodes.terminal,
+            onAccepted: apply
+        })
+    }
+
     property var selectedShells: ({})
     property string previewShell: "bash"
 
@@ -22,9 +34,9 @@ Item {
     Component.onCompleted: resetSelection()
 
     function statusChip(status) {
-        if (status === "ok") return { text: qsTr("Active"), bg: Theme.successContainer, fg: Theme.textOnSuccessContainer }
-        if (status === "differs") return { text: qsTr("Different value"), bg: Theme.warningContainer, fg: Theme.textOnTertiaryContainer }
-        return { text: qsTr("Not set in session"), bg: Theme.surfaceContainerHigh, fg: Theme.textOnSurfaceVariant }
+        if (status === "ok") return { text: qsTr("Active"), tone: "success" }
+        if (status === "differs") return { text: qsTr("Different value"), tone: "warning" }
+        return { text: qsTr("Not set in session"), tone: "neutral" }
     }
 
     Flickable {
@@ -104,7 +116,7 @@ Item {
                                 Layout.fillWidth: true
                             }
                         }
-                        MChip { text: chip.text; chipColor: chip.bg; textColor: chip.fg }
+                        MChip { text: chip.text; tone: chip.tone }
                     }
                 }
                 Repeater {
@@ -132,8 +144,7 @@ Item {
                         MChip {
                             readonly property var chip: page.statusChip(modelData.inPath ? "ok" : "unset")
                             text: modelData.inPath ? qsTr("In PATH") : qsTr("Not in PATH")
-                            chipColor: chip.bg
-                            textColor: chip.fg
+                            tone: chip.tone
                         }
                     }
                 }
@@ -229,14 +240,12 @@ Item {
                         MChip {
                             visible: !modelData.installed
                             text: qsTr("Not installed")
-                            chipColor: Theme.surfaceContainerHigh
-                            textColor: Theme.textOnSurfaceVariant
+                            tone: "neutral"
                         }
                         MChip {
                             visible: modelData.configured
                             text: qsTr("Configured")
-                            chipColor: Theme.successContainer
-                            textColor: Theme.textOnSuccessContainer
+                            tone: "success"
                         }
                     }
                 }
@@ -248,15 +257,18 @@ Item {
                         variant: "filled"
                         enabled: Object.values(page.selectedShells).some(v => v)
                         onClicked: {
-                            for (const shell of envManager.shells)
-                                if (page.selectedShells[shell.id] === true)
+                            const shells = envManager.shells.filter(s => page.selectedShells[s.id] === true)
+                            page.confirmApply(shells, () => {
+                                for (const shell of shells)
                                     envManager.applyToShell(shell.id)
+                            })
                         }
                     }
                     MButton {
                         text: qsTr("Apply to All Installed")
                         variant: "tonal"
-                        onClicked: envManager.applyAll()
+                        onClicked: page.confirmApply(envManager.shells.filter(s => s.installed),
+                                                     () => envManager.applyAll())
                     }
                 }
             }

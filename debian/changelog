@@ -1,3 +1,12 @@
+kryu-android-sdk-manager (0.4.0-1) unstable; urgency=medium
+
+  * Progress panel for downloads, installs and updates; progress in kryu too.
+  * Confirmation before updating, installing, removing, rebooting and deleting.
+  * Consistent status pills; installed SDK groups stand out.
+  * No QFSFileEngine warnings without an SDK.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Thu, 24 Dec 2026 02:00:00 +0700
+
 kryu-android-sdk-manager (0.3.2-1) unstable; urgency=high
 
   * Fix the installed app failing to start (Module "Kryu" contains no type named "Main").

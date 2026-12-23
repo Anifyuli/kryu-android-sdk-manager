@@ -118,7 +118,18 @@ ApplicationWindow {
     Connections {
         target: AppState
         function onOpenStarterPack() { starterPack.open() }
+        function onConfirmRequested(opts) {
+            confirmDialog.heading = opts.title || ""
+            confirmDialog.text = opts.text || ""
+            confirmDialog.details = opts.details || []
+            confirmDialog.confirmText = opts.confirmText || qsTr("Continue")
+            confirmDialog.danger = !!opts.danger
+            confirmDialog.glyph = opts.glyph || (opts.danger ? Theme.iconCodes.delete : Theme.iconCodes.warningIcon)
+            confirmDialog.onConfirm = opts.onAccepted || null
+            confirmDialog.open()
+        }
     }
+    MConfirmDialog { id: confirmDialog }
     // No SDK yet (no command-line tools): open the Starter Pack at every
     // start until one is set up. Otherwise offer it once, on the first run,
     // when something essential (platform-tools, a platform, …) is missing.
@@ -350,5 +361,16 @@ ApplicationWindow {
         }
     }
 
+    }
+
+    // Running work, in the bottom-right corner above the pages.
+    TaskPanel {
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.rightMargin: 20
+        // The SDK Packages page has a selection bar along the bottom.
+        anchors.bottomMargin: AppState.currentPage === 1 ? 96 : 20
+        Behavior on anchors.bottomMargin { NumberAnimation { duration: 160 } }
+        z: 10
     }
 }

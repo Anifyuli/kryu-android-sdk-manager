@@ -207,8 +207,14 @@ Item {
                                     ToolTip.visible: hovered && !enabled
                                     ToolTip.text: qsTr("Stop the emulator before deleting it")
                                     onClicked: {
-                                        deleteDialog.name = modelData.name
-                                        deleteDialog.open()
+                                        const name = modelData.name
+                                        AppState.confirm({
+                                            title: qsTr("Delete emulator '%1'?").arg(name),
+                                            text: qsTr("Its disk, snapshots and settings are deleted. This cannot be undone."),
+                                            confirmText: qsTr("Delete"),
+                                            danger: true,
+                                            onAccepted: () => avdManager.deleteAvd(name)
+                                        })
                                     }
                                 }
                             }
@@ -511,25 +517,6 @@ Item {
                                                   : avdManager.launchAvd(infoDialog.avd.name)
                 }
             }
-        }
-    }
-
-    Dialog {
-        id: deleteDialog
-        property string name: ""
-        modal: true
-        title: qsTr("Delete AVD")
-        anchors.centerIn: Overlay.overlay
-        width: 460
-        standardButtons: Dialog.Yes | Dialog.No
-        onAccepted: avdManager.deleteAvd(name)
-
-        contentItem: Text {
-            text: qsTr("Delete emulator '%1'? This cannot be undone.").arg(deleteDialog.name)
-            color: Theme.textOnSurface
-            font.pixelSize: Theme.fontSizeBody
-            wrapMode: Text.WordWrap
-            width: 380
         }
     }
 

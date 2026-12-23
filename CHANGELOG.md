@@ -6,6 +6,27 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23
+
+### Added
+- Progress panel: downloads, installs, updates and tool installs show what is
+  happening, with the percentage and file from `sdkmanager` and how many
+  actions wait in the queue. `kryu sdk install`, `update` and `starter` show
+  the same progress in the terminal.
+- Confirmation before actions that change things: updating, installing and
+  removing SDK packages, installing tools, writing shell profiles, rebooting a
+  device and deleting an emulator. Each lists what it touches.
+
+### Changed
+- Status pills look the same everywhere: green with a check for installed or
+  active, amber with an arrow for updates, outlined for not installed.
+- SDK Packages: groups with installed packages are tinted and marked with a
+  green stripe ("2 of 4 installed"), installed rows too; amber for updates.
+
+### Fixed
+- No more `QFSFileEngine::open: No file name specified` warnings when no
+  SDK is set up yet.
+
 ## [0.3.2] - 2026-12-23
 
 ### Fixed
@@ -120,6 +141,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.4.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.4.0
 [0.3.2]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.3.2
 [0.3.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.3.1
 [0.3.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.3.0

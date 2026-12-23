@@ -267,7 +267,14 @@ Item {
                 text: qsTr("Update All")
                 variant: "tonal"
                 enabled: !sdkManager.busy && sdkManager.cmdlineToolsInstalled && sdkManager.updates.length > 0
-                onClicked: sdkManager.update()
+                onClicked: AppState.confirm({
+                    title: qsTr("Update %1 package(s)?").arg(sdkManager.updates.length),
+                    text: qsTr("Kryu downloads the newest revision of each and accepts their licenses. Running emulators may need a restart afterwards."),
+                    details: sdkManager.updates.map(p => p.path + "  →  " + (p.version || "")),
+                    confirmText: qsTr("Update All"),
+                    glyph: Theme.iconCodes.download,
+                    onAccepted: () => sdkManager.update()
+                })
             }
             MButton {
                 text: qsTr("Refresh")
@@ -341,7 +348,25 @@ Item {
 
                         width: ListView.view.width
                         height: isGroup ? 48 : 52
-                        color: hover.hovered ? Theme.surfaceContainerHigh : "transparent"
+                        // Something is installed here: a group gets a green
+                        // stripe and a light tint, so it stands out closed too.
+                        readonly property bool hasInstalled: isGroup ? modelData.installed > 0
+                                                                     : modelData.status !== "available"
+                        color: hover.hovered ? Theme.surfaceContainerHigh
+                             : isGroup && hasInstalled ? Qt.rgba(Theme.successContainer.r, Theme.successContainer.g,
+                                                                 Theme.successContainer.b, 0.35)
+                             : "transparent"
+
+                        Rectangle {
+                            visible: rowItem.hasInstalled
+                            x: rowItem.modelData.depth * 28
+                            width: 3
+                            height: parent.height - 12
+                            anchors.verticalCenter: parent.verticalCenter
+                            radius: 2
+                            color: rowItem.modelData.status === "update"
+                                   || (rowItem.isGroup && rowItem.modelData.updates > 0) ? Theme.warning : Theme.success
+                        }
 
                         HoverHandler { id: hover }
                         TapHandler {
@@ -422,17 +447,13 @@ Item {
                                            : (rowItem.modelData.installed > 0 ? "installed" : "available"))
                                         : rowItem.modelData.status
                                     text: rowItem.isGroup
-                                          ? (rowItem.modelData.updates > 0 ? qsTr("Update available")
+                                          ? (rowItem.modelData.updates > 0
+                                             ? qsTr("%1 update(s)").arg(rowItem.modelData.updates)
                                              : (rowItem.modelData.installed > 0
-                                                ? qsTr("%1 installed").arg(rowItem.modelData.installed)
+                                                ? qsTr("%1 of %2 installed").arg(rowItem.modelData.installed).arg(rowItem.modelData.total)
                                                 : qsTr("Not installed")))
                                           : page.statusName(status)
-                                    chipColor: status === "installed" ? Theme.secondaryContainer
-                                             : status === "update" ? Theme.tertiaryContainer : "transparent"
-                                    textColor: status === "installed" ? Theme.textOnSecondaryContainer
-                                             : status === "update" ? Theme.textOnTertiaryContainer
-                                             : Theme.textOnSurfaceVariant
-                                    horizontalPadding: status === "available" ? 0 : 10
+                                    tone: status === "installed" ? "success" : status === "update" ? "update" : "neutral"
                                 }
                             }
                         }
@@ -677,8 +698,15 @@ Item {
                     variant: "outlined"
                     enabled: !sdkManager.busy && page.selectedPaths(false).length > 0
                     onClicked: {
-                        sdkManager.uninstallMany(page.selectedPaths(false))
-                        page.selected = ({})
+                        const paths = page.selectedPaths(false)
+                        AppState.confirm({
+                            title: qsTr("Remove %1 package(s)?").arg(paths.length),
+                            text: qsTr("They are deleted from the SDK folder. Projects or emulators that use them stop working until you install them again."),
+                            details: paths,
+                            confirmText: qsTr("Remove"),
+                            danger: true,
+                            onAccepted: () => { sdkManager.uninstallMany(paths); page.selected = ({}) }
+                        })
                     }
                 }
                 MButton {
@@ -690,8 +718,15 @@ Item {
                     variant: "filled"
                     enabled: !sdkManager.busy && page.selectedPaths(true).length > 0
                     onClicked: {
-                        sdkManager.installMany(page.selectedPaths(true))
-                        page.selected = ({})
+                        const paths = page.selectedPaths(true)
+                        AppState.confirm({
+                            title: text + "?",
+                            text: qsTr("%1 package(s) are downloaded into the SDK folder; installing accepts their licenses.").arg(paths.length),
+                            details: paths,
+                            confirmText: text,
+                            glyph: Theme.iconCodes.download,
+                            onAccepted: () => { sdkManager.installMany(paths); page.selected = ({}) }
+                        })
                     }
                 }
             }

@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec 23 19:00:00 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 0.4.0:
+  * Progress panel for downloads, installs and updates; progress in kryu too
+  * Confirmation before updating, installing, removing, rebooting and deleting
+  * Consistent status pills; installed SDK groups stand out
+  * No QFSFileEngine warnings without an SDK
+
+-------------------------------------------------------------------
 Wed Dec 23 18:00:00 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 0.3.2:

@@ -267,6 +267,7 @@ Dialog {
                                 MChip {
                                     visible: row.isInstalled
                                     text: qsTr("Installed")
+                                    tone: "success"
                                 }
                             }
                             Text {
