@@ -2,7 +2,7 @@
   <img src="resources/icons/png/kryu-128.png" width="96" alt="Kryu icon">
 </p>
 
-<h1 align="center">Kryu — Android SDK Manager</h1>
+<h1 align="center">Kryu: Android SDK Manager</h1>
 
 <p align="center">
   Manage the Android SDK, emulators and devices without Android Studio.<br>
@@ -10,9 +10,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager"></a>
-  <a href="https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/"><img alt="Copr" src="https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/package/kryu-android-sdk-manager/status_image/last_build.png"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?logo=github"></a>
+  <a href="https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/"><img alt="Copr version" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcopr.fedorainfracloud.org%2Fapi_3%2Fpackage%3Fownername%3Danifyuliansyah%26projectname%3Dkryu-android-sdk-manager%26packagename%3Dkryu-android-sdk-manager%26with_latest_succeeded_build%3DTrue&query=%24.builds.latest_succeeded.source_package.version&label=Copr&logo=fedora&color=51a2da"></a>
+  <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="OBS builds" src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fbuild.opensuse.org%2Fprojects%2Fhome%3Ashukaku%2Fpackages%2Fkryu-android-sdk-manager%2Fbadge.svg%3Ftype%3Dpercent&query=%2F%2F*%5Blocal-name()%3D%27text%27%5D%5Blast()%5D&label=OBS&logo=opensuse&color=73ba25"></a>
+  <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/actions/workflows/release.yml"><img alt="Release build" src="https://img.shields.io/github/actions/workflow/status/Anifyuli/kryu-android-sdk-manager/release.yml?label=installers&logo=githubactions&logoColor=white"></a>
+  <br>
+  <img alt="Linux" src="https://img.shields.io/badge/Linux-supported-FCC624?logo=linux&logoColor=black">
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-x64%20%7C%20arm64-0078D6?logo=windows&logoColor=white">
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-universal-000000?logo=apple&logoColor=white">
+  <img alt="Qt 6" src="https://img.shields.io/badge/Qt-6-41CD52?logo=qt&logoColor=white">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/Anifyuli/kryu-android-sdk-manager"></a>
 </p>
 
 Kryu is a desktop app for installing and managing the **Android SDK, system
@@ -66,6 +73,23 @@ never changes Studio's own settings.
 - English and Indonesian.
 
 ## Install
+
+### Packaging status
+
+| Distribution | Status | Source |
+|---|---|---|
+| Fedora 43–45, EPEL 9–10 | <a href="https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/"><img alt="Copr" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcopr.fedorainfracloud.org%2Fapi_3%2Fpackage%3Fownername%3Danifyuliansyah%26projectname%3Dkryu-android-sdk-manager%26packagename%3Dkryu-android-sdk-manager%26with_latest_succeeded_build%3DTrue&query=%24.builds.latest_succeeded.source_package.version&label=Copr&logo=fedora&color=51a2da"></a> <img alt="Copr build" src="https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/package/kryu-android-sdk-manager/status_image/last_build.png"> | Copr |
+| openSUSE Tumbleweed | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Tumbleweed" src="https://img.shields.io/obs/home:shukaku/kryu-android-sdk-manager/openSUSE_Tumbleweed/x86_64?label=Tumbleweed"></a> | OBS |
+| openSUSE Slowroll | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Slowroll" src="https://img.shields.io/obs/home:shukaku/kryu-android-sdk-manager/openSUSE_Slowroll/x86_64?label=Slowroll"></a> | OBS |
+| openSUSE Leap 16.1 | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Leap 16.1" src="https://img.shields.io/obs/home:shukaku/kryu-android-sdk-manager/16.1/x86_64?label=Leap%2016.1"></a> | OBS |
+| Debian 13 | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Debian 13" src="https://img.shields.io/obs/home:shukaku/kryu-android-sdk-manager/Debian_13/x86_64?label=Debian%2013"></a> | OBS |
+| Debian Testing | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Debian Testing" src="https://img.shields.io/obs/home:shukaku/kryu-android-sdk-manager/Debian_Testing/x86_64?label=Debian%20Testing"></a> | OBS |
+| Debian Unstable | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Debian Unstable" src="https://img.shields.io/obs/home:shukaku/kryu-android-sdk-manager/Debian_Unstable/x86_64?label=Debian%20Unstable"></a> | OBS |
+| Ubuntu 26.04 | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Ubuntu 26.04" src="https://img.shields.io/obs/home:shukaku/kryu-android-sdk-manager/xUbuntu_26.04/x86_64?label=Ubuntu%2026.04"></a> | OBS |
+| Ubuntu 26.10 | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Ubuntu 26.10" src="https://img.shields.io/obs/home:shukaku/kryu-android-sdk-manager/xUbuntu_26.10/x86_64?label=Ubuntu%2026.10"></a> | OBS |
+| Windows, macOS | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=release"></a> <img alt="Downloads" src="https://img.shields.io/github/downloads/Anifyuli/kryu-android-sdk-manager/total"> | GitHub Releases |
+
+OBS builds every repository from the same `master` source, so they share the Copr version.
 
 ### Fedora, RHEL/EPEL (Copr)
 
