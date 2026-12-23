@@ -1,7 +1,7 @@
 Source: kryu-android-sdk-manager
 Section: devel
 Priority: optional
-Maintainer: Anifyuli <anifyuli@users.noreply.github.com>
+Maintainer: Anifyuli <anifyuliansyah@gmail.com>
 Build-Depends: cmake,
                debhelper-compat (= 13),
                qt6-base-dev,

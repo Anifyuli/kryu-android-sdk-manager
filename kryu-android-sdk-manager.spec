@@ -64,10 +64,10 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
-* Wed Dec 23 2026 Anifyuli <anifyuli@users.noreply.github.com> - 0.2.0-1
+* Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.2.0-1
 - New kryu command-line tool (sdk, avd, devices)
 - Pop-out device window gets its own taskbar entry
 
-* Wed Dec 23 2026 Anifyuli <anifyuli@users.noreply.github.com> - 0.1.0-1
+* Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.1.0-1
 - First public release: SDK packages, AVD wizard, device mirroring with
   frames, floating device window, environment and tool setup

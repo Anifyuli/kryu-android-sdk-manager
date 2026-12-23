@@ -3,11 +3,11 @@ kryu-android-sdk-manager (0.2.0-1) unstable; urgency=medium
   * New kryu command-line tool (sdk, avd, devices).
   * Pop-out device window gets its own taskbar entry.
 
- -- Anifyuli <anifyuli@users.noreply.github.com>  Wed, 23 Dec 2026 19:00:00 +0700
+ -- Anifyuli <anifyuliansyah@gmail.com>  Wed, 23 Dec 2026 19:00:00 +0700
 
 kryu-android-sdk-manager (0.1.0-1) unstable; urgency=medium
 
   * First public release: SDK packages, AVD wizard, device mirroring with
     frames, floating device window, environment and tool setup.
 
- -- Anifyuli <anifyuli@users.noreply.github.com>  Wed, 23 Dec 2026 01:30:00 +0700
+ -- Anifyuli <anifyuliansyah@gmail.com>  Wed, 23 Dec 2026 01:30:00 +0700

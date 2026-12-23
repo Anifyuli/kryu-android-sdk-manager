@@ -1,12 +1,12 @@
 -------------------------------------------------------------------
-Wed Dec 23 12:00:00 UTC 2026 - Anifyuli <anifyuli@users.noreply.github.com>
+Wed Dec 23 12:00:00 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 0.2.0:
   * New kryu command-line tool (sdk, avd, devices)
   * Pop-out device window gets its own taskbar entry
 
 -------------------------------------------------------------------
-Tue Dec 22 18:30:00 UTC 2026 - Anifyuli <anifyuli@users.noreply.github.com>
+Tue Dec 22 18:30:00 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Initial package of Kryu 0.1.0: SDK packages, AVD wizard, device
   mirroring with frames, floating device window, environment and
