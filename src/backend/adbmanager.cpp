@@ -450,12 +450,21 @@ void AdbManager::parseDevices(const QString &output)
         // drop or a Kryu restart, put the device's own settings back.
         if (!m_known.contains(serial) && d.value(QStringLiteral("state")) == QLatin1String("device"))
             restoreAwake(serial);
-        if (d.value(QStringLiteral("state")) == QLatin1String("device") && !m_details.contains(serial))
+        // A booting emulator answers part of it (or nothing): ask again
+        // until the model, screen and AVD name are all known.
+        const QVariantMap known = m_details.value(serial);
+        const bool complete = !known.value(QStringLiteral("model")).toString().isEmpty()
+                              && known.contains(QStringLiteral("width"))
+                              && (!d.value(QStringLiteral("emulator")).toBool() || known.contains(QStringLiteral("avdName")));
+        if (d.value(QStringLiteral("state")) == QLatin1String("device") && !complete
+            && QDateTime::currentMSecsSinceEpoch() - m_detailsAsked.value(serial) > 8000)
             fetchDetails(serial);
     }
     // Forget details of devices that went away (they may come back changed).
     for (auto it = m_details.begin(); it != m_details.end();)
         it = seen.contains(it.key()) ? std::next(it) : m_details.erase(it);
+    for (auto it = m_detailsAsked.begin(); it != m_detailsAsked.end();)
+        it = seen.contains(it.key()) ? std::next(it) : m_detailsAsked.erase(it);
     for (const QString &serial : std::as_const(m_known))
         if (!seen.contains(serial))
             m_log->info(kLogSource, tr("Disconnected: %1").arg(serial));
@@ -474,7 +483,9 @@ void AdbManager::parseDevices(const QString &output)
 
 void AdbManager::fetchDetails(const QString &serial)
 {
-    m_details.insert(serial, {}); // fetch once
+    m_detailsAsked.insert(serial, QDateTime::currentMSecsSinceEpoch());
+    if (!m_details.contains(serial))
+        m_details.insert(serial, {});
     const QString script = QStringLiteral(
         "getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; "
         "getprop ro.build.version.sdk; getprop ro.product.cpu.abi; getprop ro.serialno; "

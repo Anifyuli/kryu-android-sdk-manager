@@ -6,6 +6,30 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-24
+
+### Changed
+- Updates: the dialog shows what's new, names your system and, on Linux,
+  updates Kryu with its package manager (dnf, zypper or apt, through pkexec)
+  then restarts it; Windows and macOS show the download's progress. **Later**,
+  **Skip this version**, and a setting to stop the reminders.
+- Settings › About: **What's new** shows this version's changes, from the
+  changelog built into Kryu (works offline).
+- Starting Kryu while it runs brings the running one forward instead of
+  opening a second one, and closing the main window quits Kryu, pop-out
+  window included.
+- The ring around a starting or stopping emulator turns smoothly (an arc
+  turned on the render thread instead of Material's busy indicator).
+
+### Fixed
+- A button's icon stayed tilted after its busy spinner stopped (e.g. after
+  **Check for updates**).
+- The pop-out device window has its own taskbar entry and icon, and shows
+  that icon in Alt+Tab (Plasma and other Wayland desktops): the packages now
+  install its `kryu-android-sdk-manager-device.desktop` and icon.
+- An emulator still booting when Kryu first saw it stayed listed as
+  `emulator-5554` (no AVD name, model or screen size) until Kryu restarted.
+
 ## [0.5.0] - 2026-12-24
 
 ### Added
@@ -247,6 +271,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.5.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.5.1
 [0.5.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.5.0
 [0.4.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.4.1
 [0.4.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.4.0

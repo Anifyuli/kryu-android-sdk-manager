@@ -267,13 +267,22 @@ Search the text, filter by source or level (Debug, Info, Warning, Error), or
   purple, indigo, blue, teal, green, yellow, orange, deep orange, pink), language (System, English, Español, Português, 中文, 日本語, 한국어,
   Bahasa Indonesia; switches at once), font, and the file chooser (Kryu's own
   dialog or your desktop's).
-- **About**: version, author and a link to the source on GitHub, and
-  updates:
-  - Windows and macOS installers from GitHub Releases: **Check for updates**,
-    then **Update now** downloads the new version, closes Kryu, installs it
-    and starts it again. Kryu also offers a new version once at start.
-  - Linux packages (Copr, OBS): Kryu tells you when a new version is out;
-    update with your package manager.
+- **About**: version (**What's new** shows its changes, offline), author
+  and a link to the source on GitHub, and updates. When a new version is out, Kryu opens the update dialog at start
+  (and **Update…** opens it any time): what's new in that version, your
+  system, then:
+  - Windows and macOS installers from GitHub Releases: **Update now**
+    downloads the new version (with a progress bar), closes Kryu, installs it
+    and starts it again.
+  - Linux packages (Copr, OBS): Kryu knows your system's package manager
+    (dnf, zypper or apt). **Update now** runs it (your password is asked by
+    the system), shows its output, then **Restart Kryu**. Copr and OBS
+    publish a few hours after GitHub: until then Kryu says the repository
+    doesn't have the new version yet. Without pkexec, Kryu shows the command
+    to copy.
+  - **Later** asks again at the next start, **Skip this version** waits for
+    the one after, and *Tell me when a new version is out* (also in About)
+    turns the dialog off.
   - Built from source: no check; update with `git pull` and rebuild.
 
 The `kryu` command-line tool reads these same settings; see

@@ -66,6 +66,7 @@ Item {
         spacing: 8
 
         Text {
+            id: glyphText
             visible: root.glyph !== "" || root.busy
             text: root.busy ? Theme.iconCodes.refresh : root.glyph
             color: root.contentColor
@@ -75,6 +76,9 @@ Item {
             RotationAnimator on rotation {
                 running: root.busy
                 from: 0; to: 360; duration: 900; loops: Animation.Infinite
+                // The spin leaves the icon at whatever angle it reached:
+                // put the glyph's own angle back.
+                onStopped: glyphText.rotation = Qt.binding(() => root.glyphRotation)
             }
         }
         Text {

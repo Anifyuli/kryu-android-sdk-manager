@@ -1283,11 +1283,34 @@ Click “Create Virtual Device” to add one.</source>
     </message>
 </context>
 <context>
+    <name>ChangelogDialog</name>
+    <message>
+        <location filename="../qml/components/ChangelogDialog.qml"/>
+        <source>What's new in Kryu %1</source>
+        <translation>Kryu %1 的新内容</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ChangelogDialog.qml"/>
+        <source>No notes for this version. See [all releases on GitHub](%1).</source>
+        <translation>此版本没有说明。查看 [GitHub 上的所有版本](%1)。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ChangelogDialog.qml"/>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+</context>
+<context>
     <name>CommandRunner</name>
     <message>
         <location filename="../src/backend/commandrunner.cpp"/>
         <source>Another command is still running.</source>
         <translation>仍有另一个命令正在运行。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/commandrunner.cpp"/>
+        <source>Failed to start process: %1</source>
+        <translation>无法启动进程：%1</translation>
     </message>
 </context>
 <context>
@@ -2530,46 +2553,6 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
-        <source>Kryu %1 is out</source>
-        <translation>Kryu %1 已发布</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Update it the way you installed it:</source>
-        <translation>请用你安装时的方式更新：</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>What's new</source>
-        <translation>新功能</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Update to Kryu %1?</source>
-        <translation>更新到 Kryu %1？</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Kryu downloads the new version from GitHub Releases, closes, installs it and starts again.</source>
-        <translation>Kryu 会从 GitHub Releases 下载新版本，关闭后安装，然后重新启动。</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Windows may ask for administrator rights.</source>
-        <translation>Windows 可能会要求管理员权限。</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>The old app is moved to the Trash.</source>
-        <translation>旧版应用会被移到废纸篓。</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Update now</source>
-        <translation>立即更新</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
         <source>Continue</source>
         <translation>继续</translation>
     </message>
@@ -3468,11 +3451,6 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
-        <source>Kryu %1 is available: update it with your package manager.</source>
-        <translation>Kryu %1 可用：请用你的软件包管理器更新。</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Downloading Kryu %1… %2%</source>
         <translation>正在下载 Kryu %1… %2%</translation>
     </message>
@@ -3498,16 +3476,6 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
-        <source>What's new</source>
-        <translation>新功能</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml"/>
-        <source>Update now</source>
-        <translation>立即更新</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Check for updates</source>
         <translation>检查更新</translation>
     </message>
@@ -3525,6 +3493,31 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Select Java Home</source>
         <translation>选择 Java 主目录</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Updating with the package manager…</source>
+        <translation>正在用包管理器更新…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu %1 is installed. Restart Kryu to use it.</source>
+        <translation>Kryu %1 已安装。重启 Kryu 即可使用。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update…</source>
+        <translation>更新…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Tell me when a new version is out</source>
+        <translation>有新版本时通知我</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>What's new</source>
+        <translation>新内容</translation>
     </message>
 </context>
 <context>
@@ -3955,6 +3948,16 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <source>Tool scan finished: %1 tools found.</source>
         <translation>工具扫描完成：找到 %1 个工具。</translation>
     </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Installed %1.</source>
+        <translation>已安装 %1。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Installing %1 failed (exit %2). See the log above.</source>
+        <translation>安装 %1 失败（退出码 %2）。请查看上面的日志。</translation>
+    </message>
 </context>
 <context>
     <name>ToolsPage</name>
@@ -4117,6 +4120,94 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     </message>
 </context>
 <context>
+    <name>UpdateDialog</name>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Kryu %1 is out</source>
+        <translation>Kryu %1 已发布</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>You have %1 on %2.</source>
+        <translation>当前版本 %1，系统 %2。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Loading what's new… or read it on [GitHub](%1).</source>
+        <translation>正在加载更新内容… 或在 [GitHub](%1) 上查看。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Update it with your package manager:</source>
+        <translation>用包管理器更新：</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Update it the way you installed it.</source>
+        <translation>按你安装时的方式更新。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Downloading Kryu %1… %2%</source>
+        <translation>正在下载 Kryu %1… %2%</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Installing; Kryu restarts when done.</source>
+        <translation>正在安装；完成后 Kryu 会重新启动。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Updating with the package manager…</source>
+        <translation>正在用包管理器更新…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Kryu %1 is installed. Restart Kryu to use it.</source>
+        <translation>Kryu %1 已安装。重启 Kryu 即可使用。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Tell me when a new version is out</source>
+        <translation>有新版本时通知我</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Skip this version</source>
+        <translation>跳过此版本</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Hide</source>
+        <translation>隐藏</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Later</source>
+        <translation>稍后</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Restart Kryu</source>
+        <translation>重启 Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Try again</source>
+        <translation>重试</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Update now</source>
+        <translation>立即更新</translation>
+    </message>
+</context>
+<context>
     <name>Updater</name>
     <message>
         <location filename="../src/updater.cpp"/>
@@ -4127,6 +4218,31 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <location filename="../src/updater.cpp"/>
         <source>Could not start the installer.</source>
         <translation>无法启动安装程序。</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Not updated: the password was not given.</source>
+        <translation>未更新：没有输入密码。</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>The package manager stopped with an error (code %1).</source>
+        <translation>包管理器出错停止（代码 %1）。</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Could not start pkexec.</source>
+        <translation>无法启动 pkexec。</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Your package repository doesn't have Kryu %1 yet (installed: %2). Try again later.</source>
+        <translation>你的软件源还没有 Kryu %1（已安装：%2）。请稍后再试。</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Read what's new on GitHub</source>
+        <translation>在 GitHub 上查看更新内容</translation>
     </message>
 </context>
 </TS>

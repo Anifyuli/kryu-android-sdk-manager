@@ -354,10 +354,23 @@ Item {
                                 font.pixelSize: 16
                                 font.weight: Font.DemiBold
                             }
-                            Text {
-                                text: qsTr("Version %1").arg(Qt.application.version)
-                                color: Theme.textOnSurfaceVariant
-                                font.pixelSize: Theme.fontSizeBody
+                            RowLayout {
+                                spacing: 4
+                                Text {
+                                    text: qsTr("Version %1").arg(Qt.application.version)
+                                    color: Theme.textOnSurfaceVariant
+                                    font.pixelSize: Theme.fontSizeBody
+                                }
+                                Text { text: "·"; color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeBody }
+                                Text {
+                                    // This version's notes, built in: works offline.
+                                    text: "<a href=\"#\">" + qsTr("What's new") + "</a>"
+                                    textFormat: Text.StyledText
+                                    linkColor: Theme.primaryText
+                                    font.pixelSize: Theme.fontSizeBody
+                                    onLinkActivated: changelogDialog.open()
+                                    HoverHandler { cursorShape: Qt.PointingHandCursor }
+                                }
                             }
                         }
                     }
@@ -392,9 +405,9 @@ Item {
                                 switch (updater.state) {
                                 case "checking": return qsTr("Checking for updates…")
                                 case "latest": return qsTr("Kryu is up to date.")
-                                case "available": return updater.canInstall
-                                    ? qsTr("Kryu %1 is available.").arg(updater.latestVersion)
-                                    : qsTr("Kryu %1 is available: update it with your package manager.").arg(updater.latestVersion)
+                                case "available": return qsTr("Kryu %1 is available.").arg(updater.latestVersion)
+                                case "upgrading": return qsTr("Updating with the package manager…")
+                                case "upgraded": return qsTr("Kryu %1 is installed. Restart Kryu to use it.").arg(updater.latestVersion)
                                 case "downloading": return qsTr("Downloading Kryu %1… %2%").arg(updater.latestVersion).arg(Math.max(0, updater.progress))
                                 case "installing": return qsTr("Installing; Kryu restarts when done.")
                                 case "error": return qsTr("Update check failed: %1").arg(updater.error)
@@ -408,25 +421,39 @@ Item {
                             Layout.fillWidth: true
                         }
                         MButton {
-                            visible: updater.state === "available"
-                            text: qsTr("What's new")
-                            variant: "text"
-                            onClicked: Qt.openUrlExternally(updater.releaseUrl)
-                        }
-                        MButton {
-                            readonly property bool canInstall: updater.canInstall && updater.state === "available"
-                            text: canInstall ? qsTr("Update now") : qsTr("Check for updates")
-                            glyph: canInstall ? Theme.iconCodes.download : Theme.iconCodes.refresh
-                            variant: canInstall ? "filled" : "tonal"
-                            busy: updater.state === "checking" || updater.state === "downloading"
+                            // A newer version (or an update under way): the update dialog.
+                            readonly property bool newer: ["available", "downloading", "upgrading", "upgraded", "error"].includes(updater.state)
+                                                          && updater.latestVersion !== ""
+                            text: newer ? qsTr("Update…") : qsTr("Check for updates")
+                            glyph: newer ? Theme.iconCodes.download : Theme.iconCodes.refresh
+                            variant: newer ? "filled" : "tonal"
+                            busy: updater.state === "checking"
                             enabled: !busy && updater.state !== "installing"
-                            onClicked: canInstall ? AppState.confirmUpdate(updater.latestVersion) : updater.check()
+                            onClicked: newer ? AppState.confirmUpdate(updater.latestVersion) : updater.check()
+                        }
+                    }
+                    RowLayout {
+                        visible: updater.supported
+                        spacing: 10
+                        Layout.fillWidth: true
+                        MCheckbox {
+                            checked: updater.remind
+                            onToggled: updater.remind = !updater.remind
+                        }
+                        Text {
+                            text: qsTr("Tell me when a new version is out")
+                            color: Theme.textOnSurface
+                            font.pixelSize: Theme.fontSizeBody
+                            Layout.fillWidth: true
+                            TapHandler { onTapped: updater.remind = !updater.remind }
                         }
                     }
                 }
             }
         }
     }
+
+    ChangelogDialog { id: changelogDialog }
 
     MFolderDialog {
         id: shotDialog

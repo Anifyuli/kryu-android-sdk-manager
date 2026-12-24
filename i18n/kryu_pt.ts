@@ -1283,11 +1283,34 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
     </message>
 </context>
 <context>
+    <name>ChangelogDialog</name>
+    <message>
+        <location filename="../qml/components/ChangelogDialog.qml"/>
+        <source>What's new in Kryu %1</source>
+        <translation>Novidades do Kryu %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ChangelogDialog.qml"/>
+        <source>No notes for this version. See [all releases on GitHub](%1).</source>
+        <translation>Não há notas para esta versão. Veja [todas as versões no GitHub](%1).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ChangelogDialog.qml"/>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
     <name>CommandRunner</name>
     <message>
         <location filename="../src/backend/commandrunner.cpp"/>
         <source>Another command is still running.</source>
         <translation>Outro comando ainda está em execução.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/commandrunner.cpp"/>
+        <source>Failed to start process: %1</source>
+        <translation>Não foi possível iniciar o processo: %1</translation>
     </message>
 </context>
 <context>
@@ -2531,46 +2554,6 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
-        <source>Kryu %1 is out</source>
-        <translation>Kryu %1 foi lançado</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Update it the way you installed it:</source>
-        <translation>Atualize da mesma forma que você instalou:</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>What's new</source>
-        <translation>Novidades</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Update to Kryu %1?</source>
-        <translation>Atualizar para o Kryu %1?</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Kryu downloads the new version from GitHub Releases, closes, installs it and starts again.</source>
-        <translation>O Kryu baixa a nova versão do GitHub Releases, fecha, instala e abre de novo.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Windows may ask for administrator rights.</source>
-        <translation>O Windows pode pedir permissão de administrador.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>The old app is moved to the Trash.</source>
-        <translation>O app antigo é movido para a Lixeira.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Update now</source>
-        <translation>Atualizar agora</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
         <source>Continue</source>
         <translation>Continuar</translation>
     </message>
@@ -3470,11 +3453,6 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
-        <source>Kryu %1 is available: update it with your package manager.</source>
-        <translation>O Kryu %1 está disponível: atualize-o com seu gerenciador de pacotes.</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Downloading Kryu %1… %2%</source>
         <translation>Baixando o Kryu %1… %2%</translation>
     </message>
@@ -3500,16 +3478,6 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
-        <source>What's new</source>
-        <translation>Novidades</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml"/>
-        <source>Update now</source>
-        <translation>Atualizar agora</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Check for updates</source>
         <translation>Procurar atualizações</translation>
     </message>
@@ -3527,6 +3495,31 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Select Java Home</source>
         <translation>Selecionar Java Home</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Updating with the package manager…</source>
+        <translation>Atualizando com o gerenciador de pacotes…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu %1 is installed. Restart Kryu to use it.</source>
+        <translation>O Kryu %1 está instalado. Reinicie o Kryu para usá-lo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update…</source>
+        <translation>Atualizar…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Tell me when a new version is out</source>
+        <translation>Avisar quando sair uma nova versão</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>What's new</source>
+        <translation>Novidades</translation>
     </message>
 </context>
 <context>
@@ -3958,6 +3951,16 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <source>Tool scan finished: %1 tools found.</source>
         <translation>Verificação de ferramentas concluída: %1 ferramentas encontradas.</translation>
     </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Installed %1.</source>
+        <translation>%1 instalado.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Installing %1 failed (exit %2). See the log above.</source>
+        <translation>Falha ao instalar %1 (código %2). Veja o log acima.</translation>
+    </message>
 </context>
 <context>
     <name>ToolsPage</name>
@@ -4121,6 +4124,94 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     </message>
 </context>
 <context>
+    <name>UpdateDialog</name>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Kryu %1 is out</source>
+        <translation>Saiu o Kryu %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>You have %1 on %2.</source>
+        <translation>Você tem a %1 no %2.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Loading what's new… or read it on [GitHub](%1).</source>
+        <translation>Carregando as novidades… ou leia no [GitHub](%1).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Update it with your package manager:</source>
+        <translation>Atualize com o seu gerenciador de pacotes:</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Update it the way you installed it.</source>
+        <translation>Atualize do mesmo jeito que você instalou.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Downloading Kryu %1… %2%</source>
+        <translation>Baixando o Kryu %1… %2%</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Installing; Kryu restarts when done.</source>
+        <translation>Instalando; o Kryu reinicia ao terminar.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Updating with the package manager…</source>
+        <translation>Atualizando com o gerenciador de pacotes…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Kryu %1 is installed. Restart Kryu to use it.</source>
+        <translation>O Kryu %1 está instalado. Reinicie o Kryu para usá-lo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Tell me when a new version is out</source>
+        <translation>Avisar quando sair uma nova versão</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Skip this version</source>
+        <translation>Pular esta versão</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Hide</source>
+        <translation>Ocultar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Later</source>
+        <translation>Depois</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Restart Kryu</source>
+        <translation>Reiniciar o Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Update now</source>
+        <translation>Atualizar agora</translation>
+    </message>
+</context>
+<context>
     <name>Updater</name>
     <message>
         <location filename="../src/updater.cpp"/>
@@ -4131,6 +4222,31 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../src/updater.cpp"/>
         <source>Could not start the installer.</source>
         <translation>Não foi possível iniciar o instalador.</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Not updated: the password was not given.</source>
+        <translation>Não atualizado: a senha não foi informada.</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>The package manager stopped with an error (code %1).</source>
+        <translation>O gerenciador de pacotes parou com um erro (código %1).</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Could not start pkexec.</source>
+        <translation>Não foi possível iniciar o pkexec.</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Your package repository doesn't have Kryu %1 yet (installed: %2). Try again later.</source>
+        <translation>Seu repositório de pacotes ainda não tem o Kryu %1 (instalado: %2). Tente mais tarde.</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Read what's new on GitHub</source>
+        <translation>Ver as novidades no GitHub</translation>
     </message>
 </context>
 </TS>

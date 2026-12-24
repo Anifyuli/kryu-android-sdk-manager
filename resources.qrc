@@ -11,6 +11,9 @@
         <file alias="png/kryu-256.png">resources/icons/png/kryu-256.png</file>
         <file alias="png/kryu-512.png">resources/icons/png/kryu-512.png</file>
     </qresource>
+    <qresource prefix="/docs">
+        <file alias="CHANGELOG.md">CHANGELOG.md</file>
+    </qresource>
     <qresource prefix="/fonts">
         <file alias="MaterialIcons-Regular.ttf">resources/fonts/MaterialIcons-Regular.ttf</file>
         <file alias="MaterialIconsOutlined-Regular.otf">resources/fonts/MaterialIconsOutlined-Regular.otf</file>

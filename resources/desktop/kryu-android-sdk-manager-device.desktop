@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kryu Device Window
+Comment=A device's screen shown by Kryu
+Exec=kryu-android-sdk-manager
+Icon=kryu-android-sdk-manager-device
+Terminal=false
+NoDisplay=true
+Categories=Development;

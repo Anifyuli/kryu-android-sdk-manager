@@ -1283,11 +1283,34 @@ Click “Create Virtual Device” to add one.</source>
     </message>
 </context>
 <context>
+    <name>ChangelogDialog</name>
+    <message>
+        <location filename="../qml/components/ChangelogDialog.qml"/>
+        <source>What's new in Kryu %1</source>
+        <translation>Kryu %1의 새로운 내용</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ChangelogDialog.qml"/>
+        <source>No notes for this version. See [all releases on GitHub](%1).</source>
+        <translation>이 버전의 노트가 없습니다. [GitHub의 모든 릴리스](%1)를 보세요.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ChangelogDialog.qml"/>
+        <source>Close</source>
+        <translation>닫기</translation>
+    </message>
+</context>
+<context>
     <name>CommandRunner</name>
     <message>
         <location filename="../src/backend/commandrunner.cpp"/>
         <source>Another command is still running.</source>
         <translation>다른 명령이 아직 실행 중입니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/commandrunner.cpp"/>
+        <source>Failed to start process: %1</source>
+        <translation>프로세스를 시작하지 못했습니다: %1</translation>
     </message>
 </context>
 <context>
@@ -2530,46 +2553,6 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
-        <source>Kryu %1 is out</source>
-        <translation>Kryu %1 출시</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Update it the way you installed it:</source>
-        <translation>설치한 방법 그대로 업데이트하세요:</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>What's new</source>
-        <translation>새로운 기능</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Update to Kryu %1?</source>
-        <translation>Kryu %1(으)로 업데이트할까요?</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Kryu downloads the new version from GitHub Releases, closes, installs it and starts again.</source>
-        <translation>Kryu가 GitHub Releases에서 새 버전을 내려받은 뒤 종료하고, 설치한 다음 다시 시작합니다.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Windows may ask for administrator rights.</source>
-        <translation>Windows에서 관리자 권한을 요청할 수 있습니다.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>The old app is moved to the Trash.</source>
-        <translation>이전 앱은 휴지통으로 이동합니다.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Update now</source>
-        <translation>지금 업데이트</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
         <source>Continue</source>
         <translation>계속</translation>
     </message>
@@ -3468,11 +3451,6 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
-        <source>Kryu %1 is available: update it with your package manager.</source>
-        <translation>Kryu %1을(를) 사용할 수 있습니다: 패키지 관리자로 업데이트하세요.</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Downloading Kryu %1… %2%</source>
         <translation>Kryu %1 다운로드 중… %2%</translation>
     </message>
@@ -3498,16 +3476,6 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
-        <source>What's new</source>
-        <translation>새로운 기능</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml"/>
-        <source>Update now</source>
-        <translation>지금 업데이트</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Check for updates</source>
         <translation>업데이트 확인</translation>
     </message>
@@ -3525,6 +3493,31 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Select Java Home</source>
         <translation>Java 홈 선택</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Updating with the package manager…</source>
+        <translation>패키지 관리자로 업데이트하는 중…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu %1 is installed. Restart Kryu to use it.</source>
+        <translation>Kryu %1이(가) 설치되었습니다. Kryu를 다시 시작하면 사용할 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update…</source>
+        <translation>업데이트…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Tell me when a new version is out</source>
+        <translation>새 버전이 나오면 알림</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>What's new</source>
+        <translation>새로운 내용</translation>
     </message>
 </context>
 <context>
@@ -3955,6 +3948,16 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <source>Tool scan finished: %1 tools found.</source>
         <translation>도구 검색 완료: 도구 %1개 찾음.</translation>
     </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Installed %1.</source>
+        <translation>%1을(를) 설치했습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Installing %1 failed (exit %2). See the log above.</source>
+        <translation>%1 설치에 실패했습니다(종료 코드 %2). 위의 로그를 확인하세요.</translation>
+    </message>
 </context>
 <context>
     <name>ToolsPage</name>
@@ -4117,6 +4120,94 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     </message>
 </context>
 <context>
+    <name>UpdateDialog</name>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Kryu %1 is out</source>
+        <translation>Kryu %1 출시</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>You have %1 on %2.</source>
+        <translation>현재 %1 버전, %2.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Loading what's new… or read it on [GitHub](%1).</source>
+        <translation>새로운 내용을 불러오는 중… 또는 [GitHub](%1)에서 보기.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Update it with your package manager:</source>
+        <translation>패키지 관리자로 업데이트하세요:</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Update it the way you installed it.</source>
+        <translation>설치한 방법 그대로 업데이트하세요.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Copy</source>
+        <translation>복사</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Downloading Kryu %1… %2%</source>
+        <translation>Kryu %1 다운로드 중… %2%</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Installing; Kryu restarts when done.</source>
+        <translation>설치하는 중; 끝나면 Kryu가 다시 시작됩니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Updating with the package manager…</source>
+        <translation>패키지 관리자로 업데이트하는 중…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Kryu %1 is installed. Restart Kryu to use it.</source>
+        <translation>Kryu %1이(가) 설치되었습니다. Kryu를 다시 시작하면 사용할 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Tell me when a new version is out</source>
+        <translation>새 버전이 나오면 알림</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Skip this version</source>
+        <translation>이 버전 건너뛰기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Hide</source>
+        <translation>숨기기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Later</source>
+        <translation>나중에</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Restart Kryu</source>
+        <translation>Kryu 다시 시작</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Try again</source>
+        <translation>다시 시도</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Update now</source>
+        <translation>지금 업데이트</translation>
+    </message>
+</context>
+<context>
     <name>Updater</name>
     <message>
         <location filename="../src/updater.cpp"/>
@@ -4127,6 +4218,31 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <location filename="../src/updater.cpp"/>
         <source>Could not start the installer.</source>
         <translation>설치 프로그램을 시작하지 못했습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Not updated: the password was not given.</source>
+        <translation>업데이트하지 않음: 비밀번호를 입력하지 않았습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>The package manager stopped with an error (code %1).</source>
+        <translation>패키지 관리자가 오류로 중지되었습니다(코드 %1).</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Could not start pkexec.</source>
+        <translation>pkexec을 시작할 수 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Your package repository doesn't have Kryu %1 yet (installed: %2). Try again later.</source>
+        <translation>패키지 저장소에 아직 Kryu %1이(가) 없습니다(설치됨: %2). 나중에 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Read what's new on GitHub</source>
+        <translation>GitHub에서 새로운 내용 보기</translation>
     </message>
 </context>
 </TS>

@@ -157,11 +157,10 @@ Item {
                                         font.family: Theme.iconFontFamily
                                         font.pixelSize: 18
                                     }
-                                    BusyIndicator {
+                                    RingSpinner {
                                         anchors.centerIn: parent
-                                        width: 42; height: 42; padding: 0
+                                        width: 42; height: 42
                                         running: card.starting || card.stopping
-                                        visible: running
                                     }
                                 }
                                 Text {
@@ -322,11 +321,10 @@ Item {
                         color: Theme.textOnSecondaryContainer
                         font.family: Theme.iconFontFamily; font.pixelSize: 28
                     }
-                    BusyIndicator {
+                    RingSpinner {
                         anchors.centerIn: parent
-                        width: 66; height: 66; padding: 0
+                        width: 66; height: 66; stroke: 4
                         running: infoDialog.starting || infoDialog.stopping
-                        visible: running
                     }
                 }
                 ColumnLayout {

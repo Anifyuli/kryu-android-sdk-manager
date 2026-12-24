@@ -1,3 +1,7 @@
+#include <QCryptographicHash>
+#include <QLocalServer>
+#include <QLocalSocket>
+#include <QSettings>
 #include <QApplication>
 #include <QPointer>
 #include <cstdio>
@@ -98,6 +102,24 @@ int main(int argc, char *argv[])
     parser.process(app);
     if (parser.isSet(versionOpt))
         parser.showVersion();
+
+    // One Kryu per user (and settings file): starting it again brings the
+    // running one forward, so two never mirror the same device.
+    const QString instanceName = QStringLiteral("kryu-")
+        + QString::fromLatin1(QCryptographicHash::hash(QSettings().fileName().toUtf8(), QCryptographicHash::Sha1).toHex().left(16));
+    {
+        QLocalSocket running;
+        running.connectToServer(instanceName);
+        if (running.waitForConnected(1000)) {
+            running.write("show\n");
+            running.waitForBytesWritten(1000);
+            return 0;
+        }
+    }
+    QLocalServer instanceServer;
+    instanceServer.setSocketOptions(QLocalServer::UserAccessOption);
+    QLocalServer::removeServer(instanceName); // left behind by a crash
+    instanceServer.listen(instanceName);
     // Wayland app-id / X11 class; matches the installed .desktop file. Only
     // when it is installed: Qt registers the name with xdg-desktop-portal,
     // which warns for an unknown app (e.g. running from the build tree).
@@ -269,6 +291,15 @@ int main(int argc, char *argv[])
     // the executable).
     engine.addImportPath(QStringLiteral("qrc:/"));
     engine.loadFromModule(QStringLiteral("Kryu"), QStringLiteral("Main"));
+    QObject::connect(&instanceServer, &QLocalServer::newConnection, &engine, [&engine, &instanceServer] {
+        delete instanceServer.nextPendingConnection();
+        if (auto *w = qobject_cast<QQuickWindow *>(engine.rootObjects().value(0))) {
+            w->setWindowStates(w->windowStates() & ~Qt::WindowMinimized);
+            w->show();
+            w->raise();
+            w->requestActivate();
+        }
+    });
 
     // Changing the desktop accent while Kryu runs recolors it too.
     PaletteWatcher paletteWatcher([&engine, readSystemAccent] {

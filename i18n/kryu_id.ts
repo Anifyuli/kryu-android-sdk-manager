@@ -1283,11 +1283,34 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
 </context>
 <context>
+    <name>ChangelogDialog</name>
+    <message>
+        <location filename="../qml/components/ChangelogDialog.qml"/>
+        <source>What's new in Kryu %1</source>
+        <translation>Yang baru di Kryu %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ChangelogDialog.qml"/>
+        <source>No notes for this version. See [all releases on GitHub](%1).</source>
+        <translation>Tidak ada catatan untuk versi ini. Lihat [semua rilis di GitHub](%1).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ChangelogDialog.qml"/>
+        <source>Close</source>
+        <translation>Tutup</translation>
+    </message>
+</context>
+<context>
     <name>CommandRunner</name>
     <message>
         <location filename="../src/backend/commandrunner.cpp"/>
         <source>Another command is still running.</source>
         <translation>Perintah lain masih berjalan.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/commandrunner.cpp"/>
+        <source>Failed to start process: %1</source>
+        <translation>Gagal menjalankan proses: %1</translation>
     </message>
 </context>
 <context>
@@ -2530,46 +2553,6 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
-        <source>Kryu %1 is out</source>
-        <translation>Kryu %1 sudah rilis</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Update it the way you installed it:</source>
-        <translation>Perbarui dengan cara yang sama seperti saat memasangnya:</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>What's new</source>
-        <translation>Yang baru</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Update to Kryu %1?</source>
-        <translation>Perbarui ke Kryu %1?</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Kryu downloads the new version from GitHub Releases, closes, installs it and starts again.</source>
-        <translation>Kryu mengunduh versi baru dari GitHub Releases, menutup diri, memasangnya, lalu terbuka lagi.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Windows may ask for administrator rights.</source>
-        <translation>Windows mungkin meminta hak administrator.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>The old app is moved to the Trash.</source>
-        <translation>Aplikasi lama dipindahkan ke Tempat Sampah.</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
-        <source>Update now</source>
-        <translation>Perbarui sekarang</translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml"/>
         <source>Continue</source>
         <translation>Lanjutkan</translation>
     </message>
@@ -3468,11 +3451,6 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
-        <source>Kryu %1 is available: update it with your package manager.</source>
-        <translation>Kryu %1 tersedia: perbarui lewat package manager Anda.</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Downloading Kryu %1… %2%</source>
         <translation>Mengunduh Kryu %1… %2%</translation>
     </message>
@@ -3498,16 +3476,6 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
-        <source>What's new</source>
-        <translation>Yang baru</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml"/>
-        <source>Update now</source>
-        <translation>Perbarui sekarang</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Check for updates</source>
         <translation>Periksa pembaruan</translation>
     </message>
@@ -3525,6 +3493,31 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Select Java Home</source>
         <translation>Pilih Java Home</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Updating with the package manager…</source>
+        <translation>Memperbarui lewat package manager…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu %1 is installed. Restart Kryu to use it.</source>
+        <translation>Kryu %1 sudah terpasang. Mulai ulang Kryu untuk memakainya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update…</source>
+        <translation>Perbarui…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Tell me when a new version is out</source>
+        <translation>Beri tahu saya kalau ada versi baru</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>What's new</source>
+        <translation>Yang baru</translation>
     </message>
 </context>
 <context>
@@ -3955,6 +3948,16 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <source>Tool scan finished: %1 tools found.</source>
         <translation>Pemindaian alat selesai: %1 alat ditemukan.</translation>
     </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Installed %1.</source>
+        <translation>%1 terpasang.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Installing %1 failed (exit %2). See the log above.</source>
+        <translation>Gagal memasang %1 (kode %2). Lihat log di atas.</translation>
+    </message>
 </context>
 <context>
     <name>ToolsPage</name>
@@ -4117,6 +4120,94 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     </message>
 </context>
 <context>
+    <name>UpdateDialog</name>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Kryu %1 is out</source>
+        <translation>Kryu %1 sudah rilis</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>You have %1 on %2.</source>
+        <translation>Versi kamu %1 di %2.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Loading what's new… or read it on [GitHub](%1).</source>
+        <translation>Memuat apa yang baru… atau baca di [GitHub](%1).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Update it with your package manager:</source>
+        <translation>Perbarui dengan package manager kamu:</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Update it the way you installed it.</source>
+        <translation>Perbarui dengan cara kamu memasangnya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Copy</source>
+        <translation>Salin</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Downloading Kryu %1… %2%</source>
+        <translation>Mengunduh Kryu %1… %2%</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Installing; Kryu restarts when done.</source>
+        <translation>Memasang; Kryu dimulai ulang setelah selesai.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Updating with the package manager…</source>
+        <translation>Memperbarui lewat package manager…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Kryu %1 is installed. Restart Kryu to use it.</source>
+        <translation>Kryu %1 sudah terpasang. Mulai ulang Kryu untuk memakainya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Tell me when a new version is out</source>
+        <translation>Beri tahu saya kalau ada versi baru</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Skip this version</source>
+        <translation>Lewati versi ini</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Hide</source>
+        <translation>Sembunyikan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Later</source>
+        <translation>Nanti</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Restart Kryu</source>
+        <translation>Mulai ulang Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Try again</source>
+        <translation>Coba lagi</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateDialog.qml"/>
+        <source>Update now</source>
+        <translation>Perbarui sekarang</translation>
+    </message>
+</context>
+<context>
     <name>Updater</name>
     <message>
         <location filename="../src/updater.cpp"/>
@@ -4127,6 +4218,31 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../src/updater.cpp"/>
         <source>Could not start the installer.</source>
         <translation>Tidak dapat memulai installer.</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Not updated: the password was not given.</source>
+        <translation>Tidak diperbarui: kata sandi tidak dimasukkan.</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>The package manager stopped with an error (code %1).</source>
+        <translation>Package manager berhenti dengan galat (kode %1).</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Could not start pkexec.</source>
+        <translation>Tidak bisa menjalankan pkexec.</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Your package repository doesn't have Kryu %1 yet (installed: %2). Try again later.</source>
+        <translation>Repositori paket kamu belum punya Kryu %1 (terpasang: %2). Coba lagi nanti.</translation>
+    </message>
+    <message>
+        <location filename="../src/updater.cpp"/>
+        <source>Read what's new on GitHub</source>
+        <translation>Baca apa yang baru di GitHub</translation>
     </message>
 </context>
 </TS>

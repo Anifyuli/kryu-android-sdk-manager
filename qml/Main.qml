@@ -16,6 +16,10 @@ ApplicationWindow {
     visible: true
     title: "Kryu: SDK Manager for Android"
     color: Theme.background
+    // Closing the main window quits Kryu, the pop-out window included: a
+    // pop-out left behind kept Kryu running, and a second Kryu then showed
+    // the same device twice.
+    onClosing: Qt.quit()
 
     // Material style draws ComboBox, Dialog, menus and popups from these, not
     // from the palette: without them they stay Light (dark text) in dark mode.
@@ -112,23 +116,24 @@ ApplicationWindow {
         category: "ui"
         property alias navCollapsed: window.navCollapsed
         property alias starterSeen: window.starterSeen
-        property alias updateOffered: window.updateOffered
     }
     property bool navCollapsed: false
     property bool starterSeen: false
-    property string updateOffered: "" // version already offered at startup
 
     // Release builds look for a new version at start and offer it once per
-    // version (install on Windows/macOS, a notice on Linux); also in Settings › About.
+    // run, unless that version was skipped or reminders are off; Settings ›
+    // About opens the same dialog any time.
+    property bool updateOffered: false
     Connections {
         target: updater
         function onChanged() {
-            if (updater.state === "available" && updater.latestVersion !== window.updateOffered) {
-                window.updateOffered = updater.latestVersion
-                AppState.confirmUpdate(updater.latestVersion)
+            if (updater.shouldOffer && !window.updateOffered) {
+                window.updateOffered = true
+                updateDialog.open()
             }
         }
     }
+    UpdateDialog { id: updateDialog }
 
     // Pages are built on first visit. Dashboard, SDK Packages (selection,
     // search) and Devices (live mirroring, console) then stay; the others are
@@ -173,30 +178,7 @@ ApplicationWindow {
     Connections {
         target: AppState
         function onOpenStarterPack() { window.starter().open() }
-        function onUpdateRequested(version) {
-            if (!updater.canInstall) { // Linux: the package manager updates
-                AppState.confirm({
-                    title: qsTr("Kryu %1 is out").arg(version),
-                    text: qsTr("Update it the way you installed it:"),
-                    details: ["Fedora/EPEL:  sudo dnf upgrade kryu-android-sdk-manager",
-                              "openSUSE:     sudo zypper update kryu-android-sdk-manager",
-                              "Debian/Ubuntu: sudo apt update && sudo apt upgrade"],
-                    confirmText: qsTr("What's new"),
-                    glyph: Theme.iconCodes.download,
-                    onAccepted: () => Qt.openUrlExternally(updater.releaseUrl)
-                })
-                return
-            }
-            AppState.confirm({
-                title: qsTr("Update to Kryu %1?").arg(version),
-                text: qsTr("Kryu downloads the new version from GitHub Releases, closes, installs it and starts again."),
-                details: [Qt.platform.os === "windows" ? qsTr("Windows may ask for administrator rights.")
-                          : qsTr("The old app is moved to the Trash.")],
-                confirmText: qsTr("Update now"),
-                glyph: Theme.iconCodes.download,
-                onAccepted: () => updater.install()
-            })
-        }
+        function onUpdateRequested(version) { updateDialog.open() }
         function onConfirmRequested(opts) {
             confirmDialog.heading = opts.title || ""
             confirmDialog.text = opts.text || ""

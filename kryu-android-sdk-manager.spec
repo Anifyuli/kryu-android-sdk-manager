@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.5.0
+Version:        0.5.1
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -54,6 +54,7 @@ so Kotlin, Java, Flutter and React Native projects build right away.
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
+desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.desktop
 
 %files
 %license LICENSE LICENSES/Apache-2.0.txt THIRD-PARTY-NOTICES.md
@@ -70,9 +71,19 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %dir %{_datadir}/fish/vendor_completions.d
 %{_datadir}/fish/vendor_completions.d/kryu.fish
 %{_datadir}/applications/%{name}.desktop
+%{_datadir}/applications/%{name}-device.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
+%{_datadir}/icons/hicolor/scalable/apps/%{name}-device.svg
 
 %changelog
+* Thu Dec 24 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.5.1-1
+- Update dialog: what's new, your system, update with the package manager (pkexec) and restart; download progress on Windows and macOS; Later, Skip this version, reminders setting
+- What's new for the installed version in Settings, offline
+- One Kryu at a time; closing the main window quits Kryu, pop-out included
+- Pop-out device window gets its own taskbar entry and Alt+Tab icon
+- A booting emulator gets its AVD name without restarting Kryu
+- Smoother emulator start/stop ring; button icons no longer stay tilted
+
 * Thu Dec 24 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.5.0-1
 - Emulators mirror at 60 fps straight from the emulator (gRPC), with touch, keys and typing; scrcpy as fallback
 - Type on the mirrored device with the keyboard

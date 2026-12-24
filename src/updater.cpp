@@ -3,14 +3,77 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QNetworkReply>
 #include <QProcess>
+#include <QSettings>
 #include <QStandardPaths>
 #include <QSysInfo>
 #include <QVersionNumber>
 
+#include <initializer_list>
+
 namespace {
 const char kLatestPage[] = "https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest";
+const char kReleaseApi[] = "https://api.github.com/repos/Anifyuli/kryu-android-sdk-manager/releases/tags/";
+const char kPackage[] = "kryu-android-sdk-manager";
+const char kRawChangelog[] = "https://raw.githubusercontent.com/Anifyuli/kryu-android-sdk-manager/%1/CHANGELOG.md";
+
+// /etc/os-release as key -> value (quotes removed).
+QHash<QString, QString> osRelease()
+{
+    QHash<QString, QString> v;
+    for (const char *path : {"/etc/os-release", "/usr/lib/os-release"}) {
+        QFile f(QString::fromLatin1(path));
+        if (!f.open(QIODevice::ReadOnly | QIODevice::Text))
+            continue;
+        while (!f.atEnd()) {
+            const QString line = QString::fromUtf8(f.readLine()).trimmed();
+            const int eq = line.indexOf(QLatin1Char('='));
+            if (eq > 0)
+                v.insert(line.left(eq), line.mid(eq + 1).remove(QLatin1Char('"')).remove(QLatin1Char('\'')));
+        }
+        break;
+    }
+    return v;
+}
+
+// How this Linux updates Kryu's package: the command pkexec runs, the one
+// shown to type, and the query for the installed version. Empty elsewhere.
+struct PackageManager {
+    QStringList run, query;
+    QString shown;
+};
+PackageManager packageManager()
+{
+#ifdef Q_OS_LINUX
+    const auto os = osRelease();
+    const QStringList family = (os.value(QStringLiteral("ID")) + QLatin1Char(' ') + os.value(QStringLiteral("ID_LIKE")))
+                                   .split(QLatin1Char(' '), Qt::SkipEmptyParts);
+    const QString pkg = QString::fromLatin1(kPackage);
+    auto is = [&family](std::initializer_list<const char *> ids) {
+        for (const char *id : ids)
+            if (family.contains(QLatin1String(id)))
+                return true;
+        return false;
+    };
+    auto have = [](const char *exe) { return !QStandardPaths::findExecutable(QString::fromLatin1(exe)).isEmpty(); };
+    const QStringList rpmQuery{QStringLiteral("rpm"), QStringLiteral("-q"), QStringLiteral("--qf"), QStringLiteral("%{VERSION}"), pkg};
+    if (is({"suse", "opensuse", "sles"}) && have("zypper"))
+        return {{QStringLiteral("zypper"), QStringLiteral("--non-interactive"), QStringLiteral("update"), pkg},
+                rpmQuery, QStringLiteral("sudo zypper update ") + pkg};
+    if (is({"fedora", "rhel", "centos"}) && have("dnf"))
+        return {{QStringLiteral("dnf"), QStringLiteral("-y"), QStringLiteral("upgrade"), pkg},
+                rpmQuery, QStringLiteral("sudo dnf upgrade ") + pkg};
+    if (is({"debian", "ubuntu"}) && have("apt-get"))
+        return {{QStringLiteral("sh"), QStringLiteral("-c"),
+                 QStringLiteral("apt-get update && apt-get install -y --only-upgrade ") + pkg},
+                {QStringLiteral("dpkg-query"), QStringLiteral("-W"), QStringLiteral("-f=${Version}"), pkg},
+                QStringLiteral("sudo apt update && sudo apt install --only-upgrade ") + pkg};
+#endif
+    return {};
+}
 
 #ifdef Q_OS_WIN
 QString psQuote(const QString &s)
@@ -49,11 +112,156 @@ QString assetName()
     return {};
 #endif
 }
+// The "## [version]" section of a Keep a Changelog file, without its heading.
+QString changelogSection(const QString &all, const QString &version)
+{
+    const int from = all.indexOf(QStringLiteral("## [%1]").arg(version));
+    if (from < 0)
+        return {};
+    const int body = all.indexOf(QLatin1Char('\n'), from) + 1;
+    const int end = all.indexOf(QStringLiteral("\n## ["), body);
+    return all.mid(body, end < 0 ? -1 : end - body).trimmed();
+}
 } // namespace
+
+QString Updater::changelog(const QString &version) const
+{
+    QFile f(QStringLiteral(":/docs/CHANGELOG.md"));
+    return f.open(QIODevice::ReadOnly) ? changelogSection(QString::fromUtf8(f.readAll()), version) : QString();
+}
 
 Updater::Updater(QObject *parent)
     : QObject(parent)
 {
+    m_proc.setProcessChannelMode(QProcess::MergedChannels);
+    connect(&m_proc, &QProcess::readyRead, this, [this] {
+        m_log += QString::fromLocal8Bit(m_proc.readAll());
+        if (m_log.size() > 20000) // keep the end: that's where errors are
+            m_log = m_log.right(20000);
+        emit changed();
+    });
+    connect(&m_proc, &QProcess::finished, this, [this](int code, QProcess::ExitStatus status) {
+        if (status != QProcess::NormalExit || code != 0)
+            // pkexec: 126 = the password prompt was dismissed or refused.
+            return setState(QStringLiteral("error"), code == 126 || code == 127
+                                                         ? tr("Not updated: the password was not given.")
+                                                         : tr("The package manager stopped with an error (code %1).").arg(code));
+        checkInstalled();
+    });
+    connect(&m_proc, &QProcess::errorOccurred, this, [this](QProcess::ProcessError e) {
+        if (e == QProcess::FailedToStart)
+            setState(QStringLiteral("error"), tr("Could not start pkexec."));
+    });
+}
+
+bool Updater::remind() const
+{
+    return QSettings().value(QStringLiteral("updates/remind"), true).toBool();
+}
+
+void Updater::setRemind(bool on)
+{
+    QSettings().setValue(QStringLiteral("updates/remind"), on);
+    emit changed();
+}
+
+bool Updater::shouldOffer() const
+{
+    return m_state == QLatin1String("available") && remind()
+           && QSettings().value(QStringLiteral("updates/skipped")).toString() != m_latest;
+}
+
+void Updater::skip(const QString &version)
+{
+    QSettings().setValue(QStringLiteral("updates/skipped"), version);
+    emit changed();
+}
+
+QString Updater::system() const
+{
+#ifdef Q_OS_LINUX
+    const QString name = osRelease().value(QStringLiteral("PRETTY_NAME"));
+    if (!name.isEmpty())
+        return name;
+#endif
+    return QSysInfo::prettyProductName();
+}
+
+QString Updater::updateCommand() const
+{
+    return packageManager().shown;
+}
+
+bool Updater::canUpgrade() const
+{
+    // Only a packaged Kryu (under /usr), and only with pkexec to ask for the password.
+    return supported() && !packageManager().run.isEmpty()
+           && QCoreApplication::applicationFilePath().startsWith(QLatin1String("/usr/"))
+           && !QStandardPaths::findExecutable(QStringLiteral("pkexec")).isEmpty();
+}
+
+void Updater::upgrade()
+{
+    if (!canUpgrade() || m_proc.state() != QProcess::NotRunning)
+        return;
+    m_log.clear();
+    setState(QStringLiteral("upgrading"));
+    m_proc.start(QStringLiteral("pkexec"), packageManager().run);
+}
+
+// After the package manager: is the new version really installed? Copr and
+// OBS publish a while after GitHub, so "nothing to do" is common at first.
+void Updater::checkInstalled()
+{
+    QProcess q;
+    const QStringList query = packageManager().query;
+    q.start(query.first(), query.mid(1));
+    q.waitForFinished(10000);
+    const QString installed = QString::fromUtf8(q.readAllStandardOutput()).trimmed();
+    if (QVersionNumber::fromString(installed) >= QVersionNumber::fromString(m_latest))
+        return setState(QStringLiteral("upgraded"));
+    setState(QStringLiteral("error"),
+             tr("Your package repository doesn't have Kryu %1 yet (installed: %2). Try again later.")
+                 .arg(m_latest, installed.isEmpty() ? QStringLiteral("?") : installed));
+}
+
+void Updater::restart()
+{
+#ifndef Q_OS_WIN
+    // Waits for this Kryu to quit (one Kryu at a time), then starts the new one.
+    const QString script = QStringLiteral("while kill -0 %1 2>/dev/null; do sleep 0.2; done; exec \"$0\"")
+                               .arg(QCoreApplication::applicationPid());
+    if (QProcess::startDetached(QStringLiteral("/bin/sh"), {QStringLiteral("-c"), script, QCoreApplication::applicationFilePath()}))
+        QCoreApplication::quit();
+#endif
+}
+
+void Updater::fetchNotes(const QString &tag)
+{
+    QNetworkRequest req{QUrl(QString::fromLatin1(kReleaseApi) + tag)};
+    req.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("Kryu/" KRYU_VERSION));
+    req.setRawHeader("Accept", "application/vnd.github+json");
+    QNetworkReply *reply = m_network.get(req);
+    connect(reply, &QNetworkReply::finished, this, [this, reply, tag] {
+        reply->deleteLater();
+        if (reply->error() == QNetworkReply::NoError)
+            m_notes = QJsonDocument::fromJson(reply->readAll()).object().value(QStringLiteral("body")).toString();
+        if (!m_notes.isEmpty())
+            return emit changed();
+        // GitHub's API allows 60 calls an hour per address: the tag's
+        // CHANGELOG.md has no such limit; failing that, a link.
+        QNetworkRequest raw{QUrl(QString::fromLatin1(kRawChangelog).arg(tag))};
+        raw.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("Kryu/" KRYU_VERSION));
+        QNetworkReply *r = m_network.get(raw);
+        connect(r, &QNetworkReply::finished, this, [this, r] {
+            r->deleteLater();
+            if (r->error() == QNetworkReply::NoError)
+                m_notes = changelogSection(QString::fromUtf8(r->readAll()), m_latest);
+            if (m_notes.isEmpty())
+                m_notes = QStringLiteral("[%1](%2)").arg(tr("Read what's new on GitHub"), m_releaseUrl);
+            emit changed();
+        });
+    });
 }
 
 bool Updater::supported() const
@@ -99,6 +307,8 @@ void Updater::check()
         const QString tag = m_releaseUrl.section(QLatin1Char('/'), -1);
         m_latest = tag.startsWith(QLatin1Char('v')) ? tag.mid(1) : tag;
         const bool newer = QVersionNumber::fromString(m_latest) > QVersionNumber::fromString(QStringLiteral(KRYU_VERSION));
+        if (newer && m_notes.isEmpty())
+            fetchNotes(tag);
         if (!newer || !canInstall())
             return setState(newer ? QStringLiteral("available") : QStringLiteral("latest"));
         // Windows/macOS: a release whose installer isn't attached (yet) counts as none.
@@ -118,7 +328,8 @@ void Updater::check()
 
 void Updater::install()
 {
-    if (!canInstall() || m_state != QLatin1String("available") || m_reply)
+    if (!canInstall() || m_assetUrl.isEmpty() || m_reply
+        || (m_state != QLatin1String("available") && m_state != QLatin1String("error")))
         return;
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::TempLocation);
     const QString file = dir + QLatin1Char('/') + m_assetName;

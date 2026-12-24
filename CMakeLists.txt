@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(kryu-android-sdk-manager
-    VERSION 0.5.0
+    VERSION 0.5.1
     DESCRIPTION "Android SDK & emulator manager without Android Studio"
     LANGUAGES CXX
 )
@@ -99,6 +99,9 @@ qt_add_qml_module(kryu-android-sdk-manager
         qml/AppState.qml
         qml/Theme.qml
         qml/components/MButton.qml
+        qml/components/RingSpinner.qml
+        qml/components/UpdateDialog.qml
+        qml/components/ChangelogDialog.qml
         qml/components/MCard.qml
         qml/components/MTextField.qml
         qml/components/MListItem.qml
@@ -188,7 +191,14 @@ foreach(size 16 22 24 32 48 64 128 256 512)
     )
 endforeach()
 install(FILES resources/desktop/kryu-android-sdk-manager.desktop
+    resources/desktop/kryu-android-sdk-manager-device.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
+)
+# The pop-out device window's own taskbar/task-switcher icon (its app id
+# matches kryu-android-sdk-manager-device.desktop).
+install(FILES resources/icons/device-window.svg
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
+    RENAME kryu-android-sdk-manager-device.svg
 )
 # Shell completions for `kryu` (PowerShell's ships in the Windows zip/msi).
 if(UNIX AND NOT APPLE)

@@ -203,6 +203,7 @@ private:
     QSet<QString> m_known; // serials seen on the last poll
     bool m_polledOnce = false;
     QHash<QString, QVariantMap> m_details; // by serial
+    QHash<QString, qint64> m_detailsAsked; // when details were last fetched (ms since epoch)
     QProcess *m_console = nullptr;
     QHash<QString, QProcess *> m_audio; // by serial
     QString m_mirrorSerial;

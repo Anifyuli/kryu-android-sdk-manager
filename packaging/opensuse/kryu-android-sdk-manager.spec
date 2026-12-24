@@ -6,7 +6,7 @@
 #
 
 Name:           kryu-android-sdk-manager
-Version:        0.5.0
+Version:        0.5.1
 Release:        0
 Summary:        Android SDK, emulator and device manager without Android Studio
 License:        MIT AND Apache-2.0
@@ -55,6 +55,7 @@ so Kotlin, Java, Flutter and React Native projects build right away.
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
+desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.desktop
 
 %files
 %license LICENSE LICENSES/Apache-2.0.txt THIRD-PARTY-NOTICES.md
@@ -71,6 +72,8 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %dir %{_datadir}/fish/vendor_completions.d
 %{_datadir}/fish/vendor_completions.d/kryu.fish
 %{_datadir}/applications/%{name}.desktop
+%{_datadir}/applications/%{name}-device.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
+%{_datadir}/icons/hicolor/scalable/apps/%{name}-device.svg
 
 %changelog
