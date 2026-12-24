@@ -24,8 +24,11 @@
 #include "backend/javaruntime.h"
 #include "backend/avdmanager.h"
 #include "backend/commandrunner.h"
+#include "backend/envmanager.h"
 #include "backend/logmodel.h"
+#include "backend/mcpserver.h"
 #include "backend/sdkmanager.h"
+#include "backend/systeminfo.h"
 
 static QTextStream out(stdout);
 static QTextStream err(stderr);
@@ -58,6 +61,8 @@ static const char *kUsage = R"(Commands:
   java use <kryu | system | custom>    kryu: Kryu's JBR, like Android Studio;
                                        system: JAVA_HOME / PATH / a found JDK;
                                        custom: Java Home from the app's Settings
+  mcp [--http] [--host addr] [--port n] [--key secret]
+                                       run MCP server (stdio by default)
 
 Installing accepts the SDK licenses, as the app does. Settings (SDK path,
 tools source) are shared with the Kryu app.)";
@@ -327,7 +332,11 @@ int main(int argc, char *argv[])
     const QCommandLineOption yesOpt({QStringLiteral("y"), QStringLiteral("yes")}, QStringLiteral("sdk starter: don't ask."));
     const QCommandLineOption noEmuOpt(QStringLiteral("no-emulator"), QStringLiteral("sdk starter: skip the emulator, its system image and the first AVD."));
     const QCommandLineOption headlessOpt(QStringLiteral("headless"), QStringLiteral("avd start: no emulator window."));
-    parser.addOptions({jsonOpt, verboseOpt, serialOpt, imageOpt, deviceOpt, availableOpt, updatesOpt, yesOpt, noEmuOpt, headlessOpt});
+    const QCommandLineOption httpOpt(QStringLiteral("http"), QStringLiteral("mcp: serve over HTTP instead of stdio."));
+    const QCommandLineOption hostOpt(QStringLiteral("host"), QStringLiteral("mcp --http: bind address (default from Settings)."), QStringLiteral("addr"));
+    const QCommandLineOption portOpt(QStringLiteral("port"), QStringLiteral("mcp --http: listen port (default from Settings)."), QStringLiteral("port"));
+    const QCommandLineOption keyOpt(QStringLiteral("key"), QStringLiteral("mcp: API key (overrides KRYU_MCP_KEY env var)."), QStringLiteral("secret"));
+    parser.addOptions({jsonOpt, verboseOpt, serialOpt, imageOpt, deviceOpt, availableOpt, updatesOpt, yesOpt, noEmuOpt, headlessOpt, httpOpt, hostOpt, portOpt, keyOpt});
     parser.process(app);
     if (parser.isSet(versionOpt))
         parser.showVersion();
@@ -560,6 +569,36 @@ int main(int argc, char *argv[])
                 << "JBR:    " << (info.value("jbr").toString().isEmpty() ? QStringLiteral("not downloaded") : info.value("jbr").toString()) << '\n';
         out.flush();
         return cli.settings.toolsJava().isEmpty() ? 1 : done();
+    }
+
+    if (group == QLatin1String("mcp")) {
+        EnvManager env(&cli.settings, &cli.log);
+        SystemInfo sysInfo(&cli.settings);
+        McpServer mcp(&cli.settings, &cli.log, &cli.sdk, &cli.avd, &cli.adb, &env, &sysInfo);
+        if (parser.isSet(hostOpt))
+            mcp.setHostOverride(parser.value(hostOpt));
+        if (parser.isSet(portOpt))
+            mcp.setPortOverride(parser.value(portOpt).toInt());
+        if (parser.isSet(keyOpt))
+            mcp.setApiKeyOverride(parser.value(keyOpt), true);
+
+        if (parser.isSet(httpOpt)) {
+            if (!mcp.startHttp()) {
+                err << mcp.lastError() << '\n';
+                return 1;
+            }
+            err << "MCP HTTP server listening at " << mcp.endpoint() << '\n';
+            err.flush();
+            return app.exec();
+        }
+
+        const QString providedKey = parser.isSet(keyOpt)
+                                        ? parser.value(keyOpt)
+                                        : qEnvironmentVariable("KRYU_MCP_KEY");
+        if (!mcp.startStdio(providedKey))
+            return 1;
+        QObject::connect(&mcp, &McpServer::stdioClosed, &app, &QCoreApplication::quit);
+        return app.exec();
     }
 
     return usageError(QStringLiteral("Unknown command '%1'.").arg(group));

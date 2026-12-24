@@ -46,6 +46,12 @@ class AppSettings : public QObject
     Q_PROPERTY(QString accent READ accent WRITE setAccent NOTIFY accentChanged)
     // Where screenshots go; "" means screenshotFolder()'s default, Pictures/Kryu.
     Q_PROPERTY(QString screenshotDir READ screenshotDir WRITE setScreenshotDir NOTIFY screenshotDirChanged)
+    // MCP server settings: stdio is always available via `kryu mcp`; HTTP can be
+    // enabled from Settings. Optional API key protects access when non-empty.
+    Q_PROPERTY(bool mcpHttpEnabled READ mcpHttpEnabled WRITE setMcpHttpEnabled NOTIFY mcpSettingsChanged)
+    Q_PROPERTY(int mcpPort READ mcpPort WRITE setMcpPort NOTIFY mcpSettingsChanged)
+    Q_PROPERTY(QString mcpBindAddress READ mcpBindAddress WRITE setMcpBindAddress NOTIFY mcpSettingsChanged)
+    Q_PROPERTY(QString mcpApiKey READ mcpApiKey WRITE setMcpApiKey NOTIFY mcpSettingsChanged)
 
 public:
     explicit AppSettings(QObject *parent = nullptr);
@@ -107,6 +113,16 @@ public:
     Q_INVOKABLE void openScreenshotFolder() const; // creates it first
     void setScreenshotDir(const QString &dir);
 
+    bool mcpHttpEnabled() const { return m_mcpHttpEnabled; }
+    void setMcpHttpEnabled(bool enabled);
+    int mcpPort() const { return m_mcpPort; }
+    void setMcpPort(int port);
+    QString mcpBindAddress() const { return m_mcpBindAddress; }
+    void setMcpBindAddress(const QString &address);
+    QString mcpApiKey() const { return m_mcpApiKey; }
+    void setMcpApiKey(const QString &key);
+    Q_INVOKABLE QString generateMcpApiKey();
+
 signals:
     void sdkPathChanged();
     void javaHomeChanged();
@@ -122,6 +138,7 @@ signals:
     void fileChooserChanged();
     void accentChanged();
     void screenshotDirChanged();
+    void mcpSettingsChanged();
 
 private:
     void load();
@@ -145,4 +162,8 @@ private:
     int m_channel = 0;
     QString m_fileChooser = QStringLiteral("system");
     QString m_accent;
+    bool m_mcpHttpEnabled = false;
+    int m_mcpPort = 47821;
+    QString m_mcpBindAddress = QStringLiteral("127.0.0.1");
+    QString m_mcpApiKey;
 };

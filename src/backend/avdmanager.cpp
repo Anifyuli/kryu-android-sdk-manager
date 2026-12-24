@@ -1022,6 +1022,13 @@ bool AvdManager::updateAvdConfig(const QString &name, const QVariantMap &props)
         }
     }
 
+    // Explicit screen size/density overrides the device profile above.
+    for (const char *k : {"width", "height", "density"}) {
+        const int v = props.value(QLatin1String(k)).toInt();
+        if (v > 0)
+            setKey(QStringLiteral("hw.lcd.") + QLatin1String(k), QString::number(v));
+    }
+
     // System image: its data no longer fits, so it is erased below.
     bool wipe = false;
     if (!image.isEmpty()) {
@@ -1102,14 +1109,14 @@ bool AvdManager::updateAvdConfig(const QString &name, const QVariantMap &props)
     return true;
 }
 
-void AvdManager::launchAvd(const QString &name, bool headless, bool coldBoot)
+bool AvdManager::launchAvd(const QString &name, bool headless, bool coldBoot)
 {
     if (name.isEmpty())
-        return;
+        return false;
     const QString emulator = m_sdk->emulatorPath();
     if (emulator.isEmpty()) {
         m_log->error(kLogSource, tr("Emulator binary not found. Install the 'emulator' package."));
-        return;
+        return false;
     }
     QStringList args{QStringLiteral("-avd"), name};
     if (headless) {
@@ -1148,6 +1155,7 @@ void AvdManager::launchAvd(const QString &name, bool headless, bool coldBoot)
         m_log->info(kLogSource, tr("Launching emulator '%1' …").arg(name));
     else
         m_log->error(kLogSource, tr("Failed to launch emulator '%1'.").arg(name));
+    return ok;
 }
 
 void AvdManager::setStarting(const QString &name, bool on)
