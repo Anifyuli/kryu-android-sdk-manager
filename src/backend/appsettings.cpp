@@ -7,6 +7,7 @@
 #include <QFileInfo>
 #include <QFontDatabase>
 #include <QProcessEnvironment>
+#include <QRandomGenerator>
 #include <QSettings>
 #include <QStandardPaths>
 
@@ -118,6 +119,11 @@ void AppSettings::load()
     m_screenshotDir = settings.value(QStringLiteral("screenshotDir")).toString();
     m_fileChooser = settings.value(QStringLiteral("fileChooser")).toString() == QLatin1String("kryu")
                         ? QStringLiteral("kryu") : QStringLiteral("system");
+    m_mcpHttpEnabled = settings.value(QStringLiteral("mcpHttpEnabled"), false).toBool();
+    m_mcpPort = qBound(1024, settings.value(QStringLiteral("mcpPort"), 47821).toInt(), 65535);
+    const QString bindAddr = settings.value(QStringLiteral("mcpBindAddress"), QStringLiteral("127.0.0.1")).toString().trimmed();
+    m_mcpBindAddress = bindAddr.isEmpty() ? QStringLiteral("127.0.0.1") : bindAddr;
+    m_mcpApiKey = settings.value(QStringLiteral("mcpApiKey")).toString();
 }
 
 void AppSettings::save()
@@ -136,6 +142,10 @@ void AppSettings::save()
     settings.setValue(QStringLiteral("fileChooser"), m_fileChooser);
     settings.setValue(QStringLiteral("accent"), m_accent);
     settings.setValue(QStringLiteral("screenshotDir"), m_screenshotDir);
+    settings.setValue(QStringLiteral("mcpHttpEnabled"), m_mcpHttpEnabled);
+    settings.setValue(QStringLiteral("mcpPort"), m_mcpPort);
+    settings.setValue(QStringLiteral("mcpBindAddress"), m_mcpBindAddress);
+    settings.setValue(QStringLiteral("mcpApiKey"), m_mcpApiKey);
 }
 
 QString AppSettings::screenshotFolder() const
@@ -296,4 +306,52 @@ void AppSettings::setFileChooser(const QString &chooser)
     m_fileChooser = value;
     save();
     emit fileChooserChanged();
+}
+
+void AppSettings::setMcpHttpEnabled(bool enabled)
+{
+    if (m_mcpHttpEnabled == enabled)
+        return;
+    m_mcpHttpEnabled = enabled;
+    save();
+    emit mcpSettingsChanged();
+}
+
+void AppSettings::setMcpPort(int port)
+{
+    const int clamped = qBound(1024, port, 65535);
+    if (m_mcpPort == clamped)
+        return;
+    m_mcpPort = clamped;
+    save();
+    emit mcpSettingsChanged();
+}
+
+void AppSettings::setMcpBindAddress(const QString &address)
+{
+    const QString cleaned = address.trimmed().isEmpty() ? QStringLiteral("127.0.0.1") : address.trimmed();
+    if (m_mcpBindAddress == cleaned)
+        return;
+    m_mcpBindAddress = cleaned;
+    save();
+    emit mcpSettingsChanged();
+}
+
+void AppSettings::setMcpApiKey(const QString &key)
+{
+    if (m_mcpApiKey == key)
+        return;
+    m_mcpApiKey = key;
+    save();
+    emit mcpSettingsChanged();
+}
+
+QString AppSettings::generateMcpApiKey()
+{
+    QByteArray bytes(24, Qt::Uninitialized);
+    QRandomGenerator::system()->generate(bytes.begin(), bytes.end());
+    const QString key = QStringLiteral("kryu_")
+        + QString::fromLatin1(bytes.toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals));
+    setMcpApiKey(key);
+    return key;
 }

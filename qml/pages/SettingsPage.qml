@@ -326,6 +326,169 @@ Item {
 
             MCard {
                 Layout.fillWidth: true
+                property bool showKey: false
+                property string copiedKind: ""
+                id: mcpCard
+
+                ColumnLayout {
+                    spacing: 14
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 10
+                        Text {
+                            text: qsTr("MCP Server")
+                            color: Theme.textOnSurface
+                            font.pixelSize: Theme.fontSizeTitle
+                            font.weight: Font.DemiBold
+                            Layout.fillWidth: true
+                        }
+                        MChip {
+                            text: mcpServer.httpRunning
+                                  ? qsTr("HTTP running")
+                                  : (mcpServer.lastError !== "" ? qsTr("Error") : qsTr("stdio only"))
+                            tone: mcpServer.httpRunning
+                                  ? "success"
+                                  : (mcpServer.lastError !== "" ? "warning" : "neutral")
+                        }
+                    }
+
+                    Text {
+                        text: qsTr("Connect AI agents to Kryu for automatic screenshots, logs, settings, devices, emulators, and SDK management. The stdio transport ('kryu mcp') is always available by default.")
+                        color: Theme.textOnSurfaceVariant
+                        font.pixelSize: Theme.fontSizeSmall
+                        wrapMode: Text.WordWrap
+                        Layout.fillWidth: true
+                    }
+
+                    RowLayout {
+                        spacing: 10
+                        Layout.fillWidth: true
+                        MCheckbox {
+                            checked: appSettings.mcpHttpEnabled
+                            onToggled: appSettings.mcpHttpEnabled = !appSettings.mcpHttpEnabled
+                        }
+                        Text {
+                            text: qsTr("Enable HTTP server")
+                            color: Theme.textOnSurface
+                            font.pixelSize: Theme.fontSizeBody
+                            Layout.fillWidth: true
+                            TapHandler { onTapped: appSettings.mcpHttpEnabled = !appSettings.mcpHttpEnabled }
+                        }
+                    }
+
+                    RowLayout {
+                        spacing: 10
+                        Layout.fillWidth: true
+                        MTextField {
+                            label: qsTr("Bind address")
+                            placeholderText: "127.0.0.1"
+                            text: appSettings.mcpBindAddress
+                            onTextEdited: appSettings.mcpBindAddress = text
+                            Layout.fillWidth: true
+                        }
+                        MTextField {
+                            label: qsTr("Port")
+                            placeholderText: "47821"
+                            text: String(appSettings.mcpPort)
+                            Layout.preferredWidth: 120
+                            onTextEdited: {
+                                const n = parseInt(text, 10)
+                                if (!isNaN(n) && n >= 1024 && n <= 65535)
+                                    appSettings.mcpPort = n
+                            }
+                        }
+                    }
+
+                    RowLayout {
+                        spacing: 10
+                        Layout.fillWidth: true
+                        MTextField {
+                            id: mcpKeyField
+                            label: qsTr("Access key (optional)")
+                            placeholderText: qsTr("Leave empty to allow access without a key")
+                            text: appSettings.mcpApiKey
+                            echoMode: mcpCard.showKey ? TextInput.Normal : TextInput.Password
+                            onTextEdited: appSettings.mcpApiKey = text
+                            Layout.fillWidth: true
+                        }
+                        MButton {
+                            text: mcpCard.showKey ? qsTr("Hide") : qsTr("Show")
+                            variant: "outlined"
+                            Layout.alignment: Qt.AlignBottom
+                            onClicked: mcpCard.showKey = !mcpCard.showKey
+                        }
+                        MButton {
+                            text: qsTr("Generate")
+                            variant: "tonal"
+                            Layout.alignment: Qt.AlignBottom
+                            onClicked: {
+                                appSettings.generateMcpApiKey()
+                                mcpCard.showKey = true
+                            }
+                        }
+                        MButton {
+                            text: qsTr("Clear")
+                            variant: "outlined"
+                            enabled: appSettings.mcpApiKey !== ""
+                            Layout.alignment: Qt.AlignBottom
+                            onClicked: appSettings.mcpApiKey = ""
+                        }
+                    }
+
+                    Text {
+                        visible: mcpServer.lastError !== ""
+                        text: mcpServer.lastError
+                        color: Theme.error
+                        font.pixelSize: Theme.fontSizeSmall
+                        wrapMode: Text.WordWrap
+                        Layout.fillWidth: true
+                    }
+
+                    Text {
+                        visible: mcpServer.httpRunning
+                        text: qsTr("Endpoint: %1  ·  Health: %2  ·  Auth: %3")
+                              .arg(mcpServer.endpoint)
+                              .arg(mcpServer.endpoint.replace(/\/mcp$/, "/health"))
+                              .arg(mcpServer.authRequired ? qsTr("Bearer / X-API-Key") : qsTr("None"))
+                        color: Theme.textOnSurfaceVariant
+                        font.family: Theme.monoFamily
+                        font.pixelSize: Theme.fontSizeSmall
+                        wrapMode: Text.WrapAnywhere
+                        Layout.fillWidth: true
+                    }
+
+                    RowLayout {
+                        spacing: 10
+                        Layout.fillWidth: true
+                        MButton {
+                            text: mcpCard.copiedKind === "stdio" ? qsTr("Copied stdio config") : qsTr("Copy stdio config")
+                            glyph: Theme.iconCodes.copy
+                            variant: "tonal"
+                            onClicked: {
+                                page.copyText(mcpServer.stdioConfigJson())
+                                mcpCard.copiedKind = "stdio"
+                                copyResetTimer.restart()
+                            }
+                        }
+                        MButton {
+                            text: mcpCard.copiedKind === "http" ? qsTr("Copied HTTP config") : qsTr("Copy HTTP config")
+                            glyph: Theme.iconCodes.copy
+                            variant: "outlined"
+                            enabled: appSettings.mcpHttpEnabled
+                            onClicked: {
+                                page.copyText(mcpServer.httpConfigJson())
+                                mcpCard.copiedKind = "http"
+                                copyResetTimer.restart()
+                            }
+                        }
+                        Item { Layout.fillWidth: true }
+                    }
+                }
+            }
+
+            MCard {
+                Layout.fillWidth: true
                 ColumnLayout {
                     spacing: 8
                     Text {
@@ -451,6 +614,23 @@ Item {
                 }
             }
         }
+    }
+
+    function copyText(s) {
+        mcpClip.text = s
+        mcpClip.selectAll()
+        mcpClip.copy()
+    }
+
+    TextEdit {
+        id: mcpClip
+        visible: false
+    }
+
+    Timer {
+        id: copyResetTimer
+        interval: 2000
+        onTriggered: mcpCard.copiedKind = ""
     }
 
     ChangelogDialog { id: changelogDialog }

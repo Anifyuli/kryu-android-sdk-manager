@@ -26,6 +26,7 @@
 #include "backend/commandrunner.h"
 #include "backend/envmanager.h"
 #include "backend/logmodel.h"
+#include "backend/mcpserver.h"
 #include "backend/sdkmanager.h"
 #include "backend/systeminfo.h"
 #include "backend/tooldetector.h"
@@ -250,6 +251,8 @@ int main(int argc, char *argv[])
     // The engine takes ownership of the image provider.
     auto *adbScreens = new AdbScreenProvider;
     AdbManager adbManager(&settings, &logModel, adbScreens);
+    McpServer mcpServer(&settings, &logModel, &sdkManager, &avdManager, &adbManager, &envManager, &systemInfo);
+    mcpServer.syncFromSettings();
     Updater updater; // before the engine: QML bindings outlive it otherwise
 
     QQmlApplicationEngine engine;
@@ -264,6 +267,7 @@ int main(int argc, char *argv[])
     context->setContextProperty(QStringLiteral("toolDetector"), &toolDetector);
     context->setContextProperty(QStringLiteral("systemInfo"), &systemInfo);
     context->setContextProperty(QStringLiteral("adbManager"), &adbManager);
+    context->setContextProperty(QStringLiteral("mcpServer"), &mcpServer);
     context->setContextProperty(QStringLiteral("updater"), &updater);
 
     // System accent color (KDE/GNOME accent, macOS accent, etc.) shown as the

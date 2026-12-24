@@ -56,6 +56,8 @@ add_library(kryu-backend STATIC
     src/backend/adbmanager.cpp
     src/backend/emulatorgrpc.h
     src/backend/emulatorgrpc.cpp
+    src/backend/mcpserver.h
+    src/backend/mcpserver.cpp
 )
 target_include_directories(kryu-backend PUBLIC src)
 target_compile_definitions(kryu-backend PUBLIC KRYU_VERSION="${PROJECT_VERSION}")
