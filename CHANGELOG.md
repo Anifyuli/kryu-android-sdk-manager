@@ -35,20 +35,18 @@ All notable changes to Kryu are documented here. The format follows
 - Emulators mirror straight from the emulator (its gRPC endpoint, as Android
   Studio's embedded emulator): 60 fps instead of ~15, with touch, wheel, keys
   and typing; Rotate turns the emulated device. Falls back to scrcpy when the
-  emulator has no gRPC endpoint.
+  emulator has no gRPC endpoint. On emulators without keyboard input
+  (`hw.keyboard=no`), which ignore keys sent that way, keys and typing go
+  through adb.
 - The keys under the mirrored screen are all the same grey, with outline
   icons (Back is a triangle, as on the emulator), on the Devices page and in
   the pop-out window. The status line says when an emulator streams itself
   rather than through scrcpy.
 
 ### Fixed
-- Kryu's frames: a hairline showed between the screen and the frame on light
-  backgrounds (the pop-out window on a light desktop).
-- Emulators without keyboard input (`hw.keyboard=no`): Back, Home, Recent
-  apps, volume and typing did nothing on the mirrored screen; they now go
-  through adb.
-- Kryu's frames: no screen showing through at the rounded corners, and no
-  dark line inside light frames.
+- Kryu's frames fit the screen cleanly: nothing shows through at the rounded
+  corners, no dark line inside light frames, and no hairline between screen
+  and frame on light backgrounds (the pop-out window on a light desktop).
 - Keep Awake no longer leaves a phone with no screen timeout (shown as empty
   in its Settings) after the cable is pulled, Wi-Fi drops or Kryu closes: the
   phone puts its own timeout back after 30 s without Kryu, and Kryu does too
