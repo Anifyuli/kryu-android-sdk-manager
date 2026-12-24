@@ -17,6 +17,7 @@ ColumnLayout {
     property int contentHeight: Theme.controlHeight
     signal textEdited()
     signal accepted()
+    signal editingFinished() // Enter, or the field lost focus
 
     spacing: 6
     implicitWidth: 220
@@ -66,6 +67,7 @@ ColumnLayout {
             clip: true
             onTextEdited: root.textEdited()
             onAccepted: root.accepted()
+            onEditingFinished: root.editingFinished()
         }
     }
 }

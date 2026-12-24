@@ -16,10 +16,17 @@ ApplicationWindow {
     visible: true
     title: "Kryu: SDK Manager for Android"
     color: Theme.background
-    // Closing the main window quits Kryu, the pop-out window included: a
-    // pop-out left behind kept Kryu running, and a second Kryu then showed
-    // the same device twice.
-    onClosing: Qt.quit()
+    // Closing the main window while a device is popped out only hides it:
+    // the pop-out stays, and "Back to Kryu" (or starting Kryu again, which
+    // brings this one forward) shows it again. Otherwise Kryu quits.
+    onClosing: close => {
+        if (AppState.popOutOpen) {
+            close.accepted = false
+            window.hide()
+        } else {
+            Qt.quit()
+        }
+    }
 
     // Material style draws ComboBox, Dialog, menus and popups from these, not
     // from the palette: without them they stay Light (dark text) in dark mode.

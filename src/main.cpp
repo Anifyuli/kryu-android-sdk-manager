@@ -30,6 +30,7 @@
 #include "backend/systeminfo.h"
 #include "backend/tooldetector.h"
 #include "updater.h"
+#include "backend/javaruntime.h"
 
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(opengl) // not in Qt for Windows on Arm
@@ -245,6 +246,7 @@ int main(int argc, char *argv[])
     SdkManager sdkManager(&settings, &runner, &logModel);
     AvdManager avdManager(&settings, &sdkManager, &avdRunner, &logModel);
     EnvManager envManager(&settings, &logModel);
+    JavaRuntime javaRuntime(&settings, &logModel); // Kryu's own Java (JBR) for the SDK tools
     ToolDetector toolDetector(&settings, &logModel);
     SystemInfo systemInfo(&settings);
     // The engine takes ownership of the image provider.
@@ -265,6 +267,7 @@ int main(int argc, char *argv[])
     context->setContextProperty(QStringLiteral("systemInfo"), &systemInfo);
     context->setContextProperty(QStringLiteral("adbManager"), &adbManager);
     context->setContextProperty(QStringLiteral("updater"), &updater);
+    context->setContextProperty(QStringLiteral("javaRuntime"), &javaRuntime);
 
     // System accent color (KDE/GNOME accent, macOS accent, etc.) shown as the
     // palette highlight color. QML reads it via the `systemAccent` context

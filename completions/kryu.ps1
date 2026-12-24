@@ -42,12 +42,13 @@ Register-ArgumentCompleter -Native -CommandName kryu, kryu.exe -ScriptBlock {
         if ($key -eq 'avd start') { $candidates += '--headless' }
         if ($key -eq 'avd create') { $candidates += '--image', '--device' }
     } elseif ($pos.Count -eq 0) {
-        $candidates = 'sdk', 'avd', 'devices'
+        $candidates = 'sdk', 'avd', 'devices', 'java'
     } elseif ($pos.Count -eq 1) {
         $candidates = switch ($pos[0]) {
             'sdk' { 'list', 'install', 'uninstall', 'update', 'licenses', 'setup', 'starter' }
             'avd' { 'list', 'images', 'profiles', 'create', 'start', 'stop', 'delete' }
             { $_ -in 'devices', 'device' } { 'list', 'connect', 'pair', 'disconnect', 'install', 'screenshot', 'reboot' }
+            'java' { 'install', 'use' }
         }
     } elseif ($pos.Count -eq 2) {
         $group = if ($pos[0] -eq 'device') { 'devices' } else { $pos[0] }
@@ -55,6 +56,7 @@ Register-ArgumentCompleter -Native -CommandName kryu, kryu.exe -ScriptBlock {
             { $_ -in 'avd start', 'avd stop', 'avd delete' } { $candidates = & $avds }
             'devices disconnect' { $candidates = & $serials }
             'devices reboot' { $candidates = 'recovery', 'bootloader' }
+            'java use' { $candidates = 'kryu', 'system', 'custom' }
             'devices install' {
                 Get-ChildItem -Path "$wordToComplete*" -ErrorAction SilentlyContinue |
                     Where-Object { $_.PSIsContainer -or $_.Extension -eq '.apk' } |

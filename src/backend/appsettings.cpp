@@ -10,6 +10,10 @@
 #include <QSettings>
 #include <QStandardPaths>
 
+#include "envmanager.h"
+#include "javaruntime.h"
+#include <QStandardPaths>
+
 namespace {
 constexpr auto kOrg = "Kryu";
 constexpr auto kApp = "AndroidSdkManager";
@@ -92,6 +96,82 @@ AppSettings::AppSettings(QObject *parent)
     : QObject(parent)
 {
     load();
+    applyJava();
+}
+
+// sdkmanager and avdmanager are Java programs started by Kryu: they get
+// the chosen Java through Kryu's own environment (JAVA_HOME, and its bin
+// first on PATH).
+void AppSettings::applyJava()
+{
+    static const QByteArray systemJavaHome = qgetenv("JAVA_HOME"); // before Kryu changed it
+    static QByteArray added; // the bin dir Kryu put on PATH last time
+#ifdef Q_OS_WIN
+    const QString javaExe = QStringLiteral("/bin/java.exe");
+#else
+    const QString javaExe = QStringLiteral("/bin/java");
+#endif
+    auto valid = [&javaExe](const QString &home) { return !home.isEmpty() && QFileInfo::exists(home + javaExe); };
+
+    QByteArray path = qgetenv("PATH");
+    const QByteArray sep(1, QDir::listSeparator().toLatin1());
+    if (!added.isEmpty() && path.startsWith(added + sep))
+        path = path.mid(added.size() + sep.size());
+    added.clear();
+
+    QString home;
+    if (m_javaSource == QLatin1String("kryu")) {
+        home = JavaRuntime::home();
+    } else if (m_javaSource == QLatin1String("custom")) {
+        home = valid(QDir::cleanPath(m_javaHome.trimmed())) ? QDir::cleanPath(m_javaHome.trimmed()) : QString();
+    } else { // system: its JAVA_HOME, else java on PATH, else a JDK in the usual places
+        const QString env = QString::fromLocal8Bit(systemJavaHome);
+        const QString onPath = QStandardPaths::findExecutable(QStringLiteral("java"), QString::fromLocal8Bit(path).split(QDir::listSeparator()));
+        if (valid(env)) {
+            home = env;
+        } else if (!onPath.isEmpty()) {
+            home = QDir::cleanPath(QFileInfo(QFileInfo(onPath).canonicalFilePath()).absolutePath() + QStringLiteral("/.."));
+        } else {
+            const QVariantList jdks = EnvManager::findJdks();
+            if (!jdks.isEmpty())
+                home = jdks.first().toMap().value(QStringLiteral("path")).toString();
+        }
+    }
+    if (valid(home)) {
+        qputenv("JAVA_HOME", QDir::toNativeSeparators(home).toLocal8Bit());
+        added = QDir::toNativeSeparators(home + QStringLiteral("/bin")).toLocal8Bit();
+        path = added + sep + path;
+    } else {
+        home.clear();
+        if (systemJavaHome.isEmpty())
+            qunsetenv("JAVA_HOME");
+        else
+            qputenv("JAVA_HOME", systemJavaHome);
+    }
+    qputenv("PATH", path);
+    if (home != m_toolsJava) {
+        m_toolsJava = home;
+        emit javaChanged();
+    }
+}
+
+void AppSettings::setCmdlineToolsSource(const QString &source)
+{
+    if (m_cmdlineToolsSource == source)
+        return;
+    m_cmdlineToolsSource = source;
+    save();
+    emit cmdlineToolsUrlChanged();
+}
+
+void AppSettings::setJavaSource(const QString &source)
+{
+    if (m_javaSource == source)
+        return;
+    m_javaSource = source;
+    save();
+    applyJava();
+    emit javaChanged();
 }
 
 void AppSettings::load()
@@ -112,6 +192,10 @@ void AppSettings::load()
     m_toolsSource = settings.value(QStringLiteral("toolsSource"),
                                    QStringLiteral("kryu")).toString();
     m_installer = settings.value(QStringLiteral("installer")).toString();
+    m_cmdlineToolsSource = settings.value(QStringLiteral("cmdlineToolsSource"), QStringLiteral("latest")).toString();
+    // Before this setting, a Java Home in Settings was the Java Kryu meant.
+    m_javaSource = settings.value(QStringLiteral("javaSource"),
+                                  m_javaHome.isEmpty() ? QStringLiteral("system") : QStringLiteral("custom")).toString();
     m_channel = qBound(0, settings.value(QStringLiteral("channel"), 0).toInt(), 3);
     const QString accent = settings.value(QStringLiteral("accent")).toString();
     m_accent = QColor::isValidColorName(accent) ? QColor(accent).name() : QString();
@@ -132,6 +216,8 @@ void AppSettings::save()
     settings.setValue(QStringLiteral("fontFamily"), m_fontFamily);
     settings.setValue(QStringLiteral("toolsSource"), m_toolsSource);
     settings.setValue(QStringLiteral("installer"), m_installer);
+    settings.setValue(QStringLiteral("javaSource"), m_javaSource);
+    settings.setValue(QStringLiteral("cmdlineToolsSource"), m_cmdlineToolsSource);
     settings.setValue(QStringLiteral("channel"), m_channel);
     settings.setValue(QStringLiteral("fileChooser"), m_fileChooser);
     settings.setValue(QStringLiteral("accent"), m_accent);
@@ -181,6 +267,7 @@ void AppSettings::setJavaHome(const QString &path)
         return;
     m_javaHome = path;
     save();
+    applyJava();
     emit javaHomeChanged();
 }
 

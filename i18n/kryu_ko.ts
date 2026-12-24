@@ -185,13 +185,6 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
-        <source>[exit %1]
-</source>
-        <translation>[종료 코드 %1]
-</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Stopping %1 …</source>
         <translation>%1 중지 중…</translation>
     </message>
@@ -2080,6 +2073,11 @@ Click “Create Virtual Device” to add one.</source>
         <source>Android packages (*.apk)</source>
         <translation>Android 패키지(*.apk)</translation>
     </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>[exit %1]</source>
+        <translation>[종료 %1]</translation>
+    </message>
 </context>
 <context>
     <name>EnvManager</name>
@@ -2283,6 +2281,54 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/components/FramedScreen.qml"/>
         <source>Open</source>
         <translation>열기</translation>
+    </message>
+</context>
+<context>
+    <name>JavaRuntime</name>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not unpack Kryu's Java (tar exit %1): %2</source>
+        <translation>Kryu의 Java 압축을 풀 수 없습니다(tar 종료 코드 %1): %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not move Kryu's Java into %1.</source>
+        <translation>Kryu의 Java를 %1(으)로 옮길 수 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Kryu's Java (JBR %1) is installed.</source>
+        <translation>Kryu의 Java(JBR %1)가 설치되었습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Looking up the latest JetBrains Runtime …</source>
+        <translation>최신 JetBrains Runtime을 찾는 중 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not reach GitHub for the JetBrains Runtime: %1</source>
+        <translation>JetBrains Runtime을 위해 GitHub에 연결할 수 없습니다: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Unexpected JetBrains Runtime release: %1</source>
+        <translation>예상하지 못한 JetBrains Runtime 릴리스: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Cannot write %1</source>
+        <translation>%1에 쓸 수 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Downloading %1 …</source>
+        <translation>%1 다운로드 중 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Downloading the JetBrains Runtime failed: %1</source>
+        <translation>JetBrains Runtime 다운로드 실패: %1</translation>
     </message>
 </context>
 <context>
@@ -2789,11 +2835,6 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
-        <source>sdkmanager --list failed (exit %1).</source>
-        <translation>sdkmanager --list 실패(종료 코드 %1).</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>License acceptance failed (exit %1).</source>
         <translation>라이선스 동의 실패(종료 코드 %1).</translation>
     </message>
@@ -2846,6 +2887,36 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Extracting the command-line tools</source>
         <translation>명령줄 도구 압축 푸는 중</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager needs Java 17 or newer, and none was found. In Settings, set Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.</source>
+        <translation>sdkmanager에는 Java 17 이상이 필요한데 찾지 못했습니다. 설정에서 SDK 도구용 Java를 Kryu (JBR)로 바꾸면 Kryu가 내려받습니다. 또는 JDK를 설치하세요.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager needs Java 17 or newer; the Java in use is older. In Settings, set Java for SDK tools to Kryu (JBR), or choose a newer JDK.</source>
+        <translation>sdkmanager에는 Java 17 이상이 필요한데 사용 중인 Java가 더 오래되었습니다. 설정에서 SDK 도구용 Java를 Kryu (JBR)로 바꾸거나 더 새로운 JDK를 고르세요.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager --list failed (exit %1). Its output is in Logs.</source>
+        <translation>sdkmanager --list 실패(종료 코드 %1). 출력은 로그에 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Looking up the latest command-line tools</source>
+        <translation>최신 명령줄 도구를 찾는 중</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Could not find the latest command-line tools in Google's repository (%1). Settings › Command-line Tools can use a download URL instead.</source>
+        <translation>Google 저장소에서 최신 명령줄 도구를 찾지 못했습니다(%1). 설정 › Command-line Tools에서 다운로드 URL을 대신 쓸 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>no package for this system</source>
+        <translation>이 시스템용 패키지가 없음</translation>
     </message>
 </context>
 <context>
@@ -3518,6 +3589,81 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>What's new</source>
         <translation>새로운 내용</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java for SDK tools</source>
+        <translation>SDK 도구용 Java</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu (JBR)</source>
+        <translation>Kryu (JBR)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java Home</source>
+        <translation>Java Home</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Downloading the JetBrains Runtime… %1%</source>
+        <translation>JetBrains Runtime 다운로드 중… %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Unpacking the JetBrains Runtime…</source>
+        <translation>JetBrains Runtime 압축 푸는 중…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu downloads the JetBrains Runtime, the Java Android Studio uses.</source>
+        <translation>Kryu가 Android Studio가 쓰는 Java인 JetBrains Runtime을 내려받습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java Home has no Java in it.</source>
+        <translation>Java Home에 Java가 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>No Java found on this system.</source>
+        <translation>이 시스템에서 Java를 찾지 못했습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>JBR %1 · %2</source>
+        <translation>JBR %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update</source>
+        <translation>업데이트</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Download</source>
+        <translation>다운로드</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Latest</source>
+        <translation>최신</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>The archive at the URL below (a mirror, or a fixed version).</source>
+        <translation>아래 URL의 압축 파일(미러 또는 고정 버전).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Google's newest, as Android Studio installs it: its sdkmanager (the Android CLI) needs no Java; avdmanager still does.</source>
+        <translation>Android Studio가 설치하는 것과 같은 Google 최신 버전: sdkmanager(Android CLI)는 Java가 필요 없고, avdmanager는 아직 필요합니다.</translation>
     </message>
 </context>
 <context>

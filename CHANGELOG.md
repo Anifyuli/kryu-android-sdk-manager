@@ -6,6 +6,37 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Settings › **Java for SDK tools**: Kryu's own JetBrains Runtime (JBR),
+  downloaded like Android Studio's, the system's Java, or Java Home. The SDK
+  tools Kryu starts (also from `kryu`) get that Java, so `sdkmanager` works
+  without Java installed system-wide.
+- `kryu java`, `kryu java install` and `kryu java use <kryu|system|custom>`:
+  the same choice from the command line; the app and `kryu` share one JBR.
+- Settings › Command-line Tools: **Latest** (default) downloads Google's
+  newest command-line tools from its SDK repository, as Android Studio does
+  (24.0 now: its `sdkmanager` is the Android CLI, which needs no Java), or
+  **URL** a given archive. Before, Kryu always fetched the 19.0 tools.
+- ADB console in colour, like a Bash terminal: a `kryu@device:~$` prompt,
+  ANSI colours in the output, failed exit codes in red.
+- Script Preview: line numbers, and long lines wrap.
+- Traditional Chinese (Taiwan), 繁體中文（台灣）, with Taiwan's wording.
+
+### Changed
+- The screenshot folder field holds the folder itself (`Pictures/Kryu` by
+  default), to edit in place, instead of showing it greyed out.
+- Closing Kryu's main window while a device is popped out leaves the pop-out
+  open; **Back to Kryu** brings the main window back (as does starting Kryu
+  again). Closing the pop-out then quits Kryu.
+
+### Fixed
+- Downloading the command-line tools could end early in `kryu sdk setup`
+  (and re-enable the app's Download button) while the server hadn't sent
+  the size yet.
+- SDK Packages stayed empty with no reason given when `sdkmanager` had no
+  Java (e.g. a fresh NixOS or Windows); it now says what's missing. Java Home
+  in Settings never reached `sdkmanager` before.
+
 ## [0.5.1] - 2026-12-24
 
 ### Changed

@@ -170,6 +170,10 @@ signals:
     void rotationChanged(const QString &serial, int rotation); // 0-3, quarter turns CCW
     // Console output (stdout and stderr merged).
     void consoleOutput(const QString &text);
+    // A command the console runs (shown after a shell-style prompt).
+    void consoleCommand(const QString &command);
+    // How a console command ended (non-zero: shown as an error).
+    void consoleExit(int code);
     // A new screen frame for the mirrored device.
     void frameReady(const QString &serial, int frame);
 

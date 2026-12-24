@@ -185,13 +185,6 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
-        <source>[exit %1]
-</source>
-        <translation>[salida %1]
-</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Stopping %1 …</source>
         <translation>Deteniendo %1 …</translation>
     </message>
@@ -2081,6 +2074,11 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <source>Android packages (*.apk)</source>
         <translation>Paquetes de Android (*.apk)</translation>
     </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>[exit %1]</source>
+        <translation>[salida %1]</translation>
+    </message>
 </context>
 <context>
     <name>EnvManager</name>
@@ -2284,6 +2282,54 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../qml/components/FramedScreen.qml"/>
         <source>Open</source>
         <translation>Abrir</translation>
+    </message>
+</context>
+<context>
+    <name>JavaRuntime</name>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not unpack Kryu's Java (tar exit %1): %2</source>
+        <translation>No se pudo desempaquetar el Java de Kryu (tar salió con %1): %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not move Kryu's Java into %1.</source>
+        <translation>No se pudo mover el Java de Kryu a %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Kryu's Java (JBR %1) is installed.</source>
+        <translation>El Java de Kryu (JBR %1) está instalado.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Looking up the latest JetBrains Runtime …</source>
+        <translation>Buscando el JetBrains Runtime más reciente …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not reach GitHub for the JetBrains Runtime: %1</source>
+        <translation>No se pudo contactar con GitHub para el JetBrains Runtime: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Unexpected JetBrains Runtime release: %1</source>
+        <translation>Versión inesperada del JetBrains Runtime: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Cannot write %1</source>
+        <translation>No se puede escribir %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Downloading %1 …</source>
+        <translation>Descargando %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Downloading the JetBrains Runtime failed: %1</source>
+        <translation>Falló la descarga del JetBrains Runtime: %1</translation>
     </message>
 </context>
 <context>
@@ -2790,11 +2836,6 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
-        <source>sdkmanager --list failed (exit %1).</source>
-        <translation>sdkmanager --list falló (salida %1).</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>License acceptance failed (exit %1).</source>
         <translation>Falló la aceptación de licencias (salida %1).</translation>
     </message>
@@ -2847,6 +2888,36 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Extracting the command-line tools</source>
         <translation>Extrayendo las herramientas de línea de comandos</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager needs Java 17 or newer, and none was found. In Settings, set Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.</source>
+        <translation>sdkmanager necesita Java 17 o posterior y no se encontró ninguno. En Ajustes, pon Java para las herramientas del SDK en Kryu (JBR) para que Kryu descargue uno, o instala un JDK.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager needs Java 17 or newer; the Java in use is older. In Settings, set Java for SDK tools to Kryu (JBR), or choose a newer JDK.</source>
+        <translation>sdkmanager necesita Java 17 o posterior; el Java en uso es más antiguo. En Ajustes, pon Java para las herramientas del SDK en Kryu (JBR) o elige un JDK más reciente.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager --list failed (exit %1). Its output is in Logs.</source>
+        <translation>sdkmanager --list falló (código %1). Su salida está en Registros.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Looking up the latest command-line tools</source>
+        <translation>Buscando las herramientas de línea de comandos más recientes</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Could not find the latest command-line tools in Google's repository (%1). Settings › Command-line Tools can use a download URL instead.</source>
+        <translation>No se encontraron las herramientas de línea de comandos más recientes en el repositorio de Google (%1). En Ajustes › Command-line Tools puedes usar una URL de descarga.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>no package for this system</source>
+        <translation>no hay paquete para este sistema</translation>
     </message>
 </context>
 <context>
@@ -3520,6 +3591,81 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>What's new</source>
         <translation>Novedades</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java for SDK tools</source>
+        <translation>Java para las herramientas del SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu (JBR)</source>
+        <translation>Kryu (JBR)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java Home</source>
+        <translation>Java Home</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Downloading the JetBrains Runtime… %1%</source>
+        <translation>Descargando el JetBrains Runtime… %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Unpacking the JetBrains Runtime…</source>
+        <translation>Desempaquetando el JetBrains Runtime…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu downloads the JetBrains Runtime, the Java Android Studio uses.</source>
+        <translation>Kryu descarga el JetBrains Runtime, el Java que usa Android Studio.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java Home has no Java in it.</source>
+        <translation>Java Home no contiene Java.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>No Java found on this system.</source>
+        <translation>No se encontró Java en este sistema.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>JBR %1 · %2</source>
+        <translation>JBR %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update</source>
+        <translation>Actualizar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Download</source>
+        <translation>Descargar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Latest</source>
+        <translation>Más reciente</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>The archive at the URL below (a mirror, or a fixed version).</source>
+        <translation>El archivo de la URL de abajo (un espejo o una versión fija).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Google's newest, as Android Studio installs it: its sdkmanager (the Android CLI) needs no Java; avdmanager still does.</source>
+        <translation>Lo más reciente de Google, como lo instala Android Studio: su sdkmanager (la Android CLI) no necesita Java; avdmanager todavía sí.</translation>
     </message>
 </context>
 <context>

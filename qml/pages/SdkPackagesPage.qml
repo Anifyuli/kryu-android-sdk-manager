@@ -350,6 +350,8 @@ Item {
                     return qsTr("Command-line tools are not installed.\nOpen the Dashboard to download them.")
                 if (sdkManager.busy && Object.keys(page.packages).length === 0)
                     return qsTr("Loading package list from the SDK repository…")
+                if (sdkManager.listError !== "")
+                    return sdkManager.listError
                 if (page.searchText !== "")
                     return qsTr("No packages match “%1”.").arg(page.searchText)
                 return qsTr("No packages found. Press Refresh to query the repository.")

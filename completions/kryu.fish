@@ -59,6 +59,12 @@ complete -c kryu -s s -l serial -x -a '(__kryu_serials)' -d 'Device to use'
 complete -c kryu -n '__kryu_args' -a sdk -d 'SDK packages'
 complete -c kryu -n '__kryu_args' -a avd -d 'Virtual devices'
 complete -c kryu -n '__kryu_args' -a devices -d 'Phones and emulators'
+complete -c kryu -n '__kryu_args' -a java -d 'Java for the SDK tools'
+complete -c kryu -n '__kryu_args java' -a install -d "Download or update Kryu's Java (JBR)"
+complete -c kryu -n '__kryu_args java' -a use -d 'Choose the Java for the SDK tools'
+complete -c kryu -n '__kryu_args java use' -a kryu -d "Kryu's JBR"
+complete -c kryu -n '__kryu_args java use' -a system -d "The system's Java"
+complete -c kryu -n '__kryu_args java use' -a custom -d 'Java Home from Settings'
 
 complete -c kryu -n '__kryu_args sdk' -a list -d 'Installed packages'
 complete -c kryu -n '__kryu_args sdk' -a install -d 'Install packages'

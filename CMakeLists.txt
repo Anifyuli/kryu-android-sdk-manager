@@ -56,6 +56,8 @@ add_library(kryu-backend STATIC
     src/backend/adbmanager.cpp
     src/backend/emulatorgrpc.h
     src/backend/emulatorgrpc.cpp
+    src/backend/javaruntime.h
+    src/backend/javaruntime.cpp
 )
 target_include_directories(kryu-backend PUBLIC src)
 target_compile_definitions(kryu-backend PUBLIC KRYU_VERSION="${PROJECT_VERSION}")
@@ -135,12 +137,12 @@ qt_add_qml_module(kryu-android-sdk-manager
 find_package(Qt6 COMPONENTS LinguistTools QUIET)
 if(TARGET Qt6::lrelease)
     qt_add_translations(kryu-android-sdk-manager
-        TS_FILES i18n/kryu_id.ts i18n/kryu_es.ts i18n/kryu_pt.ts i18n/kryu_zh_CN.ts i18n/kryu_ja.ts i18n/kryu_ko.ts
+        TS_FILES i18n/kryu_id.ts i18n/kryu_es.ts i18n/kryu_pt.ts i18n/kryu_zh_CN.ts i18n/kryu_zh_TW.ts i18n/kryu_ja.ts i18n/kryu_ko.ts
     )
 else()
     # Fallback for minimal Qt installs without LinguistTools: compile .qm
     # files with a standalone lrelease binary if one is available.
-    find_program(LRELEASE_EXECUTABLE NAMES lrelease lrelease-pro)
+    find_program(LRELEASE_EXECUTABLE NAMES lrelease lrelease-qt6 lrelease-pro)
     if(LRELEASE_EXECUTABLE)
         set(KRYU_QM_DIR ${CMAKE_CURRENT_BINARY_DIR}/i18n)
         file(GLOB KRYU_TS_FILES CONFIGURE_DEPENDS i18n/*.ts)

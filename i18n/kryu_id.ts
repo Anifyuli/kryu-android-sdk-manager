@@ -185,13 +185,6 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
-        <source>[exit %1]
-</source>
-        <translation>[exit %1]
-</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Stopping %1 …</source>
         <translation>Menghentikan %1 …</translation>
     </message>
@@ -2080,6 +2073,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <source>Android packages (*.apk)</source>
         <translation>Paket Android (*.apk)</translation>
     </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>[exit %1]</source>
+        <translation>[keluar %1]</translation>
+    </message>
 </context>
 <context>
     <name>EnvManager</name>
@@ -2283,6 +2281,54 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/components/FramedScreen.qml"/>
         <source>Open</source>
         <translation>Buka</translation>
+    </message>
+</context>
+<context>
+    <name>JavaRuntime</name>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not unpack Kryu's Java (tar exit %1): %2</source>
+        <translation>Tidak bisa membongkar Java milik Kryu (tar keluar %1): %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not move Kryu's Java into %1.</source>
+        <translation>Tidak bisa memindahkan Java milik Kryu ke %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Kryu's Java (JBR %1) is installed.</source>
+        <translation>Java milik Kryu (JBR %1) sudah terpasang.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Looking up the latest JetBrains Runtime …</source>
+        <translation>Mencari JetBrains Runtime terbaru …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not reach GitHub for the JetBrains Runtime: %1</source>
+        <translation>Tidak bisa menghubungi GitHub untuk JetBrains Runtime: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Unexpected JetBrains Runtime release: %1</source>
+        <translation>Rilis JetBrains Runtime tidak terduga: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Cannot write %1</source>
+        <translation>Tidak bisa menulis %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Downloading %1 …</source>
+        <translation>Mengunduh %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Downloading the JetBrains Runtime failed: %1</source>
+        <translation>Gagal mengunduh JetBrains Runtime: %1</translation>
     </message>
 </context>
 <context>
@@ -2789,11 +2835,6 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
-        <source>sdkmanager --list failed (exit %1).</source>
-        <translation>sdkmanager --list gagal (exit %1).</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>License acceptance failed (exit %1).</source>
         <translation>Persetujuan lisensi gagal (exit %1).</translation>
     </message>
@@ -2846,6 +2887,36 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Extracting the command-line tools</source>
         <translation>Mengekstrak command-line tools</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager needs Java 17 or newer, and none was found. In Settings, set Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.</source>
+        <translation>sdkmanager butuh Java 17 atau lebih baru, dan tidak ada yang ditemukan. Di Pengaturan, setel Java untuk tool SDK ke Kryu (JBR) agar Kryu mengunduhnya, atau pasang JDK.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager needs Java 17 or newer; the Java in use is older. In Settings, set Java for SDK tools to Kryu (JBR), or choose a newer JDK.</source>
+        <translation>sdkmanager butuh Java 17 atau lebih baru; Java yang dipakai lebih lama. Di Pengaturan, setel Java untuk tool SDK ke Kryu (JBR), atau pilih JDK yang lebih baru.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager --list failed (exit %1). Its output is in Logs.</source>
+        <translation>sdkmanager --list gagal (kode %1). Output-nya ada di Log.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Looking up the latest command-line tools</source>
+        <translation>Mencari command-line tools terbaru</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Could not find the latest command-line tools in Google's repository (%1). Settings › Command-line Tools can use a download URL instead.</source>
+        <translation>Tidak menemukan command-line tools terbaru di repositori Google (%1). Pengaturan › Command-line Tools bisa memakai URL unduhan sebagai gantinya.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>no package for this system</source>
+        <translation>tidak ada paket untuk sistem ini</translation>
     </message>
 </context>
 <context>
@@ -3518,6 +3589,81 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>What's new</source>
         <translation>Yang baru</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java for SDK tools</source>
+        <translation>Java untuk tool SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu (JBR)</source>
+        <translation>Kryu (JBR)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java Home</source>
+        <translation>Java Home</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Downloading the JetBrains Runtime… %1%</source>
+        <translation>Mengunduh JetBrains Runtime… %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Unpacking the JetBrains Runtime…</source>
+        <translation>Membongkar JetBrains Runtime…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu downloads the JetBrains Runtime, the Java Android Studio uses.</source>
+        <translation>Kryu mengunduh JetBrains Runtime, Java yang dipakai Android Studio.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java Home has no Java in it.</source>
+        <translation>Java Home tidak berisi Java.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>No Java found on this system.</source>
+        <translation>Tidak ada Java di sistem ini.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>JBR %1 · %2</source>
+        <translation>JBR %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update</source>
+        <translation>Perbarui</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Download</source>
+        <translation>Unduh</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Latest</source>
+        <translation>Terbaru</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>The archive at the URL below (a mirror, or a fixed version).</source>
+        <translation>Arsip di URL di bawah (mirror, atau versi tertentu).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Google's newest, as Android Studio installs it: its sdkmanager (the Android CLI) needs no Java; avdmanager still does.</source>
+        <translation>Versi terbaru dari Google, seperti yang dipasang Android Studio: sdkmanager-nya (Android CLI) tidak butuh Java; avdmanager masih butuh.</translation>
     </message>
 </context>
 <context>

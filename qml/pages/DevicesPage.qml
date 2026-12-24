@@ -32,9 +32,23 @@ Item {
     onVisibleChanged: if (!visible && !floating) adbManager.stopMirror()
 
     property bool floating: false
+    Binding { target: AppState; property: "popOutOpen"; value: page.floating }
+    // Leaves the pop-out: the device goes back on this page, and the main
+    // window shows again if it was closed meanwhile.
+    function backToKryu() {
+        page.floating = false
+        const w = page.Window.window
+        if (w && !w.visible) {
+            w.show()
+            w.raise()
+            w.requestActivate()
+        }
+    }
     Connections {
         target: adbManager
-        function onMirroringChanged() { if (adbManager.mirroring === "") page.floating = false }
+        // The device went away: the pop-out closes, and a hidden Kryu comes
+        // back rather than running on with no window at all.
+        function onMirroringChanged() { if (adbManager.mirroring === "" && page.floating) page.backToKryu() }
     }
 
     // Back / Home / Recents / Volume / Power, shared by the page and the window.
@@ -81,15 +95,60 @@ Item {
         }
     }
 
+    // ---- ADB console: Bash-like colours ----
+    // Tango palette (as GNOME Terminal and Konsole), lighter shades in dark mode.
+    readonly property var ansi: Theme.darkMode
+        ? ["#555753", "#EF2929", "#8AE234", "#FCE94F", "#729FCF", "#AD7FA8", "#34E2E2", "#EEEEEC"]
+        : ["#2E3436", "#CC0000", "#4E9A06", "#C4A000", "#3465A4", "#75507B", "#06989A", "#555753"]
+    function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") }
+    // Output with ANSI colour codes (logcat -v color, ls --color) as rich text;
+    // other escape sequences are dropped.
+    function ansiToHtml(text) {
+        let out = "", open = false
+        const parts = text.replace(/\r/g, "").split(/\x1b\[([0-9;]*)m/)
+        for (let i = 0; i < parts.length; ++i) {
+            if (i % 2 === 0) {
+                out += esc(parts[i].replace(/\x1b\[[0-9;?]*[A-Za-z]/g, "")).replace(/\n/g, "<br>")
+                continue
+            }
+            if (open) { out += "</span>"; open = false }
+            let color = "", bold = false
+            for (const c of (parts[i] === "" ? ["0"] : parts[i].split(";")).map(Number)) {
+                if (c === 1) bold = true
+                else if (c >= 30 && c <= 37) color = ansi[c - 30]
+                else if (c >= 90 && c <= 97) color = ansi[c - 90]
+            }
+            if (color !== "" || bold) {
+                out += `<span style="${color !== "" ? "color:" + color + ";" : ""}${bold ? "font-weight:bold;" : ""}">`
+                open = true
+            }
+        }
+        return open ? out + "</span>" : out
+    }
+    function consoleAppend(html) {
+        // insert() appends without re-parsing what is already there (logcat floods).
+        console_.insert(console_.length, `<span style="white-space:pre-wrap">${html}</span>`)
+        consoleView.ScrollBar.vertical.position = 1.0 - consoleView.ScrollBar.vertical.size
+    }
+
     // Keep a selection: first online device by default.
     Connections {
         target: adbManager
         function onDevicesChanged() {
             if (!page.dev && adbManager.devices.length > 0) page.selSerial = adbManager.devices[0].serial
         }
-        function onConsoleOutput(text) {
-            console_.text += text
-            consoleView.ScrollBar.vertical.position = 1.0 - consoleView.ScrollBar.vertical.size
+        function onConsoleOutput(text) { page.consoleAppend(page.ansiToHtml(text)) }
+        function onConsoleCommand(command) {
+            // A Bash-style prompt: user@host in bold green, the path in blue.
+            const host = (page.dev && page.dev.name ? page.dev.name : "device").replace(/\s+/g, "-")
+            page.consoleAppend(`<b style="color:${page.ansi[2]}">kryu@${page.esc(host)}</b>`
+                               + `:<b style="color:${page.ansi[4]}">~</b>$ ${page.esc(command)}<br>`)
+        }
+        function onConsoleExit(code) {
+            if (code === 0)
+                return
+            const line = qsTr("[exit %1]").arg(code)
+            page.consoleAppend(`<span style="color:${page.ansi[1]}">${page.esc(line)}</span><br>`)
         }
     }
 
@@ -652,10 +711,10 @@ Item {
                             variant: "text"
                             muted: true
                             horizontalPadding: 8
-                            enabled: console_.text !== ""
+                            enabled: console_.length > 0
                             ToolTip.visible: hovered
                             ToolTip.text: qsTr("Clear the output")
-                            onClicked: console_.text = ""
+                            onClicked: console_.clear()
                         }
                     }
                     // Quick commands: small chips, so the output keeps the room.
@@ -696,6 +755,7 @@ Item {
                             placeholderText: qsTr("Pick a quick command or type one below; its output shows here.")
                             placeholderTextColor: Theme.textOnSurfaceVariant
                             wrapMode: TextEdit.WrapAnywhere
+                            textFormat: TextEdit.RichText
                             font.family: Theme.monoFamily
                             font.pixelSize: Theme.fontSizeSmall
                             color: Theme.textOnSurface
@@ -755,7 +815,13 @@ Item {
         readonly property real devH: devW / floatScreen.aspect
         height: Math.round(Math.max(devH, toolbar.height))
         width: Math.round(devW) + gap + barW
-        onClosing: page.floating = false
+        // Closing the pop-out itself: with the main window closed too, that
+        // was Kryu's last window, so Kryu quits.
+        onClosing: {
+            if (page.Window.window && !page.Window.window.visible)
+                Qt.quit()
+            page.floating = false
+        }
 
         // Turning the device resizes the window, which grows right/down from
         // where it stands and can push the toolbar off screen. Keep it on
@@ -837,7 +903,7 @@ Item {
                 Row {
                     anchors.horizontalCenter: parent.horizontalCenter
                     ToolKey { glyph: Theme.iconCodes.minimize; tip: qsTr("Minimize"); implicitWidth: 22; implicitHeight: 28; onClicked: floatWin.showMinimized() }
-                    ToolKey { glyph: Theme.iconCodes.close; tip: qsTr("Back to Kryu"); implicitWidth: 22; implicitHeight: 28; onClicked: page.floating = false }
+                    ToolKey { glyph: Theme.iconCodes.close; tip: qsTr("Back to Kryu"); implicitWidth: 22; implicitHeight: 28; onClicked: page.backToKryu() }
                 }
                 ToolSep {}
                 ToolKey { glyph: Theme.iconCodes.power; tip: qsTr("Power (hold for the power menu)"); key: "KEYCODE_POWER" }
@@ -893,7 +959,7 @@ Item {
                         }
                         MenuSeparator {}
                         MenuItem { text: qsTr("Open in scrcpy"); onTriggered: adbManager.launchScrcpy(adbManager.mirroring) }
-                        MenuItem { text: qsTr("Back to Kryu"); onTriggered: page.floating = false }
+                        MenuItem { text: qsTr("Back to Kryu"); onTriggered: page.backToKryu() }
                     }
                 }
                 ToolSep { visible: adbManager.streamLatency >= 0 }

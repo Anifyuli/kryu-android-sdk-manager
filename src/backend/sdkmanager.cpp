@@ -33,6 +33,12 @@ SdkManager::SdkManager(AppSettings *settings, CommandRunner *runner, LogModel *l
     , m_network(new QNetworkAccessManager(this))
 {
     connect(m_runner, &CommandRunner::commandFinished, this, &SdkManager::onRunnerFinished);
+    // Another Java (chosen, or Kryu's JBR just downloaded): list again if
+    // the last try failed.
+    connect(m_settings, &AppSettings::javaChanged, this, [this] {
+        if (!m_listError.isEmpty())
+            refresh();
+    });
     connect(m_runner, &CommandRunner::outputReceived, this, &SdkManager::onRunnerOutput);
     connect(m_runner, &CommandRunner::busyChanged, this, &SdkManager::busyChanged);
     // SDK location or tools source changed: the old package list is stale.
@@ -832,13 +838,30 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
 
     if (action == QLatin1String("list")) {
         if (exitCode == 0) {
+            m_listError.clear();
             parsePackageList(output);
             applyParsedPackages();
             m_log->info(kLogSource, tr("Package list refreshed: %1 installed, %2 available.")
                             .arg(m_parsedInstalled.size())
                             .arg(m_parsedAvailable.size()));
         } else {
-            m_log->error(kLogSource, tr("sdkmanager --list failed (exit %1).").arg(exitCode));
+            // sdkmanager is a Java program: the usual failure is Java itself.
+            if (output.contains(QLatin1String("JAVA_HOME is not set"))
+                || output.contains(QLatin1String("no 'java' command"))
+                || output.contains(QLatin1String("JAVA_HOME is set to an invalid directory")))
+                m_listError = tr("sdkmanager needs Java 17 or newer, and none was found. In Settings, set "
+                                 "Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.");
+            else if (output.contains(QLatin1String("UnsupportedClassVersionError"))
+                     || output.contains(QLatin1String("class file version")))
+                m_listError = tr("sdkmanager needs Java 17 or newer; the Java in use is older. In Settings, set "
+                                 "Java for SDK tools to Kryu (JBR), or choose a newer JDK.");
+            else
+                m_listError = tr("sdkmanager --list failed (exit %1). Its output is in Logs.").arg(exitCode);
+            m_log->error(kLogSource, m_listError);
+            const QString tail = output.trimmed().right(1500);
+            if (!tail.isEmpty())
+                m_log->error(kLogSource, tail);
+            emit statusChanged();
         }
         // A queued refresh may sit behind real actions; keep the queue moving
         // (startNextAction only runs when the queue is non-empty to avoid a
@@ -890,17 +913,82 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
 
 void SdkManager::installCmdlineTools()
 {
-    const QUrl url(m_settings->cmdlineToolsUrl());
-    if (!url.isValid()) {
-        m_log->error(kLogSource, tr("Invalid command-line tools URL."));
+    if (m_settings->cmdlineToolsSource() != QLatin1String("latest")) {
+        const QUrl url(m_settings->cmdlineToolsUrl());
+        if (!url.isValid()) {
+            m_log->error(kLogSource, tr("Invalid command-line tools URL."));
+            return;
+        }
+        downloadCmdlineTools(url);
         return;
     }
+    // Like Android Studio: the cmdline-tools;latest archive for this system,
+    // from Google's SDK repository.
+    m_downloadProgress = 0; // busy while looking it up
+    emit downloadProgressChanged();
+    setTask(tr("Looking up the latest command-line tools"), QString(), -1);
+    QNetworkRequest request(QUrl(QStringLiteral("https://dl.google.com/android/repository/repository2-3.xml")));
+    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
+    QNetworkReply *reply = m_network->get(request);
+    connect(reply, &QNetworkReply::finished, this, [this, reply] {
+        reply->deleteLater();
+        const QString xml = QString::fromUtf8(reply->readAll());
+        const int at = xml.indexOf(QStringLiteral("<remotePackage path=\"cmdline-tools;latest\">"));
+        const QString package = at < 0 ? QString() : xml.mid(at, xml.indexOf(QStringLiteral("</remotePackage>"), at) - at);
+#if defined(Q_OS_WIN)
+        const QString os = QStringLiteral("windows");
+#elif defined(Q_OS_MACOS)
+        const QString os = QStringLiteral("macosx");
+#else
+        const QString os = QStringLiteral("linux");
+#endif
+        // Each <archive>: a <url> file name and its <host-os>; macOS has one
+        // per CPU since 22.0 (mac_arm64 / mac_x86_64), older ones one for both.
+        QString file, fallback;
+        static const QRegularExpression archiveRe(QStringLiteral("<archive>(.*?)</archive>"),
+                                                  QRegularExpression::DotMatchesEverythingOption);
+        for (auto it = archiveRe.globalMatch(package); it.hasNext();) {
+            const QString a = it.next().captured(1);
+            if (!a.contains(QStringLiteral("<host-os>%1</host-os>").arg(os)))
+                continue;
+            const QString name = QRegularExpression(QStringLiteral("<url>([^<]+)</url>")).match(a).captured(1);
+            const bool arm = name.contains(QLatin1String("arm64")), intel = name.contains(QLatin1String("x86_64"));
+            if (!arm && !intel)
+                fallback = name;
+            else if (arm == (QSysInfo::currentCpuArchitecture() == QLatin1String("arm64")))
+                file = name;
+        }
+        if (file.isEmpty())
+            file = fallback;
+        if (reply->error() != QNetworkReply::NoError || file.isEmpty()) {
+            m_downloadProgress = -1;
+            emit downloadProgressChanged();
+            setTask({});
+            m_log->error(kLogSource, tr("Could not find the latest command-line tools in Google's repository (%1). "
+                                        "Settings › Command-line Tools can use a download URL instead.")
+                                         .arg(reply->error() != QNetworkReply::NoError ? reply->errorString()
+                                                                                       : tr("no package for this system")));
+            return;
+        }
+        downloadCmdlineTools(QUrl(QStringLiteral("https://dl.google.com/android/repository/") + file));
+    });
+}
+
+void SdkManager::downloadCmdlineTools(const QUrl &url)
+{
+    // Busy from now until onDownloadFinished, also before the first bytes
+    // (the app's Download button and `kryu sdk setup` wait on this).
+    m_downloadProgress = 0;
+    emit downloadProgressChanged();
     m_downloadFilePath = QDir::temp().filePath(QStringLiteral("kryu-cmdline-tools.zip"));
     QFile::remove(m_downloadFilePath);
     auto *file = new QFile(m_downloadFilePath);
     if (!file->open(QIODevice::WriteOnly)) {
         m_log->error(kLogSource, tr("Cannot write %1").arg(m_downloadFilePath));
         delete file;
+        m_downloadProgress = -1;
+        emit downloadProgressChanged();
+        setTask({});
         return;
     }
     QNetworkRequest request(url);
@@ -923,11 +1011,13 @@ void SdkManager::installCmdlineTools()
 
 void SdkManager::onDownloadProgress(qint64 received, qint64 total)
 {
-    const int progress = total > 0 ? int(received * 100 / total) : -1;
+    // -1 means "not downloading": while it runs, an unknown size counts as 0
+    // (the task line shows no percentage then).
+    const int progress = total > 0 ? int(received * 100 / total) : 0;
     if (progress != m_downloadProgress) {
         m_downloadProgress = progress;
         emit downloadProgressChanged();
-        setTask(m_taskTitle, tr("%1 of %2 MB").arg(received / 1048576).arg(total / 1048576), progress);
+        setTask(m_taskTitle, tr("%1 of %2 MB").arg(received / 1048576).arg(total / 1048576), total > 0 ? progress : -1);
     }
 }
 

@@ -28,6 +28,8 @@ class SdkManager : public QObject
     Q_OBJECT
     Q_PROPERTY(QString sdkPath READ sdkPath NOTIFY sdkPathChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
+    // Why the last package list failed (e.g. no Java), "" when it worked.
+    Q_PROPERTY(QString listError READ listError NOTIFY statusChanged)
     Q_PROPERTY(bool cmdlineToolsInstalled READ cmdlineToolsInstalled NOTIFY statusChanged)
     Q_PROPERTY(bool licensesAccepted READ licensesAccepted NOTIFY statusChanged)
     // true when cmdline-tools is the new "Android CLI" wrapper, which ignores
@@ -58,6 +60,7 @@ public:
                QObject *parent = nullptr);
 
     QString sdkPath() const;
+    QString listError() const { return m_listError; }
     bool busy() const;
     bool cmdlineToolsInstalled() const;
     bool licensesAccepted() const;
@@ -98,7 +101,9 @@ signals:
     void sizesChanged();
 
 private:
+    QString m_listError;
     void runSdkmanager(const QStringList &arguments, bool autoAcceptLicenses = false);
+    void downloadCmdlineTools(const QUrl &url);
     void parsePackageList(const QString &output);
     void applyParsedPackages();
     void onRunnerFinished(int exitCode, const QString &output);
