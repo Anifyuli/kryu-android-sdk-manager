@@ -1,3 +1,11 @@
+kryu-android-sdk-manager (0.6.1-1) unstable; urgency=medium
+
+  * MCP server for AI agents (by fiandev): kryu mcp over stdio or HTTP, and Settings › MCP Server.
+  * A popped-out device follows a frame change on the Devices page at once.
+  * GUI guide with screenshots; MCP docs, shell completion and translations.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Thu, 24 Dec 2026 22:30:09 +0700
+
 kryu-android-sdk-manager (0.6.0-1) unstable; urgency=medium
 
   * Pop out several devices at once, each in its own window and stream.

@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.6.0
+Version:        0.6.1
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -76,6 +76,11 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/icons/hicolor/scalable/apps/%{name}-device.svg
 
 %changelog
+* Thu Dec 24 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.6.1-1
+- MCP server for AI agents (by fiandev): kryu mcp over stdio or HTTP, and Settings › MCP Server
+- A popped-out device follows a frame change on the Devices page at once
+- GUI guide with screenshots; MCP docs, shell completion and translations
+
 * Thu Dec 24 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.6.0-1
 - Pop out several devices at once, each in its own window and stream
 - Java for SDK tools: Kryu's own JetBrains Runtime (as Android Studio), the system's, or Java Home; kryu java commands

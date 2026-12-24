@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 24 15:30:09 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 0.6.1:
+  * MCP server for AI agents (by fiandev): kryu mcp over stdio or HTTP, and Settings › MCP Server
+  * A popped-out device follows a frame change on the Devices page at once
+  * GUI guide with screenshots; MCP docs, shell completion and translations
+
+-------------------------------------------------------------------
 Thu Dec 24 12:10:32 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 0.6.0:

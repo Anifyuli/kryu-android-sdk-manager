@@ -6,6 +6,8 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-24
+
 ### Added
 - MCP server for AI agents (by @fiandev): `kryu mcp` over stdio, or HTTP from
   `kryu mcp --http` and **Settings › MCP Server**. Agents can list and
@@ -338,6 +340,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.6.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.6.1
 [0.6.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.6.0
 [0.5.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.5.1
 [0.5.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.5.0
