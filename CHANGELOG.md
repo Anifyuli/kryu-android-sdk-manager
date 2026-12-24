@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- **Update now** on Fedora and openSUSE refreshes the repositories first
+  (`dnf upgrade --refresh`, `zypper refresh`): with cached metadata it found
+  nothing to upgrade.
+
 ## [0.6.1] - 2026-12-24
 
 ### Added

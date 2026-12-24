@@ -39,7 +39,8 @@ QHash<QString, QString> osRelease()
     return v;
 }
 
-// How this Linux updates Kryu's package: the command pkexec runs, the one
+// How this Linux updates Kryu's package (repository metadata refreshed
+// first: a cached copy may not list the new version yet): the command pkexec runs, the one
 // shown to type, and the query for the installed version. Empty elsewhere.
 struct PackageManager {
     QStringList run, query;
@@ -61,11 +62,12 @@ PackageManager packageManager()
     auto have = [](const char *exe) { return !QStandardPaths::findExecutable(QString::fromLatin1(exe)).isEmpty(); };
     const QStringList rpmQuery{QStringLiteral("rpm"), QStringLiteral("-q"), QStringLiteral("--qf"), QStringLiteral("%{VERSION}"), pkg};
     if (is({"suse", "opensuse", "sles"}) && have("zypper"))
-        return {{QStringLiteral("zypper"), QStringLiteral("--non-interactive"), QStringLiteral("update"), pkg},
-                rpmQuery, QStringLiteral("sudo zypper update ") + pkg};
+        return {{QStringLiteral("sh"), QStringLiteral("-c"),
+                 QStringLiteral("zypper --non-interactive refresh && zypper --non-interactive update ") + pkg},
+                rpmQuery, QStringLiteral("sudo zypper refresh && sudo zypper update ") + pkg};
     if (is({"fedora", "rhel", "centos"}) && have("dnf"))
-        return {{QStringLiteral("dnf"), QStringLiteral("-y"), QStringLiteral("upgrade"), pkg},
-                rpmQuery, QStringLiteral("sudo dnf upgrade ") + pkg};
+        return {{QStringLiteral("dnf"), QStringLiteral("-y"), QStringLiteral("upgrade"), QStringLiteral("--refresh"), pkg},
+                rpmQuery, QStringLiteral("sudo dnf upgrade --refresh ") + pkg};
     if (is({"debian", "ubuntu"}) && have("apt-get"))
         return {{QStringLiteral("sh"), QStringLiteral("-c"),
                  QStringLiteral("apt-get update && apt-get install -y --only-upgrade ") + pkg},
