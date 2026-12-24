@@ -178,6 +178,10 @@ jobs:
           </dict>
           </plist>
           EOF
+          # Kryu uses no database: without this, macdeployqt bundles Qt's SQL
+          # drivers and fails on their libraries (ODBC, PostgreSQL, Mimer),
+          # which the runner doesn't have. This Qt is the job's own copy.
+          rm -rf "${QT_ROOT_DIR:?}/plugins/sqldrivers"
           "$QT_ROOT_DIR/bin/macdeployqt" "$APP" -qmldir=qml -executable="$APP/Contents/MacOS/kryu"
           mkdir -p dmgroot dist
           cp -R "$APP" dmgroot/
