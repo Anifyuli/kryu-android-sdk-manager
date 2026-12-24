@@ -1,10 +1,17 @@
 cmake_minimum_required(VERSION 3.21)
 
+# The version lives in VERSION (also read by package.nix)
+file(READ "${CMAKE_CURRENT_LIST_DIR}/VERSION" KRYU_VERSION)
+string(STRIP "${KRYU_VERSION}" KRYU_VERSION)
+
 project(kryu-android-sdk-manager
-    VERSION 0.7.0
+    VERSION ${KRYU_VERSION}
     DESCRIPTION "Android SDK & emulator manager without Android Studio"
     LANGUAGES CXX
 )
+
+# Re-run cmake when the version changes, not only on a fresh configure.
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/VERSION")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -63,6 +70,13 @@ add_library(kryu-backend STATIC
 )
 target_include_directories(kryu-backend PUBLIC src)
 target_compile_definitions(kryu-backend PUBLIC KRYU_VERSION="${PROJECT_VERSION}")
+# Declarative Nix build (NixOS / nix-darwin / home-manager module): tools and
+# shell environment belong to the Nix configuration, so Kryu compiles without
+# its imperative installers (no `nix profile install`, no shell-profile writes).
+option(KRYU_NIX_MANAGED "Tools/environment managed by Nix (see packaging/nix)" OFF)
+if(KRYU_NIX_MANAGED)
+    target_compile_definitions(kryu-backend PUBLIC KRYU_NIX_MANAGED)
+endif()
 target_link_libraries(kryu-backend PUBLIC
     Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Network)
 
