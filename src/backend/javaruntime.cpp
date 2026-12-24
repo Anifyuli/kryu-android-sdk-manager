@@ -80,6 +80,18 @@ QString JavaRuntime::version() const
     return re.match(QString::fromUtf8(release.readAll())).captured(1);
 }
 
+QString JavaRuntime::problem(const QString &out, const QString &tool)
+{
+    if (out.contains(QLatin1String("JAVA_HOME is not set")) || out.contains(QLatin1String("no 'java' command"))
+        || out.contains(QLatin1String("JAVA_HOME is set to an invalid directory")))
+        return tr("%1 needs Java 17 or newer, and none was found. In Settings, set Java for SDK tools to "
+                  "Kryu (JBR) to let Kryu download one, or install a JDK.").arg(tool);
+    if (out.contains(QLatin1String("UnsupportedClassVersionError")) || out.contains(QLatin1String("class file version")))
+        return tr("%1 needs Java 17 or newer; the Java in use is older. In Settings, set Java for SDK "
+                  "tools to Kryu (JBR), or choose a newer JDK.").arg(tool);
+    return {};
+}
+
 void JavaRuntime::fail(const QString &why)
 {
     if (m_file) {

@@ -2,6 +2,7 @@
 
 #include "appsettings.h"
 #include "commandrunner.h"
+#include "javaruntime.h"
 #include "logmodel.h"
 
 #include <algorithm>
@@ -845,17 +846,9 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
                             .arg(m_parsedInstalled.size())
                             .arg(m_parsedAvailable.size()));
         } else {
-            // sdkmanager is a Java program: the usual failure is Java itself.
-            if (output.contains(QLatin1String("JAVA_HOME is not set"))
-                || output.contains(QLatin1String("no 'java' command"))
-                || output.contains(QLatin1String("JAVA_HOME is set to an invalid directory")))
-                m_listError = tr("sdkmanager needs Java 17 or newer, and none was found. In Settings, set "
-                                 "Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.");
-            else if (output.contains(QLatin1String("UnsupportedClassVersionError"))
-                     || output.contains(QLatin1String("class file version")))
-                m_listError = tr("sdkmanager needs Java 17 or newer; the Java in use is older. In Settings, set "
-                                 "Java for SDK tools to Kryu (JBR), or choose a newer JDK.");
-            else
+            // The classic sdkmanager is a Java program: the usual failure is Java itself.
+            m_listError = JavaRuntime::problem(output, QStringLiteral("sdkmanager"));
+            if (m_listError.isEmpty())
                 m_listError = tr("sdkmanager --list failed (exit %1). Its output is in Logs.").arg(exitCode);
             m_log->error(kLogSource, m_listError);
             const QString tail = output.trimmed().right(1500);

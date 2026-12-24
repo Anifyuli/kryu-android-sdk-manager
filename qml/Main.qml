@@ -142,6 +142,22 @@ ApplicationWindow {
     }
     UpdateDialog { id: updateDialog }
 
+    // The AVD wizard has closed by the time avdmanager fails: say why here,
+    // with the way out (Settings for Java, else Logs for its output).
+    Connections {
+        target: avdManager
+        function onCreateFailed(name, why, javaProblem) {
+            AppState.confirm({
+                title: qsTr("Could not create %1").arg(name),
+                text: why,
+                // Not destructive: the usual button, a warning icon.
+                confirmText: javaProblem ? qsTr("Open Settings") : qsTr("Open Logs"),
+                glyph: Theme.iconCodes.warningIcon,
+                onAccepted: () => AppState.currentPage = javaProblem ? 7 : 6
+            })
+        }
+    }
+
     // Pages are built on first visit. Dashboard, SDK Packages (selection,
     // search) and Devices (live mirroring, console) then stay; the others are
     // let go a minute after you leave them, and the memory goes back to the

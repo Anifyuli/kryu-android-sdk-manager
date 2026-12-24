@@ -483,8 +483,13 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
-        <source>Failed to create AVD '%1' (exit %2).</source>
-        <translation>AVD「%1」を作成できませんでした (終了コード %2)。</translation>
+        <source>avdmanager stopped with exit code %1. Its output is in Logs.</source>
+        <translation>avdmanager が終了コード %1 で停止しました。出力はログにあります。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Failed to create AVD '%1': %2</source>
+        <translation>AVD「%1」を作成できませんでした: %2</translation>
     </message>
 </context>
 <context>
@@ -2358,6 +2363,16 @@ Click “Create Virtual Device” to add one.</source>
         <source>Downloading the JetBrains Runtime failed: %1</source>
         <translation>JetBrains Runtime のダウンロードに失敗しました: %1</translation>
     </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>%1 needs Java 17 or newer, and none was found. In Settings, set Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.</source>
+        <translation>%1 には Java 17 以降が必要ですが、見つかりませんでした。設定で「SDK ツールの Java」を Kryu (JBR) にすると Kryu がダウンロードします。または JDK をインストールしてください。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>%1 needs Java 17 or newer; the Java in use is older. In Settings, set Java for SDK tools to Kryu (JBR), or choose a newer JDK.</source>
+        <translation>%1 には Java 17 以降が必要ですが、使用中の Java は古いです。設定で「SDK ツールの Java」を Kryu (JBR) にするか、新しい JDK を選んでください。</translation>
+    </message>
 </context>
 <context>
     <name>KryuFileChooser</name>
@@ -2660,6 +2675,21 @@ Click “Create Virtual Device” to add one.</source>
         <source>Working…</source>
         <translation>処理中…</translation>
     </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Could not create %1</source>
+        <translation>%1 を作成できませんでした</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Open Settings</source>
+        <translation>設定を開く</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Open Logs</source>
+        <translation>ログを開く</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -2915,16 +2945,6 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Extracting the command-line tools</source>
         <translation>コマンドライン ツールを展開中</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/sdkmanager.cpp"/>
-        <source>sdkmanager needs Java 17 or newer, and none was found. In Settings, set Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.</source>
-        <translation>sdkmanager には Java 17 以降が必要ですが、見つかりませんでした。設定で「SDK ツールの Java」を Kryu (JBR) にすると Kryu がダウンロードします。または JDK をインストールしてください。</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/sdkmanager.cpp"/>
-        <source>sdkmanager needs Java 17 or newer; the Java in use is older. In Settings, set Java for SDK tools to Kryu (JBR), or choose a newer JDK.</source>
-        <translation>sdkmanager には Java 17 以降が必要ですが、使用中の Java は古いです。設定で「SDK ツールの Java」を Kryu (JBR) にするか、新しい JDK を選んでください。</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>

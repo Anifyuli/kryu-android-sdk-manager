@@ -33,6 +33,10 @@ public:
     // Downloads the latest JBR release and puts it in place of the old one.
     Q_INVOKABLE void install();
 
+    // Why a Java SDK tool (sdkmanager, avdmanager) failed, from its output,
+    // when Java is the cause (none, or older than 17); "" otherwise.
+    static QString problem(const QString &toolOutput, const QString &tool);
+
 signals:
     void changed();
 

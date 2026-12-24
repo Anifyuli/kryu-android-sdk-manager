@@ -50,6 +50,10 @@ All notable changes to Kryu are documented here. The format follows
 - Downloading the command-line tools could end early in `kryu sdk setup`
   (and re-enable the app's Download button) while the server hadn't sent
   the size yet.
+- Creating a virtual device that failed (e.g. avdmanager, still a Java
+  program, finding no Java) only left a line in Logs after the wizard had
+  closed; a dialog now says why, with **Open Settings** when Java is the
+  cause, and the tool's output goes to Logs.
 - SDK Packages stayed empty with no reason given when `sdkmanager` had no
   Java (e.g. a fresh NixOS or Windows); it now says what's missing. Java Home
   in Settings never reached `sdkmanager` before.

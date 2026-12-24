@@ -1,4 +1,5 @@
 #include "avdmanager.h"
+#include "javaruntime.h"
 
 #include "appsettings.h"
 #include "commandrunner.h"
@@ -1198,10 +1199,14 @@ void AvdManager::onRunnerFinished(int exitCode, const QString &output)
     const QString action = m_pendingAction;
     m_pendingAction.clear();
     if (action == QLatin1String("devices")) {
-        if (exitCode == 0)
+        if (exitCode == 0) {
             parseDevices(output);
-        else
-            m_log->warning(kLogSource, tr("Could not list device definitions."));
+        } else {
+            // avdmanager is still a Java program, even with the new
+            // command-line tools whose sdkmanager needs none.
+            const QString java = JavaRuntime::problem(output, QStringLiteral("avdmanager"));
+            m_log->warning(kLogSource, java.isEmpty() ? tr("Could not list device definitions.") : java);
+        }
         return;
     }
     if (action.startsWith(QLatin1String("create:"))) {
@@ -1214,7 +1219,14 @@ void AvdManager::onRunnerFinished(int exitCode, const QString &output)
                 updateAvdConfig(name, m_createConfig);
             scanAvds();
         } else {
-            m_log->error(kLogSource, tr("Failed to create AVD '%1' (exit %2).").arg(name).arg(exitCode));
+            const QString java = JavaRuntime::problem(output, QStringLiteral("avdmanager"));
+            const QString why = !java.isEmpty() ? java
+                                : tr("avdmanager stopped with exit code %1. Its output is in Logs.").arg(exitCode);
+            m_log->error(kLogSource, tr("Failed to create AVD '%1': %2").arg(name, why));
+            const QString tail = output.trimmed().right(1500);
+            if (!tail.isEmpty())
+                m_log->error(kLogSource, tail);
+            emit createFailed(name, why, !java.isEmpty());
         }
         m_createConfig.clear();
     }

@@ -86,6 +86,9 @@ signals:
     void skinsChanged();
     void pendingCreateChanged();
     void startingChanged();
+    // Creating an AVD failed; why, in words (shown in a dialog: the wizard
+    // has closed by then). javaProblem: Java is the cause (Settings fixes it).
+    void createFailed(const QString &name, const QString &why, bool javaProblem);
 
 private:
     void scanSkins();

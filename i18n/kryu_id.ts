@@ -483,8 +483,13 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
-        <source>Failed to create AVD '%1' (exit %2).</source>
-        <translation>Gagal membuat AVD '%1' (exit %2).</translation>
+        <source>avdmanager stopped with exit code %1. Its output is in Logs.</source>
+        <translation>avdmanager berhenti dengan kode %1. Output-nya ada di Log.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Failed to create AVD '%1': %2</source>
+        <translation>Gagal membuat AVD '%1': %2</translation>
     </message>
 </context>
 <context>
@@ -2358,6 +2363,16 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <source>Downloading the JetBrains Runtime failed: %1</source>
         <translation>Gagal mengunduh JetBrains Runtime: %1</translation>
     </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>%1 needs Java 17 or newer, and none was found. In Settings, set Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.</source>
+        <translation>%1 butuh Java 17 atau lebih baru, dan tidak ada yang ditemukan. Di Pengaturan, setel Java untuk tool SDK ke Kryu (JBR) agar Kryu mengunduhnya, atau pasang JDK.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>%1 needs Java 17 or newer; the Java in use is older. In Settings, set Java for SDK tools to Kryu (JBR), or choose a newer JDK.</source>
+        <translation>%1 butuh Java 17 atau lebih baru; Java yang dipakai lebih lama. Di Pengaturan, setel Java untuk tool SDK ke Kryu (JBR), atau pilih JDK yang lebih baru.</translation>
+    </message>
 </context>
 <context>
     <name>KryuFileChooser</name>
@@ -2660,6 +2675,21 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <source>Working…</source>
         <translation>Sedang bekerja…</translation>
     </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Could not create %1</source>
+        <translation>Tidak bisa membuat %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Open Settings</source>
+        <translation>Buka Pengaturan</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Open Logs</source>
+        <translation>Buka Log</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -2915,16 +2945,6 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Extracting the command-line tools</source>
         <translation>Mengekstrak command-line tools</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/sdkmanager.cpp"/>
-        <source>sdkmanager needs Java 17 or newer, and none was found. In Settings, set Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.</source>
-        <translation>sdkmanager butuh Java 17 atau lebih baru, dan tidak ada yang ditemukan. Di Pengaturan, setel Java untuk tool SDK ke Kryu (JBR) agar Kryu mengunduhnya, atau pasang JDK.</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/sdkmanager.cpp"/>
-        <source>sdkmanager needs Java 17 or newer; the Java in use is older. In Settings, set Java for SDK tools to Kryu (JBR), or choose a newer JDK.</source>
-        <translation>sdkmanager butuh Java 17 atau lebih baru; Java yang dipakai lebih lama. Di Pengaturan, setel Java untuk tool SDK ke Kryu (JBR), atau pilih JDK yang lebih baru.</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>

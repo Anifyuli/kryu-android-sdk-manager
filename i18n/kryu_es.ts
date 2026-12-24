@@ -483,8 +483,13 @@
     </message>
     <message>
         <location filename="../src/backend/avdmanager.cpp"/>
-        <source>Failed to create AVD '%1' (exit %2).</source>
-        <translation>No se pudo crear el AVD «%1» (salida %2).</translation>
+        <source>avdmanager stopped with exit code %1. Its output is in Logs.</source>
+        <translation>avdmanager terminó con el código %1. Su salida está en Registros.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
+        <source>Failed to create AVD '%1': %2</source>
+        <translation>No se pudo crear el AVD '%1': %2</translation>
     </message>
 </context>
 <context>
@@ -2359,6 +2364,16 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <source>Downloading the JetBrains Runtime failed: %1</source>
         <translation>Falló la descarga del JetBrains Runtime: %1</translation>
     </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>%1 needs Java 17 or newer, and none was found. In Settings, set Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.</source>
+        <translation>%1 necesita Java 17 o posterior y no se encontró ninguno. En Ajustes, pon Java para las herramientas del SDK en Kryu (JBR) para que Kryu descargue uno, o instala un JDK.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>%1 needs Java 17 or newer; the Java in use is older. In Settings, set Java for SDK tools to Kryu (JBR), or choose a newer JDK.</source>
+        <translation>%1 necesita Java 17 o posterior; el Java en uso es más antiguo. En Ajustes, pon Java para las herramientas del SDK en Kryu (JBR) o elige un JDK más reciente.</translation>
+    </message>
 </context>
 <context>
     <name>KryuFileChooser</name>
@@ -2661,6 +2676,21 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <source>Working…</source>
         <translation>Trabajando…</translation>
     </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Could not create %1</source>
+        <translation>No se pudo crear %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Open Settings</source>
+        <translation>Abrir Ajustes</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Open Logs</source>
+        <translation>Abrir Registros</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -2916,16 +2946,6 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Extracting the command-line tools</source>
         <translation>Extrayendo las herramientas de línea de comandos</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/sdkmanager.cpp"/>
-        <source>sdkmanager needs Java 17 or newer, and none was found. In Settings, set Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.</source>
-        <translation>sdkmanager necesita Java 17 o posterior y no se encontró ninguno. En Ajustes, pon Java para las herramientas del SDK en Kryu (JBR) para que Kryu descargue uno, o instala un JDK.</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/sdkmanager.cpp"/>
-        <source>sdkmanager needs Java 17 or newer; the Java in use is older. In Settings, set Java for SDK tools to Kryu (JBR), or choose a newer JDK.</source>
-        <translation>sdkmanager necesita Java 17 o posterior; el Java en uso es más antiguo. En Ajustes, pon Java para las herramientas del SDK en Kryu (JBR) o elige un JDK más reciente.</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
