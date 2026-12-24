@@ -20,6 +20,7 @@
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QTimer>
+#include <QUrl>
 
 #include <cstdio>
 #include <iostream>
@@ -88,6 +89,36 @@ int parseLevel(const QString &level)
     if (l == QLatin1String("warn") || l == QLatin1String("warning")) return LogModel::WarningLevel;
     if (l == QLatin1String("error")) return LogModel::ErrorLevel;
     return -1;
+}
+
+bool isAllowedOrigin(const QByteArray &rawOrigin)
+{
+    const QUrl url = QUrl::fromEncoded(rawOrigin.trimmed(), QUrl::StrictMode);
+    if (!url.isValid())
+        return false;
+    const QString scheme = url.scheme().toLower();
+    if (scheme != QLatin1String("http") && scheme != QLatin1String("https"))
+        return false;
+    const QString host = url.host().toLower();
+    return host == QLatin1String("localhost")
+        || host == QLatin1String("127.0.0.1")
+        || host == QLatin1String("::1");
+}
+
+bool isJsonContentType(const QByteArray &rawContentType)
+{
+    const QByteArray mediaType = rawContentType.split(';').first().trimmed().toLower();
+    return mediaType == "application/json";
+}
+
+QString negotiateProtocolVersion(const QString &requested)
+{
+    static const QStringList kSupported = {
+        QStringLiteral("2024-11-05"),
+        QStringLiteral("2025-03-26"),
+        QStringLiteral("2025-06-18")
+    };
+    return kSupported.contains(requested) ? requested : QString::fromLatin1(kProtocolVersion);
 }
 
 QString sanitizeFilePart(const QString &value)
@@ -160,8 +191,10 @@ QString McpServer::effectiveApiKey() const
 
 QString McpServer::endpoint() const
 {
-    const QString host = effectiveHost();
-    const QString displayHost = (host == QLatin1String("0.0.0.0")) ? QStringLiteral("127.0.0.1") : host;
+    const QString host = m_server.isListening() ? m_server.serverAddress().toString() : effectiveHost();
+    const QString displayHost = host.contains(QLatin1Char(':'))
+                                    ? QStringLiteral("[%1]").arg(host)
+                                    : host;
     const int port = m_server.isListening() ? m_server.serverPort() : effectivePort();
     return QStringLiteral("http://%1:%2/mcp").arg(displayHost).arg(port);
 }
@@ -225,6 +258,14 @@ bool McpServer::startHttp()
         addr = QHostAddress::AnyIPv4;
     else if (!addr.setAddress(hostStr)) {
         m_lastError = tr("Invalid bind address: %1").arg(hostStr);
+        if (m_log) m_log->error(kLogSource, m_lastError);
+        emit statusChanged();
+        return false;
+    }
+
+    if (!addr.isLoopback() && effectiveApiKey().isEmpty()) {
+        m_lastError = tr("Refusing to bind MCP HTTP server to non-loopback address %1 without an API key. Set --key, KRYU_MCP_KEY, or configure an API key in Settings.")
+                          .arg(addr.toString());
         if (m_log) m_log->error(kLogSource, m_lastError);
         emit statusChanged();
         return false;
@@ -424,8 +465,9 @@ void McpServer::onSocketReadyRead(QTcpSocket *socket)
     const QByteArray body = buf.mid(headerEnd + 4, bodyLen);
     buf.remove(0, totalNeeded);
 
-    if (method == "OPTIONS") {
-        sendHttpResponse(socket, 204, "No Content", "text/plain", {});
+    if (headers.contains("origin") && !isAllowedOrigin(headers.value("origin"))) {
+        sendHttpResponse(socket, 403, "Forbidden", "application/json",
+                         R"({"error":"Forbidden: Origin not allowed"})");
         return;
     }
 
@@ -456,6 +498,12 @@ void McpServer::onSocketReadyRead(QTcpSocket *socket)
     if (method != "POST") {
         sendHttpResponse(socket, 405, "Method Not Allowed", "application/json",
                          R"({"error":"Use POST /mcp"})");
+        return;
+    }
+
+    if (!isJsonContentType(headers.value("content-type"))) {
+        sendHttpResponse(socket, 415, "Unsupported Media Type", "application/json",
+                         R"({"error":"Content-Type must be application/json"})");
         return;
     }
 
@@ -502,9 +550,6 @@ void McpServer::sendHttpResponse(QTcpSocket *socket,
     resp.append("Content-Length: ");
     resp.append(QByteArray::number(body.size()));
     resp.append("\r\n");
-    resp.append("Access-Control-Allow-Origin: *\r\n");
-    resp.append("Access-Control-Allow-Methods: GET, POST, OPTIONS\r\n");
-    resp.append("Access-Control-Allow-Headers: Content-Type, Authorization, X-API-Key, Mcp-Session-Id\r\n");
     if (!sessionId.isEmpty()) {
         resp.append("Mcp-Session-Id: ");
         resp.append(sessionId.toUtf8());
@@ -584,7 +629,8 @@ void McpServer::handleMessage(const QJsonObject &msg, ReplyFn reply)
         QJsonObject caps;
         caps[QStringLiteral("tools")] = QJsonObject{};
         QJsonObject result;
-        result[QStringLiteral("protocolVersion")] = QString::fromLatin1(kProtocolVersion);
+        result[QStringLiteral("protocolVersion")] = negotiateProtocolVersion(
+            params.value(QStringLiteral("protocolVersion")).toString());
         result[QStringLiteral("capabilities")] = caps;
         result[QStringLiteral("serverInfo")] = serverInfo;
         reply(rpcResult(id, result), false);
@@ -622,7 +668,7 @@ QJsonArray McpServer::toolDefinitions() const
         QStringLiteral("Capture a screenshot from a connected Android device or emulator, save it to disk, and optionally return the base64 PNG image."),
         QJsonObject{
             {QStringLiteral("serial"), schemaProp(QStringLiteral("string"), QStringLiteral("Device serial (optional when only one device is online)."))},
-            {QStringLiteral("path"), schemaProp(QStringLiteral("string"), QStringLiteral("Optional output file path. Defaults to Kryu's screenshot folder."))},
+            {QStringLiteral("path"), schemaProp(QStringLiteral("string"), QStringLiteral("Optional filename (no directory separators or '..') inside Kryu's screenshot folder."))},
             {QStringLiteral("include_image"), schemaProp(QStringLiteral("boolean"), QStringLiteral("Include base64 PNG image content in the response (default: true)."))}
         }));
 
@@ -656,24 +702,14 @@ QJsonArray McpServer::toolDefinitions() const
 
     tools.append(makeTool(
         QStringLiteral("update_settings"),
-        QStringLiteral("Update one or more Kryu settings."),
+        QStringLiteral("Update Kryu UI preference settings."),
         QJsonObject{
-            {QStringLiteral("sdkPath"), schemaProp(QStringLiteral("string"), QStringLiteral("Android SDK root path."))},
-            {QStringLiteral("javaHome"), schemaProp(QStringLiteral("string"), QStringLiteral("JAVA_HOME path."))},
-            {QStringLiteral("cmdlineToolsUrl"), schemaProp(QStringLiteral("string"), QStringLiteral("Command-line tools download URL."))},
             {QStringLiteral("theme"), schemaProp(QStringLiteral("string"), QStringLiteral("Theme: '', 'light', or 'dark'."))},
             {QStringLiteral("language"), schemaProp(QStringLiteral("string"), QStringLiteral("UI language code ('' = system, 'en', 'id', etc.)."))},
             {QStringLiteral("fontFamily"), schemaProp(QStringLiteral("string"), QStringLiteral("UI font family ('' = system default)."))},
-            {QStringLiteral("toolsSource"), schemaProp(QStringLiteral("string"), QStringLiteral("Android tools source: 'kryu' or 'system'."))},
-            {QStringLiteral("installer"), schemaProp(QStringLiteral("string"), QStringLiteral("Dev-env installer: '', 'mise', 'asdf', 'sdkman', or 'system'."))},
-            {QStringLiteral("miseDeclareOnly"), schemaProp(QStringLiteral("boolean"), QStringLiteral("Only declare tools in mise config."))},
-            {QStringLiteral("channel"), schemaProp(QStringLiteral("integer"), QStringLiteral("SDK update channel: 0=Stable, 1=Beta, 2=Dev, 3=Canary."))},
             {QStringLiteral("fileChooser"), schemaProp(QStringLiteral("string"), QStringLiteral("File chooser: 'system' or 'kryu'."))},
             {QStringLiteral("accent"), schemaProp(QStringLiteral("string"), QStringLiteral("Accent color '#rrggbb' or '' for system."))},
-            {QStringLiteral("screenshotDir"), schemaProp(QStringLiteral("string"), QStringLiteral("Default folder for screenshots ('' = Pictures/Kryu)."))},
-            {QStringLiteral("mcpHttpEnabled"), schemaProp(QStringLiteral("boolean"), QStringLiteral("Enable or disable the embedded MCP HTTP server."))},
-            {QStringLiteral("mcpPort"), schemaProp(QStringLiteral("integer"), QStringLiteral("MCP HTTP server port (1024-65535)."))},
-            {QStringLiteral("mcpBindAddress"), schemaProp(QStringLiteral("string"), QStringLiteral("MCP HTTP bind address (default: 127.0.0.1)."))}
+            {QStringLiteral("screenshotDir"), schemaProp(QStringLiteral("string"), QStringLiteral("Default folder for screenshots ('' = Pictures/Kryu)."))}
         }));
 
     tools.append(makeTool(
@@ -955,19 +991,33 @@ void McpServer::toolScreenshot(const QJsonObject &args, const QJsonValue &id, Re
             reply(rpcResult(id, toolText(err, true)), false);
             return;
         }
-        QString outFile = customPath;
-        if (outFile.isEmpty()) {
-            const QString dir = m_settings ? m_settings->screenshotFolder() : QDir::tempPath();
-            if (!QDir().mkpath(dir)) {
-                reply(rpcResult(id, toolText(QStringLiteral("Cannot create screenshot directory: %1").arg(dir), true)), false);
-                return;
-            }
+        const QString dir = m_settings ? m_settings->screenshotFolder() : QDir::tempPath();
+        if (!QDir().mkpath(dir)) {
+            reply(rpcResult(id, toolText(QStringLiteral("Cannot create screenshot directory: %1").arg(dir), true)), false);
+            return;
+        }
+        QString outFile;
+        if (customPath.isEmpty()) {
             outFile = QStringLiteral("%1/%2-%3.png")
                           .arg(dir,
                                sanitizeFilePart(serial),
                                QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss-zzz")));
         } else {
-            QDir().mkpath(QFileInfo(outFile).absolutePath());
+            if (customPath.contains(QLatin1Char('/'))
+                || customPath.contains(QLatin1Char('\\'))
+                || customPath == QLatin1String(".")
+                || customPath == QLatin1String("..")
+                || customPath.contains(QStringLiteral(".."))) {
+                reply(rpcResult(id, toolText(QStringLiteral("Invalid screenshot filename '%1': must be a plain filename inside %2.").arg(customPath, dir), true)), false);
+                return;
+            }
+            const QString base = QDir(dir).canonicalPath();
+            const QString candidate = QDir(base).filePath(customPath);
+            if (base.isEmpty() || QFileInfo(candidate).absolutePath() != base) {
+                reply(rpcResult(id, toolText(QStringLiteral("Invalid screenshot filename '%1': must resolve inside %2.").arg(customPath, dir), true)), false);
+                return;
+            }
+            outFile = candidate;
         }
 
         runAdbProcess({QStringLiteral("-s"), serial, QStringLiteral("exec-out"), QStringLiteral("screencap"), QStringLiteral("-p")},
@@ -1138,31 +1188,41 @@ void McpServer::toolUpdateSettings(const QJsonObject &args, const QJsonValue &id
         reply(rpcResult(id, toolText(QStringLiteral("Settings unavailable."), true)), false);
         return;
     }
+    static const QStringList kAllowed = {
+        QStringLiteral("theme"),
+        QStringLiteral("language"),
+        QStringLiteral("fontFamily"),
+        QStringLiteral("fileChooser"),
+        QStringLiteral("accent"),
+        QStringLiteral("screenshotDir")
+    };
+    QStringList rejected;
+    for (auto it = args.constBegin(); it != args.constEnd(); ++it) {
+        if (!kAllowed.contains(it.key()))
+            rejected.append(it.key());
+    }
+    if (!rejected.isEmpty()) {
+        reply(rpcResult(id, toolText(QStringLiteral("Disallowed or unknown setting(s): %1. Only UI preferences (%2) can be changed via MCP.")
+                                         .arg(rejected.join(QStringLiteral(", ")),
+                                              kAllowed.join(QStringLiteral(", "))),
+                                     true)),
+              false);
+        return;
+    }
+
     QJsonArray updated;
-    if (args.contains(QStringLiteral("sdkPath"))) { m_settings->setSdkPath(args.value(QStringLiteral("sdkPath")).toString()); updated.append(QStringLiteral("sdkPath")); }
-    if (args.contains(QStringLiteral("javaHome"))) { m_settings->setJavaHome(args.value(QStringLiteral("javaHome")).toString()); updated.append(QStringLiteral("javaHome")); }
-    if (args.contains(QStringLiteral("cmdlineToolsUrl"))) { m_settings->setCmdlineToolsUrl(args.value(QStringLiteral("cmdlineToolsUrl")).toString()); updated.append(QStringLiteral("cmdlineToolsUrl")); }
     if (args.contains(QStringLiteral("theme"))) { m_settings->setTheme(args.value(QStringLiteral("theme")).toString()); updated.append(QStringLiteral("theme")); }
     if (args.contains(QStringLiteral("language"))) { m_settings->setLanguage(args.value(QStringLiteral("language")).toString()); updated.append(QStringLiteral("language")); }
     if (args.contains(QStringLiteral("fontFamily"))) { m_settings->setFontFamily(args.value(QStringLiteral("fontFamily")).toString()); updated.append(QStringLiteral("fontFamily")); }
-    if (args.contains(QStringLiteral("toolsSource"))) { m_settings->setToolsSource(args.value(QStringLiteral("toolsSource")).toString()); updated.append(QStringLiteral("toolsSource")); }
-    if (args.contains(QStringLiteral("installer"))) { m_settings->setInstaller(args.value(QStringLiteral("installer")).toString()); updated.append(QStringLiteral("installer")); }
-    if (args.contains(QStringLiteral("miseDeclareOnly"))) { m_settings->setMiseDeclareOnly(args.value(QStringLiteral("miseDeclareOnly")).toBool()); updated.append(QStringLiteral("miseDeclareOnly")); }
-    if (args.contains(QStringLiteral("channel"))) { m_settings->setChannel(args.value(QStringLiteral("channel")).toInt()); updated.append(QStringLiteral("channel")); }
     if (args.contains(QStringLiteral("fileChooser"))) { m_settings->setFileChooser(args.value(QStringLiteral("fileChooser")).toString()); updated.append(QStringLiteral("fileChooser")); }
     if (args.contains(QStringLiteral("accent"))) { m_settings->setAccent(args.value(QStringLiteral("accent")).toString()); updated.append(QStringLiteral("accent")); }
     if (args.contains(QStringLiteral("screenshotDir"))) { m_settings->setScreenshotDir(args.value(QStringLiteral("screenshotDir")).toString()); updated.append(QStringLiteral("screenshotDir")); }
-    if (args.contains(QStringLiteral("mcpPort"))) { m_settings->setMcpPort(args.value(QStringLiteral("mcpPort")).toInt()); updated.append(QStringLiteral("mcpPort")); }
-    if (args.contains(QStringLiteral("mcpBindAddress"))) { m_settings->setMcpBindAddress(args.value(QStringLiteral("mcpBindAddress")).toString()); updated.append(QStringLiteral("mcpBindAddress")); }
-    if (args.contains(QStringLiteral("mcpHttpEnabled"))) { m_settings->setMcpHttpEnabled(args.value(QStringLiteral("mcpHttpEnabled")).toBool()); updated.append(QStringLiteral("mcpHttpEnabled")); }
 
     if (m_log && !updated.isEmpty())
         m_log->info(kLogSource, tr("MCP updated settings."));
 
     reply(rpcResult(id, toolJson(QJsonObject{
-        {QStringLiteral("updated"), updated},
-        {QStringLiteral("mcpHttpRunning"), httpRunning()},
-        {QStringLiteral("mcpEndpoint"), endpoint()}
+        {QStringLiteral("updated"), updated}
     })), false);
 }
 

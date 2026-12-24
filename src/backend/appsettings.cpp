@@ -433,6 +433,12 @@ void AppSettings::setMcpHttpEnabled(bool enabled)
     if (m_mcpHttpEnabled == enabled)
         return;
     m_mcpHttpEnabled = enabled;
+    if (enabled && m_mcpApiKey.isEmpty()) {
+        QByteArray bytes(24, Qt::Uninitialized);
+        QRandomGenerator::system()->generate(bytes.begin(), bytes.end());
+        m_mcpApiKey = QStringLiteral("kryu_")
+            + QString::fromLatin1(bytes.toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals));
+    }
     save();
     emit mcpSettingsChanged();
 }
