@@ -263,8 +263,8 @@ bool McpServer::startHttp()
         return false;
     }
 
-    if (!addr.isLoopback() && effectiveApiKey().isEmpty()) {
-        m_lastError = tr("Refusing to bind MCP HTTP server to non-loopback address %1 without an API key. Set --key, KRYU_MCP_KEY, or configure an API key in Settings.")
+    if (effectiveApiKey().isEmpty()) {
+        m_lastError = tr("Refusing to start MCP HTTP server on %1 without an API key. Set --key, KRYU_MCP_KEY, or configure an API key in Settings.")
                           .arg(addr.toString());
         if (m_log) m_log->error(kLogSource, m_lastError);
         emit statusChanged();
@@ -708,8 +708,7 @@ QJsonArray McpServer::toolDefinitions() const
             {QStringLiteral("language"), schemaProp(QStringLiteral("string"), QStringLiteral("UI language code ('' = system, 'en', 'id', etc.)."))},
             {QStringLiteral("fontFamily"), schemaProp(QStringLiteral("string"), QStringLiteral("UI font family ('' = system default)."))},
             {QStringLiteral("fileChooser"), schemaProp(QStringLiteral("string"), QStringLiteral("File chooser: 'system' or 'kryu'."))},
-            {QStringLiteral("accent"), schemaProp(QStringLiteral("string"), QStringLiteral("Accent color '#rrggbb' or '' for system."))},
-            {QStringLiteral("screenshotDir"), schemaProp(QStringLiteral("string"), QStringLiteral("Default folder for screenshots ('' = Pictures/Kryu)."))}
+            {QStringLiteral("accent"), schemaProp(QStringLiteral("string"), QStringLiteral("Accent color '#rrggbb' or '' for system."))}
         }));
 
     tools.append(makeTool(
@@ -992,6 +991,16 @@ void McpServer::toolScreenshot(const QJsonObject &args, const QJsonValue &id, Re
             return;
         }
         const QString dir = m_settings ? m_settings->screenshotFolder() : QDir::tempPath();
+        if (!customPath.isEmpty()) {
+            if (customPath.contains(QLatin1Char('/'))
+                || customPath.contains(QLatin1Char('\\'))
+                || customPath == QLatin1String(".")
+                || customPath == QLatin1String("..")
+                || customPath.contains(QStringLiteral(".."))) {
+                reply(rpcResult(id, toolText(QStringLiteral("Invalid screenshot filename '%1': must be a plain filename inside %2.").arg(customPath, dir), true)), false);
+                return;
+            }
+        }
         if (!QDir().mkpath(dir)) {
             reply(rpcResult(id, toolText(QStringLiteral("Cannot create screenshot directory: %1").arg(dir), true)), false);
             return;
@@ -1003,14 +1012,6 @@ void McpServer::toolScreenshot(const QJsonObject &args, const QJsonValue &id, Re
                                sanitizeFilePart(serial),
                                QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss-zzz")));
         } else {
-            if (customPath.contains(QLatin1Char('/'))
-                || customPath.contains(QLatin1Char('\\'))
-                || customPath == QLatin1String(".")
-                || customPath == QLatin1String("..")
-                || customPath.contains(QStringLiteral(".."))) {
-                reply(rpcResult(id, toolText(QStringLiteral("Invalid screenshot filename '%1': must be a plain filename inside %2.").arg(customPath, dir), true)), false);
-                return;
-            }
             const QString base = QDir(dir).canonicalPath();
             const QString candidate = QDir(base).filePath(customPath);
             if (base.isEmpty() || QFileInfo(candidate).absolutePath() != base) {
@@ -1193,8 +1194,7 @@ void McpServer::toolUpdateSettings(const QJsonObject &args, const QJsonValue &id
         QStringLiteral("language"),
         QStringLiteral("fontFamily"),
         QStringLiteral("fileChooser"),
-        QStringLiteral("accent"),
-        QStringLiteral("screenshotDir")
+        QStringLiteral("accent")
     };
     QStringList rejected;
     for (auto it = args.constBegin(); it != args.constEnd(); ++it) {
@@ -1216,7 +1216,6 @@ void McpServer::toolUpdateSettings(const QJsonObject &args, const QJsonValue &id
     if (args.contains(QStringLiteral("fontFamily"))) { m_settings->setFontFamily(args.value(QStringLiteral("fontFamily")).toString()); updated.append(QStringLiteral("fontFamily")); }
     if (args.contains(QStringLiteral("fileChooser"))) { m_settings->setFileChooser(args.value(QStringLiteral("fileChooser")).toString()); updated.append(QStringLiteral("fileChooser")); }
     if (args.contains(QStringLiteral("accent"))) { m_settings->setAccent(args.value(QStringLiteral("accent")).toString()); updated.append(QStringLiteral("accent")); }
-    if (args.contains(QStringLiteral("screenshotDir"))) { m_settings->setScreenshotDir(args.value(QStringLiteral("screenshotDir")).toString()); updated.append(QStringLiteral("screenshotDir")); }
 
     if (m_log && !updated.isEmpty())
         m_log->info(kLogSource, tr("MCP updated settings."));
