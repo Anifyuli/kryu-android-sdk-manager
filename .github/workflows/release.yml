@@ -95,6 +95,8 @@ jobs:
             "build\Release\${{ env.APP_NAME }}.exe"
           New-Item -ItemType Directory -Force dist/payload | Out-Null
           Copy-Item "build\Release\*" "dist\payload\" -Recurse -Force
+          # Linker leftovers (import libraries, export files): not for users.
+          Remove-Item "dist\payload\*" -Include *.lib, *.exp, *.pdb, *.ilk -Force
           New-Item -ItemType Directory -Force dist/payload/completions | Out-Null
           Copy-Item "completions\kryu.ps1" "dist\payload\completions\"
 

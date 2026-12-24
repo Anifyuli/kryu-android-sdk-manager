@@ -46,6 +46,7 @@ All notable changes to Kryu are documented here. The format follows
   line adds one row instead of re-filtering the whole log.
 - Hovering the sidebar (and other list items) flashed a dark band: the
   highlight faded in from black.
+- Windows packages carried about 10 MB of build leftovers (`.lib`, `.exp`).
 - Windows: Kryu had no icon in Start menu search, on its shortcuts, in
   Explorer and in Apps & features (the .exe files had none built in).
   macOS: the app now has its icon in Finder, Launchpad and Spotlight.
