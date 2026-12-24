@@ -30,6 +30,9 @@ All notable changes to Kryu are documented here. The format follows
   again). Closing the pop-out then quits Kryu.
 
 ### Fixed
+- Windows: Kryu had no icon in Start menu search, on its shortcuts, in
+  Explorer and in Apps & features (the .exe files had none built in).
+  macOS: the app now has its icon in Finder, Launchpad and Spotlight.
 - Downloading the command-line tools could end early in `kryu sdk setup`
   (and re-enable the app's Download button) while the server hadn't sent
   the size yet.

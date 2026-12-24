@@ -158,13 +158,15 @@ jobs:
           cp build/cli/kryu "$APP/Contents/MacOS/"
           mkdir -p "$APP/Contents/Resources/completions"
           cp completions/kryu.bash completions/_kryu completions/kryu.fish "$APP/Contents/Resources/completions/"
-          cp resources/icons/png/kryu-512.png "$APP/Contents/Resources/kryu.png"
+          # Finder, Launchpad and Spotlight show the .icns named by CFBundleIconFile.
+          cp resources/macos/kryu.icns "$APP/Contents/Resources/kryu.icns"
           cat > "$APP/Contents/Info.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
           <dict>
             <key>CFBundleExecutable</key><string>${{ env.APP_NAME }}</string>
+            <key>CFBundleIconFile</key><string>kryu</string>
             <key>CFBundleIdentifier</key><string>dev.kryu.android-sdk-manager</string>
             <key>CFBundleName</key><string>Kryu: SDK Manager for Android</string>
             <key>CFBundleDisplayName</key><string>Kryu: SDK Manager for Android</string>

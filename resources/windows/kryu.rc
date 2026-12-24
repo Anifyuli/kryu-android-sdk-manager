@@ -1,0 +1,3 @@
+// Windows resources: the icon Explorer, Start menu search, shortcuts and
+// the taskbar show for Kryu's executables (the window sets its own too).
+IDI_ICON1 ICON "kryu.ico"

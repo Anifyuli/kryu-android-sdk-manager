@@ -80,6 +80,12 @@ endif()
 # Command-line interface: plain console program, no bundle or GUI subsystem.
 add_executable(kryu src/cli/main.cpp)
 target_link_libraries(kryu PRIVATE kryu-backend)
+# Windows: the icon inside the .exe files, which Explorer, Start menu search
+# and shortcuts show (the running window sets its own).
+if(WIN32)
+    target_sources(kryu-android-sdk-manager PRIVATE resources/windows/kryu.rc)
+    target_sources(kryu PRIVATE resources/windows/kryu.rc)
+endif()
 if(APPLE)
     # Case-insensitive file system: "kryu" would clash with the Kryu/ QML
     # module directory in the build tree.
