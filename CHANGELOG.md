@@ -6,6 +6,8 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-24
+
 ### Added
 - Pop out several devices at once: each in its own window, with its own
   stream, toolbar and input, while the Devices page shows another device.
@@ -30,9 +32,9 @@ All notable changes to Kryu are documented here. The format follows
 ### Changed
 - The screenshot folder field holds the folder itself (`Pictures/Kryu` by
   default), to edit in place, instead of showing it greyed out.
-- Closing Kryu's main window while a device is popped out leaves the pop-out
-  open; **Back to Kryu** brings the main window back (as does starting Kryu
-  again). Closing the pop-out then quits Kryu.
+- Closing Kryu's main window while devices are popped out leaves the
+  pop-outs open; **Back to Kryu** brings the main window back (as does
+  starting Kryu again). Closing the last pop-out then quits Kryu.
 
 ### Fixed
 - Windows and macOS: phone screens stream smoothly (H.264); those builds had
@@ -323,6 +325,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.6.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.6.0
 [0.5.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.5.1
 [0.5.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.5.0
 [0.4.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.4.1

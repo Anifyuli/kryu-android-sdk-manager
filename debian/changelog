@@ -1,3 +1,16 @@
+kryu-android-sdk-manager (0.6.0-1) unstable; urgency=medium
+
+  * Pop out several devices at once, each in its own window and stream.
+  * Java for SDK tools: Kryu's own JetBrains Runtime (as Android Studio), the system's, or Java Home; kryu java commands.
+  * Latest command-line tools from Google's repository (their sdkmanager needs no Java).
+  * Settings: Rendering (graphics API) choice; Traditional Chinese (Taiwan).
+  * ADB console in colour, Script Preview line numbers, editable screenshot folder.
+  * Clear messages when sdkmanager or avdmanager have no Java.
+  * Smoother: the Logs page no longer redraws while idle, no hover flicker.
+  * Windows and macOS: smooth phone mirroring (FFmpeg) and app icons.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Thu, 24 Dec 2026 19:10:32 +0700
+
 kryu-android-sdk-manager (0.5.1-1) unstable; urgency=medium
 
   * Update dialog: what's new, your system, update with the package manager (pkexec) and restart; download progress on Windows and macOS; Later, Skip this version, reminders setting.

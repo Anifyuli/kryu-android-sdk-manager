@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Thu Dec 24 12:10:32 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 0.6.0:
+  * Pop out several devices at once, each in its own window and stream
+  * Java for SDK tools: Kryu's own JetBrains Runtime (as Android Studio), the system's, or Java Home; kryu java commands
+  * Latest command-line tools from Google's repository (their sdkmanager needs no Java)
+  * Settings: Rendering (graphics API) choice; Traditional Chinese (Taiwan)
+  * ADB console in colour, Script Preview line numbers, editable screenshot folder
+  * Clear messages when sdkmanager or avdmanager have no Java
+  * Smoother: the Logs page no longer redraws while idle, no hover flicker
+  * Windows and macOS: smooth phone mirroring (FFmpeg) and app icons
+
+-------------------------------------------------------------------
 Thu Dec 24 07:13:03 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 0.5.1:

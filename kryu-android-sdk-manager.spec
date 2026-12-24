@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.5.1
+Version:        0.6.0
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -76,6 +76,16 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/icons/hicolor/scalable/apps/%{name}-device.svg
 
 %changelog
+* Thu Dec 24 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.6.0-1
+- Pop out several devices at once, each in its own window and stream
+- Java for SDK tools: Kryu's own JetBrains Runtime (as Android Studio), the system's, or Java Home; kryu java commands
+- Latest command-line tools from Google's repository (their sdkmanager needs no Java)
+- Settings: Rendering (graphics API) choice; Traditional Chinese (Taiwan)
+- ADB console in colour, Script Preview line numbers, editable screenshot folder
+- Clear messages when sdkmanager or avdmanager have no Java
+- Smoother: the Logs page no longer redraws while idle, no hover flicker
+- Windows and macOS: smooth phone mirroring (FFmpeg) and app icons
+
 * Thu Dec 24 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.5.1-1
 - Update dialog: what's new, your system, update with the package manager (pkexec) and restart; download progress on Windows and macOS; Later, Skip this version, reminders setting
 - What's new for the installed version in Settings, offline
