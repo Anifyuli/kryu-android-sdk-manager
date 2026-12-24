@@ -135,6 +135,7 @@ private:
     void toolStopAvd(const QJsonObject &args, const QJsonValue &id, ReplyFn reply);
     void toolGetAvdConfig(const QJsonObject &args, const QJsonValue &id, ReplyFn reply);
     void toolUpdateAvdConfig(const QJsonObject &args, const QJsonValue &id, ReplyFn reply);
+    void toolCreateAvd(const QJsonObject &args, const QJsonValue &id, ReplyFn reply);
     void toolListSdkPackages(const QJsonObject &args, const QJsonValue &id, ReplyFn reply);
     void toolInstallSdkPackages(const QJsonObject &args, const QJsonValue &id, ReplyFn reply);
     void toolGetSystemInfo(const QJsonValue &id, ReplyFn reply);

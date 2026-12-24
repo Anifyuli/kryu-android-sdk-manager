@@ -50,6 +50,7 @@ public:
     QStringList starting() const { return m_starting; }
 
     Q_INVOKABLE QString avdHome() const;
+    Q_INVOKABLE QString avdPathFor(const QString &name) const;
     Q_INVOKABLE QString avdmanagerPath() const;
     Q_INVOKABLE void refresh();
     // `skinPath` empty = no device frame.
@@ -64,7 +65,7 @@ public:
     Q_INVOKABLE void deleteAvd(const QString &name);
     // headless: no emulator window (-no-window); view it on the Devices page.
     // coldBoot: this once, skip the Quick Boot snapshot (-no-snapshot-load).
-    Q_INVOKABLE void launchAvd(const QString &name, bool headless = false, bool coldBoot = false);
+    Q_INVOKABLE bool launchAvd(const QString &name, bool headless = false, bool coldBoot = false);
     // Read/write the editable hardware fields of an AVD's config.ini,
     // similar to the "Edit" dialog in Android Studio.
     Q_INVOKABLE QVariantMap avdConfig(const QString &name) const;
@@ -95,7 +96,6 @@ private:
     void startDevicesList();
     void loadDeviceCatalog();
     void runDeferred();
-    QString avdPathFor(const QString &name) const;
     QString shellQuote(const QString &value) const;
 
     AppSettings *m_settings;

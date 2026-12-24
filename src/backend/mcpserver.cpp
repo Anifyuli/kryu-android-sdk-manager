@@ -781,6 +781,19 @@ QJsonArray McpServer::toolDefinitions() const
         QJsonArray{QStringLiteral("name"), QStringLiteral("props")}));
 
     tools.append(makeTool(
+        QStringLiteral("create_avd"),
+        QStringLiteral("Create an AVD (async; downloads the system image first if needed)."),
+        QJsonObject{
+            {QStringLiteral("name"), schemaProp(QStringLiteral("string"), QStringLiteral("AVD display name."))},
+            {QStringLiteral("image"), schemaProp(QStringLiteral("string"), QStringLiteral("System image package, e.g. 'system-images;android-36;google_apis;x86_64'."))},
+            {QStringLiteral("device"), schemaProp(QStringLiteral("string"), QStringLiteral("Device profile id (optional), e.g. 'pixel_6'."))},
+            {QStringLiteral("density"), schemaProp(QStringLiteral("integer"), QStringLiteral("LCD density in dpi (optional), e.g. 500."))},
+            {QStringLiteral("width"), schemaProp(QStringLiteral("integer"), QStringLiteral("LCD width in pixels (optional)."))},
+            {QStringLiteral("height"), schemaProp(QStringLiteral("integer"), QStringLiteral("LCD height in pixels (optional)."))}
+        },
+        QJsonArray{QStringLiteral("name"), QStringLiteral("image")}));
+
+    tools.append(makeTool(
         QStringLiteral("list_sdk_packages"),
         QStringLiteral("List Android SDK packages (installed, available, or updates)."),
         QJsonObject{
@@ -826,6 +839,7 @@ void McpServer::callTool(const QString &name, const QJsonObject &args, const QJs
     if (name == QLatin1String("stop_avd")) return toolStopAvd(args, id, reply);
     if (name == QLatin1String("get_avd_config")) return toolGetAvdConfig(args, id, reply);
     if (name == QLatin1String("update_avd_config")) return toolUpdateAvdConfig(args, id, reply);
+    if (name == QLatin1String("create_avd")) return toolCreateAvd(args, id, reply);
     if (name == QLatin1String("list_sdk_packages")) return toolListSdkPackages(args, id, reply);
     if (name == QLatin1String("install_sdk_packages")) return toolInstallSdkPackages(args, id, reply);
     if (name == QLatin1String("get_system_info")) return toolGetSystemInfo(id, reply);
@@ -1350,7 +1364,27 @@ void McpServer::toolStartAvd(const QJsonObject &args, const QJsonValue &id, Repl
     }
     const bool headless = args.value(QStringLiteral("headless")).toBool(false);
     const bool coldBoot = args.value(QStringLiteral("cold_boot")).toBool(false);
-    m_avd->launchAvd(name, headless, coldBoot);
+    m_avd->scanAvds();
+    QStringList validNames;
+    bool exists = false;
+    for (const QVariant &v : m_avd->avds()) {
+        const QString avdName = v.toMap().value(QStringLiteral("name")).toString();
+        validNames.append(avdName);
+        if (avdName == name)
+            exists = true;
+    }
+    if (!exists) {
+        const QString hint = validNames.isEmpty()
+                                 ? QStringLiteral("No AVDs are configured.")
+                                 : QStringLiteral("Available AVDs: %1").arg(validNames.join(QStringLiteral(", ")));
+        reply(rpcResult(id, toolText(QStringLiteral("Unknown AVD '%1'. %2").arg(name, hint), true)), false);
+        return;
+    }
+    const bool ok = m_avd->launchAvd(name, headless, coldBoot);
+    if (!ok) {
+        reply(rpcResult(id, toolText(QStringLiteral("Failed to launch AVD '%1'. Check Kryu logs for details.").arg(name), true)), false);
+        return;
+    }
     reply(rpcResult(id, toolText(QStringLiteral("Launched AVD '%1'%2.").arg(name, headless ? QStringLiteral(" (headless)") : QString()))), false);
 }
 
@@ -1383,7 +1417,17 @@ void McpServer::toolGetAvdConfig(const QJsonObject &args, const QJsonValue &id, 
         reply(rpcResult(id, toolText(QStringLiteral("name is required."), true)), false);
         return;
     }
-    reply(rpcResult(id, toolJson(QJsonObject::fromVariantMap(m_avd->avdConfig(name)))), false);
+    const QString configPath = m_avd->avdPathFor(name) + QStringLiteral("/config.ini");
+    if (!QFileInfo::exists(configPath)) {
+        reply(rpcResult(id, toolText(QStringLiteral("AVD '%1' not found or missing config.ini (%2).").arg(name, configPath), true)), false);
+        return;
+    }
+    const QVariantMap cfg = m_avd->avdConfig(name);
+    if (cfg.isEmpty()) {
+        reply(rpcResult(id, toolText(QStringLiteral("Failed to read config.ini for AVD '%1'.").arg(name), true)), false);
+        return;
+    }
+    reply(rpcResult(id, toolJson(QJsonObject::fromVariantMap(cfg))), false);
 }
 
 void McpServer::toolUpdateAvdConfig(const QJsonObject &args, const QJsonValue &id, ReplyFn reply)
@@ -1402,6 +1446,34 @@ void McpServer::toolUpdateAvdConfig(const QJsonObject &args, const QJsonValue &i
     reply(rpcResult(id, toolText(ok ? QStringLiteral("Updated AVD '%1' config.").arg(name)
                                     : QStringLiteral("Failed to update AVD '%1' config.").arg(name),
                                  !ok)), false);
+}
+
+void McpServer::toolCreateAvd(const QJsonObject &args, const QJsonValue &id, ReplyFn reply)
+{
+    if (!m_avd) {
+        reply(rpcResult(id, toolText(QStringLiteral("AVD manager unavailable."), true)), false);
+        return;
+    }
+    const QString name = args.value(QStringLiteral("name")).toString().trimmed();
+    const QString image = args.value(QStringLiteral("image")).toString().trimmed();
+    if (name.isEmpty() || image.isEmpty()) {
+        reply(rpcResult(id, toolText(QStringLiteral("name and image are required."), true)), false);
+        return;
+    }
+    QVariantMap config;
+    for (const char *k : {"width", "height", "density"}) {
+        const int v = args.value(QLatin1String(k)).toInt();
+        if (v > 0)
+            config.insert(QLatin1String(k), v);
+    }
+    const QVariantMap spec{
+        {QStringLiteral("name"), name},
+        {QStringLiteral("image"), image},
+        {QStringLiteral("device"), args.value(QStringLiteral("device")).toString().trimmed()},
+        {QStringLiteral("config"), config}
+    };
+    m_avd->createVirtualDevice(spec);
+    reply(rpcResult(id, toolText(QStringLiteral("Creating AVD '%1' with image %2… Poll list_avds to monitor.").arg(name, image))), false);
 }
 
 void McpServer::toolListSdkPackages(const QJsonObject &args, const QJsonValue &id, ReplyFn reply)
