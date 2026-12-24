@@ -21,6 +21,9 @@ All notable changes to Kryu are documented here. The format follows
   ANSI colours in the output, failed exit codes in red.
 - Script Preview: line numbers, and long lines wrap.
 - Traditional Chinese (Taiwan), 繁體中文（台灣）, with Taiwan's wording.
+- Settings › Rendering: the graphics API Kryu draws with (Automatic,
+  Direct3D 11/12, Metal, OpenGL, Vulkan or Software, as the system offers),
+  to try when Kryu stutters or flickers; `QSG_RHI_BACKEND` still wins.
 
 ### Changed
 - The screenshot folder field holds the folder itself (`Pictures/Kryu` by
@@ -30,6 +33,11 @@ All notable changes to Kryu are documented here. The format follows
   again). Closing the pop-out then quits Kryu.
 
 ### Fixed
+- The Logs page redrew itself 60 times a second even with nothing new (a
+  layout loop in its rows); it now draws only when a line arrives, and a new
+  line adds one row instead of re-filtering the whole log.
+- Hovering the sidebar (and other list items) flashed a dark band: the
+  highlight faded in from black.
 - Windows: Kryu had no icon in Start menu search, on its shortcuts, in
   Explorer and in Apps & features (the .exe files had none built in).
   macOS: the app now has its icon in Finder, Launchpad and Spotlight.

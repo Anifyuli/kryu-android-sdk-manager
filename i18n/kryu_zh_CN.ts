@@ -3665,6 +3665,31 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <source>Google's newest, as Android Studio installs it: its sdkmanager (the Android CLI) needs no Java; avdmanager still does.</source>
         <translation>Google 最新版本，与 Android Studio 安装的相同：其 sdkmanager（Android CLI）不需要 Java；avdmanager 仍需要。</translation>
     </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Rendering</source>
+        <translation>渲染</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Automatic lets Qt choose. Try another if Kryu stutters or flickers.</source>
+        <translation>自动由 Qt 选择。如果 Kryu 卡顿或闪烁，请换一个试试。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Takes effect the next time Kryu starts.</source>
+        <translation>下次启动 Kryu 时生效。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Automatic</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Software (no GPU)</source>
+        <translation>软件（不使用 GPU）</translation>
+    </message>
 </context>
 <context>
     <name>StarterPack</name>

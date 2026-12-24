@@ -3665,6 +3665,31 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <source>Google's newest, as Android Studio installs it: its sdkmanager (the Android CLI) needs no Java; avdmanager still does.</source>
         <translation>Versi terbaru dari Google, seperti yang dipasang Android Studio: sdkmanager-nya (Android CLI) tidak butuh Java; avdmanager masih butuh.</translation>
     </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Rendering</source>
+        <translation>Rendering</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Automatic lets Qt choose. Try another if Kryu stutters or flickers.</source>
+        <translation>Otomatis membiarkan Qt memilih. Coba yang lain kalau Kryu patah-patah atau berkedip.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Takes effect the next time Kryu starts.</source>
+        <translation>Berlaku saat Kryu dibuka berikutnya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Automatic</source>
+        <translation>Otomatis</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Software (no GPU)</source>
+        <translation>Software (tanpa GPU)</translation>
+    </message>
 </context>
 <context>
     <name>StarterPack</name>

@@ -319,6 +319,25 @@ Item {
                         }
                     }
 
+                    // How Kryu's windows are drawn. Read at start: Qt picks the
+                    // graphics API before the first window.
+                    SettingRow {
+                        label: qsTr("Rendering")
+                        note: appSettings.renderer === appSettings.startRenderer
+                              ? qsTr("Automatic lets Qt choose. Try another if Kryu stutters or flickers.")
+                              : qsTr("Takes effect the next time Kryu starts.")
+                        MComboBox {
+                            readonly property var codes: [""].concat(appSettings.renderers())
+                            readonly property var names: ({ "": qsTr("Automatic"), "d3d11": "Direct3D 11", "d3d12": "Direct3D 12",
+                                                            "metal": "Metal", "opengl": "OpenGL", "vulkan": "Vulkan",
+                                                            "software": qsTr("Software (no GPU)") })
+                            width: 280
+                            model: codes.map(c => names[c])
+                            currentIndex: Math.max(0, codes.indexOf(appSettings.renderer))
+                            onActivated: function(index) { appSettings.renderer = codes[index] }
+                        }
+                    }
+
                     SettingRow {
                         label: qsTr("Font")
                         MComboBox {

@@ -166,6 +166,19 @@ int main(int argc, char *argv[])
     // attached properties (Main.qml), so no application palette override.
 
     AppSettings settings;
+    // Settings › Rendering: the graphics API, before the first window exists.
+    // QSG_RHI_BACKEND (or QT_QUICK_BACKEND) still wins, for trying one out.
+    if (qEnvironmentVariableIsEmpty("QSG_RHI_BACKEND") && qEnvironmentVariableIsEmpty("QT_QUICK_BACKEND")) {
+        static const QHash<QString, QSGRendererInterface::GraphicsApi> apis = {
+            {QStringLiteral("d3d11"), QSGRendererInterface::Direct3D11},
+            {QStringLiteral("d3d12"), QSGRendererInterface::Direct3D12},
+            {QStringLiteral("metal"), QSGRendererInterface::Metal},
+            {QStringLiteral("opengl"), QSGRendererInterface::OpenGL},
+            {QStringLiteral("vulkan"), QSGRendererInterface::Vulkan},
+            {QStringLiteral("software"), QSGRendererInterface::Software}};
+        if (apis.contains(settings.renderer()))
+            QQuickWindow::setGraphicsApi(apis.value(settings.renderer()));
+    }
     // UI language: the one picked in Settings, else the system's (QTranslator
     // tries each system UI language, then its language alone: pt_PT -> pt).
     // "en" is the source text. Changing it retranslates the running UI.
@@ -207,6 +220,8 @@ int main(int argc, char *argv[])
     CommandRunner runner;
     CommandRunner avdRunner;
     LogModel logModel;
+    LogFilterModel logFilter; // the Logs page's filtered view
+    logFilter.setSourceModel(&logModel);
     if (verbose) {
         // Everything the Logs page shows, as it happens.
         QObject::connect(&logModel, &QAbstractItemModel::rowsInserted, &app,
@@ -260,6 +275,7 @@ int main(int argc, char *argv[])
     context->setContextProperty(QStringLiteral("appSettings"), &settings);
     context->setContextProperty(QStringLiteral("commandRunner"), &runner);
     context->setContextProperty(QStringLiteral("logModel"), &logModel);
+    context->setContextProperty(QStringLiteral("logFilter"), &logFilter);
     context->setContextProperty(QStringLiteral("sdkManager"), &sdkManager);
     context->setContextProperty(QStringLiteral("avdManager"), &avdManager);
     context->setContextProperty(QStringLiteral("envManager"), &envManager);

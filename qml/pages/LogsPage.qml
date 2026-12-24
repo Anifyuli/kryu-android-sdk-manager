@@ -45,49 +45,16 @@ Item {
         return Theme.textOnSurface
     }
 
-    // Role values mirror LogModel::Roles (Qt::UserRole = 256).
-    readonly property int roleLevel: 257
-    readonly property int roleMessage: 258
-    readonly property int roleTime: 259
-    readonly property int roleSource: 260
-
-    function filteredRows() {
-        const out = []
-        const needle = search.trim().toLowerCase()
-        for (let i = 0; i < logModel.rowCount(); i++) {
-            const idx = logModel.index(i, 0)
-            if (levelFilter >= 0 && logModel.data(idx, roleLevel) !== levelFilter)
-                continue
-            const source = logModel.data(idx, roleSource)
-            if (sourceFilter !== "" && source !== sourceFilter)
-                continue
-            const message = logModel.data(idx, roleMessage)
-            if (needle !== "" && message.toLowerCase().indexOf(needle) < 0)
-                continue
-            out.push({ time: logModel.data(idx, roleTime), level: logModel.data(idx, roleLevel),
-                       source: source, message: message })
-        }
-        return out
-    }
-
-    property var rows: []
-
-    function rebuild() {
-        rows = filteredRows()
-        if (autoScroll)
-            listView.positionViewAtEnd()
-    }
-
-    Component.onCompleted: rebuild()
-    onLevelFilterChanged: rebuild()
-    onSourceFilterChanged: rebuild()
-    onSearchChanged: rebuild()
-
-    Connections {
-        target: logModel
-        function onRowsInserted() { page.rebuild() }
-        function onRowsRemoved() { page.rebuild() }
-        function onModelReset() { page.rebuild() }
+    // Filtering happens in C++ (logFilter): new lines add one row instead
+    // of rebuilding the list.
+    onLevelFilterChanged: logFilter.level = levelFilter
+    onSourceFilterChanged: logFilter.source = sourceFilter
+    onSearchChanged: logFilter.search = search
+    Component.onCompleted: {
+        logFilter.level = levelFilter
+        logFilter.source = sourceFilter
+        logFilter.search = search
+        listView.positionViewAtEnd()
     }
 
     ColumnLayout {
@@ -144,23 +111,34 @@ Item {
                 anchors.margins: 8
                 clip: true
                 spacing: 2
-                model: page.rows
+                model: logFilter
                 ScrollBar.vertical: ScrollBar {}
+                // Follow new lines while the view is at the end.
+                property bool atEnd: true
+                onMovementEnded: atEnd = atYEnd
+                onCountChanged: if (page.autoScroll && atEnd) Qt.callLater(positionViewAtEnd)
 
                 delegate: Rectangle {
-                    required property var modelData
+                    required property string time
+                    required property int level
+                    required property string source
+                    required property string message
                     width: ListView.view.width
                     height: logCol.implicitHeight + 8
                     color: "transparent"
                     radius: 4
 
+                    // Width only: the row's height comes from this layout, so
+                    // filling the row too made a layout loop that redrew the
+                    // page every frame, even with nothing new in the log.
                     RowLayout {
                         id: logCol
-                        anchors.fill: parent
+                        y: 4
+                        width: parent.width
                         spacing: 12
 
                         Text {
-                            text: modelData.time
+                            text: time
                             color: Theme.textOnSurfaceVariant
                             font.family: Theme.monoFamily
                             font.pixelSize: Theme.fontSizeSmall
@@ -168,25 +146,25 @@ Item {
                         }
                         Rectangle {
                             width: 8; height: 8; radius: 4
-                            color: page.levelColor(modelData.level)
+                            color: page.levelColor(level)
                             Layout.alignment: Qt.AlignVCenter
                         }
                         Text {
-                            text: page.levelName(modelData.level)
-                            color: page.levelColor(modelData.level)
+                            text: page.levelName(level)
+                            color: page.levelColor(level)
                             font.pixelSize: Theme.fontSizeSmall
                             font.weight: Font.DemiBold
                             Layout.preferredWidth: 56
                         }
                         Text {
-                            text: page.sourceName(modelData.source)
+                            text: page.sourceName(source)
                             color: Theme.textOnSurfaceVariant
                             font.pixelSize: Theme.fontSizeSmall
                             elide: Text.ElideRight
                             Layout.preferredWidth: 84
                         }
                         Text {
-                            text: modelData.message
+                            text: message
                             color: Theme.textOnSurface
                             font.family: Theme.monoFamily
                             font.pixelSize: Theme.fontSizeSmall
@@ -199,7 +177,7 @@ Item {
 
             Text {
                 anchors.centerIn: parent
-                visible: page.rows.length === 0
+                visible: listView.count === 0
                 text: logModel.rowCount() > 0 ? qsTr("Nothing matches the filters.") : qsTr("No logs yet.")
                 color: Theme.textOnSurfaceVariant
             }

@@ -285,7 +285,9 @@ Search the text, filter by source or level (Debug, Info, Warning, Error), or
   color, followed live, or one of the Material 3 seed colors: baseline
   purple, indigo, blue, teal, green, yellow, orange, deep orange, pink), language (System, English, Español, Português, 中文（简体）, 繁體中文（台灣）, 日本語, 한국어,
   Bahasa Indonesia; switches at once), font, and the file chooser (Kryu's own
-  dialog or your desktop's).
+  dialog or your desktop's), and **Rendering**: the graphics API (Automatic
+  lets Qt choose; Direct3D 11/12, Metal, OpenGL, Vulkan or Software, as the
+  system offers), read when Kryu starts; try another if it stutters.
 - **About**: version (**What's new** shows its changes, offline), author
   and a link to the source on GitHub, and updates. When a new version is out, Kryu opens the update dialog at start
   (and **Update…** opens it any time): what's new in that version, your

@@ -1,6 +1,7 @@
 #include "appsettings.h"
 
 #include <QColor>
+#include <QtGui/qtguiglobal.h> // QT_CONFIG(opengl), QT_CONFIG(vulkan)
 
 #include <QDesktopServices>
 #include <QDir>
@@ -96,6 +97,7 @@ AppSettings::AppSettings(QObject *parent)
     : QObject(parent)
 {
     load();
+    m_startRenderer = m_renderer;
     applyJava();
 }
 
@@ -155,6 +157,33 @@ void AppSettings::applyJava()
     }
 }
 
+QStringList AppSettings::renderers() const
+{
+    QStringList list;
+#if defined(Q_OS_WIN)
+    list << QStringLiteral("d3d11") << QStringLiteral("d3d12");
+#elif defined(Q_OS_MACOS)
+    list << QStringLiteral("metal");
+#endif
+#if QT_CONFIG(opengl)
+    list << QStringLiteral("opengl");
+#endif
+#if QT_CONFIG(vulkan) && !defined(Q_OS_WIN) && !defined(Q_OS_MACOS)
+    list << QStringLiteral("vulkan");
+#endif
+    list << QStringLiteral("software");
+    return list;
+}
+
+void AppSettings::setRenderer(const QString &renderer)
+{
+    if (m_renderer == renderer)
+        return;
+    m_renderer = renderer;
+    save();
+    emit rendererChanged();
+}
+
 void AppSettings::setCmdlineToolsSource(const QString &source)
 {
     if (m_cmdlineToolsSource == source)
@@ -193,6 +222,9 @@ void AppSettings::load()
                                    QStringLiteral("kryu")).toString();
     m_installer = settings.value(QStringLiteral("installer")).toString();
     m_cmdlineToolsSource = settings.value(QStringLiteral("cmdlineToolsSource"), QStringLiteral("latest")).toString();
+    m_renderer = settings.value(QStringLiteral("renderer")).toString();
+    if (!m_renderer.isEmpty() && !renderers().contains(m_renderer))
+        m_renderer.clear(); // e.g. a setting copied from another system
     // Before this setting, a Java Home in Settings was the Java Kryu meant.
     m_javaSource = settings.value(QStringLiteral("javaSource"),
                                   m_javaHome.isEmpty() ? QStringLiteral("system") : QStringLiteral("custom")).toString();
@@ -218,6 +250,7 @@ void AppSettings::save()
     settings.setValue(QStringLiteral("installer"), m_installer);
     settings.setValue(QStringLiteral("javaSource"), m_javaSource);
     settings.setValue(QStringLiteral("cmdlineToolsSource"), m_cmdlineToolsSource);
+    settings.setValue(QStringLiteral("renderer"), m_renderer);
     settings.setValue(QStringLiteral("channel"), m_channel);
     settings.setValue(QStringLiteral("fileChooser"), m_fileChooser);
     settings.setValue(QStringLiteral("accent"), m_accent);
