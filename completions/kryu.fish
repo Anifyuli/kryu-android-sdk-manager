@@ -26,7 +26,7 @@ function __kryu_pos
             continue
         end
         switch $w
-            case -s --serial --image --device
+            case -s --serial --image --device --host --port --key
                 set skip 1
             case '-*'
             case '*'
@@ -60,6 +60,11 @@ complete -c kryu -n '__kryu_args' -a sdk -d 'SDK packages'
 complete -c kryu -n '__kryu_args' -a avd -d 'Virtual devices'
 complete -c kryu -n '__kryu_args' -a devices -d 'Phones and emulators'
 complete -c kryu -n '__kryu_args' -a java -d 'Java for the SDK tools'
+complete -c kryu -n '__kryu_args' -a mcp -d 'MCP server for AI agents'
+complete -c kryu -n '__kryu_under mcp' -l http -d 'Serve over HTTP instead of stdio'
+complete -c kryu -n '__kryu_under mcp' -l host -x -d 'HTTP bind address'
+complete -c kryu -n '__kryu_under mcp' -l port -x -d 'HTTP port'
+complete -c kryu -n '__kryu_under mcp' -l key -x -d 'API key'
 complete -c kryu -n '__kryu_args java' -a install -d "Download or update Kryu's Java (JBR)"
 complete -c kryu -n '__kryu_args java' -a use -d 'Choose the Java for the SDK tools'
 complete -c kryu -n '__kryu_args java use' -a kryu -d "Kryu's JBR"

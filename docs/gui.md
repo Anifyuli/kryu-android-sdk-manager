@@ -18,6 +18,8 @@ Kryu is busy.
 
 ## First start
 
+![The Starter Pack lists what to install, with each part explained](images/starter.png)
+
 Until an SDK is set up, Kryu opens the **Starter Pack** at every start; with
 an SDK that lacks essentials it offers it once. It is always on
 **Dashboard › Starter Pack**. It walks through the setup, says in plain words
@@ -56,6 +58,8 @@ Kryu works next to Android Studio on the same SDK and AVDs.
 
 ## Dashboard
 
+![Dashboard: development machine, SDK, emulators, Java and toolchain](images/dashboard.png)
+
 An overview of your Android setup:
 
 - **Android SDK**: location, installed packages, pending updates and
@@ -78,6 +82,8 @@ An overview of your Android setup:
 
 ## SDK Packages
 
+![SDK Packages, grouped by Android version](images/sdk.png)
+
 Laid out like Android Studio's SDK Manager:
 
 - **SDK Platforms** groups packages by Android version (platform, sources,
@@ -96,6 +102,8 @@ Laid out like Android Studio's SDK Manager:
   says so and offers the classic tools.
 
 ## Emulators
+
+![Emulators page with one card per virtual device](images/emulators.png)
 
 Each virtual device has a card with its frame, Android version and ABI.
 
@@ -118,6 +126,8 @@ Each virtual device has a card with its frame, Android version and ABI.
 - **Import device frame** adds a skin from a folder or a `.zip`.
 
 ### Create Virtual Device
+
+![Create Virtual Device: picking a hardware profile](images/avd-wizard.png)
 
 A wizard modelled on Android Studio's:
 
@@ -150,6 +160,8 @@ version, battery and screen size.
   address; **Reset** goes back to the model name.
 
 ### Mirroring and control
+
+![Devices page mirroring an emulator, with the ADB console](images/devices.png)
 
 Select a device to see its screen inside a device frame. With
 [scrcpy](https://github.com/Genymobile/scrcpy) installed the screen is a live,
@@ -205,6 +217,8 @@ codes in the output show, and a failed command's exit code is in red.
 
 ## Environment
 
+![Environment page: variables and the shells to write them to](images/environment.png)
+
 Writes the Android variables into your shell profiles: bash, zsh, fish and
 PowerShell. With [mise](https://mise.jdx.dev), the **mise (config)** target
 writes them as `[env]` into `conf.d/kryu.toml` in mise's global config folder
@@ -230,6 +244,8 @@ system-wide). Values come from **Settings**. Open a new terminal after
 applying.
 
 ## Tools
+
+![Tools page: detected Android SDK, Java and Kotlin tools](images/tools.png)
 
 Checks the tools around the SDK, grouped by framework: adb, aapt2 and
 apksigner; Java, Kotlin and Gradle; Flutter and Dart; Node, npm, Yarn, pnpm,
@@ -265,6 +281,8 @@ Search the text, filter by source or level (Debug, Info, Warning, Error), or
 
 ## Settings
 
+![Settings: SDK & Location and Appearance](images/settings.png)
+
 - **SDK & Location**: Android SDK path (**Detect** or **Browse**), Java Home
   (empty uses the system Java, or pick a detected JDK), and the screenshot
   folder (`Pictures/Kryu` until you type or browse another; emptied, it goes
@@ -291,6 +309,13 @@ Search the text, filter by source or level (Debug, Info, Warning, Error), or
   dialog or your desktop's), and **Rendering**: the graphics API (Automatic
   lets Qt choose; Direct3D 11/12, Metal, OpenGL, Vulkan or Software, as the
   system offers), read when Kryu starts; try another if it stutters.
+- **MCP Server**: lets AI agents use Kryu (devices, emulators, screenshots,
+  logs, SDK packages, settings) over [MCP](https://modelcontextprotocol.io).
+  Over stdio the agent starts `kryu mcp` itself; that always works. **Enable
+  HTTP server** serves it at `http://127.0.0.1:47821/mcp` while Kryu is open
+  (bind address and port can be changed); HTTP needs an **Access key**
+  (**Generate** makes one). **Copy stdio config** and **Copy HTTP config**
+  copy a ready client config, key included. See [cli.md](cli.md#kryu-mcp).
 - **About**: version (**What's new** shows its changes, offline), author
   and a link to the source on GitHub, and updates. When a new version is out, Kryu opens the update dialog at start
   (and **Update…** opens it any time): what's new in that version, your

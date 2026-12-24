@@ -5,6 +5,7 @@
     <name>AccelHelp</name>
     <message>
         <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
         <source>Turn on virtualization in the firmware</source>
         <translation>Activa la virtualización en el firmware</translation>
     </message>
@@ -35,10 +36,14 @@
     </message>
     <message>
         <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
         <source>Check</source>
         <translation>Comprobar</translation>
     </message>
     <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
         <location filename="../qml/components/AccelHelp.qml"/>
         <source>The emulator's own test (Check again runs it too):</source>
         <translation>La prueba propia del emulador (Comprobar de nuevo también la ejecuta):</translation>
@@ -240,6 +245,7 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screen stream closed.</source>
         <translation>Se cerró la transmisión de pantalla.</translation>
     </message>
@@ -302,6 +308,7 @@
         <translation>Se necesitan un nombre y una imagen de sistema.</translation>
     </message>
     <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <location filename="../src/backend/avdmanager.cpp"/>
         <source>SD card image not found: %1</source>
         <translation>No se encontró la imagen de tarjeta SD: %1</translation>
@@ -506,6 +513,7 @@
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Cold boot</source>
         <translation>Arranque en frío</translation>
     </message>
@@ -553,6 +561,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Edit</source>
         <translation>Editar</translation>
     </message>
@@ -563,15 +572,18 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Stop</source>
         <translation>Detener</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Delete</source>
         <translation>Eliminar</translation>
@@ -632,6 +644,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <translation>Marco</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>None</source>
         <translation>Ninguno</translation>
@@ -846,6 +859,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
@@ -896,6 +910,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
@@ -905,6 +920,8 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <translation>Play</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>API</source>
         <translation>API</translation>
@@ -920,6 +937,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <translation>Alto</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Density</source>
         <translation>Densidad</translation>
@@ -941,6 +959,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Device</source>
         <translation>Dispositivo</translation>
     </message>
@@ -961,20 +980,24 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Services</source>
         <translation>Servicios</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>All</source>
         <translation>Todos</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>System Image</source>
         <translation>Imagen de sistema</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>ABI</source>
         <translation>ABI</translation>
@@ -1016,15 +1039,20 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Emulated</source>
         <translation>Emulada</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>None</source>
         <translation>Ninguno</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Webcam</source>
         <translation>Cámara web</translation>
@@ -1186,6 +1214,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>RAM</source>
         <translation>RAM</translation>
     </message>
@@ -1301,6 +1330,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
 <context>
     <name>CommandRunner</name>
     <message>
+        <location filename="../src/backend/commandrunner.cpp"/>
         <location filename="../src/backend/commandrunner.cpp"/>
         <source>Another command is still running.</source>
         <translation>Todavía hay otro comando en ejecución.</translation>
@@ -1551,6 +1581,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
+        <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Back to Kryu</source>
         <translation>Volver a Kryu</translation>
     </message>
@@ -1723,6 +1754,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <translation>Vincular</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Connect</source>
         <translation>Conectar</translation>
@@ -2029,6 +2061,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>IP address &amp; port</source>
         <translation>Dirección IP y puerto</translation>
     </message>
@@ -2063,6 +2096,8 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <translation>Editar dispositivo guardado</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Name</source>
         <translation>Nombre</translation>
@@ -2663,15 +2698,18 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <location filename="../qml/Main.qml"/>
         <source>SDK ready</source>
         <translation>SDK listo</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <location filename="../qml/Main.qml"/>
         <source>Tools missing</source>
         <translation>Faltan herramientas</translation>
     </message>
     <message>
+        <location filename="../qml/Main.qml"/>
         <location filename="../qml/Main.qml"/>
         <source>Working…</source>
         <translation>Trabajando…</translation>
@@ -2690,6 +2728,54 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../qml/Main.qml"/>
         <source>Open Logs</source>
         <translation>Abrir Registros</translation>
+    </message>
+</context>
+<context>
+    <name>McpServer</name>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>Invalid bind address: %1</source>
+        <translation>Dirección de escucha no válida: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>Refusing to start MCP HTTP server on %1 without an API key. Set --key, KRYU_MCP_KEY, or configure an API key in Settings.</source>
+        <translation>No se inicia el servidor HTTP de MCP en %1 sin clave de API. Usa --key, KRYU_MCP_KEY o configura una clave de API en Ajustes.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>Failed to start MCP HTTP server on %1:%2 — %3</source>
+        <translation>No se pudo iniciar el servidor HTTP de MCP en %1:%2 — %3</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP HTTP server listening at %1 (auth: %2)</source>
+        <translation>Servidor HTTP de MCP escuchando en %1 (autenticación: %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>API key required</source>
+        <translation>clave de API obligatoria</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>none</source>
+        <translation>ninguna</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP HTTP server stopped.</source>
+        <translation>Servidor HTTP de MCP detenido.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP screenshot saved to %1</source>
+        <translation>Captura de MCP guardada en %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP updated settings.</source>
+        <translation>MCP actualizó los ajustes.</translation>
     </message>
 </context>
 <context>
@@ -2794,6 +2880,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Cannot write %1</source>
         <translation>No se puede escribir %1</translation>
     </message>
@@ -2854,10 +2941,12 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Installing %1</source>
         <translation>Instalando %1</translation>
     </message>
     <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Removing %1</source>
         <translation>Quitando %1</translation>
@@ -3037,6 +3126,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Not installed</source>
         <translation>No instalado</translation>
     </message>
@@ -3071,6 +3161,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <translation>Aceptar licencias</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Update All</source>
         <translation>Actualizar todo</translation>
@@ -3113,6 +3204,7 @@ Abre el Panel para descargarlas.</translation>
         <translation>No se encontraron paquetes. Pulsa Actualizar para consultar el repositorio.</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Name</source>
         <translation>Nombre</translation>
@@ -3237,6 +3329,7 @@ Abre el Panel para descargarlas.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Remove</source>
         <translation>Quitar</translation>
     </message>
@@ -3345,6 +3438,8 @@ Abre el Panel para descargarlas.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Browse</source>
         <translation>Examinar</translation>
     </message>
@@ -3385,10 +3480,15 @@ Abre el Panel para descargarlas.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Kryu</source>
         <translation>Kryu</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>System</source>
         <translation>Sistema</translation>
@@ -3532,6 +3632,111 @@ Abre el Panel para descargarlas.</translation>
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Downloaded from dl.google.com when Command-line Tools are not installed yet.</source>
         <translation>Se descarga de dl.google.com cuando las herramientas de línea de comandos aún no están instaladas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>MCP Server</source>
+        <translation>Servidor MCP</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>HTTP running</source>
+        <translation>HTTP activo</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Error</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>stdio only</source>
+        <translation>solo stdio</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Connect AI agents to Kryu for automatic screenshots, logs, settings, devices, emulators, and SDK management. The stdio transport ('kryu mcp') is always available by default.</source>
+        <translation>Conecta agentes de IA a Kryu para capturas, registros, ajustes, dispositivos, emuladores y gestión del SDK automáticos. El transporte stdio ('kryu mcp') siempre está disponible por defecto.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Enable HTTP server</source>
+        <translation>Activar servidor HTTP</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Bind address</source>
+        <translation>Dirección de escucha</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Port</source>
+        <translation>Puerto</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Access key</source>
+        <translation>Clave de acceso</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Needed for HTTP; without one, only stdio runs</source>
+        <translation>Necesaria para HTTP; sin ella, solo funciona stdio</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Hide</source>
+        <translation>Ocultar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Show</source>
+        <translation>Mostrar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Generate</source>
+        <translation>Generar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Clear</source>
+        <translation>Limpiar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Endpoint: %1  ·  Health: %2  ·  Auth: %3</source>
+        <translation>Endpoint: %1  ·  Estado: %2  ·  Autenticación: %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Bearer / X-API-Key</source>
+        <translation>Bearer / X-API-Key</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>None</source>
+        <translation>Ninguna</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copied stdio config</source>
+        <translation>Configuración stdio copiada</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copy stdio config</source>
+        <translation>Copiar configuración stdio</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copied HTTP config</source>
+        <translation>Configuración HTTP copiada</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copy HTTP config</source>
+        <translation>Copiar configuración HTTP</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
@@ -3691,6 +3896,7 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <translation>Actualizar</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Download</source>
         <translation>Descargar</translation>
@@ -4127,6 +4333,7 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     </message>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
+        <location filename="../src/backend/tooldetector.cpp"/>
         <source>Alternative package manager</source>
         <translation>Gestor de paquetes alternativo</translation>
     </message>
@@ -4210,6 +4417,8 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     </message>
     <message>
         <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Install %1?</source>
         <translation>¿Instalar %1?</translation>
     </message>
@@ -4219,6 +4428,10 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <translation>%1 viene con este paquete del SDK. Se descarga en la carpeta del SDK; al instalarlo aceptas su licencia.</translation>
     </message>
     <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
         <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Install</source>
         <translation>Instalar</translation>

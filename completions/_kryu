@@ -27,11 +27,15 @@ _kryu() {
   )
 
   _arguments -C $common \
-    '1:group:((sdk\:"SDK packages" avd\:"virtual devices" devices\:"phones and emulators" java\:"Java for the SDK tools"))' \
+    '1:group:((sdk\:"SDK packages" avd\:"virtual devices" devices\:"phones and emulators" java\:"Java for the SDK tools" mcp\:"MCP server for AI agents"))' \
     '*::argument:->args' && ret=0
   [[ $state == args ]] || return ret
 
   # Here words[1] is the group and words[2] the command.
+  if [[ $words[1] == mcp ]]; then
+    _arguments $common '--http[serve over HTTP instead of stdio]' '--host=[HTTP bind address]:address:' '--port=[HTTP port]:port:' '--key=[API key]:key:' && ret=0
+    return ret
+  fi
   if (( CURRENT == 2 )); then
     case $words[1] in
       sdk) _values command \

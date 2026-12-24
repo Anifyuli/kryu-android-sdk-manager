@@ -6,6 +6,18 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- MCP server for AI agents (by @fiandev): `kryu mcp` over stdio, or HTTP from
+  `kryu mcp --http` and **Settings › MCP Server**. Agents can list and
+  control devices and emulators, take screenshots, read logs and logcat,
+  install APKs and SDK packages, create and edit AVDs, and read or change
+  settings. HTTP always needs an access key and refuses requests from web
+  pages. Shell completion and all 7 translations cover it.
+
+### Fixed
+- A popped-out device kept its old frame when the frame was changed on the
+  Devices page; it now changes at once.
+
 ## [0.6.0] - 2026-12-24
 
 ### Added

@@ -5,6 +5,7 @@
     <name>AccelHelp</name>
     <message>
         <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
         <source>Turn on virtualization in the firmware</source>
         <translation>펌웨어에서 가상화 켜기</translation>
     </message>
@@ -35,10 +36,14 @@
     </message>
     <message>
         <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
         <source>Check</source>
         <translation>확인</translation>
     </message>
     <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
         <location filename="../qml/components/AccelHelp.qml"/>
         <source>The emulator's own test (Check again runs it too):</source>
         <translation>에뮬레이터 자체 검사(다시 확인으로도 실행됨):</translation>
@@ -240,6 +245,7 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screen stream closed.</source>
         <translation>화면 스트림이 닫혔습니다.</translation>
     </message>
@@ -302,6 +308,7 @@
         <translation>이름과 시스템 이미지가 필요합니다.</translation>
     </message>
     <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <location filename="../src/backend/avdmanager.cpp"/>
         <source>SD card image not found: %1</source>
         <translation>SD 카드 이미지를 찾을 수 없음: %1</translation>
@@ -506,6 +513,7 @@
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Cold boot</source>
         <translation>콜드 부팅</translation>
     </message>
@@ -553,6 +561,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Edit</source>
         <translation>편집</translation>
     </message>
@@ -563,15 +572,18 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Stop</source>
         <translation>중지</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Start</source>
         <translation>시작</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Delete</source>
         <translation>삭제</translation>
@@ -632,6 +644,7 @@ Click “Create Virtual Device” to add one.</source>
         <translation>프레임</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>None</source>
         <translation>없음</translation>
@@ -846,6 +859,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Custom</source>
         <translation>사용자 지정</translation>
     </message>
@@ -896,6 +910,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Name</source>
         <translation>이름</translation>
     </message>
@@ -905,6 +920,8 @@ Click “Create Virtual Device” to add one.</source>
         <translation>Play</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>API</source>
         <translation>API</translation>
@@ -920,6 +937,7 @@ Click “Create Virtual Device” to add one.</source>
         <translation>높이</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Density</source>
         <translation>밀도</translation>
@@ -941,6 +959,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Device</source>
         <translation>기기</translation>
     </message>
@@ -961,20 +980,24 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Services</source>
         <translation>서비스</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>All</source>
         <translation>전체</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>System Image</source>
         <translation>시스템 이미지</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>ABI</source>
         <translation>ABI</translation>
@@ -1016,15 +1039,20 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Emulated</source>
         <translation>에뮬레이션</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>None</source>
         <translation>없음</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Webcam</source>
         <translation>웹캠</translation>
@@ -1186,6 +1214,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>RAM</source>
         <translation>RAM</translation>
     </message>
@@ -1301,6 +1330,7 @@ Click “Create Virtual Device” to add one.</source>
 <context>
     <name>CommandRunner</name>
     <message>
+        <location filename="../src/backend/commandrunner.cpp"/>
         <location filename="../src/backend/commandrunner.cpp"/>
         <source>Another command is still running.</source>
         <translation>다른 명령이 아직 실행 중입니다.</translation>
@@ -1550,6 +1580,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
+        <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Back to Kryu</source>
         <translation>Kryu로 돌아가기</translation>
     </message>
@@ -1722,6 +1753,7 @@ Click “Create Virtual Device” to add one.</source>
         <translation>페어링</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Connect</source>
         <translation>연결</translation>
@@ -2028,6 +2060,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>IP address &amp; port</source>
         <translation>IP 주소 및 포트</translation>
     </message>
@@ -2062,6 +2095,8 @@ Click “Create Virtual Device” to add one.</source>
         <translation>저장된 기기 편집</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Name</source>
         <translation>이름</translation>
@@ -2662,15 +2697,18 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <location filename="../qml/Main.qml"/>
         <source>SDK ready</source>
         <translation>SDK 준비됨</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <location filename="../qml/Main.qml"/>
         <source>Tools missing</source>
         <translation>도구 없음</translation>
     </message>
     <message>
+        <location filename="../qml/Main.qml"/>
         <location filename="../qml/Main.qml"/>
         <source>Working…</source>
         <translation>작업 중…</translation>
@@ -2689,6 +2727,54 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/Main.qml"/>
         <source>Open Logs</source>
         <translation>로그 열기</translation>
+    </message>
+</context>
+<context>
+    <name>McpServer</name>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>Invalid bind address: %1</source>
+        <translation>잘못된 바인드 주소: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>Refusing to start MCP HTTP server on %1 without an API key. Set --key, KRYU_MCP_KEY, or configure an API key in Settings.</source>
+        <translation>API 키 없이는 %1에서 MCP HTTP 서버를 시작하지 않습니다. --key, KRYU_MCP_KEY를 지정하거나 설정에서 API 키를 설정하세요.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>Failed to start MCP HTTP server on %1:%2 — %3</source>
+        <translation>%1:%2에서 MCP HTTP 서버를 시작하지 못했습니다 — %3</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP HTTP server listening at %1 (auth: %2)</source>
+        <translation>MCP HTTP 서버가 %1에서 대기 중 (인증: %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>API key required</source>
+        <translation>API 키 필요</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>none</source>
+        <translation>없음</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP HTTP server stopped.</source>
+        <translation>MCP HTTP 서버를 중지했습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP screenshot saved to %1</source>
+        <translation>MCP 스크린샷을 %1에 저장했습니다</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP updated settings.</source>
+        <translation>MCP가 설정을 업데이트했습니다.</translation>
     </message>
 </context>
 <context>
@@ -2793,6 +2879,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Cannot write %1</source>
         <translation>%1에 쓸 수 없습니다</translation>
     </message>
@@ -2853,10 +2940,12 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Installing %1</source>
         <translation>%1 설치 중</translation>
     </message>
     <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Removing %1</source>
         <translation>%1 제거 중</translation>
@@ -3036,6 +3125,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Not installed</source>
         <translation>설치되지 않음</translation>
     </message>
@@ -3070,6 +3160,7 @@ Click “Create Virtual Device” to add one.</source>
         <translation>라이선스 동의</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Update All</source>
         <translation>모두 업데이트</translation>
@@ -3112,6 +3203,7 @@ Open the Dashboard to download them.</source>
         <translation>패키지를 찾을 수 없습니다. 새로 고침을 눌러 저장소를 조회하세요.</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Name</source>
         <translation>이름</translation>
@@ -3235,6 +3327,7 @@ Open the Dashboard to download them.</source>
     </message>
     <message>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Remove</source>
         <translation>제거</translation>
     </message>
@@ -3343,6 +3436,8 @@ Open the Dashboard to download them.</source>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Browse</source>
         <translation>찾아보기</translation>
     </message>
@@ -3383,10 +3478,15 @@ Open the Dashboard to download them.</source>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Kryu</source>
         <translation>Kryu</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>System</source>
         <translation>시스템</translation>
@@ -3530,6 +3630,111 @@ Open the Dashboard to download them.</source>
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Downloaded from dl.google.com when Command-line Tools are not installed yet.</source>
         <translation>명령줄 도구가 아직 설치되지 않았을 때 dl.google.com에서 다운로드합니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>MCP Server</source>
+        <translation>MCP 서버</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>HTTP running</source>
+        <translation>HTTP 실행 중</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Error</source>
+        <translation>오류</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>stdio only</source>
+        <translation>stdio만</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Connect AI agents to Kryu for automatic screenshots, logs, settings, devices, emulators, and SDK management. The stdio transport ('kryu mcp') is always available by default.</source>
+        <translation>AI 에이전트를 Kryu에 연결해 스크린샷, 로그, 설정, 기기, 에뮬레이터, SDK 관리를 자동화합니다. stdio 전송('kryu mcp')은 기본으로 항상 사용할 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Enable HTTP server</source>
+        <translation>HTTP 서버 사용</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Bind address</source>
+        <translation>바인드 주소</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Port</source>
+        <translation>포트</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Access key</source>
+        <translation>액세스 키</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Needed for HTTP; without one, only stdio runs</source>
+        <translation>HTTP에 필요합니다. 없으면 stdio만 실행됩니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Hide</source>
+        <translation>숨기기</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Show</source>
+        <translation>보기</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Generate</source>
+        <translation>생성</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Clear</source>
+        <translation>지우기</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Endpoint: %1  ·  Health: %2  ·  Auth: %3</source>
+        <translation>엔드포인트: %1  ·  상태 확인: %2  ·  인증: %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Bearer / X-API-Key</source>
+        <translation>Bearer / X-API-Key</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>None</source>
+        <translation>없음</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copied stdio config</source>
+        <translation>stdio 설정을 복사했습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copy stdio config</source>
+        <translation>stdio 설정 복사</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copied HTTP config</source>
+        <translation>HTTP 설정을 복사했습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copy HTTP config</source>
+        <translation>HTTP 설정 복사</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
@@ -3689,6 +3894,7 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <translation>업데이트</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Download</source>
         <translation>다운로드</translation>
@@ -4124,6 +4330,7 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     </message>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
+        <location filename="../src/backend/tooldetector.cpp"/>
         <source>Alternative package manager</source>
         <translation>대체 패키지 관리자</translation>
     </message>
@@ -4207,6 +4414,8 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     </message>
     <message>
         <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Install %1?</source>
         <translation>%1을(를) 설치할까요?</translation>
     </message>
@@ -4216,6 +4425,10 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <translation>%1은(는) 이 SDK 패키지에 포함되어 있습니다. SDK 폴더에 다운로드되며, 설치하면 라이선스에 동의하게 됩니다.</translation>
     </message>
     <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
         <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Install</source>
         <translation>설치</translation>

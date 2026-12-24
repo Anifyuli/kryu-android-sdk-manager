@@ -5,6 +5,7 @@
     <name>AccelHelp</name>
     <message>
         <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
         <source>Turn on virtualization in the firmware</source>
         <translation>Aktifkan virtualisasi di firmware</translation>
     </message>
@@ -35,10 +36,14 @@
     </message>
     <message>
         <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
         <source>Check</source>
         <translation>Periksa</translation>
     </message>
     <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
         <location filename="../qml/components/AccelHelp.qml"/>
         <source>The emulator's own test (Check again runs it too):</source>
         <translation>Tes bawaan emulator (Periksa lagi juga menjalankannya):</translation>
@@ -240,6 +245,7 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screen stream closed.</source>
         <translation>Stream layar ditutup.</translation>
     </message>
@@ -302,6 +308,7 @@
         <translation>Nama dan system image wajib diisi.</translation>
     </message>
     <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <location filename="../src/backend/avdmanager.cpp"/>
         <source>SD card image not found: %1</source>
         <translation>Image kartu SD tidak ditemukan: %1</translation>
@@ -506,6 +513,7 @@
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Cold boot</source>
         <translation>Cold boot</translation>
     </message>
@@ -553,6 +561,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Edit</source>
         <translation>Ubah</translation>
     </message>
@@ -563,15 +572,18 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Stop</source>
         <translation>Hentikan</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Start</source>
         <translation>Jalankan</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Delete</source>
         <translation>Hapus</translation>
@@ -632,6 +644,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <translation>Bingkai</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>None</source>
         <translation>Tidak ada</translation>
@@ -846,6 +859,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Custom</source>
         <translation>Kustom</translation>
     </message>
@@ -896,6 +910,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Name</source>
         <translation>Nama</translation>
     </message>
@@ -905,6 +920,8 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <translation>Play</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>API</source>
         <translation>API</translation>
@@ -920,6 +937,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <translation>Tinggi</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Density</source>
         <translation>Kepadatan</translation>
@@ -941,6 +959,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Device</source>
         <translation>Perangkat</translation>
     </message>
@@ -961,20 +980,24 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Services</source>
         <translation>Layanan</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>All</source>
         <translation>Semua</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>System Image</source>
         <translation>System Image</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>ABI</source>
         <translation>ABI</translation>
@@ -1016,15 +1039,20 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Emulated</source>
         <translation>Diemulasikan</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>None</source>
         <translation>Tidak ada</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Webcam</source>
         <translation>Webcam</translation>
@@ -1186,6 +1214,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>RAM</source>
         <translation>RAM</translation>
     </message>
@@ -1301,6 +1330,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
 <context>
     <name>CommandRunner</name>
     <message>
+        <location filename="../src/backend/commandrunner.cpp"/>
         <location filename="../src/backend/commandrunner.cpp"/>
         <source>Another command is still running.</source>
         <translation>Perintah lain masih berjalan.</translation>
@@ -1550,6 +1580,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
+        <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Back to Kryu</source>
         <translation>Kembali ke Kryu</translation>
     </message>
@@ -1722,6 +1753,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <translation>Pasangkan</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Connect</source>
         <translation>Hubungkan</translation>
@@ -2028,6 +2060,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>IP address &amp; port</source>
         <translation>Alamat IP &amp; port</translation>
     </message>
@@ -2062,6 +2095,8 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <translation>Edit perangkat tersimpan</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Name</source>
         <translation>Nama</translation>
@@ -2662,15 +2697,18 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <location filename="../qml/Main.qml"/>
         <source>SDK ready</source>
         <translation>SDK siap</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <location filename="../qml/Main.qml"/>
         <source>Tools missing</source>
         <translation>Alat belum lengkap</translation>
     </message>
     <message>
+        <location filename="../qml/Main.qml"/>
         <location filename="../qml/Main.qml"/>
         <source>Working…</source>
         <translation>Sedang bekerja…</translation>
@@ -2689,6 +2727,54 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/Main.qml"/>
         <source>Open Logs</source>
         <translation>Buka Log</translation>
+    </message>
+</context>
+<context>
+    <name>McpServer</name>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>Invalid bind address: %1</source>
+        <translation>Alamat bind tidak valid: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>Refusing to start MCP HTTP server on %1 without an API key. Set --key, KRYU_MCP_KEY, or configure an API key in Settings.</source>
+        <translation>Server HTTP MCP di %1 tidak dijalankan tanpa kunci API. Atur --key, KRYU_MCP_KEY, atau kunci API di Setelan.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>Failed to start MCP HTTP server on %1:%2 — %3</source>
+        <translation>Gagal menjalankan server HTTP MCP di %1:%2 — %3</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP HTTP server listening at %1 (auth: %2)</source>
+        <translation>Server HTTP MCP mendengarkan di %1 (autentikasi: %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>API key required</source>
+        <translation>wajib kunci API</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>none</source>
+        <translation>tidak ada</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP HTTP server stopped.</source>
+        <translation>Server HTTP MCP dihentikan.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP screenshot saved to %1</source>
+        <translation>Screenshot MCP disimpan ke %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP updated settings.</source>
+        <translation>MCP mengubah setelan.</translation>
     </message>
 </context>
 <context>
@@ -2793,6 +2879,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Cannot write %1</source>
         <translation>Tidak dapat menulis %1</translation>
     </message>
@@ -2853,10 +2940,12 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Installing %1</source>
         <translation>Memasang %1</translation>
     </message>
     <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Removing %1</source>
         <translation>Menghapus %1</translation>
@@ -3036,6 +3125,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Not installed</source>
         <translation>Belum terpasang</translation>
     </message>
@@ -3070,6 +3160,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <translation>Setujui Lisensi</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Update All</source>
         <translation>Perbarui Semua</translation>
@@ -3112,6 +3203,7 @@ Buka Dasbor untuk mengunduhnya.</translation>
         <translation>Tidak ada paket. Tekan Muat ulang untuk mengambil dari repositori.</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Name</source>
         <translation>Nama</translation>
@@ -3235,6 +3327,7 @@ Buka Dasbor untuk mengunduhnya.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Remove</source>
         <translation>Hapus</translation>
     </message>
@@ -3343,6 +3436,8 @@ Buka Dasbor untuk mengunduhnya.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Browse</source>
         <translation>Telusuri</translation>
     </message>
@@ -3383,10 +3478,15 @@ Buka Dasbor untuk mengunduhnya.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Kryu</source>
         <translation>Kryu</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>System</source>
         <translation>Sistem</translation>
@@ -3530,6 +3630,111 @@ Buka Dasbor untuk mengunduhnya.</translation>
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Downloaded from dl.google.com when Command-line Tools are not installed yet.</source>
         <translation>Diunduh dari dl.google.com bila Command-line Tools belum terpasang.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>MCP Server</source>
+        <translation>Server MCP</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>HTTP running</source>
+        <translation>HTTP berjalan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Error</source>
+        <translation>Galat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>stdio only</source>
+        <translation>hanya stdio</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Connect AI agents to Kryu for automatic screenshots, logs, settings, devices, emulators, and SDK management. The stdio transport ('kryu mcp') is always available by default.</source>
+        <translation>Hubungkan agen AI ke Kryu untuk screenshot, log, setelan, perangkat, emulator, dan pengelolaan SDK secara otomatis. Transport stdio ('kryu mcp') selalu tersedia secara bawaan.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Enable HTTP server</source>
+        <translation>Aktifkan server HTTP</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Bind address</source>
+        <translation>Alamat bind</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Access key</source>
+        <translation>Kunci akses</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Needed for HTTP; without one, only stdio runs</source>
+        <translation>Wajib untuk HTTP; tanpa kunci, hanya stdio yang jalan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Hide</source>
+        <translation>Sembunyikan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Show</source>
+        <translation>Tampilkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Generate</source>
+        <translation>Buat</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Clear</source>
+        <translation>Bersihkan</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Endpoint: %1  ·  Health: %2  ·  Auth: %3</source>
+        <translation>Endpoint: %1  ·  Health: %2  ·  Autentikasi: %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Bearer / X-API-Key</source>
+        <translation>Bearer / X-API-Key</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>None</source>
+        <translation>Tidak ada</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copied stdio config</source>
+        <translation>Konfigurasi stdio disalin</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copy stdio config</source>
+        <translation>Salin konfigurasi stdio</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copied HTTP config</source>
+        <translation>Konfigurasi HTTP disalin</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copy HTTP config</source>
+        <translation>Salin konfigurasi HTTP</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
@@ -3689,6 +3894,7 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <translation>Perbarui</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Download</source>
         <translation>Unduh</translation>
@@ -4124,6 +4330,7 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     </message>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
+        <location filename="../src/backend/tooldetector.cpp"/>
         <source>Alternative package manager</source>
         <translation>Package manager alternatif</translation>
     </message>
@@ -4207,6 +4414,8 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     </message>
     <message>
         <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Install %1?</source>
         <translation>Pasang %1?</translation>
     </message>
@@ -4216,6 +4425,10 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <translation>%1 sudah termasuk dalam paket SDK ini. Paket diunduh ke folder SDK; memasangnya berarti menyetujui lisensinya.</translation>
     </message>
     <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
         <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Install</source>
         <translation>Pasang</translation>

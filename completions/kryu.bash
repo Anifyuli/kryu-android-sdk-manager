@@ -25,7 +25,7 @@ _kryu()
 
     case $prev in
         -s|--serial) COMPREPLY=($(compgen -W "$(_kryu_serials)" -- "$cur")); return ;;
-        --image|--device) return ;;
+        --image|--device|--host|--port|--key) return ;;
     esac
 
     # Positional words, skipping options and their values.
@@ -34,7 +34,7 @@ _kryu()
     for ((i = 1; i < cword; i++)); do
         w=${words[i]}
         case $w in
-            -s|--serial|--image|--device) ((i++)) ;;
+            -s|--serial|--image|--device|--host|--port|--key) ((i++)) ;;
             -*) ;;
             *) pos+=("$w") ;;
         esac
@@ -47,13 +47,14 @@ _kryu()
             "sdk starter") opts+=" --yes -y --no-emulator" ;;
             "avd create") opts+=" --image --device" ;;
             "avd start") opts+=" --headless" ;;
+            "mcp ") opts+=" --http --host --port --key" ;;
         esac
         COMPREPLY=($(compgen -W "$opts" -- "$cur"))
         return
     fi
 
     case ${#pos[@]} in
-        0) COMPREPLY=($(compgen -W "sdk avd devices java" -- "$cur")) ;;
+        0) COMPREPLY=($(compgen -W "sdk avd devices java mcp" -- "$cur")) ;;
         1)
             case ${pos[0]} in
                 sdk) COMPREPLY=($(compgen -W "list install uninstall update licenses setup starter" -- "$cur")) ;;

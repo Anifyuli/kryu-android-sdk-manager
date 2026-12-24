@@ -510,8 +510,8 @@ Item {
                         Layout.fillWidth: true
                         MTextField {
                             id: mcpKeyField
-                            label: qsTr("Access key (optional)")
-                            placeholderText: qsTr("Leave empty to allow access without a key")
+                            label: qsTr("Access key")
+                            placeholderText: qsTr("Needed for HTTP; without one, only stdio runs")
                             text: appSettings.mcpApiKey
                             echoMode: mcpCard.showKey ? TextInput.Normal : TextInput.Password
                             onTextEdited: appSettings.mcpApiKey = text

@@ -13,6 +13,8 @@ kryu [options] <group> <command> [arguments]
 - [`kryu sdk`](#kryu-sdk): SDK packages
 - [`kryu avd`](#kryu-avd): virtual devices
 - [`kryu devices`](#kryu-devices): phones and emulators
+- [`kryu java`](#kryu-java): Java for the SDK tools
+- [`kryu mcp`](#kryu-mcp): MCP server for AI agents
 - [Output and exit codes](#output-and-exit-codes)
 - [Shell completion](#shell-completion)
 - [Examples](#examples)
@@ -100,6 +102,35 @@ programs. The Java Kryu gives them is a setting shared with the app
 | `kryu java use kryu` | Use Kryu's JBR, downloading it first if needed. |
 | `kryu java use system` | `JAVA_HOME`, else `java` on `PATH`, else a JDK in the usual places. |
 | `kryu java use custom` | Java Home from the app's Settings. |
+
+## `kryu mcp`
+
+Runs an [MCP](https://modelcontextprotocol.io) server, so an AI agent
+(Claude Code, Cursor, …) can use Kryu: list and control devices and
+emulators, take screenshots, read logs and logcat, install APKs and SDK
+packages, create and edit AVDs, and read or change Kryu's settings.
+
+| Command | What it does |
+|---|---|
+| `kryu mcp` | Serve over stdio: the agent starts `kryu mcp` itself. |
+| `kryu mcp --http [--host addr] [--port n]` | Serve over HTTP at `http://<host>:<port>/mcp` (default `127.0.0.1:47821`, from Settings), with `/health` next to it. |
+| `--key <secret>` | The access key (else `KRYU_MCP_KEY`, else the key set in Settings). |
+
+HTTP always needs a key: send it as `Authorization: Bearer <key>` or
+`X-API-Key: <key>`. Requests from web pages (an `Origin` other than
+localhost) are refused. Over stdio a key is only asked for when one is set
+in Settings; pass it with `KRYU_MCP_KEY`.
+
+A client config for stdio (**Settings › MCP Server › Copy stdio config**
+gives the same, with the key when one is set):
+
+```json
+{
+  "mcpServers": {
+    "kryu": { "command": "kryu", "args": ["mcp"] }
+  }
+}
+```
 
 ## Output and exit codes
 

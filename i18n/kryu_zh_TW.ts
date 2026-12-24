@@ -5,6 +5,7 @@
     <name>AccelHelp</name>
     <message>
         <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
         <source>Turn on virtualization in the firmware</source>
         <translation>在韌體中開啟虛擬化</translation>
     </message>
@@ -35,10 +36,14 @@
     </message>
     <message>
         <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
         <source>Check</source>
         <translation>檢查</translation>
     </message>
     <message>
+        <location filename="../qml/components/AccelHelp.qml"/>
+        <location filename="../qml/components/AccelHelp.qml"/>
         <location filename="../qml/components/AccelHelp.qml"/>
         <source>The emulator's own test (Check again runs it too):</source>
         <translation>模擬器自帶的偵測（「再次檢查」也會執行它）：</translation>
@@ -240,6 +245,7 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Screen stream closed.</source>
         <translation>螢幕流已關閉。</translation>
     </message>
@@ -302,6 +308,7 @@
         <translation>需要名稱和系統映像。</translation>
     </message>
     <message>
+        <location filename="../src/backend/avdmanager.cpp"/>
         <location filename="../src/backend/avdmanager.cpp"/>
         <source>SD card image not found: %1</source>
         <translation>未找到 SD 卡映像：%1</translation>
@@ -506,6 +513,7 @@
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Cold boot</source>
         <translation>冷啟動</translation>
     </message>
@@ -553,6 +561,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Edit</source>
         <translation>編輯</translation>
     </message>
@@ -563,15 +572,18 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdPage.qml"/>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <source>Start</source>
         <translation>啟動</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>Delete</source>
         <translation>刪除</translation>
@@ -632,6 +644,7 @@ Click “Create Virtual Device” to add one.</source>
         <translation>外框</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdPage.qml"/>
         <location filename="../qml/pages/AvdPage.qml"/>
         <source>None</source>
         <translation>無</translation>
@@ -846,6 +859,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Custom</source>
         <translation>自定義</translation>
     </message>
@@ -896,6 +910,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Name</source>
         <translation>名稱</translation>
     </message>
@@ -905,6 +920,8 @@ Click “Create Virtual Device” to add one.</source>
         <translation>Play</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>API</source>
         <translation>API</translation>
@@ -920,6 +937,7 @@ Click “Create Virtual Device” to add one.</source>
         <translation>高度</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Density</source>
         <translation>密度</translation>
@@ -941,6 +959,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Device</source>
         <translation>裝置</translation>
     </message>
@@ -961,20 +980,24 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Services</source>
         <translation>服務</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>All</source>
         <translation>全部</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>System Image</source>
         <translation>系統映像</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>ABI</source>
         <translation>ABI</translation>
@@ -1016,15 +1039,20 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Emulated</source>
         <translation>模擬</translation>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>None</source>
         <translation>無</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <location filename="../qml/pages/AvdWizard.qml"/>
         <source>Webcam</source>
         <translation>網路攝像頭</translation>
@@ -1186,6 +1214,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/AvdWizard.qml"/>
+        <location filename="../qml/pages/AvdWizard.qml"/>
         <source>RAM</source>
         <translation>記憶體</translation>
     </message>
@@ -1301,6 +1330,7 @@ Click “Create Virtual Device” to add one.</source>
 <context>
     <name>CommandRunner</name>
     <message>
+        <location filename="../src/backend/commandrunner.cpp"/>
         <location filename="../src/backend/commandrunner.cpp"/>
         <source>Another command is still running.</source>
         <translation>仍有另一個命令正在執行。</translation>
@@ -1550,6 +1580,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
+        <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Back to Kryu</source>
         <translation>返回 Kryu</translation>
     </message>
@@ -1722,6 +1753,7 @@ Click “Create Virtual Device” to add one.</source>
         <translation>配對</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Connect</source>
         <translation>連線</translation>
@@ -2028,6 +2060,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>IP address &amp; port</source>
         <translation>IP 地址和埠</translation>
     </message>
@@ -2062,6 +2095,8 @@ Click “Create Virtual Device” to add one.</source>
         <translation>編輯已儲存的裝置</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Name</source>
         <translation>名稱</translation>
@@ -2662,15 +2697,18 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <location filename="../qml/Main.qml"/>
         <source>SDK ready</source>
         <translation>SDK 已就緒</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <location filename="../qml/Main.qml"/>
         <source>Tools missing</source>
         <translation>缺少工具</translation>
     </message>
     <message>
+        <location filename="../qml/Main.qml"/>
         <location filename="../qml/Main.qml"/>
         <source>Working…</source>
         <translation>處理中…</translation>
@@ -2689,6 +2727,54 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/Main.qml"/>
         <source>Open Logs</source>
         <translation>開啟日誌</translation>
+    </message>
+</context>
+<context>
+    <name>McpServer</name>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>Invalid bind address: %1</source>
+        <translation>無效的繫結位址：%1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>Refusing to start MCP HTTP server on %1 without an API key. Set --key, KRYU_MCP_KEY, or configure an API key in Settings.</source>
+        <translation>沒有 API 金鑰，不會在 %1 上啟動 MCP HTTP 伺服器。請使用 --key、KRYU_MCP_KEY，或在設定中設定 API 金鑰。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>Failed to start MCP HTTP server on %1:%2 — %3</source>
+        <translation>無法在 %1:%2 上啟動 MCP HTTP 伺服器 — %3</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP HTTP server listening at %1 (auth: %2)</source>
+        <translation>MCP HTTP 伺服器正在監聽 %1（驗證：%2）</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>API key required</source>
+        <translation>需要 API 金鑰</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>none</source>
+        <translation>無</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP HTTP server stopped.</source>
+        <translation>MCP HTTP 伺服器已停止。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP screenshot saved to %1</source>
+        <translation>MCP 螢幕截圖已儲存至 %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/mcpserver.cpp"/>
+        <source>MCP updated settings.</source>
+        <translation>MCP 已更新設定。</translation>
     </message>
 </context>
 <context>
@@ -2793,6 +2879,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Cannot write %1</source>
         <translation>無法寫入 %1</translation>
     </message>
@@ -2853,10 +2940,12 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Installing %1</source>
         <translation>正在安裝 %1</translation>
     </message>
     <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Removing %1</source>
         <translation>正在移除 %1</translation>
@@ -3036,6 +3125,7 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Not installed</source>
         <translation>未安裝</translation>
     </message>
@@ -3070,6 +3160,7 @@ Click “Create Virtual Device” to add one.</source>
         <translation>接受許可</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Update All</source>
         <translation>全部更新</translation>
@@ -3112,6 +3203,7 @@ Open the Dashboard to download them.</source>
         <translation>未找到套件。按「重新整理」查詢存放庫。</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Name</source>
         <translation>名稱</translation>
@@ -3235,6 +3327,7 @@ Open the Dashboard to download them.</source>
     </message>
     <message>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
@@ -3343,6 +3436,8 @@ Open the Dashboard to download them.</source>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Browse</source>
         <translation>瀏覽</translation>
     </message>
@@ -3383,10 +3478,15 @@ Open the Dashboard to download them.</source>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Kryu</source>
         <translation>Kryu</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>System</source>
         <translation>系統</translation>
@@ -3530,6 +3630,111 @@ Open the Dashboard to download them.</source>
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Downloaded from dl.google.com when Command-line Tools are not installed yet.</source>
         <translation>未安裝命令列工具時從 dl.google.com 下載。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>MCP Server</source>
+        <translation>MCP 伺服器</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>HTTP running</source>
+        <translation>HTTP 執行中</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Error</source>
+        <translation>錯誤</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>stdio only</source>
+        <translation>僅 stdio</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Connect AI agents to Kryu for automatic screenshots, logs, settings, devices, emulators, and SDK management. The stdio transport ('kryu mcp') is always available by default.</source>
+        <translation>將 AI 代理連線到 Kryu，自動完成螢幕截圖、記錄、設定、裝置、模擬器和 SDK 管理。stdio 傳輸（'kryu mcp'）預設一律可用。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Enable HTTP server</source>
+        <translation>啟用 HTTP 伺服器</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Bind address</source>
+        <translation>繫結位址</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Port</source>
+        <translation>連接埠</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Access key</source>
+        <translation>存取金鑰</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Needed for HTTP; without one, only stdio runs</source>
+        <translation>HTTP 需要金鑰；沒有金鑰時只執行 stdio</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Hide</source>
+        <translation>隱藏</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Show</source>
+        <translation>顯示</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Generate</source>
+        <translation>產生</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Clear</source>
+        <translation>清空</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Endpoint: %1  ·  Health: %2  ·  Auth: %3</source>
+        <translation>端點：%1  ·  健康檢查：%2  ·  驗證：%3</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Bearer / X-API-Key</source>
+        <translation>Bearer / X-API-Key</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>None</source>
+        <translation>無</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copied stdio config</source>
+        <translation>已複製 stdio 設定</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copy stdio config</source>
+        <translation>複製 stdio 設定</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copied HTTP config</source>
+        <translation>已複製 HTTP 設定</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Copy HTTP config</source>
+        <translation>複製 HTTP 設定</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml"/>
@@ -3689,6 +3894,7 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <translation>更新</translation>
     </message>
     <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>Download</source>
         <translation>下載</translation>
@@ -4124,6 +4330,7 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     </message>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
+        <location filename="../src/backend/tooldetector.cpp"/>
         <source>Alternative package manager</source>
         <translation>備選套件管理器</translation>
     </message>
@@ -4207,6 +4414,8 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     </message>
     <message>
         <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Install %1?</source>
         <translation>安裝 %1？</translation>
     </message>
@@ -4216,6 +4425,10 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <translation>%1 包含在這個 SDK 套件中。它會下載到 SDK 資料夾；安裝即表示接受其許可。</translation>
     </message>
     <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <location filename="../qml/pages/ToolsPage.qml"/>
         <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Install</source>
         <translation>安裝</translation>

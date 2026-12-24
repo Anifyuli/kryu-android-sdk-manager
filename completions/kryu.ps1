@@ -13,7 +13,7 @@ Register-ArgumentCompleter -Native -CommandName kryu, kryu.exe -ScriptBlock {
     $prev = if ($words.Count) { $words[-1] } else { '' }
     for ($i = 0; $i -lt $words.Count; $i++) {
         $w = $words[$i]
-        if ($w -in '-s', '--serial', '--image', '--device') { $i++; continue }
+        if ($w -in '-s', '--serial', '--image', '--device', '--host', '--port', '--key') { $i++; continue }
         if ($w -notlike '-*') { $pos += $w }
     }
 
@@ -32,7 +32,7 @@ Register-ArgumentCompleter -Native -CommandName kryu, kryu.exe -ScriptBlock {
     $candidates = @()
     if ($prev -in '-s', '--serial') {
         $candidates = & $serials
-    } elseif ($prev -in '--image', '--device') {
+    } elseif ($prev -in '--image', '--device', '--host', '--port', '--key') {
         return
     } elseif ($wordToComplete -like '-*') {
         $candidates = '--help', '--version', '-V', '--json', '--verbose', '-v', '-s', '--serial'
@@ -41,8 +41,9 @@ Register-ArgumentCompleter -Native -CommandName kryu, kryu.exe -ScriptBlock {
         if ($key -eq 'sdk starter') { $candidates += '--yes', '-y', '--no-emulator' }
         if ($key -eq 'avd start') { $candidates += '--headless' }
         if ($key -eq 'avd create') { $candidates += '--image', '--device' }
+        if ($pos[0] -eq 'mcp') { $candidates += '--http', '--host', '--port', '--key' }
     } elseif ($pos.Count -eq 0) {
-        $candidates = 'sdk', 'avd', 'devices', 'java'
+        $candidates = 'sdk', 'avd', 'devices', 'java', 'mcp'
     } elseif ($pos.Count -eq 1) {
         $candidates = switch ($pos[0]) {
             'sdk' { 'list', 'install', 'uninstall', 'update', 'licenses', 'setup', 'starter' }
