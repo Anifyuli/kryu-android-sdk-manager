@@ -1,3 +1,12 @@
+kryu-android-sdk-manager (0.7.0-1) unstable; urgency=medium
+
+  * Update now refreshes the repositories first on Fedora and openSUSE (dnf --refresh, zypper refresh).
+  * SDK Packages: a red X marks packages to remove; icons on Remove and Install Selected.
+  * Starter Pack: an installed emulator can be unticked to skip the system image and first emulator.
+  * Scroll bars no longer cover buttons at the right edge.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Thu, 24 Dec 2026 23:27:20 +0700
+
 kryu-android-sdk-manager (0.6.1-1) unstable; urgency=medium
 
   * MCP server for AI agents (by fiandev): kryu mcp over stdio or HTTP, and Settings › MCP Server.

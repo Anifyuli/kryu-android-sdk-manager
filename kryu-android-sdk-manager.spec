@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.6.1
+Version:        0.7.0
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -76,6 +76,12 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/icons/hicolor/scalable/apps/%{name}-device.svg
 
 %changelog
+* Thu Dec 24 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.7.0-1
+- Update now refreshes the repositories first on Fedora and openSUSE (dnf --refresh, zypper refresh)
+- SDK Packages: a red X marks packages to remove; icons on Remove and Install Selected
+- Starter Pack: an installed emulator can be unticked to skip the system image and first emulator
+- Scroll bars no longer cover buttons at the right edge
+
 * Thu Dec 24 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.6.1-1
 - MCP server for AI agents (by fiandev): kryu mcp over stdio or HTTP, and Settings › MCP Server
 - A popped-out device follows a frame change on the Devices page at once

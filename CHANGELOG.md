@@ -6,10 +6,25 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-24
+
+The MCP server from 0.6.1 made this a feature release; 0.7.0 adds these.
+
+### Changed
+- SDK Packages: an installed package picked for removal shows a red X
+  instead of a tick, and **Remove Selected** and **Install Selected** have
+  their own icons.
+- Starter Pack: an installed Android Emulator can be unticked, to skip the
+  system image and first emulator.
+
 ### Fixed
 - **Update now** on Fedora and openSUSE refreshes the repositories first
   (`dnf upgrade --refresh`, `zypper refresh`): with cached metadata it found
   nothing to upgrade.
+- Scroll bars no longer cover buttons at the right edge (Starter Pack's
+  **Change**, and other scrolling lists).
+- A "TypeError: Type error" warning from SDK Packages while its list
+  changed.
 
 ## [0.6.1] - 2026-12-24
 
@@ -345,6 +360,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.7.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.7.0
 [0.6.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.6.1
 [0.6.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.6.0
 [0.5.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.5.1
