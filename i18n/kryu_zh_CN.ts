@@ -1532,6 +1532,109 @@ Click “Create Virtual Device” to add one.</source>
     </message>
 </context>
 <context>
+    <name>DeviceWindow</name>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Device</source>
+        <translation>设备</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Minimize</source>
+        <translation>最小化</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Back to Kryu</source>
+        <translation>返回 Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Power (hold for the power menu)</source>
+        <translation>电源（长按打开电源菜单）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Volume up</source>
+        <translation>音量加</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Volume down</source>
+        <translation>音量减</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Take screenshot</source>
+        <translation>截取屏幕</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Zoom in</source>
+        <translation>放大</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Zoom out</source>
+        <translation>缩小</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Rotate left</source>
+        <translation>向左旋转</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Rotate right</source>
+        <translation>向右旋转</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Back</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Home</source>
+        <translation>主目录</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Recent apps</source>
+        <translation>最近使用的应用</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Sound on this computer</source>
+        <translation>在这台电脑上播放声音</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Turn device screen off</source>
+        <translation>关闭设备屏幕</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Keep screen awake</source>
+        <translation>保持屏幕常亮</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Open in scrcpy</source>
+        <translation>在 scrcpy 中打开</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.</source>
+        <translation>从设备的视频数据到达这台电脑到显示在屏幕上的时间，以及每秒显示的帧数。设备上的编码和 USB 传输时间另计。</translation>
+    </message>
+</context>
+<context>
     <name>DevicesPage</name>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1907,81 +2010,6 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Run</source>
         <translation>运行</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Device</source>
-        <translation>设备</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Minimize</source>
-        <translation>最小化</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Back to Kryu</source>
-        <translation>返回 Kryu</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Power (hold for the power menu)</source>
-        <translation>电源（长按打开电源菜单）</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Take screenshot</source>
-        <translation>截取屏幕</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Zoom in</source>
-        <translation>放大</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Zoom out</source>
-        <translation>缩小</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Rotate left</source>
-        <translation>向左旋转</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Rotate right</source>
-        <translation>向右旋转</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>More</source>
-        <translation>更多</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Sound on this computer</source>
-        <translation>在这台电脑上播放声音</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Turn device screen off</source>
-        <translation>关闭设备屏幕</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Keep screen awake</source>
-        <translation>保持屏幕常亮</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Open in scrcpy</source>
-        <translation>在 scrcpy 中打开</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.</source>
-        <translation>从设备的视频数据到达这台电脑到显示在屏幕上的时间，以及每秒显示的帧数。设备上的编码和 USB 传输时间另计。</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>

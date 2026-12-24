@@ -171,9 +171,12 @@ Studio's embedded emulator), scrcpy or not.
     awake, open in scrcpy, back to Kryu
   - a latency and FPS meter
 
-  Closing Kryu's main window leaves the pop-out open; **Back to Kryu** (×)
-  brings the main window back, and so does starting Kryu again. Closing the
-  pop-out while the main window is closed quits Kryu.
+  Pop out as many devices as you like: each gets its own window, stream and
+  toolbar, and the Devices page can show yet another one meanwhile.
+  Closing Kryu's main window leaves the pop-outs open; **Back to Kryu** (×)
+  puts that device back on the Devices page and brings the main window back,
+  as does starting Kryu again. Closing the last pop-out while the main window
+  is closed quits Kryu.
 
   The window has its own taskbar entry, like the emulator next to Android
   Studio. **Bring Back** returns the screen to the page.

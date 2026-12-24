@@ -7,6 +7,8 @@ All notable changes to Kryu are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- Pop out several devices at once: each in its own window, with its own
+  stream, toolbar and input, while the Devices page shows another device.
 - Settings › **Java for SDK tools**: Kryu's own JetBrains Runtime (JBR),
   downloaded like Android Studio's, the system's Java, or Java Home. The SDK
   tools Kryu starts (also from `kryu`) get that Java, so `sdkmanager` works

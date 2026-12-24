@@ -1532,6 +1532,109 @@ Click “Create Virtual Device” to add one.</source>
     </message>
 </context>
 <context>
+    <name>DeviceWindow</name>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Device</source>
+        <translation>기기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Minimize</source>
+        <translation>최소화</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Back to Kryu</source>
+        <translation>Kryu로 돌아가기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Power (hold for the power menu)</source>
+        <translation>전원(길게 누르면 전원 메뉴)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Volume up</source>
+        <translation>볼륨 높이기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Volume down</source>
+        <translation>볼륨 낮추기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Take screenshot</source>
+        <translation>스크린샷 찍기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Zoom in</source>
+        <translation>확대</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Zoom out</source>
+        <translation>축소</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Rotate left</source>
+        <translation>왼쪽으로 회전</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Rotate right</source>
+        <translation>오른쪽으로 회전</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Back</source>
+        <translation>뒤로</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Home</source>
+        <translation>홈</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Recent apps</source>
+        <translation>최근 앱</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>More</source>
+        <translation>더보기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Sound on this computer</source>
+        <translation>이 컴퓨터에서 소리</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Turn device screen off</source>
+        <translation>기기 화면 끄기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Keep screen awake</source>
+        <translation>화면 켜짐 유지</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Open in scrcpy</source>
+        <translation>scrcpy에서 열기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.</source>
+        <translation>기기의 영상 데이터가 이 컴퓨터에 도착한 뒤 화면에 표시되기까지의 시간과 초당 표시 프레임 수입니다. 기기의 인코딩과 USB 전송 시간은 별도입니다.</translation>
+    </message>
+</context>
+<context>
     <name>DevicesPage</name>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1907,81 +2010,6 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Run</source>
         <translation>실행</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Device</source>
-        <translation>기기</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Minimize</source>
-        <translation>최소화</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Back to Kryu</source>
-        <translation>Kryu로 돌아가기</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Power (hold for the power menu)</source>
-        <translation>전원(길게 누르면 전원 메뉴)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Take screenshot</source>
-        <translation>스크린샷 찍기</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Zoom in</source>
-        <translation>확대</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Zoom out</source>
-        <translation>축소</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Rotate left</source>
-        <translation>왼쪽으로 회전</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Rotate right</source>
-        <translation>오른쪽으로 회전</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>More</source>
-        <translation>더보기</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Sound on this computer</source>
-        <translation>이 컴퓨터에서 소리</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Turn device screen off</source>
-        <translation>기기 화면 끄기</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Keep screen awake</source>
-        <translation>화면 켜짐 유지</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Open in scrcpy</source>
-        <translation>scrcpy에서 열기</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.</source>
-        <translation>기기의 영상 데이터가 이 컴퓨터에 도착한 뒤 화면에 표시되기까지의 시간과 초당 표시 프레임 수입니다. 기기의 인코딩과 USB 전송 시간은 별도입니다.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>

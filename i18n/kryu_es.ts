@@ -1533,6 +1533,109 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
 </context>
 <context>
+    <name>DeviceWindow</name>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Device</source>
+        <translation>Dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Minimize</source>
+        <translation>Minimizar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Back to Kryu</source>
+        <translation>Volver a Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Power (hold for the power menu)</source>
+        <translation>Encendido (mantén pulsado para el menú de encendido)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Volume up</source>
+        <translation>Subir volumen</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Volume down</source>
+        <translation>Bajar volumen</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Take screenshot</source>
+        <translation>Hacer captura</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Zoom in</source>
+        <translation>Acercar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Zoom out</source>
+        <translation>Alejar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Rotate left</source>
+        <translation>Girar a la izquierda</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Rotate right</source>
+        <translation>Girar a la derecha</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Back</source>
+        <translation>Atrás</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Home</source>
+        <translation>Inicio</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Recent apps</source>
+        <translation>Aplicaciones recientes</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>More</source>
+        <translation>Más</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Sound on this computer</source>
+        <translation>Sonido en este equipo</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Turn device screen off</source>
+        <translation>Apagar la pantalla del dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Keep screen awake</source>
+        <translation>Mantener la pantalla encendida</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Open in scrcpy</source>
+        <translation>Abrir en scrcpy</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.</source>
+        <translation>Tiempo desde que los datos de vídeo del dispositivo llegan a este equipo hasta que aparecen en pantalla, y fotogramas mostrados por segundo. La codificación en el dispositivo y la transferencia USB se suman a esto.</translation>
+    </message>
+</context>
+<context>
     <name>DevicesPage</name>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1908,81 +2011,6 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Run</source>
         <translation>Ejecutar</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Device</source>
-        <translation>Dispositivo</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Minimize</source>
-        <translation>Minimizar</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Back to Kryu</source>
-        <translation>Volver a Kryu</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Power (hold for the power menu)</source>
-        <translation>Encendido (mantén pulsado para el menú de encendido)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Take screenshot</source>
-        <translation>Hacer captura</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Zoom in</source>
-        <translation>Acercar</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Zoom out</source>
-        <translation>Alejar</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Rotate left</source>
-        <translation>Girar a la izquierda</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Rotate right</source>
-        <translation>Girar a la derecha</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>More</source>
-        <translation>Más</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Sound on this computer</source>
-        <translation>Sonido en este equipo</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Turn device screen off</source>
-        <translation>Apagar la pantalla del dispositivo</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Keep screen awake</source>
-        <translation>Mantener la pantalla encendida</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Open in scrcpy</source>
-        <translation>Abrir en scrcpy</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.</source>
-        <translation>Tiempo desde que los datos de vídeo del dispositivo llegan a este equipo hasta que aparecen en pantalla, y fotogramas mostrados por segundo. La codificación en el dispositivo y la transferencia USB se suman a esto.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>

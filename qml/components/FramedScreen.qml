@@ -11,19 +11,22 @@ Item {
     property string serial: ""
     property var layout: ({})        // AdbManager.skinLayout()
     property bool dragWindow: false  // pressing the frame moves the window
+    // Who mirrors this device: adbManager, or a pop-out's own manager
+    // (adbManager.createMirror()), so several devices can show at once.
+    property var manager: adbManager
 
-    readonly property bool streaming: adbManager.mirrorMode === "stream"
+    readonly property bool streaming: root.manager.mirrorMode === "stream"
     property int frameNo: 0
     Connections {
-        target: adbManager
+        target: root.manager
         function onFrameReady(serial, frame) { if (serial === root.serial) root.frameNo = frame }
     }
     // Frame numbers belong to one device: start over when it changes, so we
     // never ask the provider for another device's frame.
     onSerialChanged: { frameNo = 0; deviceRotation = 1 }
     Connections {
-        target: adbManager
-        function onMirroringChanged() { if (adbManager.mirroring !== root.serial) root.frameNo = 0 }
+        target: root.manager
+        function onMirroringChanged() { if (root.manager.mirroring !== root.serial) root.frameNo = 0 }
     }
 
     // Size of the device picture in device pixels.
@@ -35,7 +38,7 @@ Item {
     // a landscape picture then assumes "turned left" (1), the usual way.
     property int deviceRotation: 1
     Connections {
-        target: adbManager
+        target: root.manager
         function onRotationChanged(serial, r) { if (serial === root.serial) root.deviceRotation = r }
     }
     readonly property bool framed: layout.width !== undefined && hasPicture
@@ -69,13 +72,13 @@ Item {
         function onFrameSwapped() {
             if (root.frameNo === root._shown) return
             root._shown = root.frameNo
-            adbManager.frameShown()
+            root.manager.frameShown()
         }
     }
 
     // Typing goes to the device once its screen was clicked (stream only).
-    Keys.onPressed: e => { if (root.streaming && adbManager.keyboard(e.key, e.modifiers, e.text, true)) e.accepted = true }
-    Keys.onReleased: e => { if (root.streaming && adbManager.keyboard(e.key, e.modifiers, e.text, false)) e.accepted = true }
+    Keys.onPressed: e => { if (root.streaming && root.manager.keyboard(e.key, e.modifiers, e.text, true)) e.accepted = true }
+    Keys.onReleased: e => { if (root.streaming && root.manager.keyboard(e.key, e.modifiers, e.text, false)) e.accepted = true }
 
     // Natural aspect, for sizing a window around it.
     readonly property real aspect: boxW / boxH
@@ -151,21 +154,21 @@ Item {
                     onPressed: m => {
                         root.forceActiveFocus()
                         start = Qt.point(m.x, m.y); t0 = Date.now()
-                        if (root.streaming) adbManager.touch(0, px(m.x), py(m.y), root.srcW, root.srcH)
+                        if (root.streaming) root.manager.touch(0, px(m.x), py(m.y), root.srcW, root.srcH)
                     }
                     onPositionChanged: m => {
-                        if (root.streaming && pressed) adbManager.touch(2, px(m.x), py(m.y), root.srcW, root.srcH)
+                        if (root.streaming && pressed) root.manager.touch(2, px(m.x), py(m.y), root.srcW, root.srcH)
                     }
                     onReleased: m => {
                         if (root.streaming) {
-                            adbManager.touch(1, px(m.x), py(m.y), root.srcW, root.srcH)
+                            root.manager.touch(1, px(m.x), py(m.y), root.srcW, root.srcH)
                         } else if (Math.hypot(m.x - start.x, m.y - start.y) < 8 / root.k) {
-                            adbManager.tap(root.serial, px(m.x), py(m.y))
+                            root.manager.tap(root.serial, px(m.x), py(m.y))
                         } else {
-                            adbManager.swipe(root.serial, px(start.x), py(start.y), px(m.x), py(m.y), Date.now() - t0)
+                            root.manager.swipe(root.serial, px(start.x), py(start.y), px(m.x), py(m.y), Date.now() - t0)
                         }
                     }
-                    onWheel: w => adbManager.scroll(px(w.x), py(w.y), root.srcW, root.srcH,
+                    onWheel: w => root.manager.scroll(px(w.x), py(w.y), root.srcW, root.srcH,
                                                     w.angleDelta.y / 120, w.angleDelta.x / 120)
                 }
             }
@@ -217,7 +220,7 @@ Item {
     // Screenshot feedback: a camera-style flash, then a short notice.
     property string shotFile: ""
     Connections {
-        target: adbManager
+        target: adbManager // screenshots are taken through it
         function onScreenshotSaved(serial, file) {
             if (serial !== root.serial || !root.visible) return
             root.shotFile = file

@@ -862,6 +862,21 @@ void AdbManager::setStopping(const QString &serial, bool on)
     emit stoppingChanged();
 }
 
+QObject *AdbManager::createMirror()
+{
+    // Never polled (setActive is not called), so it only ever mirrors.
+    return new AdbManager(m_settings, m_log, m_screens, this);
+}
+
+void AdbManager::releaseMirror(QObject *mirror)
+{
+    auto *m = qobject_cast<AdbManager *>(mirror);
+    if (!m || m == this || m->parent() != this)
+        return;
+    m->stopMirror();
+    m->deleteLater();
+}
+
 void AdbManager::reboot(const QString &serial, const QString &mode)
 {
     QStringList args{QStringLiteral("-s"), serial, QStringLiteral("reboot")};
