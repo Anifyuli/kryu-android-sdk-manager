@@ -8,6 +8,7 @@ talks to the following third-party works.
 | Component | Files | License |
 |---|---|---|
 | [Material Icons](https://github.com/google/material-design-icons) (Google) | `resources/fonts/MaterialIcons-Regular.ttf`, `resources/fonts/MaterialIconsOutlined-Regular.otf` | [Apache License 2.0](LICENSES/Apache-2.0.txt) |
+| [FFmpeg](https://ffmpeg.org) (libavcodec, libavutil, libswscale, libswresample), in the Windows packages: the LGPL shared build from [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds), linked dynamically | `avcodec-*.dll`, `avutil-*.dll`, `swscale-*.dll`, `swresample-*.dll`; licence in `licenses/FFmpeg-LICENSE.txt` | GNU LGPL 2.1 or later |
 
 ### App icon
 

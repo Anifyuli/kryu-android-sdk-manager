@@ -37,11 +37,13 @@ jobs:
             qt_arch: win64_msvc2022_64
             runner: windows-latest
             wix_arch: x64
+            ffmpeg: win64
           - arch: arm64
             qt_host: windows_arm64
             qt_arch: win64_msvc2022_arm64
             runner: windows-11-arm
             wix_arch: arm64
+            ffmpeg: winarm64
     steps:
       - uses: actions/checkout@v4
 
@@ -53,6 +55,16 @@ jobs:
           arch: ${{ matrix.qt_arch }}
           cache: true
 
+      # H.264 decoding for phone screens: FFmpeg's LGPL shared build (BtbN),
+      # with MSVC import libraries. Without it mirroring uses screenshots.
+      - name: Get FFmpeg
+        shell: pwsh
+        run: |
+          $name = "ffmpeg-n8.1-latest-${{ matrix.ffmpeg }}-lgpl-shared-8.1"
+          Invoke-WebRequest "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/$name.zip" -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg-dl
+          Move-Item "ffmpeg-dl\$name" ffmpeg
+
       # No -G: CMake picks the newest Visual Studio on the runner (Qt's
       # MSVC 2022 binaries work with later MSVC toolsets).
       - name: Configure
@@ -61,6 +73,7 @@ jobs:
           cmake -S . -B build `
             -DCMAKE_BUILD_TYPE=Release `
             -DKRYU_SELF_UPDATE=ON `
+            -DFFMPEG_ROOT="$PWD\ffmpeg" `
             -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR"
 
       - name: Build
@@ -69,6 +82,13 @@ jobs:
       - name: Deploy Qt runtime
         shell: pwsh
         run: |
+          # The FFmpeg DLLs Kryu loads (avcodec also needs swresample), and
+          # FFmpeg's licence: it is LGPL, linked dynamically.
+          foreach ($lib in "avcodec", "avutil", "swscale", "swresample") {
+            Copy-Item "ffmpeg\bin\$lib-*.dll" "build\Release\"
+          }
+          New-Item -ItemType Directory -Force "build\Release\licenses" | Out-Null
+          Copy-Item "ffmpeg\LICENSE.txt" "build\Release\licenses\FFmpeg-LICENSE.txt"
           & "$env:QT_ROOT_DIR\bin\windeployqt.exe" `
             --qmldir qml `
             --release `

@@ -35,6 +35,9 @@ All notable changes to Kryu are documented here. The format follows
   again). Closing the pop-out then quits Kryu.
 
 ### Fixed
+- Windows: phone screens stream smoothly (H.264); the Windows builds had no
+  FFmpeg, so mirroring a phone fell back to screenshots (a few frames a
+  second). They now ship FFmpeg's LGPL libraries.
 - The Logs page redrew itself 60 times a second even with nothing new (a
   layout loop in its rows); it now draws only when a line arrives, and a new
   line adds one row instead of re-filtering the whole log.
