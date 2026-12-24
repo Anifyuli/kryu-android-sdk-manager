@@ -17,6 +17,10 @@
                   DowngradeErrorMessage="A newer version of Kryu is already installed." />
     <MediaTemplate EmbedCab="yes" />
 
+    <!-- Apps & features shows this icon; the shortcuts take the one inside the .exe. -->
+    <Icon Id="KryuIcon.exe" SourceFile="$(var.PayloadDir)\kryu-android-sdk-manager.exe" />
+    <Property Id="ARPPRODUCTICON" Value="KryuIcon.exe" />
+
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="Kryu" />
     </StandardDirectory>
@@ -32,7 +36,8 @@
         <Shortcut Id="DesktopShortcutLink"
                   Name="Kryu - SDK Manager for Android"
                   Target="[INSTALLFOLDER]kryu-android-sdk-manager.exe"
-                  WorkingDirectory="INSTALLFOLDER" />
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="KryuIcon.exe" />
         <RegistryValue Root="HKLM"
                        Key="Software\Kryu\KryuAndroidSdkManager"
                        Name="DesktopShortcut"
@@ -48,7 +53,8 @@
           <Shortcut Id="StartMenuShortcutLink"
                     Name="Kryu - SDK Manager for Android"
                     Target="[INSTALLFOLDER]kryu-android-sdk-manager.exe"
-                    WorkingDirectory="INSTALLFOLDER" />
+                    WorkingDirectory="INSTALLFOLDER"
+                    Icon="KryuIcon.exe" />
           <RemoveFolder Id="StartMenuDir" On="uninstall" />
           <RegistryValue Root="HKLM"
                          Key="Software\Kryu\KryuAndroidSdkManager"

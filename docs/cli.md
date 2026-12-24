@@ -50,7 +50,7 @@ Options can go anywhere on the line: `kryu --json devices` and
 | `kryu sdk update` | Update every installed package. |
 | `kryu sdk licenses` | Accept the SDK licenses. |
 | `kryu sdk starter` | **Start here on a new computer.** Sets up what an Android app needs, like the app's Starter Pack: downloads the command-line tools if missing, then installs Platform-Tools, the newest SDK Platform and Build-Tools, the Emulator and a Google Play system image for your CPU, and creates an emulator "My Phone" when there is none. It shows the plan, with what each part is for, and asks first. `-y`/`--yes`: don't ask. `--no-emulator`: skip the Emulator, the system image and the first emulator (for testing on a real phone). `--json`: print the plan only. |
-| `kryu sdk setup` | Download the Android command-line tools into the SDK folder (Kryu puts them in `cmdline-tools/kryu`, never touching Android Studio's `cmdline-tools/latest`). |
+| `kryu sdk setup` | Download the Android command-line tools into the SDK folder (Kryu puts them in `cmdline-tools/kryu`, never touching Android Studio's `cmdline-tools/latest`). By default the newest from Google's repository, as Android Studio installs them (their `sdkmanager` is the Android CLI and needs no Java); Settings › Command-line Tools can point at a URL instead. |
 
 Package paths are written the way `kryu sdk list` prints them, with slashes:
 `platforms/android-36`, `build-tools/36.0.0`,
@@ -86,6 +86,20 @@ the app does.
 | `kryu devices install <apk> [-s serial]` | Install (or reinstall) an APK. |
 | `kryu devices screenshot [-s serial]` | Save a screenshot to the folder set in Settings (default `Pictures/Kryu`). |
 | `kryu devices reboot [recovery \| bootloader] [-s serial]` | Reboot, optionally into recovery or the bootloader. |
+
+## `kryu java`
+
+`sdkmanager` (in older command-line tools) and `avdmanager` are Java
+programs. The Java Kryu gives them is a setting shared with the app
+(Settings › Java for SDK tools).
+
+| Command | What it does |
+|---|---|
+| `kryu java` | Show the source, the Java the SDK tools get, and Kryu's own JBR if downloaded. Exits 1 when no Java is found. |
+| `kryu java install` | Download (or update to) the latest JetBrains Runtime, the Java Android Studio uses, into Kryu's data folder. |
+| `kryu java use kryu` | Use Kryu's JBR, downloading it first if needed. |
+| `kryu java use system` | `JAVA_HOME`, else `java` on `PATH`, else a JDK in the usual places. |
+| `kryu java use custom` | Java Home from the app's Settings. |
 
 ## Output and exit codes
 

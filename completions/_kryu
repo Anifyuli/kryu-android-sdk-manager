@@ -27,7 +27,7 @@ _kryu() {
   )
 
   _arguments -C $common \
-    '1:group:((sdk\:"SDK packages" avd\:"virtual devices" devices\:"phones and emulators"))' \
+    '1:group:((sdk\:"SDK packages" avd\:"virtual devices" devices\:"phones and emulators" java\:"Java for the SDK tools"))' \
     '*::argument:->args' && ret=0
   [[ $state == args ]] || return ret
 
@@ -48,6 +48,9 @@ _kryu() {
              'pair[pair with a code]' 'disconnect[disconnect a device]' \
              'install[install an APK]' 'screenshot[save a screenshot]' \
              'reboot[reboot]' ;;
+      java) _values command \
+             'install[download or update Kryu'"'"'s Java (JBR)]' \
+             'use[choose the Java for the SDK tools]' ;;
     esac
     return
   fi
@@ -67,6 +70,7 @@ _kryu() {
     'devices reboot') extra=('1:mode:(recovery bootloader)') ;;
     'devices connect') extra=('1:host\:port:') ;;
     'devices pair') extra=('1:host\:port:' '2:pairing code:') ;;
+    'java use') extra=('1:source:((kryu\:"Kryu'"'"'s JBR" system\:"the system'"'"'s Java" custom\:"Java Home from Settings"))') ;;
   esac
   # Complete the command's own arguments, with the command as words[1].
   shift words

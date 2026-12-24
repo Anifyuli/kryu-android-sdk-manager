@@ -12,12 +12,28 @@ class AppSettings : public QObject
     Q_PROPERTY(QString javaHome READ javaHome WRITE setJavaHome NOTIFY javaHomeChanged)
     Q_PROPERTY(QString cmdlineToolsUrl READ cmdlineToolsUrl WRITE setCmdlineToolsUrl
                    NOTIFY cmdlineToolsUrlChanged)
+    // Which command-line tools Kryu downloads: "latest" (Google's
+    // cmdline-tools;latest, as Android Studio installs; its sdkmanager is the
+    // Android CLI) or "url" (cmdlineToolsUrl).
+    Q_PROPERTY(QString cmdlineToolsSource READ cmdlineToolsSource WRITE setCmdlineToolsSource
+                   NOTIFY cmdlineToolsUrlChanged)
     Q_PROPERTY(QString theme READ theme WRITE setTheme NOTIFY themeChanged)
     // UI language: "" = the system's, else a translation code ("es", "zh_CN", …).
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
     Q_PROPERTY(QString fontFamily READ fontFamily WRITE setFontFamily NOTIFY fontFamilyChanged)
     // "kryu" = tools bundled under sdkPath; "system" = executables on PATH.
     Q_PROPERTY(QString toolsSource READ toolsSource WRITE setToolsSource NOTIFY toolsSourceChanged)
+    // Java for the SDK tools (sdkmanager, avdmanager): "kryu" (Kryu's own
+    // JBR, like Android Studio), "system" (JAVA_HOME / PATH / a JDK found in
+    // the usual places) or "custom" (Java Home below).
+    Q_PROPERTY(QString javaSource READ javaSource WRITE setJavaSource NOTIFY javaChanged)
+    // The Java home the SDK tools get now ("" = none found).
+    Q_PROPERTY(QString toolsJava READ toolsJava NOTIFY javaChanged)
+    // Graphics API for Kryu's windows: "" (Qt's choice), or one of
+    // renderers(); read at start (Qt picks it before the first window).
+    Q_PROPERTY(QString renderer READ renderer WRITE setRenderer NOTIFY rendererChanged)
+    // The one this run uses (a change waits for the next start).
+    Q_PROPERTY(QString startRenderer READ startRenderer CONSTANT)
     // Dev-env installer for supporting tools: mise | asdf | sdkman | system ("" = auto).
     Q_PROPERTY(QString installer READ installer WRITE setInstaller NOTIFY installerChanged)
     // mise: only record tools in its global config; `mise install` installs them.
@@ -47,6 +63,8 @@ public:
     void setJavaHome(const QString &path);
 
     QString cmdlineToolsUrl() const;
+    QString cmdlineToolsSource() const { return m_cmdlineToolsSource; }
+    void setCmdlineToolsSource(const QString &source);
     void setCmdlineToolsUrl(const QString &url);
 
     // "", "light" or "dark" — empty means follow the system.
@@ -66,6 +84,17 @@ public:
 
     QString toolsSource() const;
     void setToolsSource(const QString &source);
+    QString javaSource() const { return m_javaSource; }
+    void setJavaSource(const QString &source);
+    QString toolsJava() const { return m_toolsJava; }
+    QString renderer() const { return m_renderer; }
+    QString startRenderer() const { return m_startRenderer; }
+    void setRenderer(const QString &renderer);
+    // The graphics APIs this build can use here, e.g. {"d3d11", "d3d12", "software"}.
+    Q_INVOKABLE QStringList renderers() const;
+    // Puts the chosen Java in Kryu's environment (JAVA_HOME, PATH), which
+    // every SDK tool Kryu starts inherits. Called again when it changes.
+    void applyJava();
 
     QString installer() const;
     void setInstaller(const QString &installer);
@@ -102,6 +131,8 @@ signals:
     void languageChanged();
     void fontFamilyChanged();
     void toolsSourceChanged();
+    void javaChanged();
+    void rendererChanged();
     void installerChanged();
     void channelChanged();
     void fileChooserChanged();
@@ -116,12 +147,17 @@ private:
     QString m_sdkPath;
     QString m_javaHome;
     QString m_cmdlineToolsUrl;
+    QString m_cmdlineToolsSource;
     QString m_theme;
     QString m_language;
     bool m_miseDeclareOnly = false;
     QString m_fontFamily;
     QString m_toolsSource;
     QString m_installer;
+    QString m_javaSource;
+    QString m_renderer;
+    QString m_startRenderer;
+    QString m_toolsJava;
     QString m_screenshotDir;
     int m_channel = 0;
     QString m_fileChooser = QStringLiteral("system");

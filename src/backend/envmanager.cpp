@@ -410,7 +410,7 @@ void EnvManager::applyAll()
     }
 }
 
-QVariantList EnvManager::detectJdks() const
+QVariantList EnvManager::findJdks()
 {
     const QString home = QDir::homePath();
     QStringList roots; // directories whose children are JDKs

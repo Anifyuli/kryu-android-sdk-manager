@@ -36,7 +36,9 @@ public:
     Q_INVOKABLE void applyToShell(const QString &shell);
     Q_INVOKABLE void applyAll();
     Q_INVOKABLE QString exportScript() const;
-    Q_INVOKABLE QVariantList detectJdks() const;
+    Q_INVOKABLE QVariantList detectJdks() const { return findJdks(); }
+    // JDKs in the usual places (Android Studio's JBR, /usr/lib/jvm, mise, sdkman, ...).
+    static QVariantList findJdks();
     Q_INVOKABLE QString detectJavaHome() const;
 
 signals:

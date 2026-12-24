@@ -97,10 +97,16 @@ Item {
                     RowLayout {
                         spacing: 10
                         MTextField {
+                            id: shotField
                             label: qsTr("Screenshot folder")
-                            placeholderText: appSettings.screenshotFolder()
-                            text: appSettings.screenshotDir
-                            onTextEdited: appSettings.screenshotDir = text
+                            // The folder itself, the default (Pictures/Kryu) too, to edit in place.
+                            text: appSettings.screenshotDir !== "" ? appSettings.screenshotDir : appSettings.screenshotFolder()
+                            onTextEdited: if (text.trim() !== "") appSettings.screenshotDir = text
+                            // Left empty: back to the default folder.
+                            onEditingFinished: if (text.trim() === "") {
+                                appSettings.screenshotDir = ""
+                                text = appSettings.screenshotFolder()
+                            }
                             Layout.fillWidth: true
                         }
                         MButton {
@@ -140,6 +146,60 @@ Item {
                             font.pixelSize: Theme.fontSizeSmall
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
+                        }
+                    }
+
+                    // The Java that runs sdkmanager/avdmanager (they are Java
+                    // programs): Kryu's own JBR like Android Studio, the
+                    // system's, or the Java Home above.
+                    RowLayout {
+                        spacing: 16
+                        Text {
+                            text: qsTr("Java for SDK tools")
+                            color: Theme.textOnSurfaceVariant
+                            font.pixelSize: Theme.fontSizeBody
+                            wrapMode: Text.WordWrap
+                            Layout.preferredWidth: 120
+                        }
+                        MSegmented {
+                            readonly property var values: ["kryu", "system", "custom"]
+                            options: [qsTr("Kryu (JBR)"), qsTr("System"), qsTr("Java Home")]
+                            currentIndex: Math.max(0, values.indexOf(appSettings.javaSource))
+                            onActivated: function(index) {
+                                appSettings.javaSource = values[index]
+                                if (values[index] === "kryu" && !javaRuntime.installed && !javaRuntime.busy)
+                                    javaRuntime.install()
+                            }
+                        }
+                        Text {
+                            text: {
+                                if (appSettings.javaSource === "kryu" && javaRuntime.busy)
+                                    return javaRuntime.progress >= 0
+                                           ? qsTr("Downloading the JetBrains Runtime… %1%").arg(javaRuntime.progress)
+                                           : qsTr("Unpacking the JetBrains Runtime…")
+                                if (appSettings.javaSource === "kryu" && !javaRuntime.installed)
+                                    return qsTr("Kryu downloads the JetBrains Runtime, the Java Android Studio uses.")
+                                if (appSettings.toolsJava === "")
+                                    return appSettings.javaSource === "custom"
+                                           ? qsTr("Java Home has no Java in it.")
+                                           : qsTr("No Java found on this system.")
+                                return appSettings.javaSource === "kryu"
+                                       ? qsTr("JBR %1 · %2").arg(javaRuntime.version).arg(appSettings.toolsJava)
+                                       : appSettings.toolsJava
+                            }
+                            color: appSettings.toolsJava === "" && !javaRuntime.busy ? Theme.warning : Theme.textOnSurfaceVariant
+                            font.pixelSize: Theme.fontSizeSmall
+                            wrapMode: Text.WrapAnywhere
+                            Layout.fillWidth: true
+                        }
+                        MButton {
+                            visible: appSettings.javaSource === "kryu"
+                            text: javaRuntime.installed ? qsTr("Update") : qsTr("Download")
+                            glyph: Theme.iconCodes.download
+                            variant: "tonal"
+                            busy: javaRuntime.busy
+                            enabled: !javaRuntime.busy
+                            onClicked: javaRuntime.install()
                         }
                     }
                 }
@@ -250,12 +310,31 @@ Item {
                         label: qsTr("Language")
                         MComboBox {
                             // Names in their own language, so anyone finds theirs.
-                            readonly property var codes: ["", "en", "es", "pt", "zh_CN", "ja", "ko", "id"]
+                            readonly property var codes: ["", "en", "es", "pt", "zh_CN", "zh_TW", "ja", "ko", "id"]
                             width: 280
                             model: [qsTr("System"), "English", "Español", "Português (Brasil)",
-                                    "中文（简体）", "日本語", "한국어", "Bahasa Indonesia"]
+                                    "中文（简体）", "繁體中文（台灣）", "日本語", "한국어", "Bahasa Indonesia"]
                             currentIndex: Math.max(0, codes.indexOf(appSettings.language))
                             onActivated: function(index) { appSettings.language = codes[index] }
+                        }
+                    }
+
+                    // How Kryu's windows are drawn. Read at start: Qt picks the
+                    // graphics API before the first window.
+                    SettingRow {
+                        label: qsTr("Rendering")
+                        note: appSettings.renderer === appSettings.startRenderer
+                              ? qsTr("Automatic lets Qt choose. Try another if Kryu stutters or flickers.")
+                              : qsTr("Takes effect the next time Kryu starts.")
+                        MComboBox {
+                            readonly property var codes: [""].concat(appSettings.renderers())
+                            readonly property var names: ({ "": qsTr("Automatic"), "d3d11": "Direct3D 11", "d3d12": "Direct3D 12",
+                                                            "metal": "Metal", "opengl": "OpenGL", "vulkan": "Vulkan",
+                                                            "software": qsTr("Software (no GPU)") })
+                            width: 280
+                            model: codes.map(c => names[c])
+                            currentIndex: Math.max(0, codes.indexOf(appSettings.renderer))
+                            onActivated: function(index) { appSettings.renderer = codes[index] }
                         }
                     }
 
@@ -308,7 +387,33 @@ Item {
                         font.pixelSize: Theme.fontSizeTitle
                         font.weight: Font.DemiBold
                     }
+                    RowLayout {
+                        spacing: 16
+                        Text {
+                            text: qsTr("Download")
+                            color: Theme.textOnSurfaceVariant
+                            font.pixelSize: Theme.fontSizeBody
+                            Layout.preferredWidth: 120
+                        }
+                        MSegmented {
+                            options: [qsTr("Latest"), qsTr("URL")]
+                            currentIndex: appSettings.cmdlineToolsSource === "url" ? 1 : 0
+                            onActivated: function(index) {
+                                appSettings.cmdlineToolsSource = index === 1 ? "url" : "latest"
+                            }
+                        }
+                        Text {
+                            text: appSettings.cmdlineToolsSource === "url"
+                                  ? qsTr("The archive at the URL below (a mirror, or a fixed version).")
+                                  : qsTr("Google's newest, as Android Studio installs it: its sdkmanager (the Android CLI) needs no Java; avdmanager still does.")
+                            color: Theme.textOnSurfaceVariant
+                            font.pixelSize: Theme.fontSizeSmall
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
+                    }
                     MTextField {
+                        visible: appSettings.cmdlineToolsSource === "url"
                         label: qsTr("cmdline-tools download URL")
                         text: appSettings.cmdlineToolsUrl
                         onTextEdited: appSettings.cmdlineToolsUrl = text
@@ -641,7 +746,10 @@ Item {
         currentFolder: appSettings.toUrl(appSettings.screenshotFolder())
         onAccepted: {
             const folder = appSettings.toLocalPath(selectedFolder)
-            if (folder !== "") appSettings.screenshotDir = folder
+            if (folder !== "") {
+                appSettings.screenshotDir = folder
+                shotField.text = folder
+            }
         }
     }
 

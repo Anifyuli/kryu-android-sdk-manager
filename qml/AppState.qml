@@ -4,6 +4,8 @@ import QtQuick
 // Shared UI state (current page) accessible from every QML component.
 QtObject {
     property int currentPage: 0
+    // A device is shown in the pop-out window (Devices page sets it).
+    property bool popOutOpen: false
     // Asks Main.qml to show the Starter Pack (e.g. from the Dashboard).
     signal openStarterPack()
 

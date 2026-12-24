@@ -49,3 +49,37 @@ private:
     QVector<Entry> m_entries;
     static constexpr int kMaxEntries = 2000;
 };
+
+#include <QSortFilterProxyModel>
+
+#include <functional>
+
+// The Logs page's view of LogModel: level, source and text filters. A
+// proxy keeps the list incremental (one row in, one row out) where
+// re-filtering every row in QML rebuilt the whole list on each new line.
+class LogFilterModel : public QSortFilterProxyModel
+{
+    Q_OBJECT
+    Q_PROPERTY(int level READ level WRITE setLevel NOTIFY filterChanged)       // -1 = all
+    Q_PROPERTY(QString source READ source WRITE setSource NOTIFY filterChanged) // "" = all
+    Q_PROPERTY(QString search READ search WRITE setSearch NOTIFY filterChanged)
+public:
+    using QSortFilterProxyModel::QSortFilterProxyModel;
+    int level() const { return m_level; }
+    void setLevel(int level);
+    QString source() const { return m_source; }
+    void setSource(const QString &source);
+    QString search() const { return m_search; }
+    void setSearch(const QString &search);
+
+signals:
+    void filterChanged();
+
+protected:
+    bool filterAcceptsRow(int row, const QModelIndex &parent) const override;
+
+private:
+    void refilter(const std::function<void()> &set);
+    int m_level = -1;
+    QString m_source, m_search;
+};

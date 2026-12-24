@@ -185,13 +185,6 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
-        <source>[exit %1]
-</source>
-        <translation>[saída %1]
-</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Stopping %1 …</source>
         <translation>Parando %1 …</translation>
     </message>
@@ -1540,6 +1533,109 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
     </message>
 </context>
 <context>
+    <name>DeviceWindow</name>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Device</source>
+        <translation>Dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Minimize</source>
+        <translation>Minimizar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Back to Kryu</source>
+        <translation>Voltar ao Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Power (hold for the power menu)</source>
+        <translation>Liga/desliga (segure para o menu de energia)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Volume up</source>
+        <translation>Aumentar volume</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Volume down</source>
+        <translation>Diminuir volume</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Take screenshot</source>
+        <translation>Fazer captura de tela</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Zoom in</source>
+        <translation>Aumentar zoom</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Zoom out</source>
+        <translation>Diminuir zoom</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Rotate left</source>
+        <translation>Girar para a esquerda</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Rotate right</source>
+        <translation>Girar para a direita</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Back</source>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Home</source>
+        <translation>Início</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Recent apps</source>
+        <translation>Apps recentes</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>More</source>
+        <translation>Mais</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Sound on this computer</source>
+        <translation>Som neste computador</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Turn device screen off</source>
+        <translation>Desligar a tela do dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Keep screen awake</source>
+        <translation>Manter a tela ligada</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Open in scrcpy</source>
+        <translation>Abrir no scrcpy</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.</source>
+        <translation>Tempo desde que os dados de vídeo do dispositivo chegam a este computador até aparecerem na tela, e quadros exibidos por segundo. A codificação no dispositivo e a transferência USB somam-se a isso.</translation>
+    </message>
+</context>
+<context>
     <name>DevicesPage</name>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1918,81 +2014,6 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Device</source>
-        <translation>Dispositivo</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Minimize</source>
-        <translation>Minimizar</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Back to Kryu</source>
-        <translation>Voltar ao Kryu</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Power (hold for the power menu)</source>
-        <translation>Liga/desliga (segure para o menu de energia)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Take screenshot</source>
-        <translation>Fazer captura de tela</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Zoom in</source>
-        <translation>Aumentar zoom</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Zoom out</source>
-        <translation>Diminuir zoom</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Rotate left</source>
-        <translation>Girar para a esquerda</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Rotate right</source>
-        <translation>Girar para a direita</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>More</source>
-        <translation>Mais</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Sound on this computer</source>
-        <translation>Som neste computador</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Turn device screen off</source>
-        <translation>Desligar a tela do dispositivo</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Keep screen awake</source>
-        <translation>Manter a tela ligada</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Open in scrcpy</source>
-        <translation>Abrir no scrcpy</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.</source>
-        <translation>Tempo desde que os dados de vídeo do dispositivo chegam a este computador até aparecerem na tela, e quadros exibidos por segundo. A codificação no dispositivo e a transferência USB somam-se a isso.</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Pair with wireless debugging</source>
         <translation>Parear com depuração sem fio</translation>
     </message>
@@ -2080,6 +2101,11 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Android packages (*.apk)</source>
         <translation>Pacotes Android (*.apk)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>[exit %1]</source>
+        <translation>[saída %1]</translation>
     </message>
 </context>
 <context>
@@ -2284,6 +2310,54 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
         <location filename="../qml/components/FramedScreen.qml"/>
         <source>Open</source>
         <translation>Abrir</translation>
+    </message>
+</context>
+<context>
+    <name>JavaRuntime</name>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not unpack Kryu's Java (tar exit %1): %2</source>
+        <translation>Não foi possível descompactar o Java do Kryu (tar saiu com %1): %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not move Kryu's Java into %1.</source>
+        <translation>Não foi possível mover o Java do Kryu para %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Kryu's Java (JBR %1) is installed.</source>
+        <translation>O Java do Kryu (JBR %1) está instalado.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Looking up the latest JetBrains Runtime …</source>
+        <translation>Procurando o JetBrains Runtime mais recente …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not reach GitHub for the JetBrains Runtime: %1</source>
+        <translation>Não foi possível acessar o GitHub para o JetBrains Runtime: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Unexpected JetBrains Runtime release: %1</source>
+        <translation>Versão inesperada do JetBrains Runtime: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Cannot write %1</source>
+        <translation>Não é possível gravar %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Downloading %1 …</source>
+        <translation>Baixando %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Downloading the JetBrains Runtime failed: %1</source>
+        <translation>Falha ao baixar o JetBrains Runtime: %1</translation>
     </message>
 </context>
 <context>
@@ -2790,11 +2864,6 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
-        <source>sdkmanager --list failed (exit %1).</source>
-        <translation>sdkmanager --list falhou (saída %1).</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>License acceptance failed (exit %1).</source>
         <translation>Falha ao aceitar as licenças (saída %1).</translation>
     </message>
@@ -2847,6 +2916,36 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Extracting the command-line tools</source>
         <translation>Extraindo as ferramentas de linha de comando</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager needs Java 17 or newer, and none was found. In Settings, set Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.</source>
+        <translation>O sdkmanager precisa do Java 17 ou mais recente e nenhum foi encontrado. Nas Configurações, defina Java para as ferramentas do SDK como Kryu (JBR) para o Kryu baixar um, ou instale um JDK.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager needs Java 17 or newer; the Java in use is older. In Settings, set Java for SDK tools to Kryu (JBR), or choose a newer JDK.</source>
+        <translation>O sdkmanager precisa do Java 17 ou mais recente; o Java em uso é mais antigo. Nas Configurações, defina Java para as ferramentas do SDK como Kryu (JBR) ou escolha um JDK mais novo.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager --list failed (exit %1). Its output is in Logs.</source>
+        <translation>sdkmanager --list falhou (código %1). A saída está em Logs.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Looking up the latest command-line tools</source>
+        <translation>Procurando as ferramentas de linha de comando mais recentes</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Could not find the latest command-line tools in Google's repository (%1). Settings › Command-line Tools can use a download URL instead.</source>
+        <translation>Não foi possível encontrar as ferramentas de linha de comando mais recentes no repositório do Google (%1). Em Configurações › Command-line Tools você pode usar uma URL de download.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>no package for this system</source>
+        <translation>não há pacote para este sistema</translation>
     </message>
 </context>
 <context>
@@ -3520,6 +3619,106 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>What's new</source>
         <translation>Novidades</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java for SDK tools</source>
+        <translation>Java para as ferramentas do SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu (JBR)</source>
+        <translation>Kryu (JBR)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java Home</source>
+        <translation>Java Home</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Downloading the JetBrains Runtime… %1%</source>
+        <translation>Baixando o JetBrains Runtime… %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Unpacking the JetBrains Runtime…</source>
+        <translation>Descompactando o JetBrains Runtime…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu downloads the JetBrains Runtime, the Java Android Studio uses.</source>
+        <translation>O Kryu baixa o JetBrains Runtime, o Java que o Android Studio usa.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java Home has no Java in it.</source>
+        <translation>Java Home não contém Java.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>No Java found on this system.</source>
+        <translation>Nenhum Java encontrado neste sistema.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>JBR %1 · %2</source>
+        <translation>JBR %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update</source>
+        <translation>Atualizar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Download</source>
+        <translation>Baixar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Latest</source>
+        <translation>Mais recente</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>The archive at the URL below (a mirror, or a fixed version).</source>
+        <translation>O arquivo na URL abaixo (um espelho ou uma versão fixa).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Google's newest, as Android Studio installs it: its sdkmanager (the Android CLI) needs no Java; avdmanager still does.</source>
+        <translation>O mais recente do Google, como o Android Studio instala: o sdkmanager (a Android CLI) não precisa de Java; o avdmanager ainda precisa.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Rendering</source>
+        <translation>Renderização</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Automatic lets Qt choose. Try another if Kryu stutters or flickers.</source>
+        <translation>Automático deixa o Qt escolher. Tente outro se o Kryu travar ou piscar.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Takes effect the next time Kryu starts.</source>
+        <translation>Vale na próxima vez que o Kryu iniciar.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Automatic</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Software (no GPU)</source>
+        <translation>Software (sem GPU)</translation>
     </message>
 </context>
 <context>

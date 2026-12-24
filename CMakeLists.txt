@@ -56,6 +56,8 @@ add_library(kryu-backend STATIC
     src/backend/adbmanager.cpp
     src/backend/emulatorgrpc.h
     src/backend/emulatorgrpc.cpp
+    src/backend/javaruntime.h
+    src/backend/javaruntime.cpp
     src/backend/mcpserver.h
     src/backend/mcpserver.cpp
 )
@@ -80,6 +82,12 @@ endif()
 # Command-line interface: plain console program, no bundle or GUI subsystem.
 add_executable(kryu src/cli/main.cpp)
 target_link_libraries(kryu PRIVATE kryu-backend)
+# Windows: the icon inside the .exe files, which Explorer, Start menu search
+# and shortcuts show (the running window sets its own).
+if(WIN32)
+    target_sources(kryu-android-sdk-manager PRIVATE resources/windows/kryu.rc)
+    target_sources(kryu PRIVATE resources/windows/kryu.rc)
+endif()
 if(APPLE)
     # Case-insensitive file system: "kryu" would clash with the Kryu/ QML
     # module directory in the build tree.
@@ -104,6 +112,7 @@ qt_add_qml_module(kryu-android-sdk-manager
         qml/components/RingSpinner.qml
         qml/components/UpdateDialog.qml
         qml/components/ChangelogDialog.qml
+        qml/components/DeviceWindow.qml
         qml/components/MCard.qml
         qml/components/MTextField.qml
         qml/components/MListItem.qml
@@ -137,12 +146,12 @@ qt_add_qml_module(kryu-android-sdk-manager
 find_package(Qt6 COMPONENTS LinguistTools QUIET)
 if(TARGET Qt6::lrelease)
     qt_add_translations(kryu-android-sdk-manager
-        TS_FILES i18n/kryu_id.ts i18n/kryu_es.ts i18n/kryu_pt.ts i18n/kryu_zh_CN.ts i18n/kryu_ja.ts i18n/kryu_ko.ts
+        TS_FILES i18n/kryu_id.ts i18n/kryu_es.ts i18n/kryu_pt.ts i18n/kryu_zh_CN.ts i18n/kryu_zh_TW.ts i18n/kryu_ja.ts i18n/kryu_ko.ts
     )
 else()
     # Fallback for minimal Qt installs without LinguistTools: compile .qm
     # files with a standalone lrelease binary if one is available.
-    find_program(LRELEASE_EXECUTABLE NAMES lrelease lrelease-pro)
+    find_program(LRELEASE_EXECUTABLE NAMES lrelease lrelease-qt6 lrelease-pro)
     if(LRELEASE_EXECUTABLE)
         set(KRYU_QM_DIR ${CMAKE_CURRENT_BINARY_DIR}/i18n)
         file(GLOB KRYU_TS_FILES CONFIGURE_DEPENDS i18n/*.ts)
@@ -236,13 +245,38 @@ include(CPack)
 
 # Optional: smooth device screen streaming (H.264 via libavcodec).
 # Without it the Devices page falls back to screenshots.
-find_package(PkgConfig QUIET)
-if(PkgConfig_FOUND)
-    pkg_check_modules(LIBAVCODEC IMPORTED_TARGET libavcodec libavutil libswscale)
+# FFMPEG_ROOT: an FFmpeg with include/ and lib/ (the Windows and macOS
+# release builds, which have no pkg-config); otherwise pkg-config.
+set(FFMPEG_ROOT "" CACHE PATH "FFmpeg folder with include/ and lib/ (instead of pkg-config)")
+if(FFMPEG_ROOT)
+    find_path(FFMPEG_INCLUDE_DIR libavcodec/avcodec.h PATHS "${FFMPEG_ROOT}/include" NO_DEFAULT_PATH)
+    set(FFMPEG_LIBS "")
+    foreach(lib avcodec avutil swscale)
+        find_library(FFMPEG_${lib}_LIBRARY NAMES ${lib} PATHS "${FFMPEG_ROOT}/lib" NO_DEFAULT_PATH)
+        if(FFMPEG_${lib}_LIBRARY)
+            list(APPEND FFMPEG_LIBS "${FFMPEG_${lib}_LIBRARY}")
+        endif()
+    endforeach()
+    list(LENGTH FFMPEG_LIBS FFMPEG_LIB_COUNT)
+    if(FFMPEG_INCLUDE_DIR AND FFMPEG_LIB_COUNT EQUAL 3)
+        target_include_directories(kryu-backend PUBLIC "${FFMPEG_INCLUDE_DIR}")
+        target_link_libraries(kryu-backend PUBLIC ${FFMPEG_LIBS})
+        set(LIBAVCODEC_FOUND TRUE)
+    else()
+        message(WARNING "FFMPEG_ROOT=${FFMPEG_ROOT} has no avcodec/avutil/swscale")
+    endif()
+else()
+    find_package(PkgConfig QUIET)
+    if(PkgConfig_FOUND)
+        pkg_check_modules(LIBAVCODEC IMPORTED_TARGET libavcodec libavutil libswscale)
+    endif()
+    if(LIBAVCODEC_FOUND)
+        target_link_libraries(kryu-backend PUBLIC PkgConfig::LIBAVCODEC)
+    endif()
 endif()
 if(LIBAVCODEC_FOUND)
-    target_link_libraries(kryu-backend PUBLIC PkgConfig::LIBAVCODEC)
     target_compile_definitions(kryu-backend PRIVATE KRYU_HAVE_FFMPEG)
+    message(STATUS "libavcodec found: device screens stream as H.264")
 else()
     message(STATUS "libavcodec not found: device screen streaming uses screenshots")
 endif()

@@ -73,7 +73,7 @@ never changes Studio's own settings.
 **Interface**
 - Material 3 design that follows your system accent color and light/dark
   mode; the sidebar folds into an icon rail.
-- English, Spanish, Portuguese (Brazil), Chinese (Simplified), Japanese,
+- English, Spanish, Portuguese (Brazil), Chinese (Simplified), Chinese (Traditional, Taiwan), Japanese,
   Korean and Indonesian: the system language by default, or pick one in
   Settings; it switches without a restart.
 

@@ -21,6 +21,7 @@
 
 #include "backend/adbmanager.h"
 #include "backend/appsettings.h"
+#include "backend/javaruntime.h"
 #include "backend/avdmanager.h"
 #include "backend/commandrunner.h"
 #include "backend/envmanager.h"
@@ -55,6 +56,11 @@ static const char *kUsage = R"(Commands:
   devices install <apk> [-s serial]
   devices screenshot [-s serial]       to the Settings folder (Pictures/Kryu)
   devices reboot [recovery | bootloader] [-s serial]
+  java                                 the Java the SDK tools use, and from where
+  java install                         download or update Kryu's own Java (JBR)
+  java use <kryu | system | custom>    kryu: Kryu's JBR, like Android Studio;
+                                       system: JAVA_HOME / PATH / a found JDK;
+                                       custom: Java Home from the app's Settings
   mcp [--http] [--host addr] [--port n] [--key secret]
                                        run MCP server (stdio by default)
 
@@ -69,12 +75,13 @@ struct Cli {
     SdkManager sdk{&settings, &runner, &log};
     AvdManager avd{&settings, &sdk, &avdRunner, &log};
     AdbManager adb{&settings, &log, nullptr};
+    JavaRuntime java{&settings, &log};
     int errors = 0;
     bool json = false;
 
     bool idle()
     {
-        return !sdk.busy() && sdk.downloadProgress() < 0 && !avd.busy()
+        return !sdk.busy() && sdk.downloadProgress() < 0 && !avd.busy() && !java.busy()
             && adb.findChildren<QProcess *>().isEmpty()
             && (avd.pendingCreate().isEmpty() || errors > 0);
     }
@@ -535,6 +542,33 @@ int main(int argc, char *argv[])
             return usageError(QStringLiteral("Unknown or incomplete devices command '%1'.").arg(args.mid(1).join(' ')));
         }
         return done();
+    }
+
+    if (group == QLatin1String("java")) {
+        if (cmd == QLatin1String("use") && rest.size() == 1
+            && QStringList{QStringLiteral("kryu"), QStringLiteral("system"), QStringLiteral("custom")}.contains(rest.first())) {
+            cli.settings.setJavaSource(rest.first());
+            if (rest.first() == QLatin1String("kryu") && !cli.java.installed()) {
+                cli.java.install();
+                cli.wait();
+            }
+        } else if (cmd == QLatin1String("install") && rest.isEmpty()) {
+            cli.java.install();
+            cli.wait();
+        } else if (!cmd.isEmpty() && cmd != QLatin1String("show")) {
+            return usageError(QStringLiteral("Unknown or incomplete java command '%1'.").arg(args.mid(1).join(' ')));
+        }
+        const QVariantMap info{{"source", cli.settings.javaSource()},
+                               {"java", cli.settings.toolsJava()},
+                               {"jbr", cli.java.installed() ? cli.java.version() : QString()}};
+        if (cli.json)
+            out << QJsonDocument::fromVariant(info).toJson();
+        else
+            out << "source: " << info.value("source").toString() << '\n'
+                << "java:   " << (info.value("java").toString().isEmpty() ? QStringLiteral("(none found)") : info.value("java").toString()) << '\n'
+                << "JBR:    " << (info.value("jbr").toString().isEmpty() ? QStringLiteral("not downloaded") : info.value("jbr").toString()) << '\n';
+        out.flush();
+        return cli.settings.toolsJava().isEmpty() ? 1 : done();
     }
 
     if (group == QLatin1String("mcp")) {

@@ -817,7 +817,7 @@ void AdbManager::runCommand(const QString &serial, const QString &commandLine)
         emit consoleOutput(tr("adb not found.\n"));
         return;
     }
-    emit consoleOutput(QStringLiteral("$ adb %1\n").arg(args.join(QLatin1Char(' '))));
+    emit consoleCommand(QStringLiteral("adb ") + args.join(QLatin1Char(' ')));
     m_console = new QProcess(this);
     m_console->setProcessChannelMode(QProcess::MergedChannels);
     connect(m_console, &QProcess::readyRead, this, [this] {
@@ -825,8 +825,7 @@ void AdbManager::runCommand(const QString &serial, const QString &commandLine)
     });
     connect(m_console, &QProcess::finished, this, [this](int code) {
         emit consoleOutput(QString::fromUtf8(m_console->readAll()));
-        if (code != 0)
-            emit consoleOutput(tr("[exit %1]\n").arg(code));
+        emit consoleExit(code);
         m_console->deleteLater();
         m_console = nullptr;
         emit commandRunningChanged();
@@ -861,6 +860,21 @@ void AdbManager::setStopping(const QString &serial, bool on)
     else
         m_stopping.removeAll(serial);
     emit stoppingChanged();
+}
+
+QObject *AdbManager::createMirror()
+{
+    // Never polled (setActive is not called), so it only ever mirrors.
+    return new AdbManager(m_settings, m_log, m_screens, this);
+}
+
+void AdbManager::releaseMirror(QObject *mirror)
+{
+    auto *m = qobject_cast<AdbManager *>(mirror);
+    if (!m || m == this || m->parent() != this)
+        return;
+    m->stopMirror();
+    m->deleteLater();
 }
 
 void AdbManager::reboot(const QString &serial, const QString &mode)

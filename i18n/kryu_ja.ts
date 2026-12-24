@@ -185,13 +185,6 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
-        <source>[exit %1]
-</source>
-        <translation>[終了コード %1]
-</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Stopping %1 …</source>
         <translation>%1 を停止中…</translation>
     </message>
@@ -1539,6 +1532,109 @@ Click “Create Virtual Device” to add one.</source>
     </message>
 </context>
 <context>
+    <name>DeviceWindow</name>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Device</source>
+        <translation>デバイス</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Minimize</source>
+        <translation>最小化</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Back to Kryu</source>
+        <translation>Kryu に戻る</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Power (hold for the power menu)</source>
+        <translation>電源 (長押しで電源メニュー)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Volume up</source>
+        <translation>音量を上げる</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Volume down</source>
+        <translation>音量を下げる</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Take screenshot</source>
+        <translation>スクリーンショットを撮る</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Zoom in</source>
+        <translation>拡大</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Zoom out</source>
+        <translation>縮小</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Rotate left</source>
+        <translation>左に回転</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Rotate right</source>
+        <translation>右に回転</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Back</source>
+        <translation>戻る</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Home</source>
+        <translation>ホーム</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Recent apps</source>
+        <translation>最近使ったアプリ</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>More</source>
+        <translation>その他</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Sound on this computer</source>
+        <translation>このコンピューターでサウンド</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Turn device screen off</source>
+        <translation>デバイスの画面をオフ</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Keep screen awake</source>
+        <translation>画面をオンのままにする</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Open in scrcpy</source>
+        <translation>scrcpy で開く</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.</source>
+        <translation>デバイスの映像データがこのコンピューターに届いてから画面に表示されるまでの時間と、1 秒あたりの表示フレーム数。デバイスでのエンコードと USB 転送の時間は別です。</translation>
+    </message>
+</context>
+<context>
     <name>DevicesPage</name>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -1917,81 +2013,6 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Device</source>
-        <translation>デバイス</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Minimize</source>
-        <translation>最小化</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Back to Kryu</source>
-        <translation>Kryu に戻る</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Power (hold for the power menu)</source>
-        <translation>電源 (長押しで電源メニュー)</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Take screenshot</source>
-        <translation>スクリーンショットを撮る</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Zoom in</source>
-        <translation>拡大</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Zoom out</source>
-        <translation>縮小</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Rotate left</source>
-        <translation>左に回転</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Rotate right</source>
-        <translation>右に回転</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>More</source>
-        <translation>その他</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Sound on this computer</source>
-        <translation>このコンピューターでサウンド</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Turn device screen off</source>
-        <translation>デバイスの画面をオフ</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Keep screen awake</source>
-        <translation>画面をオンのままにする</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Open in scrcpy</source>
-        <translation>scrcpy で開く</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
-        <source>Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.</source>
-        <translation>デバイスの映像データがこのコンピューターに届いてから画面に表示されるまでの時間と、1 秒あたりの表示フレーム数。デバイスでのエンコードと USB 転送の時間は別です。</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Pair with wireless debugging</source>
         <translation>ワイヤレス デバッグでペア設定</translation>
     </message>
@@ -2079,6 +2100,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Android packages (*.apk)</source>
         <translation>Android パッケージ (*.apk)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>[exit %1]</source>
+        <translation>[終了 %1]</translation>
     </message>
 </context>
 <context>
@@ -2283,6 +2309,54 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/components/FramedScreen.qml"/>
         <source>Open</source>
         <translation>開く</translation>
+    </message>
+</context>
+<context>
+    <name>JavaRuntime</name>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not unpack Kryu's Java (tar exit %1): %2</source>
+        <translation>Kryu の Java を展開できませんでした（tar 終了コード %1）: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not move Kryu's Java into %1.</source>
+        <translation>Kryu の Java を %1 に移動できませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Kryu's Java (JBR %1) is installed.</source>
+        <translation>Kryu の Java（JBR %1）をインストールしました。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Looking up the latest JetBrains Runtime …</source>
+        <translation>最新の JetBrains Runtime を探しています …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Could not reach GitHub for the JetBrains Runtime: %1</source>
+        <translation>JetBrains Runtime のために GitHub に接続できませんでした: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Unexpected JetBrains Runtime release: %1</source>
+        <translation>想定外の JetBrains Runtime リリース: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Cannot write %1</source>
+        <translation>%1 に書き込めません</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Downloading %1 …</source>
+        <translation>%1 をダウンロードしています …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/javaruntime.cpp"/>
+        <source>Downloading the JetBrains Runtime failed: %1</source>
+        <translation>JetBrains Runtime のダウンロードに失敗しました: %1</translation>
     </message>
 </context>
 <context>
@@ -2789,11 +2863,6 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
-        <source>sdkmanager --list failed (exit %1).</source>
-        <translation>sdkmanager --list が失敗しました (終了コード %1)。</translation>
-    </message>
-    <message>
-        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>License acceptance failed (exit %1).</source>
         <translation>ライセンスへの同意に失敗しました (終了コード %1)。</translation>
     </message>
@@ -2846,6 +2915,36 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Extracting the command-line tools</source>
         <translation>コマンドライン ツールを展開中</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager needs Java 17 or newer, and none was found. In Settings, set Java for SDK tools to Kryu (JBR) to let Kryu download one, or install a JDK.</source>
+        <translation>sdkmanager には Java 17 以降が必要ですが、見つかりませんでした。設定で「SDK ツールの Java」を Kryu (JBR) にすると Kryu がダウンロードします。または JDK をインストールしてください。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager needs Java 17 or newer; the Java in use is older. In Settings, set Java for SDK tools to Kryu (JBR), or choose a newer JDK.</source>
+        <translation>sdkmanager には Java 17 以降が必要ですが、使用中の Java は古いです。設定で「SDK ツールの Java」を Kryu (JBR) にするか、新しい JDK を選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>sdkmanager --list failed (exit %1). Its output is in Logs.</source>
+        <translation>sdkmanager --list が失敗しました（終了コード %1）。出力はログにあります。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Looking up the latest command-line tools</source>
+        <translation>最新のコマンドラインツールを探しています</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Could not find the latest command-line tools in Google's repository (%1). Settings › Command-line Tools can use a download URL instead.</source>
+        <translation>Google のリポジトリに最新のコマンドラインツールが見つかりませんでした（%1）。設定 › Command-line Tools でダウンロード URL を使えます。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>no package for this system</source>
+        <translation>このシステム用のパッケージがありません</translation>
     </message>
 </context>
 <context>
@@ -3518,6 +3617,106 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <location filename="../qml/pages/SettingsPage.qml"/>
         <source>What's new</source>
         <translation>新機能</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java for SDK tools</source>
+        <translation>SDK ツールの Java</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu (JBR)</source>
+        <translation>Kryu (JBR)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java Home</source>
+        <translation>Java Home</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Downloading the JetBrains Runtime… %1%</source>
+        <translation>JetBrains Runtime をダウンロードしています… %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Unpacking the JetBrains Runtime…</source>
+        <translation>JetBrains Runtime を展開しています…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Kryu downloads the JetBrains Runtime, the Java Android Studio uses.</source>
+        <translation>Kryu は Android Studio が使う Java、JetBrains Runtime をダウンロードします。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Java Home has no Java in it.</source>
+        <translation>Java Home に Java がありません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>No Java found on this system.</source>
+        <translation>このシステムに Java が見つかりません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>JBR %1 · %2</source>
+        <translation>JBR %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Update</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Download</source>
+        <translation>ダウンロード</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Latest</source>
+        <translation>最新</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>The archive at the URL below (a mirror, or a fixed version).</source>
+        <translation>下の URL のアーカイブ（ミラー、または固定バージョン）。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Google's newest, as Android Studio installs it: its sdkmanager (the Android CLI) needs no Java; avdmanager still does.</source>
+        <translation>Google の最新版（Android Studio と同じ）：sdkmanager（Android CLI）は Java 不要ですが、avdmanager はまだ必要です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Rendering</source>
+        <translation>レンダリング</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Automatic lets Qt choose. Try another if Kryu stutters or flickers.</source>
+        <translation>自動では Qt が選びます。Kryu がカクついたりちらついたりする場合は別のものを試してください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Takes effect the next time Kryu starts.</source>
+        <translation>次回 Kryu の起動時に反映されます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Automatic</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml"/>
+        <source>Software (no GPU)</source>
+        <translation>ソフトウェア（GPU なし）</translation>
     </message>
 </context>
 <context>

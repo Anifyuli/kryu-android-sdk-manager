@@ -60,3 +60,47 @@ void LogModel::clear()
     m_entries.clear();
     endResetModel();
 }
+
+// Qt 6.9 brackets a filter change; 6.8 (the Windows/macOS release builds)
+// only has invalidateFilter().
+void LogFilterModel::refilter(const std::function<void()> &set)
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 9, 0)
+    beginFilterChange();
+    set();
+    endFilterChange();
+#else
+    set();
+    invalidateFilter();
+#endif
+    emit filterChanged();
+}
+
+void LogFilterModel::setLevel(int level)
+{
+    if (m_level != level)
+        refilter([&] { m_level = level; });
+}
+
+void LogFilterModel::setSource(const QString &source)
+{
+    if (m_source != source)
+        refilter([&] { m_source = source; });
+}
+
+void LogFilterModel::setSearch(const QString &search)
+{
+    const QString s = search.trimmed();
+    if (m_search != s)
+        refilter([&] { m_search = s; });
+}
+
+bool LogFilterModel::filterAcceptsRow(int row, const QModelIndex &parent) const
+{
+    const QModelIndex i = sourceModel()->index(row, 0, parent);
+    if (m_level >= 0 && i.data(LogModel::LevelRole).toInt() != m_level)
+        return false;
+    if (!m_source.isEmpty() && i.data(LogModel::SourceRole).toString() != m_source)
+        return false;
+    return m_search.isEmpty() || i.data(LogModel::MessageRole).toString().contains(m_search, Qt::CaseInsensitive);
+}

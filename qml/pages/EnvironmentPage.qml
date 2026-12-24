@@ -310,12 +310,46 @@ Item {
                     border.width: 1
                     clip: true
                     Flickable {
+                        id: scriptView
                         anchors.fill: parent
                         anchors.margins: 12
-                        contentWidth: scriptText.implicitWidth
+                        clip: true
+                        contentWidth: width
                         contentHeight: scriptText.implicitHeight
+                        boundsBehavior: Flickable.StopAtBounds
+                        ScrollBar.vertical: ScrollBar { policy: scriptView.contentHeight > scriptView.height ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff }
+
+                        // Where each line starts in the text: a wrapped line
+                        // keeps one number, at its first row.
+                        readonly property var lineStarts: {
+                            const t = scriptText.text
+                            const starts = [0]
+                            for (let i = 0; i < t.length; ++i)
+                                if (t[i] === "\n" && i + 1 < t.length) starts.push(i + 1)
+                            return starts
+                        }
+                        readonly property int gutter: String(lineStarts.length).length * numberMetrics.advanceWidth + 14
+                        TextMetrics { id: numberMetrics; font: scriptText.font; text: "0" }
+
+                        Repeater {
+                            model: scriptView.lineStarts.length
+                            Text {
+                                required property int index
+                                width: scriptView.gutter - 10
+                                // Depends on the layout, so it follows rewrapping.
+                                y: (scriptText.width, scriptText.contentHeight,
+                                    scriptText.positionToRectangle(scriptView.lineStarts[index]).y)
+                                text: index + 1
+                                horizontalAlignment: Text.AlignRight
+                                color: Theme.textOnSurfaceVariant
+                                opacity: 0.6
+                                font: scriptText.font
+                            }
+                        }
                         TextEdit {
                             id: scriptText
+                            x: scriptView.gutter
+                            width: scriptView.width - scriptView.gutter - 8
                             text: envManager.variables && envManager.scriptForShell(page.previewShell)
                             readOnly: true
                             selectByMouse: true
@@ -324,7 +358,7 @@ Item {
                             selectedTextColor: Theme.textOnPrimary
                             font.family: Theme.monoFamily
                             font.pixelSize: Theme.fontSizeSmall
-                            wrapMode: TextEdit.NoWrap
+                            wrapMode: TextEdit.WrapAtWordBoundaryOrAnywhere
                         }
                     }
                 }

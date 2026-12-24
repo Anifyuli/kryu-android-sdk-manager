@@ -171,6 +171,13 @@ Studio's embedded emulator), scrcpy or not.
     awake, open in scrcpy, back to Kryu
   - a latency and FPS meter
 
+  Pop out as many devices as you like: each gets its own window, stream and
+  toolbar, and the Devices page can show yet another one meanwhile.
+  Closing Kryu's main window leaves the pop-outs open; **Back to Kryu** (×)
+  puts that device back on the Devices page and brings the main window back,
+  as does starting Kryu again. Closing the last pop-out while the main window
+  is closed quits Kryu.
+
   The window has its own taskbar entry, like the emulator next to Android
   Studio. **Bring Back** returns the screen to the page.
 - **Sound** plays the device's audio on the computer (Android 11+, needs
@@ -192,7 +199,9 @@ saved to `Pictures/Kryu` with an *Open* link; **Install APK…**; **Reboot…**:
 normal, recovery, bootloader). **Disconnect** is next to a wireless device's
 name. The **ADB console** runs commands such as `shell ls /sdcard`,
 `install app.apk` or `logcat -d`; the chips above it (Packages, Logcat,
-Battery, Properties, Storage, Wireless) run common ones.
+Battery, Properties, Storage, Wireless) run common ones. Like a Bash
+terminal, each command follows a coloured `kryu@device:~$` prompt, colour
+codes in the output show, and a failed command's exit code is in red.
 
 ## Environment
 
@@ -210,8 +219,8 @@ a block in each profile. Your own `config.toml` is left alone.
   Installed**. Kryu writes one block between
   `# >>> kryu-android-sdk-manager >>>` markers, so applying again updates it
   instead of adding lines.
-- **Script Preview** shows exactly what will be written; **Copy** it if you
-  prefer to paste it yourself.
+- **Script Preview** shows exactly what will be written, with line numbers
+  and long lines wrapped; **Copy** it if you prefer to paste it yourself.
 - Kryu warns about lines *outside* its block that set the same variables,
   since they may override it.
 
@@ -258,15 +267,30 @@ Search the text, filter by source or level (Debug, Info, Warning, Error), or
 
 - **SDK & Location**: Android SDK path (**Detect** or **Browse**), Java Home
   (empty uses the system Java, or pick a detected JDK), and the screenshot
-  folder (empty uses `Pictures/Kryu`; **Open** shows it).
+  folder (`Pictures/Kryu` until you type or browse another; emptied, it goes
+  back to that; **Open** shows it).
+- **Java for SDK tools**: the Java that runs `sdkmanager` and `avdmanager`
+  (the classic command-line tools are Java programs; the newer Android CLI
+  needs none):
+  - **Kryu (JBR)**: like Android Studio, Kryu downloads the JetBrains Runtime
+    from JetBrains into its own data folder (about 100 MB; **Update** gets
+    the latest).
+  - **System**: `JAVA_HOME`, else `java` on `PATH`, else a JDK in the usual
+    places (Android Studio's, `/usr/lib/jvm`, mise, sdkman, …).
+  - **Java Home**: the folder in the field above.
+  When `sdkmanager` can't run for want of Java, **SDK Packages** says so.
 - **Command-line Tools**: use Kryu's tools inside the SDK, or the
-  `sdkmanager`/`avdmanager`/`emulator`/`adb` on your `PATH`; the download URL
-  for the tools.
+  `sdkmanager`/`avdmanager`/`emulator`/`adb` on your `PATH`. Which tools Kryu
+  downloads: **Latest** (Google's newest, as Android Studio installs them;
+  their `sdkmanager` is the Android CLI and needs no Java) or **URL** (a
+  mirror or a fixed version).
 - **Appearance**: theme (System, Light, Dark), accent (your system's accent
   color, followed live, or one of the Material 3 seed colors: baseline
-  purple, indigo, blue, teal, green, yellow, orange, deep orange, pink), language (System, English, Español, Português, 中文, 日本語, 한국어,
+  purple, indigo, blue, teal, green, yellow, orange, deep orange, pink), language (System, English, Español, Português, 中文（简体）, 繁體中文（台灣）, 日本語, 한국어,
   Bahasa Indonesia; switches at once), font, and the file chooser (Kryu's own
-  dialog or your desktop's).
+  dialog or your desktop's), and **Rendering**: the graphics API (Automatic
+  lets Qt choose; Direct3D 11/12, Metal, OpenGL, Vulkan or Software, as the
+  system offers), read when Kryu starts; try another if it stutters.
 - **About**: version (**What's new** shows its changes, offline), author
   and a link to the source on GitHub, and updates. When a new version is out, Kryu opens the update dialog at start
   (and **Update…** opens it any time): what's new in that version, your

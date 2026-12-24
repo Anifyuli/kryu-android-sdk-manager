@@ -53,12 +53,13 @@ _kryu()
     fi
 
     case ${#pos[@]} in
-        0) COMPREPLY=($(compgen -W "sdk avd devices" -- "$cur")) ;;
+        0) COMPREPLY=($(compgen -W "sdk avd devices java" -- "$cur")) ;;
         1)
             case ${pos[0]} in
                 sdk) COMPREPLY=($(compgen -W "list install uninstall update licenses setup starter" -- "$cur")) ;;
                 avd) COMPREPLY=($(compgen -W "list images profiles create start stop delete" -- "$cur")) ;;
                 devices|device) COMPREPLY=($(compgen -W "list connect pair disconnect install screenshot reboot" -- "$cur")) ;;
+                java) COMPREPLY=($(compgen -W "install use" -- "$cur")) ;;
             esac ;;
         *)
             case "${pos[0]} ${pos[1]}" in
@@ -70,6 +71,8 @@ _kryu()
                     [[ ${#pos[@]} -eq 2 ]] && { compopt -o filenames 2>/dev/null; COMPREPLY=($(compgen -f -X '!*.apk' -- "$cur") $(compgen -d -- "$cur")); } ;;
                 "devices reboot"|"device reboot")
                     [[ ${#pos[@]} -eq 2 ]] && COMPREPLY=($(compgen -W "recovery bootloader" -- "$cur")) ;;
+                "java use")
+                    [[ ${#pos[@]} -eq 2 ]] && COMPREPLY=($(compgen -W "kryu system custom" -- "$cur")) ;;
             esac ;;
     esac
 }

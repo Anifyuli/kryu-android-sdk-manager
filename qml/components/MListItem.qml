@@ -29,8 +29,12 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
+        // "No wash" is the hover colour at alpha 0, not "transparent": that
+        // is black at alpha 0, and fading from it passed through a dark grey
+        // (a flicker on every hover in and out).
+        readonly property color wash: Theme.surfaceContainerHigh
         color: root.selected ? Theme.primaryContainer
-                             : (root.hovered ? Theme.surfaceContainerHigh : "transparent")
+                             : (root.hovered ? wash : Qt.rgba(wash.r, wash.g, wash.b, 0))
         Behavior on color { ColorAnimation { duration: 120 } }
     }
 

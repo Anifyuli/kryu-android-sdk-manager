@@ -136,6 +136,12 @@ public:
     Q_INVOKABLE void tap(const QString &serial, int x, int y);
     Q_INVOKABLE void swipe(const QString &serial, int x1, int y1, int x2, int y2, int ms);
     Q_INVOKABLE void startMirror(const QString &serial);
+    // Another manager that mirrors one device on its own (a pop-out window):
+    // its own stream, decoder, input and stats, no device polling. Frames
+    // go to the same image provider, keyed by serial. Give it back with
+    // releaseMirror() when its window closes.
+    Q_INVOKABLE QObject *createMirror();
+    Q_INVOKABLE void releaseMirror(QObject *mirror);
     Q_INVOKABLE void stopMirror();
     Q_INVOKABLE void launchScrcpy(const QString &serial);
     // Input for the streamed screen, in video pixels (w×h = video size).
@@ -170,6 +176,10 @@ signals:
     void rotationChanged(const QString &serial, int rotation); // 0-3, quarter turns CCW
     // Console output (stdout and stderr merged).
     void consoleOutput(const QString &text);
+    // A command the console runs (shown after a shell-style prompt).
+    void consoleCommand(const QString &command);
+    // How a console command ended (non-zero: shown as an error).
+    void consoleExit(int code);
     // A new screen frame for the mirrored device.
     void frameReady(const QString &serial, int frame);
 

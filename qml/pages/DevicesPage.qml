@@ -28,13 +28,71 @@ Item {
     readonly property bool online: dev !== null && dev.state === "device"
 
     // Poll only while visible; stop mirroring when leaving the page.
-    // A floating window keeps streaming while other pages are shown.
-    onVisibleChanged: if (!visible && !floating) adbManager.stopMirror()
+    // Pop-out windows keep streaming while other pages are shown.
+    onVisibleChanged: if (!visible) adbManager.stopMirror()
 
-    property bool floating: false
-    Connections {
-        target: adbManager
-        function onMirroringChanged() { if (adbManager.mirroring === "") page.floating = false }
+    // ---- Pop-outs: any number of devices, each in its own window with its
+    // own mirror (DeviceWindow). popOutModel drives the windows one by one
+    // (an array model would recreate them all on every change); popOuts is
+    // the same list for bindings.
+    ListModel { id: popOutModel }
+    property var popOuts: []
+    readonly property bool floating: popOuts.indexOf(selSerial) >= 0
+    Binding { target: AppState; property: "popOutOpen"; value: page.popOuts.length > 0 }
+    function popOut(serial) {
+        if (popOuts.indexOf(serial) >= 0)
+            return
+        if (adbManager.mirroring === serial) // one stream per device: the window takes it over
+            adbManager.stopMirror()
+        popOutModel.append({ serial: serial })
+        popOuts = popOuts.concat([serial])
+    }
+    function dropPopOut(serial) {
+        for (let i = 0; i < popOutModel.count; ++i)
+            if (popOutModel.get(i).serial === serial) { popOutModel.remove(i); break }
+        popOuts = popOuts.filter(s => s !== serial)
+    }
+    function showMainWindow() {
+        const w = page.Window.window
+        if (w && !w.visible) {
+            w.show()
+            w.raise()
+            w.requestActivate()
+        }
+    }
+    // "Back to Kryu": the device goes back on this page, and the main
+    // window shows again if it was closed meanwhile.
+    function backToKryu(serial) {
+        dropPopOut(serial)
+        selSerial = serial
+        if (page.visible)
+            adbManager.startMirror(serial)
+        showMainWindow()
+    }
+    Instantiator {
+        model: popOutModel
+        // DeviceWindow's required "serial" takes the model's role.
+        delegate: DeviceWindow {
+            manager: adbManager.createMirror()
+            // Re-read when the frame is changed on the page (frameFor() is a call).
+            layout: (page.frameChoice, page.frameLayoutFor(serial))
+            deviceName: (adbManager.devices.find(d => d.serial === serial) || { name: serial }).name
+            onBackToKryu: page.backToKryu(serial)
+            // Closing a pop-out while the main window is closed too: that was
+            // Kryu's last window, so Kryu quits.
+            onClosedByUser: {
+                page.dropPopOut(serial)
+                if (page.popOuts.length === 0 && page.Window.window && !page.Window.window.visible)
+                    Qt.quit()
+            }
+            // The device went away: a hidden Kryu comes back rather than
+            // running on with no window at all.
+            onEnded: {
+                page.dropPopOut(serial)
+                if (page.popOuts.length === 0)
+                    page.showMainWindow()
+            }
+        }
     }
 
     // Back / Home / Recents / Volume / Power, shared by the page and the window.
@@ -81,15 +139,60 @@ Item {
         }
     }
 
+    // ---- ADB console: Bash-like colours ----
+    // Tango palette (as GNOME Terminal and Konsole), lighter shades in dark mode.
+    readonly property var ansi: Theme.darkMode
+        ? ["#555753", "#EF2929", "#8AE234", "#FCE94F", "#729FCF", "#AD7FA8", "#34E2E2", "#EEEEEC"]
+        : ["#2E3436", "#CC0000", "#4E9A06", "#C4A000", "#3465A4", "#75507B", "#06989A", "#555753"]
+    function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") }
+    // Output with ANSI colour codes (logcat -v color, ls --color) as rich text;
+    // other escape sequences are dropped.
+    function ansiToHtml(text) {
+        let out = "", open = false
+        const parts = text.replace(/\r/g, "").split(/\x1b\[([0-9;]*)m/)
+        for (let i = 0; i < parts.length; ++i) {
+            if (i % 2 === 0) {
+                out += esc(parts[i].replace(/\x1b\[[0-9;?]*[A-Za-z]/g, "")).replace(/\n/g, "<br>")
+                continue
+            }
+            if (open) { out += "</span>"; open = false }
+            let color = "", bold = false
+            for (const c of (parts[i] === "" ? ["0"] : parts[i].split(";")).map(Number)) {
+                if (c === 1) bold = true
+                else if (c >= 30 && c <= 37) color = ansi[c - 30]
+                else if (c >= 90 && c <= 97) color = ansi[c - 90]
+            }
+            if (color !== "" || bold) {
+                out += `<span style="${color !== "" ? "color:" + color + ";" : ""}${bold ? "font-weight:bold;" : ""}">`
+                open = true
+            }
+        }
+        return open ? out + "</span>" : out
+    }
+    function consoleAppend(html) {
+        // insert() appends without re-parsing what is already there (logcat floods).
+        console_.insert(console_.length, `<span style="white-space:pre-wrap">${html}</span>`)
+        consoleView.ScrollBar.vertical.position = 1.0 - consoleView.ScrollBar.vertical.size
+    }
+
     // Keep a selection: first online device by default.
     Connections {
         target: adbManager
         function onDevicesChanged() {
             if (!page.dev && adbManager.devices.length > 0) page.selSerial = adbManager.devices[0].serial
         }
-        function onConsoleOutput(text) {
-            console_.text += text
-            consoleView.ScrollBar.vertical.position = 1.0 - consoleView.ScrollBar.vertical.size
+        function onConsoleOutput(text) { page.consoleAppend(page.ansiToHtml(text)) }
+        function onConsoleCommand(command) {
+            // A Bash-style prompt: user@host in bold green, the path in blue.
+            const host = (page.dev && page.dev.name ? page.dev.name : "device").replace(/\s+/g, "-")
+            page.consoleAppend(`<b style="color:${page.ansi[2]}">kryu@${page.esc(host)}</b>`
+                               + `:<b style="color:${page.ansi[4]}">~</b>$ ${page.esc(command)}<br>`)
+        }
+        function onConsoleExit(code) {
+            if (code === 0)
+                return
+            const line = qsTr("[exit %1]").arg(code)
+            page.consoleAppend(`<span style="color:${page.ansi[1]}">${page.esc(line)}</span><br>`)
         }
     }
 
@@ -115,6 +218,18 @@ Item {
         return hit ? hit.path : ""
     }
     readonly property var frameLayout: framePath !== "" ? adbManager.skinLayout(framePath) : ({})
+    // The same choice for any device (pop-out windows): its saved frame, or
+    // the skin named after its model.
+    function frameLayoutFor(serial) {
+        let path = adbManager.frameFor(serial)
+        if (path === "auto") {
+            const d = adbManager.devices.find(x => x.serial === serial)
+            const key = d && d.model ? d.model.toLowerCase().replace(/[^a-z0-9]+/g, "_") : ""
+            const hit = key !== "" ? avdManager.skins.find(sk => sk.name === key) : null
+            path = hit ? hit.path : ""
+        }
+        return path !== "" ? adbManager.skinLayout(path) : ({})
+    }
     readonly property var frameOptions: [{ label: qsTr("Auto (match model)"), path: "auto" },
                                          { label: qsTr("No frame"), path: "" }].concat(avdManager.skins)
 
@@ -443,11 +558,7 @@ Item {
                             glyph: Theme.iconCodes.pip
                             variant: "tonal"
                             enabled: page.online && !page.floating
-                            onClicked: {
-                                if (adbManager.mirroring !== page.selSerial)
-                                    adbManager.startMirror(page.selSerial)
-                                page.floating = true
-                            }
+                            onClicked: page.popOut(page.selSerial)
                         }
                         MButton {
                             visible: adbManager.scrcpyAvailable
@@ -598,7 +709,7 @@ Item {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 text: qsTr("Bring Back")
                                 variant: "tonal"
-                                onClicked: page.floating = false
+                                onClicked: page.backToKryu(page.selSerial)
                             }
                         }
                     }
@@ -616,7 +727,7 @@ Item {
                             enabled: !page.floating
                             ToolTip.visible: hovered
                             ToolTip.text: qsTr("Open in a floating window")
-                            onClicked: page.floating = true
+                            onClicked: page.popOut(page.selSerial)
                         }
                     }
                     Text {
@@ -652,10 +763,10 @@ Item {
                             variant: "text"
                             muted: true
                             horizontalPadding: 8
-                            enabled: console_.text !== ""
+                            enabled: console_.length > 0
                             ToolTip.visible: hovered
                             ToolTip.text: qsTr("Clear the output")
-                            onClicked: console_.text = ""
+                            onClicked: console_.clear()
                         }
                     }
                     // Quick commands: small chips, so the output keeps the room.
@@ -696,6 +807,7 @@ Item {
                             placeholderText: qsTr("Pick a quick command or type one below; its output shows here.")
                             placeholderTextColor: Theme.textOnSurfaceVariant
                             wrapMode: TextEdit.WrapAnywhere
+                            textFormat: TextEdit.RichText
                             font.family: Theme.monoFamily
                             font.pixelSize: Theme.fontSizeSmall
                             color: Theme.textOnSurface
@@ -728,201 +840,6 @@ Item {
                     }
                 }
             }
-        }
-    }
-
-    // ---------------- Floating window ----------------
-    // Frameless, transparent window shaped by the device frame, like the
-    // emulator's own window. Drag the frame to move it.
-    Window {
-        id: floatWin
-        visible: page.floating && adbManager.mirroring !== "" && !replacing
-        // Its own top-level window: not minimized or hidden with Kryu's.
-        transientParent: null
-        flags: Qt.Window | Qt.FramelessWindowHint
-        color: "transparent"
-        title: (adbManager.devices.find(d => d.serial === adbManager.mirroring) || { name: qsTr("Device") }).name
-        property real zoom: 1.0
-        // Emulator-style toolbar to the right of the device, top-aligned,
-        // with a gap; only the device and the toolbar take input.
-        readonly property int gap: 10
-        readonly property int barW: 48
-        // The device's long side keeps one length, so turning it sideways
-        // keeps its size; the window is never shorter than the toolbar.
-        readonly property real longSide: Math.min(Screen.desktopAvailableHeight * 0.85, 900) * zoom
-        readonly property real devW: Math.min(floatScreen.aspect >= 1 ? longSide : longSide * floatScreen.aspect,
-                                              Screen.desktopAvailableWidth * 0.9 - gap - barW)
-        readonly property real devH: devW / floatScreen.aspect
-        height: Math.round(Math.max(devH, toolbar.height))
-        width: Math.round(devW) + gap + barW
-        onClosing: page.floating = false
-
-        // Turning the device resizes the window, which grows right/down from
-        // where it stands and can push the toolbar off screen. Keep it on
-        // screen: X11/Windows/macOS let us move it (keep its centre, then
-        // clamp); Wayland doesn't, so the window is shown again and the
-        // compositor places it whole.
-        readonly property bool landscape: floatScreen.aspect >= 1
-        property bool replacing: false
-        // Size before the turn (plain values, recorded when shown/refitted).
-        property real lastW: 0
-        property real lastH: 0
-        onLandscapeChanged: if (visible) Qt.callLater(refit)
-        function refit() {
-            if (Qt.platform.pluginName.startsWith("wayland")) {
-                replacing = true
-                reshowTimer.restart()
-            } else {
-                const ax = Screen.virtualX, ay = Screen.virtualY
-                const cx = lastW > 0 ? x + (lastW - width) / 2 : x
-                const cy = lastH > 0 ? y + (lastH - height) / 2 : y
-                x = Math.max(ax, Math.min(cx, ax + Screen.desktopAvailableWidth - width))
-                y = Math.max(ay, Math.min(cy, ay + Screen.desktopAvailableHeight - height))
-            }
-            lastW = width; lastH = height
-        }
-        Timer { id: reshowTimer; interval: 60; onTriggered: floatWin.replacing = false }
-        Component.onCompleted: {
-            adbManager.setWindowIcon(floatWin, ":/icons/device-window.svg")
-            adbManager.setWindowAppId(floatWin, "kryu-android-sdk-manager-device")
-        }
-
-        FramedScreen {
-            id: floatScreen
-            anchors.fill: parent
-            anchors.rightMargin: floatWin.gap + floatWin.barW
-            serial: adbManager.mirroring
-            layout: page.frameLayout
-            dragWindow: true
-            focus: true
-        }
-
-        component ToolKey: MButton {
-            property string tip
-            property string key // Android key: sent as press + release
-            property double t0
-            onPressedChanged: {
-                if (key === "") return
-                if (pressed) { t0 = Date.now(); adbManager.keyDown(adbManager.mirroring, key) }
-                else adbManager.keyUp(adbManager.mirroring, key, Date.now() - t0)
-            }
-            variant: "text"
-            muted: true // every key grey, like the emulator's toolbar
-            glyphFamily: Theme.iconFontOutlined
-            horizontalPadding: 0
-            implicitWidth: 40
-            implicitHeight: 40
-            ToolTip.visible: hovered && tip !== ""
-            ToolTip.text: tip
-        }
-        component ToolSep: Rectangle {
-            width: 24; height: 1
-            anchors.horizontalCenter: parent.horizontalCenter
-            color: Theme.outlineVariant
-        }
-
-        Rectangle {
-            id: toolbar
-            x: floatScreen.paintedRect.x + floatScreen.paintedRect.width + floatWin.gap
-            y: Math.max(0, Math.min(floatScreen.paintedRect.y, floatWin.height - height))
-            width: floatWin.barW
-            height: tools.implicitHeight + 12
-            radius: 24
-            color: Theme.surfaceContainerHigh
-            border.color: Theme.outlineVariant
-            Column {
-                id: tools
-                anchors.centerIn: parent
-                spacing: 2
-                Row {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    ToolKey { glyph: Theme.iconCodes.minimize; tip: qsTr("Minimize"); implicitWidth: 22; implicitHeight: 28; onClicked: floatWin.showMinimized() }
-                    ToolKey { glyph: Theme.iconCodes.close; tip: qsTr("Back to Kryu"); implicitWidth: 22; implicitHeight: 28; onClicked: page.floating = false }
-                }
-                ToolSep {}
-                ToolKey { glyph: Theme.iconCodes.power; tip: qsTr("Power (hold for the power menu)"); key: "KEYCODE_POWER" }
-                ToolKey { glyph: Theme.iconCodes.volumeUp; tip: qsTr("Volume up"); key: "KEYCODE_VOLUME_UP" }
-                ToolKey { glyph: Theme.iconCodes.volumeDown; tip: qsTr("Volume down"); key: "KEYCODE_VOLUME_DOWN" }
-                ToolKey { glyph: Theme.iconCodes.camera; tip: qsTr("Take screenshot"); onClicked: adbManager.screenshot(adbManager.mirroring) }
-                ToolKey { glyph: Theme.iconCodes.zoomIn; tip: qsTr("Zoom in"); onClicked: floatWin.zoom = Math.min(1.5, floatWin.zoom + 0.1) }
-                ToolKey { glyph: Theme.iconCodes.zoomOut; tip: qsTr("Zoom out"); onClicked: floatWin.zoom = Math.max(0.4, floatWin.zoom - 0.1) }
-                ToolKey { glyph: Theme.iconCodes.rotateLeft; tip: qsTr("Rotate left"); onClicked: adbManager.rotate(adbManager.mirroring, 1) }
-                ToolKey { glyph: Theme.iconCodes.rotateRight; tip: qsTr("Rotate right"); onClicked: adbManager.rotate(adbManager.mirroring, -1) }
-                ToolKey { glyph: Theme.iconCodes.triangle; glyphRotation: -90; tip: qsTr("Back"); key: "KEYCODE_BACK" }
-                ToolKey { glyph: Theme.iconCodes.circle; tip: qsTr("Home"); key: "KEYCODE_HOME" }
-                ToolKey { glyph: Theme.iconCodes.square; tip: qsTr("Recent apps"); key: "KEYCODE_APP_SWITCH" }
-                ToolKey {
-                    id: moreKey
-                    glyph: Theme.iconCodes.moreHoriz
-                    tip: qsTr("More")
-                    onClicked: moreMenu.popup(moreKey, -moreMenu.width - 8, 0)
-                    Menu {
-                        id: moreMenu
-                        width: 240
-                        padding: 6
-                        // The window is transparent: give the menu its own surface.
-                        background: Rectangle {
-                            implicitWidth: 240
-                            color: Theme.surfaceContainerHigh
-                            border.color: Theme.outlineVariant
-                            radius: 12
-                        }
-                        property bool sound
-                        property bool awake
-                        onAboutToShow: {
-                            sound = adbManager.isAudioOn(adbManager.mirroring)
-                            awake = adbManager.isKeptAwake(adbManager.mirroring)
-                        }
-                        MenuItem {
-                            text: qsTr("Sound on this computer")
-                            checkable: true; checked: moreMenu.sound
-                            onTriggered: adbManager.setAudio(adbManager.mirroring, !moreMenu.sound)
-                        }
-                        MenuItem {
-                            // Physical devices: mirror with the phone's own screen dark.
-                            visible: !adbManager.mirroring.startsWith("emulator-") && adbManager.mirrorMode === "stream"
-                            height: visible ? implicitHeight : 0
-                            text: qsTr("Turn device screen off")
-                            checkable: true; checked: adbManager.screenOff
-                            onTriggered: adbManager.setScreenOff(!adbManager.screenOff)
-                        }
-                        MenuItem {
-                            text: qsTr("Keep screen awake")
-                            checkable: true; checked: moreMenu.awake
-                            onTriggered: adbManager.setKeepAwake(adbManager.mirroring, !moreMenu.awake)
-                        }
-                        MenuSeparator {}
-                        MenuItem { text: qsTr("Open in scrcpy"); onTriggered: adbManager.launchScrcpy(adbManager.mirroring) }
-                        MenuItem { text: qsTr("Back to Kryu"); onTriggered: page.floating = false }
-                    }
-                }
-                ToolSep { visible: adbManager.streamLatency >= 0 }
-                Text {
-                    visible: adbManager.streamLatency >= 0
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    horizontalAlignment: Text.AlignHCenter
-                    text: Math.round(adbManager.streamLatency) + "\nms\n" + adbManager.streamFps + "\nfps"
-                    color: Theme.textOnSurfaceVariant
-                    font.pixelSize: 10
-                    lineHeight: 0.9
-                    HoverHandler { id: latHover }
-                    ToolTip.visible: latHover.hovered
-                    ToolTip.text: qsTr("Time from the device's video data reaching this computer to it being on screen, and frames shown per second. Encoding on the device and USB transfer come on top.")
-                }
-            }
-            // The toolbar also moves the window.
-            DragHandler { target: null; onActiveChanged: if (active) floatWin.startSystemMove() }
-        }
-
-        // Clicks on the transparent parts go to whatever is behind.
-        readonly property var inputRects: [floatScreen.paintedRect,
-                                           Qt.rect(toolbar.x, toolbar.y, toolbar.width, toolbar.height)]
-                                          .concat(moreMenu.visible ? [moreKey.mapToItem(null, moreMenu.x, moreMenu.y, moreMenu.width, moreMenu.height)] : [])
-        onInputRectsChanged: if (visible) adbManager.setInputMask(floatWin, inputRects)
-        onVisibleChanged: {
-            if (!visible) return
-            adbManager.setInputMask(floatWin, inputRects)
-            if (!replacing) { lastW = width; lastH = height }
         }
     }
 
