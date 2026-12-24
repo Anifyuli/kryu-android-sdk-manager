@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QNetworkAccessManager>
+#include <QNetworkReply> // complete type: busy() reads the QPointer inline (Qt 6.8 needs it)
 #include <QObject>
 #include <QPointer>
 #include <QProcess>
@@ -8,7 +9,6 @@
 class AppSettings;
 class LogModel;
 class QFile;
-class QNetworkReply;
 
 // Kryu's own Java for the SDK tools, like Android Studio's: the JetBrains
 // Runtime (JBR), downloaded from JetBrains into Kryu's data folder. Used
