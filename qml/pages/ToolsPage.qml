@@ -170,6 +170,7 @@ Item {
             Layout.fillHeight: true
             clip: true
             contentWidth: availableWidth
+            rightPadding: ScrollBar.vertical.visible ? ScrollBar.vertical.width : 0 // Material bars overlay the content
 
             ColumnLayout {
                 width: parent.width

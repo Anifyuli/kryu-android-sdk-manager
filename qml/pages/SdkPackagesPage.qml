@@ -208,9 +208,11 @@ Item {
         const k = sizeKey(pkg.path)
         return pkg.status === "installed" ? (page.diskSizes[k] || 0) : (page.downloadSizes[k] || 0)
     }
+    // paths can be undefined for a moment: when the rows change, a row's
+    // bindings may run with the new modelData before isGroup follows.
     function groupSize(paths) { // installed parts on disk
         let n = 0
-        for (const p of paths) n += page.diskSizes[sizeKey(p)] || 0
+        for (const p of paths || []) n += page.diskSizes[sizeKey(p)] || 0
         return n
     }
 
@@ -232,11 +234,16 @@ Item {
 
     function selectedCount(paths) {
         let n = 0
-        for (const p of paths) if (selected[p] === true) n++
+        for (const p of paths || []) if (selected[p] === true) n++
         return n
     }
 
     // Selected packages to install (not installed / has update) or remove.
+    // Every selected path among these would be removed (installed, no update).
+    function allRemoving(paths) {
+        const sel = (paths || []).filter(p => selected[p] === true)
+        return sel.length > 0 && sel.every(p => packages[p] && packages[p].status === "installed")
+    }
     function selectedPaths(forInstall) {
         const out = []
         for (const path in selected) {
@@ -451,6 +458,8 @@ Item {
                                 checked: rowItem.isGroup ? count === rowItem.modelData.paths.length
                                                          : page.selected[rowItem.modelData.path] === true
                                 partial: rowItem.isGroup && count > 0 && !checked
+                                removing: rowItem.isGroup ? page.allRemoving(rowItem.modelData.paths)
+                                                          : rowItem.modelData.status === "installed"
                                 onToggled: {
                                     if (rowItem.isGroup)
                                         page.setSelected(rowItem.modelData.paths, count < rowItem.modelData.paths.length)
@@ -536,6 +545,7 @@ Item {
             Layout.fillHeight: true
             clip: true
             contentWidth: availableWidth
+            rightPadding: ScrollBar.vertical.visible ? ScrollBar.vertical.width : 0 // Material bars overlay the content
 
             ColumnLayout {
                 width: parent.width
@@ -762,6 +772,7 @@ Item {
                 }
                 MButton {
                     text: qsTr("Remove Selected")
+                    glyph: Theme.iconCodes.close
                     variant: "outlined"
                     enabled: !sdkManager.busy && page.selectedPaths(false).length > 0
                     onClicked: {
@@ -782,6 +793,7 @@ Item {
                     text: toInstall > 0 && page.selectedUpdates === toInstall ? qsTr("Update Selected")
                         : page.selectedUpdates > 0 ? qsTr("Install & Update")
                         : qsTr("Install Selected")
+                    glyph: Theme.iconCodes.download
                     variant: "filled"
                     enabled: !sdkManager.busy && page.selectedPaths(true).length > 0
                     onClicked: {

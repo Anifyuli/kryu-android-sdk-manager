@@ -587,6 +587,7 @@ Dialog {
                         ScrollView {
                             clip: true
                             contentWidth: availableWidth
+                            rightPadding: ScrollBar.vertical.visible ? ScrollBar.vertical.width : 0 // Material bars overlay the content
                             ColumnLayout {
                                 width: parent.width
                                 spacing: 10
@@ -701,6 +702,7 @@ Dialog {
                     Layout.fillHeight: true
                     clip: true
                     contentWidth: availableWidth
+                    rightPadding: ScrollBar.vertical.visible ? ScrollBar.vertical.width : 0 // Material bars overlay the content
                     ColumnLayout {
                         width: parent.width - 32
                         x: 16

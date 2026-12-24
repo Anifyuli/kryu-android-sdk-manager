@@ -70,8 +70,10 @@ Dialog {
           why: qsTr("The Android system an emulator boots, with Google Play, built for your computer's processor (%1).").arg(hostAbi) }
     ]
     readonly property var missing: items.filter(i => i.path && installedPaths.indexOf(i.path) < 0)
-    // A system image runs only in the emulator: skipping it skips both.
-    readonly property bool wantEmulator: !skipped["emulator"] || installedPaths.indexOf("emulator") >= 0
+    // A system image runs only in the emulator: skipping it skips both (even
+    // with the emulator installed: then it skips the image and first emulator).
+    readonly property bool wantEmulator: !skipped["emulator"]
+    readonly property bool makeEmulator: createEmulator && canCreate && wantEmulator
     readonly property var chosen: missing.filter(i => !skipped[i.key]
                                                      && !(i.key === "image" && (createEmulator || !wantEmulator)))
     readonly property string deviceId: {
@@ -95,7 +97,7 @@ Dialog {
             sdkManager.installMany(paths)
         // The AVD wizard's path: downloads the image (queued after the
         // packages above) and creates the device once it is there.
-        if (createEmulator && canCreate && wantEmulator)
+        if (makeEmulator)
             avdManager.createVirtualDevice({ name: qsTr("My Phone"), image: imagePath,
                                              device: deviceId, config: { keyboard: "yes" } })
         close()
@@ -147,6 +149,7 @@ Dialog {
             Layout.fillHeight: true
             Layout.preferredHeight: body.implicitHeight
             contentWidth: availableWidth
+            rightPadding: ScrollBar.vertical.visible ? ScrollBar.vertical.width : 0 // Material bars overlay the content
             clip: true
 
             ColumnLayout {
@@ -234,6 +237,8 @@ Dialog {
                         id: row
                         required property var modelData
                         readonly property bool isInstalled: dlg.installedPaths.indexOf(modelData.path) >= 0
+                        // Installed parts are locked on, but the emulator: unticking it skips what needs it.
+                        readonly property bool locked: isInstalled && modelData.key !== "emulator"
                         readonly property bool needsEmulator: modelData.key === "image" && !dlg.wantEmulator
                         readonly property bool viaEmulator: modelData.key === "image" && dlg.createEmulator && dlg.wantEmulator
                         visible: modelData.path !== ""
@@ -243,8 +248,8 @@ Dialog {
                         MCheckbox {
                             Layout.alignment: Qt.AlignTop
                             Layout.topMargin: 2
-                            enabled: !row.isInstalled && !row.viaEmulator && !row.needsEmulator
-                            checked: row.isInstalled || row.viaEmulator
+                            enabled: !row.locked && !row.viaEmulator && !row.needsEmulator
+                            checked: row.locked || row.viaEmulator
                                      || (!row.needsEmulator && !dlg.skipped[row.modelData.key])
                             onToggled: {
                                 const s = Object.assign({}, dlg.skipped)
@@ -372,10 +377,10 @@ Dialog {
             Text {
                 Layout.fillWidth: true
                 text: !dlg.listed ? ""
-                      : dlg.chosen.length === 0 && !(dlg.createEmulator && dlg.canCreate)
+                      : dlg.chosen.length === 0 && !dlg.makeEmulator
                         ? qsTr("Everything here is already installed.")
                         : qsTr("%n package(s) to download", "", dlg.chosen.length
-                               + (dlg.createEmulator && dlg.canCreate && dlg.installedPaths.indexOf(dlg.imagePath) < 0 ? 1 : 0))
+                               + (dlg.makeEmulator && dlg.installedPaths.indexOf(dlg.imagePath) < 0 ? 1 : 0))
                 color: Theme.textOnSurfaceVariant
                 font.pixelSize: Theme.fontSizeSmall
                 elide: Text.ElideRight
@@ -386,12 +391,12 @@ Dialog {
                 onClicked: dlg.close()
             }
             MButton {
-                text: dlg.createEmulator && dlg.canCreate && dlg.chosen.length === 0
+                text: dlg.makeEmulator && dlg.chosen.length === 0
                       ? qsTr("Create Emulator") : qsTr("Install")
                 glyph: Theme.iconCodes.download
                 variant: "filled"
                 enabled: dlg.listed && !sdkManager.busy
-                         && (dlg.chosen.length > 0 || (dlg.createEmulator && dlg.canCreate))
+                         && (dlg.chosen.length > 0 || dlg.makeEmulator)
                 onClicked: dlg.start()
             }
         }

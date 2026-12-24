@@ -114,6 +114,7 @@ Dialog {
             Layout.fillHeight: true
             Layout.preferredHeight: stepCol.implicitHeight
             contentWidth: availableWidth
+            rightPadding: ScrollBar.vertical.visible ? ScrollBar.vertical.width : 0 // Material bars overlay the content
             clip: true
             ColumnLayout {
                 id: stepCol
