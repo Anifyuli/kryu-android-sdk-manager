@@ -122,6 +122,8 @@ int main(int argc, char *argv[])
     // Material Icons font (see qml/Theme.qml `iconCodes`).
     QFontDatabase::addApplicationFont(
         QStringLiteral(":/fonts/MaterialIcons-Regular.ttf"));
+    QFontDatabase::addApplicationFont( // outline set, for the device's keys
+        QStringLiteral(":/fonts/MaterialIconsOutlined-Regular.otf"));
 
     // Material style makes native popups/dialogs follow the window palette in
     // dark mode instead of forcing light text on dark surfaces.

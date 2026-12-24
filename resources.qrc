@@ -13,6 +13,7 @@
     </qresource>
     <qresource prefix="/fonts">
         <file alias="MaterialIcons-Regular.ttf">resources/fonts/MaterialIcons-Regular.ttf</file>
+        <file alias="MaterialIconsOutlined-Regular.otf">resources/fonts/MaterialIconsOutlined-Regular.otf</file>
     </qresource>
     <qresource prefix="/skins">
         <file alias="kryu_aurora/layout">resources/skins/kryu_aurora/layout</file>

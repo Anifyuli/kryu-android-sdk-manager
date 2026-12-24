@@ -137,6 +137,7 @@ QtObject {
     // QFontDatabase::addApplicationFont(). Use Theme.iconCodes.<name> for
     // the code points (private-use-area glyphs).
     readonly property string iconFontFamily: "Material Icons"
+    readonly property string iconFontOutlined: "Material Icons Outlined" // same codes, outline shapes
     readonly property var iconCodes: ({
         "dashboard": "\uE871",
         "home": "\uE88A",

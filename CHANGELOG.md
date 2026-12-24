@@ -6,6 +6,8 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-24
+
 ### Added
 - Type on the mirrored device with your keyboard (text, Enter, Backspace,
   arrows, Ctrl shortcuts), on the Devices page and in the pop-out window.
@@ -34,9 +36,17 @@ All notable changes to Kryu are documented here. The format follows
   Studio's embedded emulator): 60 fps instead of ~15, with touch, wheel, keys
   and typing; Rotate turns the emulated device. Falls back to scrcpy when the
   emulator has no gRPC endpoint.
-- The keys under the mirrored screen are all the same grey.
+- The keys under the mirrored screen are all the same grey, with outline
+  icons (Back is a triangle, as on the emulator), on the Devices page and in
+  the pop-out window. The status line says when an emulator streams itself
+  rather than through scrcpy.
 
 ### Fixed
+- Kryu's frames: a hairline showed between the screen and the frame on light
+  backgrounds (the pop-out window on a light desktop).
+- Emulators without keyboard input (`hw.keyboard=no`): Back, Home, Recent
+  apps, volume and typing did nothing on the mirrored screen; they now go
+  through adb.
 - Kryu's frames: no screen showing through at the rounded corners, and no
   dark line inside light frames.
 - Keep Awake no longer leaves a phone with no screen timeout (shown as empty
@@ -239,6 +249,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.5.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.5.0
 [0.4.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.4.1
 [0.4.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.4.0
 [0.3.2]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.3.2

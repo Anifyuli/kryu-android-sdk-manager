@@ -1,3 +1,17 @@
+kryu-android-sdk-manager (0.5.0-1) unstable; urgency=medium
+
+  * Emulators mirror at 60 fps straight from the emulator (gRPC), with touch, keys and typing; scrcpy as fallback.
+  * Type on the mirrored device with the keyboard.
+  * Edit an emulator with the full Create form; headless and cold boot starts (also kryu avd start --headless).
+  * A ring around the emulator's icon while it starts or stops.
+  * Rename devices, edit saved connections, Turn Screen Off button; tidier Devices page.
+  * Logs: sources, search, emulator output and app warnings.
+  * Screenshot folder setting.
+  * Keep Awake restores the phone's screen timeout after it disconnects.
+  * Frames: no hairline or corner leaks; outline device keys.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Thu, 24 Dec 2026 07:38:36 +0700
+
 kryu-android-sdk-manager (0.4.1-1) unstable; urgency=medium
 
   * Windows and macOS builds update themselves from GitHub Releases; Linux packages show a notice.

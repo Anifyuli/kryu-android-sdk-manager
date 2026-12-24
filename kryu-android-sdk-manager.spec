@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.4.1
+Version:        0.5.0
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -73,6 +73,17 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Thu Dec 24 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.5.0-1
+- Emulators mirror at 60 fps straight from the emulator (gRPC), with touch, keys and typing; scrcpy as fallback
+- Type on the mirrored device with the keyboard
+- Edit an emulator with the full Create form; headless and cold boot starts (also kryu avd start --headless)
+- A ring around the emulator's icon while it starts or stops
+- Rename devices, edit saved connections, Turn Screen Off button; tidier Devices page
+- Logs: sources, search, emulator output and app warnings
+- Screenshot folder setting
+- Keep Awake restores the phone's screen timeout after it disconnects
+- Frames: no hairline or corner leaks; outline device keys
+
 * Wed Dec 23 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.4.1-1
 - Windows and macOS builds update themselves from GitHub Releases; Linux packages show a notice
 - Seven languages (English, Spanish, Portuguese, Chinese, Japanese, Korean, Indonesian), switched live

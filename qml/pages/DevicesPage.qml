@@ -52,7 +52,7 @@ Item {
         spacing: 0
         Repeater {
             model: [
-                { g: Theme.iconCodes.back, k: "KEYCODE_BACK", t: qsTr("Back") },
+                { g: Theme.iconCodes.triangle, r: -90, k: "KEYCODE_BACK", t: qsTr("Back") },
                 { g: Theme.iconCodes.circle, k: "KEYCODE_HOME", t: qsTr("Home") },
                 { g: Theme.iconCodes.square, k: "KEYCODE_APP_SWITCH", t: qsTr("Recent apps") },
                 { g: Theme.iconCodes.volumeDown, k: "KEYCODE_VOLUME_DOWN", t: qsTr("Volume down") },
@@ -62,7 +62,9 @@ Item {
             delegate: MButton {
                 required property var modelData
                 glyph: modelData.g
+                glyphRotation: modelData.r || 0 // Back: a triangle turned left, as in the pop-out
                 muted: true // every key grey, as in the floating window
+                glyphFamily: Theme.iconFontOutlined // all outline, like the emulator's keys
                 variant: "text"
                 horizontalPadding: 0
                 width: 40
@@ -583,7 +585,7 @@ Item {
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 text: Theme.iconCodes.pip
-                                font.family: Theme.iconFontFamily
+                                font.family: Theme.iconFontOutlined // like the pop-out button
                                 font.pixelSize: 40
                                 color: Theme.textOnSurfaceVariant
                             }
@@ -607,6 +609,7 @@ Item {
                         Item { Layout.fillWidth: true }
                         MButton {
                             glyph: Theme.iconCodes.pip
+                            glyphFamily: Theme.iconFontOutlined
                             variant: "text"
                             muted: true
                             horizontalPadding: 8
@@ -619,7 +622,8 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         text: adbManager.mirrorMode === "stream"
-                              ? qsTr("Live stream via scrcpy-server")
+                              ? (adbManager.emulatorStream ? qsTr("Live stream from the emulator")
+                                                           : qsTr("Live stream via scrcpy-server"))
                               : adbManager.scrcpyAvailable
                                 ? qsTr("Screenshot mode (slow): the stream failed, see Logs")
                                 : qsTr("Screenshot mode (install scrcpy for a smooth stream)")
@@ -804,6 +808,7 @@ Item {
             }
             variant: "text"
             muted: true // every key grey, like the emulator's toolbar
+            glyphFamily: Theme.iconFontOutlined
             horizontalPadding: 0
             implicitWidth: 40
             implicitHeight: 40

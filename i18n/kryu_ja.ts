@@ -1814,6 +1814,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Live stream from the emulator</source>
+        <translation>エミュレーターからのライブストリーム</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Live stream via scrcpy-server</source>
         <translation>scrcpy-server でライブ配信</translation>
     </message>

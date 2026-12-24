@@ -1814,6 +1814,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Live stream from the emulator</source>
+        <translation>Siaran langsung dari emulator</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Live stream via scrcpy-server</source>
         <translation>Stream langsung lewat scrcpy-server</translation>
     </message>

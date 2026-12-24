@@ -7,7 +7,7 @@ talks to the following third-party works.
 
 | Component | Files | License |
 |---|---|---|
-| [Material Icons](https://github.com/google/material-design-icons) (Google) | `resources/fonts/MaterialIcons-Regular.ttf` | [Apache License 2.0](LICENSES/Apache-2.0.txt) |
+| [Material Icons](https://github.com/google/material-design-icons) (Google) | `resources/fonts/MaterialIcons-Regular.ttf`, `resources/fonts/MaterialIconsOutlined-Regular.otf` | [Apache License 2.0](LICENSES/Apache-2.0.txt) |
 
 ### App icon
 

@@ -1,6 +1,7 @@
 #include "emulatorgrpc.h"
 
 #include <QDir>
+#include <QRegularExpression>
 #include <QHostAddress>
 #include <QUrl>
 #include <QStandardPaths>
@@ -74,7 +75,7 @@ static void fields(const QByteArray &msg, Fn fn)
 
 // --- discovery ---------------------------------------------------------------
 
-bool EmulatorGrpc::locate(const QString &serial, int *port, QByteArray *token)
+bool EmulatorGrpc::locate(const QString &serial, int *port, QByteArray *token, bool *keyboard)
 {
     if (!serial.startsWith(QLatin1String("emulator-")))
         return false;
@@ -107,6 +108,11 @@ bool EmulatorGrpc::locate(const QString &serial, int *port, QByteArray *token)
                 continue;
             *port = v.value(QStringLiteral("grpc.port")).toInt();
             *token = v.value(QStringLiteral("grpc.token")).toUtf8();
+            if (keyboard) {
+                QFile config(v.value(QStringLiteral("avd.dir")) + QStringLiteral("/config.ini"));
+                *keyboard = config.open(QIODevice::ReadOnly | QIODevice::Text)
+                            && QString::fromUtf8(config.readAll()).contains(QRegularExpression(QStringLiteral("^hw\\.keyboard\\s*=\\s*yes"), QRegularExpression::MultilineOption));
+            }
             return *port > 0 && !token->isEmpty();
         }
     }

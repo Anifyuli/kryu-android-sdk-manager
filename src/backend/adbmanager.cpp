@@ -911,6 +911,8 @@ static int keyCode(const QString &key)
 bool AdbManager::sendKey(const QString &serial, const QString &key, int action)
 {
     if (m_emu && serial == m_mirrorSerial) {
+        if (!m_emuKeys)
+            return false; // keyUp sends it with adb
         static const QHash<QString, QString> names = {
             {"KEYCODE_HOME", "GoHome"}, {"KEYCODE_BACK", "GoBack"}, {"KEYCODE_VOLUME_UP", "AudioVolumeUp"},
             {"KEYCODE_VOLUME_DOWN", "AudioVolumeDown"}, {"KEYCODE_POWER", "Power"}, {"KEYCODE_APP_SWITCH", "AppSwitch"}};
@@ -1001,12 +1003,12 @@ bool AdbManager::startEmulatorStream(const QString &serial)
 {
     int port = 0;
     QByteArray token;
-    if (m_noEmuStream.contains(serial) || !EmulatorGrpc::locate(serial, &port, &token))
+    if (m_noEmuStream.contains(serial) || !EmulatorGrpc::locate(serial, &port, &token, &m_emuKeys))
         return false;
     m_mirrorMode = QStringLiteral("stream");
     m_streamSerial = serial;
-    emit mirroringChanged();
     m_emu = new EmulatorGrpc(port, token, this);
+    emit mirroringChanged();
     connect(m_emu, &EmulatorGrpc::frame, this, [this](const QImage &img) {
         if (m_mirrorSerial.isEmpty())
             return;
@@ -1540,7 +1542,7 @@ bool AdbManager::keyboard(int qtKey, int modifiers, const QString &text, bool do
     if (!m_streamLive)
         return false;
     const bool chord = modifiers & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier);
-    if (m_emu) {
+    if (m_emu && m_emuKeys) {
         // ASCII text is typed as is; other keys by their W3C names. The
         // emulator types non-ASCII text as nothing.
         if (!chord && !text.isEmpty() && text.at(0).isPrint()) {
@@ -1569,6 +1571,10 @@ bool AdbManager::keyboard(int qtKey, int modifiers, const QString &text, bool do
     if (!chord && !text.isEmpty() && text.at(0).isPrint()) {
         if (!down)
             return true;
+        if (m_emu) {
+            adbInput({QStringLiteral("text"), text});
+            return true;
+        }
         const QByteArray utf8 = text.toUtf8();
         QByteArray msg(5, '\0');
         msg[0] = 1; // INJECT_TEXT
@@ -1587,6 +1593,13 @@ bool AdbManager::keyboard(int qtKey, int modifiers, const QString &text, bool do
         code = 7 + (qtKey - Qt::Key_0);
     if (!code)
         return false;
+    if (m_emu) { // ponytail: Shift/Alt dropped; only Ctrl chords (keycombination, Android 13+)
+        if (down)
+            adbInput(modifiers & Qt::ControlModifier
+                         ? QStringList{QStringLiteral("keycombination"), QStringLiteral("113"), QString::number(code)}
+                         : QStringList{QStringLiteral("keyevent"), QString::number(code)});
+        return true;
+    }
     quint32 meta = 0;
     if (modifiers & Qt::ShiftModifier)
         meta |= 0x41; // META_SHIFT_ON | LEFT
@@ -1600,6 +1613,36 @@ bool AdbManager::keyboard(int qtKey, int modifiers, const QString &text, bool do
     qToBigEndian<quint32>(code, msg.data() + 2);
     qToBigEndian<quint32>(meta, msg.data() + 10); // after repeat (u32, 0)
     return sendControl(msg);
+}
+
+void AdbManager::adbInput(const QStringList &args)
+{
+    // Typed text joins the text still waiting, so fast typing stays one call.
+    if (!args.isEmpty()) {
+        if (args.first() == QLatin1String("text") && !m_inputQueue.isEmpty()
+            && m_inputQueue.last().first() == QLatin1String("text"))
+            m_inputQueue.last()[1] += args.at(1);
+        else
+            m_inputQueue.append(args);
+    }
+    if (m_inputBusy || m_inputQueue.isEmpty() || m_mirrorSerial.isEmpty())
+        return;
+    QStringList input = m_inputQueue.takeFirst();
+    if (input.first() == QLatin1String("text")) // through the device's shell: quote, %s is a space
+        input[1] = QLatin1Char('\'') + QString(input.at(1)).replace(QLatin1Char('\''), QLatin1String("'\\''")).replace(QLatin1Char(' '), QLatin1String("%s")) + QLatin1Char('\'');
+    m_inputBusy = true;
+    auto *p = new QProcess(this);
+    auto next = [this, p] {
+        p->deleteLater();
+        m_inputBusy = false;
+        adbInput({});
+    };
+    connect(p, &QProcess::finished, this, next);
+    connect(p, &QProcess::errorOccurred, this, [next](QProcess::ProcessError e) {
+        if (e == QProcess::FailedToStart)
+            next();
+    });
+    p->start(adbPath(), QStringList{QStringLiteral("-s"), m_mirrorSerial, QStringLiteral("shell"), QStringLiteral("input")} + input);
 }
 
 void AdbManager::setAudio(const QString &serial, bool on)

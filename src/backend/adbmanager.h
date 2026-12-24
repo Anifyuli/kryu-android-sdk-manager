@@ -54,6 +54,8 @@ class AdbManager : public QObject
     // How the screen is mirrored: "stream" (scrcpy-server H.264, smooth) or
     // "screencap" (PNG polling fallback); "" when not mirroring.
     Q_PROPERTY(QString mirrorMode READ mirrorMode NOTIFY mirroringChanged)
+    // The stream comes from the emulator's own gRPC endpoint, not scrcpy.
+    Q_PROPERTY(bool emulatorStream READ emulatorStream NOTIFY mirroringChanged)
     // The device's own screen is off while mirroring continues (stream only).
     Q_PROPERTY(bool screenOff READ screenOff NOTIFY screenOffChanged)
     // Stream statistics, refreshed every second while streaming:
@@ -77,6 +79,7 @@ public:
     QString mirroring() const { return m_mirrorSerial; }
     bool commandRunning() const { return m_console != nullptr; }
     QString mirrorMode() const { return m_mirrorSerial.isEmpty() ? QString() : m_mirrorMode; }
+    bool emulatorStream() const { return m_emu != nullptr; }
     int streamFps() const { return m_statFps; }
     double streamLatency() const { return m_statLatency; }
 
@@ -222,6 +225,10 @@ private:
     StreamDecoder *m_decoder = nullptr;
     EmulatorGrpc *m_emu = nullptr; // emulator frames and input over its gRPC endpoint
     QSet<QString> m_noEmuStream;   // emulators whose gRPC stream failed: scrcpy instead
+    bool m_emuKeys = true;         // false: the AVD drops gRPC keys, they go through adb
+    QList<QStringList> m_inputQueue; // "adb shell input" calls, one at a time, in order
+    bool m_inputBusy = false;
+    void adbInput(const QStringList &args);
     QThread m_decodeThread;
     quint16 m_forwardPort = 0;
     QString m_streamSerial;

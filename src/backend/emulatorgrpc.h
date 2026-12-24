@@ -17,7 +17,9 @@ class EmulatorGrpc : public QObject
 public:
     // Finds the gRPC port and token of a running "emulator-NNNN" in the
     // emulator's discovery files. False if it has none.
-    static bool locate(const QString &serial, int *port, QByteArray *token);
+    // keyboard: false when the AVD has no hardware keyboard (hw.keyboard=no):
+    // newer images then drop every key sent over gRPC, Home and Back too.
+    static bool locate(const QString &serial, int *port, QByteArray *token, bool *keyboard = nullptr);
 
     EmulatorGrpc(int port, const QByteArray &token, QObject *parent = nullptr);
     ~EmulatorGrpc() override;

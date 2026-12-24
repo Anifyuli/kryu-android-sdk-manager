@@ -239,7 +239,7 @@ Releases are made by pushing a `v*` tag; see
 ## License
 
 Kryu is released under the [MIT License](LICENSE).
-The bundled Material Icons font is under the
+The bundled Material Icons fonts are under the
 [Apache License 2.0](LICENSES/Apache-2.0.txt); see
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 

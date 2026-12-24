@@ -14,6 +14,7 @@ Item {
     property bool muted: false // grey icon, like the emulator's own toolbar
     property bool danger: false // destructive action: error colour
     property real glyphRotation: 0
+    property string glyphFamily: Theme.iconFontFamily
     property bool compact: false // small chip-like button (quick actions)
     property int horizontalPadding: compact ? 12 : variant === "text" ? 12 : 20
     signal clicked()
@@ -68,7 +69,7 @@ Item {
             visible: root.glyph !== "" || root.busy
             text: root.busy ? Theme.iconCodes.refresh : root.glyph
             color: root.contentColor
-            font.family: Theme.iconFontFamily
+            font.family: root.glyphFamily
             font.pixelSize: root.compact ? 16 : 18
             rotation: root.glyphRotation
             RotationAnimator on rotation {

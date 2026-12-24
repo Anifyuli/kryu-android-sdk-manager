@@ -117,7 +117,10 @@ def make(name, display, bezel, body_r, screen_r, rim, front, cutouts, forehead=F
             d.rectangle([s(cx - 3), s(y0), s(cx + 3), s(y1)], fill=tuple(int(c * 0.55) for c in rim[1]) + (255,))
 
     window = Image.new("L", back.size, 0)
-    ImageDraw.Draw(window).rounded_rectangle([s(dx), s(dy), s(dx + dw), s(dy + dh)], s(screen_r), fill=255)
+    # Cut INSET smaller than the display: the band stays opaque under the
+    # mask's edge, so nothing behind a frameless window shows as a hairline.
+    ImageDraw.Draw(window).rounded_rectangle([s(dx + INSET), s(dy + INSET), s(dx + dw - INSET) - 1, s(dy + dh - INSET) - 1],
+                                             s(max(0, screen_r - INSET)), fill=255)
     back.putalpha(Image.composite(Image.new("L", back.size, 0), back.getchannel("A"), window))
     back.resize((w, h), Image.LANCZOS).save(out / "back.png", optimize=True)
 
