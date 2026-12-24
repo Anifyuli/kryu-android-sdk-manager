@@ -139,8 +139,8 @@ jobs:
 
   # ------------------------------------------------------------------
   # macOS: one universal .dmg (Apple silicon + Intel). Qt's clang_64 is
-  # universal; FFmpeg is skipped (Homebrew's is arm64-only), so mirroring
-  # uses screenshots there.
+  # universal; Homebrew's FFmpeg is arm64-only, so a minimal FFmpeg is built
+  # here for both CPUs and joined with lipo.
   # ------------------------------------------------------------------
   macos:
     name: macOS universal (dmg)
@@ -155,6 +155,48 @@ jobs:
           arch: clang_64
           cache: true
 
+      # H.264 decoding for phone screens (without it mirroring a phone uses
+      # screenshots): only what Kryu uses, the H.264 decoder and swscale.
+      # Both builds share one prefix, so the joined libraries keep one
+      # install name for macdeployqt to rewrite.
+      - name: Build FFmpeg (universal, minimal)
+        run: |
+          set -e
+          brew install nasm # x86 assembly for the Intel slice
+          V=8.1.4
+          curl -sSLf -o ffmpeg.tar.xz "https://ffmpeg.org/releases/ffmpeg-$V.tar.xz"
+          tar xf ffmpeg.tar.xz
+          FF="$PWD/ffmpeg"
+          for ARCH in arm64 x86_64; do
+            mkdir -p "build-ff-$ARCH"
+            cd "build-ff-$ARCH"
+            CROSS=""
+            [ "$ARCH" != "$(uname -m)" ] && CROSS="--enable-cross-compile"
+            "../ffmpeg-$V/configure" --prefix="$FF" $CROSS --arch="$ARCH" --target-os=darwin \
+              --cc="clang -arch $ARCH" \
+              --extra-cflags="-mmacosx-version-min=12.0" \
+              --extra-ldflags="-arch $ARCH -mmacosx-version-min=12.0" \
+              --disable-everything --enable-decoder=h264 \
+              --disable-programs --disable-doc --disable-avdevice --disable-avformat \
+              --disable-avfilter --disable-swresample --disable-network --disable-autodetect \
+              --enable-shared --disable-static
+            make -j"$(sysctl -n hw.ncpu)"
+            make install DESTDIR="$PWD/stage"
+            cd ..
+          done
+          mkdir -p "$FF/lib"
+          cp -R "build-ff-arm64/stage$FF/include" "$FF/"
+          for f in "build-ff-arm64/stage$FF/lib/"*.dylib; do
+            n=$(basename "$f")
+            if [ -L "$f" ]; then
+              cp -P "$f" "$FF/lib/"
+            else
+              lipo -create "$f" "build-ff-x86_64/stage$FF/lib/$n" -output "$FF/lib/$n"
+            fi
+          done
+          lipo -info "$FF/lib/libavcodec.dylib"
+          cp "ffmpeg-$V/COPYING.LGPLv2.1" "$FF/LICENSE.txt"
+
       - name: Configure
         run: |
           cmake -S . -B build \
@@ -162,6 +204,7 @@ jobs:
             -DKRYU_SELF_UPDATE=ON \
             -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
             -DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=ON \
+            -DFFMPEG_ROOT="$PWD/ffmpeg" \
             -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
 
       - name: Build
@@ -178,6 +221,9 @@ jobs:
           cp build/cli/kryu "$APP/Contents/MacOS/"
           mkdir -p "$APP/Contents/Resources/completions"
           cp completions/kryu.bash completions/_kryu completions/kryu.fish "$APP/Contents/Resources/completions/"
+          # FFmpeg's licence (LGPL; its libraries go to Contents/Frameworks).
+          mkdir -p "$APP/Contents/Resources/licenses"
+          cp ffmpeg/LICENSE.txt "$APP/Contents/Resources/licenses/FFmpeg-LICENSE.txt"
           # Finder, Launchpad and Spotlight show the .icns named by CFBundleIconFile.
           cp resources/macos/kryu.icns "$APP/Contents/Resources/kryu.icns"
           cat > "$APP/Contents/Info.plist" <<EOF
