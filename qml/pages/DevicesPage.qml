@@ -74,8 +74,9 @@ Item {
         // DeviceWindow's required "serial" takes the model's role.
         delegate: DeviceWindow {
             manager: adbManager.createMirror()
-            // Re-read when the frame is changed on the page (frameFor() is a call).
-            layout: (page.frameChoice, page.frameLayoutFor(serial))
+            // frameChoice as an argument: re-read when the frame is changed on
+            // the page (frameFor() is a call, so it alone isn't watched).
+            layout: page.frameLayoutFor(serial, page.frameChoice)
             deviceName: (adbManager.devices.find(d => d.serial === serial) || { name: serial }).name
             onBackToKryu: page.backToKryu(serial)
             // Closing a pop-out while the main window is closed too: that was
@@ -220,7 +221,7 @@ Item {
     readonly property var frameLayout: framePath !== "" ? adbManager.skinLayout(framePath) : ({})
     // The same choice for any device (pop-out windows): its saved frame, or
     // the skin named after its model.
-    function frameLayoutFor(serial) {
+    function frameLayoutFor(serial, _choice) {
         let path = adbManager.frameFor(serial)
         if (path === "auto") {
             const d = adbManager.devices.find(x => x.serial === serial)
@@ -674,8 +675,9 @@ Item {
                             textRole: "label"
                             currentIndex: Math.max(0, page.frameOptions.findIndex(f => f.path === page.frameChoice))
                             onActivated: index => {
+                                // Save first: frameChoice changing makes pop-outs re-read frameFor().
+                                adbManager.setFrameFor(page.selSerial, page.frameOptions[index].path)
                                 page.frameChoice = page.frameOptions[index].path
-                                adbManager.setFrameFor(page.selSerial, page.frameChoice)
                             }
                         }
                     }
