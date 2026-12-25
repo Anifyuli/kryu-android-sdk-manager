@@ -90,7 +90,7 @@ constexpr Recipe kRecipes[] = {
     {.tool = "cordova", .mise = "npm:cordova@latest"},
     {.tool = "ionic", .mise = "npm:@ionic/cli@latest"},
     {.tool = "cargo", .mise = "rust@latest", .asdf = "rust latest", .dnf = "cargo", .apt = "cargo",
-     .pacman = "rust", .zypper = "cargo", .nix = "rustup", .brew = "rust", .port = "rust",
+     .pacman = "rust", .zypper = "cargo", .nix = "cargo", .brew = "rust", .port = "rust",
      .winget = "Rustlang.Rustup", .scoop = "rustup", .choco = "rustup.install"},
     {.tool = "go", .mise = "go@latest", .asdf = "golang latest", .dnf = "golang", .apt = "golang-go",
      .pacman = "go", .zypper = "go", .snap = "go --classic", .nix = "go", .brew = "go", .port = "go",

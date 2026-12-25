@@ -44,7 +44,8 @@
 
     devShells = lib.genAttrs systems (system: let
       pkgs = pkgsFor system;
-    in pkgs.mkShell {
+    in {
+      default = pkgs.mkShell {
       packages = with pkgs; [
         cmake
         ninja
@@ -57,6 +58,7 @@
         qttools
       ]) ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.qt6.qtwayland;
       inputsFrom = [ self.packages.${system}.kryu-android-sdk-manager ];
+      };
     });
   };
 }

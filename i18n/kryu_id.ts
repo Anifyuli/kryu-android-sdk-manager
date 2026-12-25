@@ -2976,6 +2976,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../src/backend/envmanager.cpp"/>
+        <source>Environment is managed by Nix; change your configuration and rebuild.</source>
+        <translation>Lingkungan dikelola oleh Nix; ubah konfigurasimu lalu rebuild.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/envmanager.cpp"/>
         <source>Unknown shell '%1'.</source>
         <translation>Shell tidak dikenal '%1'.</translation>
     </message>
@@ -3066,6 +3071,16 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/pages/EnvironmentPage.qml"/>
         <source>Apply to Shell</source>
         <translation>Terapkan ke Shell</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>Managed by your Nix configuration</source>
+        <translation>Dikelola oleh konfigurasi Nix-mu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/EnvironmentPage.qml"/>
+        <source>The variables are set on Kryu's wrapped binaries by programs.kryu-android-sdk-manager, so Kryu does not edit shell profiles. Change the configuration and rebuild instead.</source>
+        <translation>Variabel diatur pada binary Kryu yang dibungkus oleh programs.kryu-android-sdk-manager, jadi Kryu tidak mengubah profil shell. Ubah konfigurasinya lalu rebuild.</translation>
     </message>
     <message>
         <location filename="../qml/pages/EnvironmentPage.qml"/>
@@ -5168,6 +5183,11 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     <name>ToolDetector</name>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
+        <source>Nix (managed by your configuration)</source>
+        <translation>Nix (dikelola oleh konfigurasimu)</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
         <source>%1 is queued: it installs when the current installation ends.</source>
         <translation>%1 masuk antrean: dipasang setelah instalasi yang berjalan selesai.</translation>
     </message>
@@ -5180,6 +5200,11 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../src/backend/tooldetector.cpp"/>
         <source>%1 cannot be installed with %2.</source>
         <translation>%1 tidak bisa dipasang dengan %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/tooldetector.cpp"/>
+        <source> Add %1 to programs.kryu-android-sdk-manager.tools and rebuild.</source>
+        <translation> Tambahkan %1 ke programs.kryu-android-sdk-manager.tools lalu rebuild.</translation>
     </message>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
@@ -5410,6 +5435,16 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Rescan</source>
         <translation>Pindai Ulang</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Managed by your Nix configuration</source>
+        <translation>Dikelola oleh konfigurasi Nix-mu</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ToolsPage.qml"/>
+        <source>Tools are installed declaratively: add a package to programs.kryu-android-sdk-manager.tools (or home.packages) and rebuild.</source>
+        <translation>Tool dipasang secara deklaratif: tambahkan paket ke programs.kryu-android-sdk-manager.tools (atau home.packages) lalu rebuild.</translation>
     </message>
     <message>
         <location filename="../qml/pages/ToolsPage.qml"/>

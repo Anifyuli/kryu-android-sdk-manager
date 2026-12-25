@@ -12,7 +12,7 @@ set -euo pipefail
 
 : "${QT_ROOT_DIR:?set QT_ROOT_DIR to the Qt installation (…/6.8.3/gcc_64)}"
 SRC=$(cd "$(dirname "$0")/../.." && pwd)
-VERSION=${1:-$(sed -n 's/^ *VERSION \([0-9.]*\)$/\1/p' "$SRC/CMakeLists.txt" | head -1)}
+VERSION=${1:-$(tr -d '[:space:]' < "$SRC/VERSION")}
 ARCH=$(uname -m)
 WORK=${WORK:-$SRC/build-appimage}
 FFMPEG_VERSION=8.1.4

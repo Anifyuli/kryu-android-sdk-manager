@@ -330,7 +330,7 @@ jobs:
       - name: Build AppImage
         run: |
           VERSION="${RELEASE_TAG#v}"
-          [[ $VERSION =~ ^[0-9] ]] || VERSION="" # untagged run: CMakeLists' version
+          [[ $VERSION =~ ^[0-9] ]] || VERSION="" # untagged run: the VERSION file's
           packaging/appimage/build-appimage.sh $VERSION
 
       - uses: actions/upload-artifact@v4

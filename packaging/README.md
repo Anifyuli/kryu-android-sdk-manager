@@ -13,7 +13,8 @@
    `kryu-android-sdk-manager.spec`,
    `packaging/opensuse/kryu-android-sdk-manager.spec`,
    `packaging/obs/kryu-android-sdk-manager.dsc` (`Version` and
-   `DEBTRANSFORM-TAR`) and `debian/changelog`; add a `CHANGELOG.md` section.
+   `DEBTRANSFORM-TAR`), `packaging/windows/kryu.wxs` (`ProductVersion`) and
+   `debian/changelog`; add a `CHANGELOG.md` section.
 2. Commit, then tag and push: `git tag -a vX.Y.Z -m "Kryu X.Y.Z" && git push --follow-tags`.
 3. GitHub Actions builds the installers into the release; create the release
    notes from `CHANGELOG.md` (`gh release create vX.Y.Z --notes-file …`).

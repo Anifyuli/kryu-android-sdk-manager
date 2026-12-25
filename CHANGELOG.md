@@ -6,6 +6,21 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Nix support (thanks to @fmway, #2): a flake with two builds and one module
+  for NixOS, nix-darwin and home-manager. `nix profile install` gives the
+  ordinary Kryu, which can also install tools with Nix; the modules use a
+  declarative build that installs nothing itself and leaves the shell
+  profiles to your configuration. See the how-to for nix-ld, which the SDK's
+  own programs (and the emulator's libraries) need on NixOS.
+
+### Changed
+- The version now lives in the `VERSION` file.
+
+### Fixed
+- A stored custom Java Home that no longer exists no longer hides the Java
+  Kryu would find otherwise.
+
 ## [1.1.3] - 2026-12-25
 
 Livelier buttons and pages, button colours that follow how much an action

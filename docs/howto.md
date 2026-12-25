@@ -71,6 +71,31 @@ installs the same options.
 The SDK folder itself (`~/Android/Sdk`, downloaded by sdkmanager) stays
 imperative in both modes — declarative covers Kryu and the host tools.
 
+**The SDK's own programs on NixOS.** What sdkmanager downloads (the new
+`sdkmanager`, the emulator, adb) is built for ordinary Linux systems and needs
+[nix-ld](https://github.com/nix-community/nix-ld); Kryu says so when one of
+them can't start. The emulator also needs these libraries:
+
+```nix
+{
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib zlib libbsd libuuid expat libpng dbus libdrm
+      nss nspr libpulseaudio libGL vulkan-loader
+      xorg.libX11 xorg.libxcb xorg.libXext xorg.libXi xorg.libxkbfile
+      xorg.libICE xorg.libSM
+    ];
+  };
+}
+```
+
+**adb.** Kryu runs the SDK's `platform-tools/adb`, and hands the same one to
+scrcpy. The module's `android-tools` adb is only used with **Settings › Tools
+source › System** or before platform-tools is installed. In that case, use one
+adb everywhere: two different adb versions stop each other's server ("adb
+server version doesn't match this client").
+
 ## Set up Android development from zero
 
 **App:** the **Starter Pack** opens by itself while there is no SDK (and is
