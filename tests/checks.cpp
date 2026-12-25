@@ -1,5 +1,6 @@
 // Self-checks for logic that is easy to get wrong and hard to try by hand.
 //   cmake --build build --target kryu-checks && ctest --test-dir build
+#include "backend/logcatmodel.h"
 #include "backend/qrpairing.h"
 
 #include <QCoreApplication>
@@ -36,6 +37,21 @@ int main(int argc, char **argv)
                                  QStringLiteral("_adb-tls-connect._tcp")).isEmpty(), "empty list");
     check(QrPairing::qrDataUrl(QStringLiteral("WIFI:T:ADB;S:x;P:y;;")).startsWith(QLatin1String("data:image/svg+xml;base64,")),
           "QR code as an SVG data URL");
+
+    // `adb logcat -v threadtime` lines.
+    LogcatModel::Entry e;
+    check(LogcatModel::parseLine(QStringLiteral("12-25 06:42:37.136  2877  2899 D SettingsActivity: Switching to fragment"), &e)
+              && e.pid == 2877 && e.level == 1 && e.tag == QLatin1String("SettingsActivity")
+              && e.message == QLatin1String("Switching to fragment") && e.time == QLatin1String("12-25 06:42:37.136"),
+          "a threadtime line");
+    check(LogcatModel::parseLine(QStringLiteral("12-25 06:43:07.787  1874  6492 W Camera2Client( 1874): notifyError: 4"), &e)
+              && e.level == 3 && e.tag == QLatin1String("Camera2Client( 1874)") && e.message == QLatin1String("notifyError: 4"),
+          "a message with a colon, a tag with a space");
+    check(LogcatModel::parseLine(QStringLiteral("12-25 06:43:07.787  1874  6492 E Tag    : "), &e) && e.level == 4
+              && e.tag == QLatin1String("Tag") && e.message.isEmpty(), "an empty message, a padded tag");
+    check(LogcatModel::parseLine(QStringLiteral("12-25 06:43:07.787  1874  6492 A libc: abort"), &e) && e.level == 5,
+          "Assert counts as Fatal");
+    check(!LogcatModel::parseLine(QStringLiteral("--------- beginning of main"), &e), "a buffer header is no line");
 
     if (failures == 0)
         std::puts("all checks passed");

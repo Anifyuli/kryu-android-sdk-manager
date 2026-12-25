@@ -33,6 +33,7 @@
 #include "updater.h"
 #include "backend/javaruntime.h"
 #include "backend/qrpairing.h"
+#include "backend/logcatmodel.h"
 
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(opengl) // not in Qt for Windows on Arm
@@ -270,6 +271,7 @@ int main(int argc, char *argv[])
     auto *adbScreens = new AdbScreenProvider;
     AdbManager adbManager(&settings, &logModel, adbScreens);
     QrPairing qrPairing(&adbManager, &logModel);
+    LogcatModel logcatModel(&adbManager);
     McpServer mcpServer(&settings, &logModel, &sdkManager, &avdManager, &adbManager, &envManager, &systemInfo);
     mcpServer.syncFromSettings();
     Updater updater; // before the engine: QML bindings outlive it otherwise
@@ -288,6 +290,7 @@ int main(int argc, char *argv[])
     context->setContextProperty(QStringLiteral("systemInfo"), &systemInfo);
     context->setContextProperty(QStringLiteral("adbManager"), &adbManager);
     context->setContextProperty(QStringLiteral("qrPairing"), &qrPairing);
+    context->setContextProperty(QStringLiteral("logcatModel"), &logcatModel);
     context->setContextProperty(QStringLiteral("mcpServer"), &mcpServer);
     context->setContextProperty(QStringLiteral("updater"), &updater);
     context->setContextProperty(QStringLiteral("javaRuntime"), &javaRuntime);

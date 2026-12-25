@@ -219,6 +219,14 @@ Battery, Properties, Storage, Wireless) run common ones. Like a Bash
 terminal, each command follows a coloured `kryu@device:~$` prompt, colour
 codes in the output show, and a failed command's exit code is in red.
 
+The **Logcat** tab beside it shows the device's log live, coloured by level
+(errors red, warnings orange). Filter it by lowest level, by app (its package
+name, e.g. `com.example.app`; the app's earlier lines show too, and it is
+followed across restarts) and by text in the tag or message. Scrolled up, the
+list stays put; back at the bottom, it follows again. **Pause** holds the
+list, **Copy** takes the lines shown, and the bin empties the list (the
+device keeps its log).
+
 ## Environment
 
 ![Environment page: variables and the shells to write them to](images/environment.png)

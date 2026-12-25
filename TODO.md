@@ -14,7 +14,7 @@ Planned work, in order. Done items move to `CHANGELOG.md`.
 
 - [x] **Wi-Fi pairing by QR code**, as Android Studio: Kryu shows a QR code,
   the phone scans it from *Wireless debugging › Pair device with QR code*.
-- [ ] **Logcat viewer**: live, filtered by app, level and tag, with search and
+- [x] **Logcat viewer**: live, filtered by app, level and tag, with search and
   a colour per level (today the ADB console only dumps it).
 - [ ] **Drag & drop onto a device screen**: an APK installs, other files are
   pushed to `/sdcard/Download`.

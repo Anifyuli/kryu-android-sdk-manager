@@ -1996,8 +1996,78 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Resume</source>
+        <translation>Retomar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Copy the lines shown</source>
+        <translation>Copiar as linhas exibidas</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Clear the output</source>
         <translation>Limpar a saída</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Clear the list (the device keeps its log)</source>
+        <translation>Limpar a lista (o dispositivo mantém o log)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Verbose</source>
+        <translation>Detalhado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Debug</source>
+        <translation>Depuração</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Info</source>
+        <translation>Informação</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Warning</source>
+        <translation>Aviso</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Error</source>
+        <translation>Erro</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>App package (all apps)</source>
+        <translation>Pacote do app (todos os apps)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Search tag or message</source>
+        <translation>Pesquisar tag ou mensagem</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>The device is offline.</source>
+        <translation>O dispositivo está offline.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>No line matches the filters.</source>
+        <translation>Nenhuma linha corresponde aos filtros.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Waiting for log lines…</source>
+        <translation>Aguardando linhas de log…</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
@@ -2005,6 +2075,7 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
         <translation>Pacotes</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Logcat</source>
         <translation>Logcat</translation>

@@ -65,6 +65,8 @@ add_library(kryu-backend STATIC
     src/backend/mcpserver.h
     src/backend/mcpserver.cpp
     src/backend/qrpairing.h
+    src/backend/logcatmodel.h
+    src/backend/logcatmodel.cpp
     src/backend/qrpairing.cpp
     src/thirdparty/qrcodegen/qrcodegen.hpp
     src/thirdparty/qrcodegen/qrcodegen.cpp

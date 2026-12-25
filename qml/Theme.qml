@@ -159,6 +159,8 @@ QtObject {
         "folder": "\uE2C7",
         "expandMore": "\uE5CF",
         "play": "\uE037",
+        "pause": "\uE034",
+        "copy": "\uE14D",
         "star": "\uE838",
         "file": "\uE873",
         "image": "\uE3F4",

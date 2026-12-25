@@ -10,6 +10,8 @@ All notable changes to Kryu are documented here. The format follows
 - Wi-Fi pairing by QR code, as in Android Studio: **Devices › Pair** shows a
   code to scan from the phone's *Wireless debugging* screen; Kryu pairs and
   connects by itself. Pairing by code stays one tab away.
+- A Logcat viewer on the Devices page, beside the ADB console: live, coloured
+  by level, filtered by level, app and text, with pause and copy.
 - An AppImage for Linux distributions without a Kryu package (Arch, Mint,
   older Ubuntu, …), with its own Qt and FFmpeg.
 

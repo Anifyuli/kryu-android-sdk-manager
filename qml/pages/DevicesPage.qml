@@ -10,6 +10,7 @@ Item {
     id: page
 
     property string selSerial: ""
+    property bool logcatTab: false // the console card shows Logcat
 
     function confirmReboot(mode, label) {
         const serial = page.selSerial
@@ -432,415 +433,541 @@ Item {
         }
 
         // ================= Right: selected device =================
-        ColumnLayout {
+        // Too narrow for the screen and the console side by side (a 1024 px
+        // window): the console goes below the screen and the panel scrolls.
+        Flickable {
+            id: rightFlick
+            readonly property bool narrow: width < 820
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 12
-
-            // Nothing selected: centred in the whole panel.
-            Item {
-                visible: page.dev === null
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                ColumnLayout {
-                    anchors.centerIn: parent
-                    width: Math.min(parent.width - 48, 380)
-                    spacing: 10
-                    Rectangle {
-                        Layout.alignment: Qt.AlignHCenter
-                        Layout.preferredWidth: 88
-                        Layout.preferredHeight: 88
-                        radius: 44
-                        color: Theme.secondaryContainer
-                        Text {
-                            anchors.centerIn: parent
-                            text: Theme.iconCodes.phone
-                            font.family: Theme.iconFontFamily
-                            font.pixelSize: 44
-                            color: Theme.textOnSecondaryContainer
-                        }
-                    }
-                    Text {
-                        Layout.alignment: Qt.AlignHCenter
-                        Layout.topMargin: 6
-                        text: adbManager.devices.length > 0 ? qsTr("Select a device") : qsTr("No device connected")
-                        color: Theme.textOnSurface
-                        font.pixelSize: Theme.fontSizeTitle
-                        font.weight: Font.DemiBold
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignHCenter
-                        wrapMode: Text.WordWrap
-                        text: adbManager.devices.length > 0
-                              ? qsTr("Pick one from the list to see its screen, controls and ADB console.")
-                              : qsTr("Plug in a phone with USB debugging on, start an emulator, or use Pair / Connect for wireless debugging.")
-                        color: Theme.textOnSurfaceVariant
-                        font.pixelSize: Theme.fontSizeBody
-                    }
-                }
-            }
-
-            // Header + actions
-            MCard {
-                visible: page.dev !== null
-                Layout.fillWidth: true
-                RowLayout {
-                    Layout.fillWidth: true
-                    spacing: 12
-                    ColumnLayout {
-                        spacing: 2
-                        Layout.fillWidth: true
-                        RowLayout {
-                            spacing: 4
-                            Text {
-                                text: page.dev ? page.dev.name : ""
-                                color: Theme.textOnSurface
-                                font.pixelSize: Theme.fontSizeTitle
-                                font.weight: Font.DemiBold
-                                elide: Text.ElideRight
-                                Layout.maximumWidth: 420
-                            }
-                            MButton {
-                                visible: page.dev !== null && !page.dev.emulator
-                                glyph: Theme.iconCodes.edit
-                                variant: "text"
-                                muted: true
-                                compact: true
-                                horizontalPadding: 6
-                                ToolTip.visible: hovered
-                                ToolTip.text: qsTr("Rename this device")
-                                onClicked: renameDialog.open()
-                            }
-                        }
-                        Text {
-                            text: page.dev ? [page.dev.manufacturer, page.dev.model, page.dev.serial,
-                                              page.dev.width ? page.dev.width + "×" + page.dev.height : "",
-                                              page.dev.density ? page.dev.density + " dpi" : "", page.dev.abi]
-                                             .filter(x => x).join("  ·  ") : ""
-                            color: Theme.textOnSurfaceVariant
-                            font.pixelSize: Theme.fontSizeSmall
-                            elide: Text.ElideRight
-                            Layout.fillWidth: true
-                        }
-                    }
-                    MButton {
-                        text: page.dev && page.dev.saved ? qsTr("Saved") : qsTr("Save")
-                        glyph: Theme.iconCodes.star
-                        variant: "outlined"
-                        onClicked: saveDialog.open()
-                    }
-                    MButton {
-                        visible: page.dev !== null && page.dev.wireless
-                        text: qsTr("Disconnect")
-                        glyph: Theme.iconCodes.linkOff
-                        variant: "outlined"
-                        onClicked: adbManager.disconnectDevice(page.selSerial)
-                    }
-                }
-                // Actions in three labelled rows: what you see, how the
-                // device behaves, one-off tools.
-                GridLayout {
-                    Layout.fillWidth: true
-                    columns: 2
-                    columnSpacing: 16
-                    rowSpacing: 8
-                    ActionLabel { text: qsTr("Screen") }
-                    Flow {
-                        Layout.fillWidth: true
-                        spacing: 8
-                        MButton {
-                            text: adbManager.mirroring === page.selSerial ? qsTr("Stop Screen") : qsTr("Show Screen")
-                            glyph: adbManager.mirroring === page.selSerial ? Theme.iconCodes.stopScreenShare : Theme.iconCodes.screenShare
-                            enabled: page.online
-                            onClicked: adbManager.mirroring === page.selSerial ? adbManager.stopMirror()
-                                                                               : adbManager.startMirror(page.selSerial)
-                        }
-                        // Framed floating window (Kryu's own stream). Plain scrcpy
-                        // draws its own window, which cannot carry a frame.
-                        MButton {
-                            text: qsTr("Pop Out")
-                            glyph: Theme.iconCodes.pip
-                            variant: "tonal"
-                            enabled: page.online && !page.floating
-                            onClicked: page.popOut(page.selSerial)
-                        }
-                        MButton {
-                            visible: adbManager.scrcpyAvailable
-                            text: qsTr("scrcpy (no frame)")
-                            glyph: Theme.iconCodes.openInNew
-                            variant: "tonal"
-                            enabled: page.online
-                            ToolTip.visible: hovered
-                            ToolTip.text: qsTr("scrcpy draws its own window, so it cannot show the device frame")
-                            onClicked: adbManager.launchScrcpy(page.selSerial)
-                        }
-                    }
-                    ActionLabel { text: qsTr("Controls") }
-                    Flow {
-                        Layout.fillWidth: true
-                        spacing: 8
-                        MButton {
-                            text: page.keptAwake ? qsTr("Staying Awake") : qsTr("Keep Awake")
-                            glyph: Theme.iconCodes.brightness
-                            variant: page.keptAwake ? "filled" : "tonal"
-                            enabled: page.online
-                            ToolTip.visible: hovered
-                            ToolTip.text: page.keptAwake
-                                          ? qsTr("The device never sleeps. Click to restore its original sleep settings.")
-                                          : qsTr("Stop the device from sleeping (stays on while powered, longest screen timeout). Your original settings are restored when you turn it off.")
-                            onClicked: adbManager.setKeepAwake(page.selSerial, !page.keptAwake)
-                        }
-                        MButton {
-                            // Streaming: only the phone's own screen goes dark.
-                            // Otherwise: lock it, like its power button.
-                            readonly property bool streamed: !page.selSerial.startsWith("emulator-")
-                                                             && adbManager.mirroring === page.selSerial
-                                                             && adbManager.mirrorMode === "stream"
-                            text: streamed && adbManager.screenOff ? qsTr("Screen Off") : qsTr("Turn Screen Off")
-                            glyph: Theme.iconCodes.mobileOff
-                            variant: streamed && adbManager.screenOff ? "filled" : "tonal"
-                            enabled: page.online
-                            ToolTip.visible: hovered
-                            ToolTip.text: streamed
-                                ? qsTr("Keep mirroring and controlling the phone with its own screen dark (saves battery). Turned back on when mirroring stops.")
-                                : qsTr("Lock the device and turn its screen off, like its power button.")
-                            onClicked: streamed ? adbManager.setScreenOff(!adbManager.screenOff)
-                                                : adbManager.keyEvent(page.selSerial, "KEYCODE_SLEEP")
-                        }
-                        MButton {
-                            visible: adbManager.scrcpyAvailable
-                            text: qsTr("Sound")
-                            glyph: Theme.iconCodes.headset
-                            variant: page.soundOn ? "filled" : "tonal"
-                            enabled: page.online
-                            ToolTip.visible: hovered
-                            ToolTip.text: page.soundOn ? qsTr("Playing the device's sound here. Click to stop.")
-                                                       : qsTr("Play the device's sound on this computer (Android 11 or newer)")
-                            onClicked: adbManager.setAudio(page.selSerial, !page.soundOn)
-                        }
-                    }
-                    ActionLabel { text: qsTr("Tools") }
-                    Flow {
-                        Layout.fillWidth: true
-                        spacing: 8
-                        MButton {
-                            text: qsTr("Screenshot")
-                            glyph: Theme.iconCodes.screenshot
-                            variant: "tonal"
-                            enabled: page.online
-                            onClicked: adbManager.screenshot(page.selSerial)
-                        }
-                        MButton {
-                            text: qsTr("Install APK…")
-                            glyph: Theme.iconCodes.download
-                            variant: "tonal"
-                            enabled: page.online
-                            onClicked: apkDialog.open()
-                        }
-                        MButton {
-                            id: rebootBtn
-                            text: qsTr("Reboot…")
-                            glyph: Theme.iconCodes.power
-                            variant: "tonal"
-                            enabled: page.online
-                            onClicked: rebootMenu.popup(rebootBtn, 0, rebootBtn.height)
-                            Menu {
-                                id: rebootMenu
-                                MenuItem { text: qsTr("Reboot"); onTriggered: page.confirmReboot("", text) }
-                                MenuItem { text: qsTr("Reboot to recovery"); onTriggered: page.confirmReboot("recovery", text) }
-                                MenuItem { text: qsTr("Reboot to bootloader"); onTriggered: page.confirmReboot("bootloader", text) }
-                            }
-                        }
-                    }
-                }
-            }
-
-            RowLayout {
-                visible: page.dev !== null
-                Layout.fillWidth: true
-                Layout.fillHeight: true
+            contentWidth: width
+            contentHeight: rightCol.height
+            interactive: narrow
+            clip: narrow
+            boundsBehavior: Flickable.StopAtBounds
+            ScrollBar.vertical: ScrollBar { policy: rightFlick.narrow ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff }
+            ColumnLayout {
+                id: rightCol
+                width: rightFlick.width - (rightFlick.narrow ? 12 : 0) // room for the scroll bar
+                height: rightFlick.narrow && page.dev !== null ? implicitHeight : rightFlick.height
                 spacing: 12
 
-                // ---------- Screen ----------
-                MCard {
-                    visible: adbManager.mirroring === page.selSerial
-                    Layout.fillWidth: false
-                    Layout.preferredWidth: 360
+                // Nothing selected: centred in the whole panel.
+                Item {
+                    visible: page.dev === null
+                    Layout.fillWidth: true
                     Layout.fillHeight: true
-                    RowLayout {
-                        Layout.fillWidth: true
-                        Text { text: qsTr("Frame"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall }
-                        MComboBox {
+                    ColumnLayout {
+                        anchors.centerIn: parent
+                        width: Math.min(parent.width - 48, 380)
+                        spacing: 10
+                        Rectangle {
+                            Layout.alignment: Qt.AlignHCenter
+                            Layout.preferredWidth: 88
+                            Layout.preferredHeight: 88
+                            radius: 44
+                            color: Theme.secondaryContainer
+                            Text {
+                                anchors.centerIn: parent
+                                text: Theme.iconCodes.phone
+                                font.family: Theme.iconFontFamily
+                                font.pixelSize: 44
+                                color: Theme.textOnSecondaryContainer
+                            }
+                        }
+                        Text {
+                            Layout.alignment: Qt.AlignHCenter
+                            Layout.topMargin: 6
+                            text: adbManager.devices.length > 0 ? qsTr("Select a device") : qsTr("No device connected")
+                            color: Theme.textOnSurface
+                            font.pixelSize: Theme.fontSizeTitle
+                            font.weight: Font.DemiBold
+                        }
+                        Text {
                             Layout.fillWidth: true
-                            Layout.preferredWidth: 1 // don't grow to the longest skin name
-                            Layout.minimumWidth: 0
-                            model: page.frameOptions
-                            textRole: "label"
-                            currentIndex: Math.max(0, page.frameOptions.findIndex(f => f.path === page.frameChoice))
-                            onActivated: index => {
-                                // Save first: frameChoice changing makes pop-outs re-read frameFor().
-                                adbManager.setFrameFor(page.selSerial, page.frameOptions[index].path)
-                                page.frameChoice = page.frameOptions[index].path
-                            }
+                            horizontalAlignment: Text.AlignHCenter
+                            wrapMode: Text.WordWrap
+                            text: adbManager.devices.length > 0
+                                  ? qsTr("Pick one from the list to see its screen, controls and ADB console.")
+                                  : qsTr("Plug in a phone with USB debugging on, start an emulator, or use Pair / Connect for wireless debugging.")
+                            color: Theme.textOnSurfaceVariant
+                            font.pixelSize: Theme.fontSizeBody
                         }
-                    }
-                    FramedScreen {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        visible: !page.floating
-                        serial: page.selSerial
-                        layout: page.frameLayout
-                    }
-                    Item {
-                        visible: page.floating
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        Column {
-                            anchors.centerIn: parent
-                            spacing: 12
-                            Text {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                text: Theme.iconCodes.pip
-                                font.family: Theme.iconFontOutlined // like the pop-out button
-                                font.pixelSize: 40
-                                color: Theme.textOnSurfaceVariant
-                            }
-                            Text {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                text: qsTr("Shown in a floating window")
-                                color: Theme.textOnSurfaceVariant
-                            }
-                            MButton {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                text: qsTr("Bring Back")
-                                variant: "tonal"
-                                onClicked: page.backToKryu(page.selSerial)
-                            }
-                        }
-                    }
-                    RowLayout {
-                        Layout.fillWidth: true
-                        Layout.alignment: Qt.AlignHCenter
-                        NavKeys { Layout.alignment: Qt.AlignVCenter }
-                        Item { Layout.fillWidth: true }
-                        MButton {
-                            glyph: Theme.iconCodes.pip
-                            glyphFamily: Theme.iconFontOutlined
-                            variant: "text"
-                            muted: true
-                            horizontalPadding: 8
-                            enabled: !page.floating
-                            ToolTip.visible: hovered
-                            ToolTip.text: qsTr("Open in a floating window")
-                            onClicked: page.popOut(page.selSerial)
-                        }
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        text: adbManager.mirrorMode === "stream"
-                              ? (adbManager.emulatorStream ? qsTr("Live stream from the emulator")
-                                                           : qsTr("Live stream via scrcpy-server"))
-                              : adbManager.scrcpyAvailable
-                                ? qsTr("Screenshot mode (slow): the stream failed, see Logs")
-                                : qsTr("Screenshot mode (install scrcpy for a smooth stream)")
-                        color: Theme.textOnSurfaceVariant
-                        font.pixelSize: Theme.fontSizeSmall
-                        horizontalAlignment: Text.AlignHCenter
-                        elide: Text.ElideRight
                     }
                 }
 
-                // ---------- Console ----------
+                // Header + actions
                 MCard {
+                    visible: page.dev !== null
                     Layout.fillWidth: true
-                    Layout.fillHeight: true
                     RowLayout {
                         Layout.fillWidth: true
-                        Text {
-                            text: qsTr("ADB console")
-                            color: Theme.textOnSurface
-                            font.pixelSize: 16
-                            font.weight: Font.DemiBold
+                        spacing: 12
+                        ColumnLayout {
+                            spacing: 2
                             Layout.fillWidth: true
+                            RowLayout {
+                                spacing: 4
+                                Text {
+                                    text: page.dev ? page.dev.name : ""
+                                    color: Theme.textOnSurface
+                                    font.pixelSize: Theme.fontSizeTitle
+                                    font.weight: Font.DemiBold
+                                    elide: Text.ElideRight
+                                    Layout.maximumWidth: 420
+                                }
+                                MButton {
+                                    visible: page.dev !== null && !page.dev.emulator
+                                    glyph: Theme.iconCodes.edit
+                                    variant: "text"
+                                    muted: true
+                                    compact: true
+                                    horizontalPadding: 6
+                                    ToolTip.visible: hovered
+                                    ToolTip.text: qsTr("Rename this device")
+                                    onClicked: renameDialog.open()
+                                }
+                            }
+                            Text {
+                                text: page.dev ? [page.dev.manufacturer, page.dev.model, page.dev.serial,
+                                                  page.dev.width ? page.dev.width + "×" + page.dev.height : "",
+                                                  page.dev.density ? page.dev.density + " dpi" : "", page.dev.abi]
+                                                 .filter(x => x).join("  ·  ") : ""
+                                color: Theme.textOnSurfaceVariant
+                                font.pixelSize: Theme.fontSizeSmall
+                                elide: Text.ElideRight
+                                Layout.fillWidth: true
+                            }
                         }
                         MButton {
-                            glyph: Theme.iconCodes.delete
-                            variant: "text"
-                            muted: true
-                            horizontalPadding: 8
-                            enabled: console_.length > 0
-                            ToolTip.visible: hovered
-                            ToolTip.text: qsTr("Clear the output")
-                            onClicked: console_.clear()
+                            text: page.dev && page.dev.saved ? qsTr("Saved") : qsTr("Save")
+                            glyph: Theme.iconCodes.star
+                            variant: "outlined"
+                            onClicked: saveDialog.open()
+                        }
+                        MButton {
+                            visible: page.dev !== null && page.dev.wireless
+                            text: qsTr("Disconnect")
+                            glyph: Theme.iconCodes.linkOff
+                            variant: "outlined"
+                            onClicked: adbManager.disconnectDevice(page.selSerial)
                         }
                     }
-                    // Quick commands: small chips, so the output keeps the room.
-                    Flow {
+                    // Actions in three labelled rows: what you see, how the
+                    // device behaves, one-off tools.
+                    GridLayout {
                         Layout.fillWidth: true
-                        spacing: 6
-                        Repeater {
-                            model: [
-                                { t: qsTr("Packages"), c: "shell pm list packages -3" },
-                                { t: qsTr("Logcat"), c: "logcat -d -t 200" },
-                                { t: qsTr("Battery"), c: "shell dumpsys battery" },
-                                { t: qsTr("Properties"), c: "shell getprop" },
-                                { t: qsTr("Storage"), c: "shell df -h /data" },
-                                { t: qsTr("Wireless (tcpip 5555)"), c: "tcpip 5555" }
-                            ]
-                            delegate: MButton {
-                                required property var modelData
-                                text: modelData.t
-                                compact: true
+                        columns: 2
+                        columnSpacing: 16
+                        rowSpacing: 8
+                        ActionLabel { text: qsTr("Screen") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 8
+                            MButton {
+                                text: adbManager.mirroring === page.selSerial ? qsTr("Stop Screen") : qsTr("Show Screen")
+                                glyph: adbManager.mirroring === page.selSerial ? Theme.iconCodes.stopScreenShare : Theme.iconCodes.screenShare
+                                enabled: page.online
+                                onClicked: adbManager.mirroring === page.selSerial ? adbManager.stopMirror()
+                                                                                   : adbManager.startMirror(page.selSerial)
+                            }
+                            // Framed floating window (Kryu's own stream). Plain scrcpy
+                            // draws its own window, which cannot carry a frame.
+                            MButton {
+                                text: qsTr("Pop Out")
+                                glyph: Theme.iconCodes.pip
                                 variant: "tonal"
+                                enabled: page.online && !page.floating
+                                onClicked: page.popOut(page.selSerial)
+                            }
+                            MButton {
+                                visible: adbManager.scrcpyAvailable
+                                text: qsTr("scrcpy (no frame)")
+                                glyph: Theme.iconCodes.openInNew
+                                variant: "tonal"
+                                enabled: page.online
                                 ToolTip.visible: hovered
-                                ToolTip.text: "adb " + modelData.c
-                                enabled: page.online && !adbManager.commandRunning
-                                onClicked: adbManager.runCommand(page.selSerial, modelData.c)
+                                ToolTip.text: qsTr("scrcpy draws its own window, so it cannot show the device frame")
+                                onClicked: adbManager.launchScrcpy(page.selSerial)
+                            }
+                        }
+                        ActionLabel { text: qsTr("Controls") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 8
+                            MButton {
+                                text: page.keptAwake ? qsTr("Staying Awake") : qsTr("Keep Awake")
+                                glyph: Theme.iconCodes.brightness
+                                variant: page.keptAwake ? "filled" : "tonal"
+                                enabled: page.online
+                                ToolTip.visible: hovered
+                                ToolTip.text: page.keptAwake
+                                              ? qsTr("The device never sleeps. Click to restore its original sleep settings.")
+                                              : qsTr("Stop the device from sleeping (stays on while powered, longest screen timeout). Your original settings are restored when you turn it off.")
+                                onClicked: adbManager.setKeepAwake(page.selSerial, !page.keptAwake)
+                            }
+                            MButton {
+                                // Streaming: only the phone's own screen goes dark.
+                                // Otherwise: lock it, like its power button.
+                                readonly property bool streamed: !page.selSerial.startsWith("emulator-")
+                                                                 && adbManager.mirroring === page.selSerial
+                                                                 && adbManager.mirrorMode === "stream"
+                                text: streamed && adbManager.screenOff ? qsTr("Screen Off") : qsTr("Turn Screen Off")
+                                glyph: Theme.iconCodes.mobileOff
+                                variant: streamed && adbManager.screenOff ? "filled" : "tonal"
+                                enabled: page.online
+                                ToolTip.visible: hovered
+                                ToolTip.text: streamed
+                                    ? qsTr("Keep mirroring and controlling the phone with its own screen dark (saves battery). Turned back on when mirroring stops.")
+                                    : qsTr("Lock the device and turn its screen off, like its power button.")
+                                onClicked: streamed ? adbManager.setScreenOff(!adbManager.screenOff)
+                                                    : adbManager.keyEvent(page.selSerial, "KEYCODE_SLEEP")
+                            }
+                            MButton {
+                                visible: adbManager.scrcpyAvailable
+                                text: qsTr("Sound")
+                                glyph: Theme.iconCodes.headset
+                                variant: page.soundOn ? "filled" : "tonal"
+                                enabled: page.online
+                                ToolTip.visible: hovered
+                                ToolTip.text: page.soundOn ? qsTr("Playing the device's sound here. Click to stop.")
+                                                           : qsTr("Play the device's sound on this computer (Android 11 or newer)")
+                                onClicked: adbManager.setAudio(page.selSerial, !page.soundOn)
+                            }
+                        }
+                        ActionLabel { text: qsTr("Tools") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 8
+                            MButton {
+                                text: qsTr("Screenshot")
+                                glyph: Theme.iconCodes.screenshot
+                                variant: "tonal"
+                                enabled: page.online
+                                onClicked: adbManager.screenshot(page.selSerial)
+                            }
+                            MButton {
+                                text: qsTr("Install APK…")
+                                glyph: Theme.iconCodes.download
+                                variant: "tonal"
+                                enabled: page.online
+                                onClicked: apkDialog.open()
+                            }
+                            MButton {
+                                id: rebootBtn
+                                text: qsTr("Reboot…")
+                                glyph: Theme.iconCodes.power
+                                variant: "tonal"
+                                enabled: page.online
+                                onClicked: rebootMenu.popup(rebootBtn, 0, rebootBtn.height)
+                                Menu {
+                                    id: rebootMenu
+                                    MenuItem { text: qsTr("Reboot"); onTriggered: page.confirmReboot("", text) }
+                                    MenuItem { text: qsTr("Reboot to recovery"); onTriggered: page.confirmReboot("recovery", text) }
+                                    MenuItem { text: qsTr("Reboot to bootloader"); onTriggered: page.confirmReboot("bootloader", text) }
+                                }
                             }
                         }
                     }
-                    ScrollView {
-                        id: consoleView
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        clip: true
-                        background: Rectangle { color: Theme.surface; radius: Theme.radiusSmall }
-                        TextArea {
-                            id: console_
-                            readOnly: true
-                            selectByMouse: true
-                            placeholderText: qsTr("Pick a quick command or type one below; its output shows here.")
-                            placeholderTextColor: Theme.textOnSurfaceVariant
-                            wrapMode: TextEdit.WrapAnywhere
-                            textFormat: TextEdit.RichText
-                            font.family: Theme.monoFamily
+                }
+
+                GridLayout {
+                    visible: page.dev !== null
+                    columns: rightFlick.narrow ? 1 : 2
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    rowSpacing: 12
+                    columnSpacing: 12
+
+                    // ---------- Screen ----------
+                    MCard {
+                        visible: adbManager.mirroring === page.selSerial
+                        Layout.fillWidth: rightFlick.narrow
+                        Layout.preferredWidth: 360
+                        Layout.fillHeight: !rightFlick.narrow
+                        Layout.preferredHeight: rightFlick.narrow ? 560 : -1
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Text { text: qsTr("Frame"); color: Theme.textOnSurfaceVariant; font.pixelSize: Theme.fontSizeSmall }
+                            MComboBox {
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 1 // don't grow to the longest skin name
+                                Layout.minimumWidth: 0
+                                model: page.frameOptions
+                                textRole: "label"
+                                currentIndex: Math.max(0, page.frameOptions.findIndex(f => f.path === page.frameChoice))
+                                onActivated: index => {
+                                    // Save first: frameChoice changing makes pop-outs re-read frameFor().
+                                    adbManager.setFrameFor(page.selSerial, page.frameOptions[index].path)
+                                    page.frameChoice = page.frameOptions[index].path
+                                }
+                            }
+                        }
+                        FramedScreen {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            visible: !page.floating
+                            serial: page.selSerial
+                            layout: page.frameLayout
+                        }
+                        Item {
+                            visible: page.floating
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            Column {
+                                anchors.centerIn: parent
+                                spacing: 12
+                                Text {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    text: Theme.iconCodes.pip
+                                    font.family: Theme.iconFontOutlined // like the pop-out button
+                                    font.pixelSize: 40
+                                    color: Theme.textOnSurfaceVariant
+                                }
+                                Text {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    text: qsTr("Shown in a floating window")
+                                    color: Theme.textOnSurfaceVariant
+                                }
+                                MButton {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    text: qsTr("Bring Back")
+                                    variant: "tonal"
+                                    onClicked: page.backToKryu(page.selSerial)
+                                }
+                            }
+                        }
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Layout.alignment: Qt.AlignHCenter
+                            NavKeys { Layout.alignment: Qt.AlignVCenter }
+                            Item { Layout.fillWidth: true }
+                            MButton {
+                                glyph: Theme.iconCodes.pip
+                                glyphFamily: Theme.iconFontOutlined
+                                variant: "text"
+                                muted: true
+                                horizontalPadding: 8
+                                enabled: !page.floating
+                                ToolTip.visible: hovered
+                                ToolTip.text: qsTr("Open in a floating window")
+                                onClicked: page.popOut(page.selSerial)
+                            }
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            text: adbManager.mirrorMode === "stream"
+                                  ? (adbManager.emulatorStream ? qsTr("Live stream from the emulator")
+                                                               : qsTr("Live stream via scrcpy-server"))
+                                  : adbManager.scrcpyAvailable
+                                    ? qsTr("Screenshot mode (slow): the stream failed, see Logs")
+                                    : qsTr("Screenshot mode (install scrcpy for a smooth stream)")
+                            color: Theme.textOnSurfaceVariant
                             font.pixelSize: Theme.fontSizeSmall
-                            color: Theme.textOnSurface
-                            background: null
+                            horizontalAlignment: Text.AlignHCenter
+                            elide: Text.ElideRight
                         }
                     }
-                    RowLayout {
+
+                    // ---------- Console ----------
+                    MCard {
                         Layout.fillWidth: true
-                        spacing: 8
-                        Text { text: "adb"; font.family: Theme.monoFamily; color: Theme.textOnSurfaceVariant }
-                        MTextField {
-                            id: cmdField
-                            placeholderText: qsTr("shell ls /sdcard   ·   install app.apk   ·   logcat -d")
-                            font.family: Theme.monoFamily
+                        Layout.fillHeight: true
+                        Layout.minimumHeight: rightFlick.narrow ? 460 : 0
+                        RowLayout {
                             Layout.fillWidth: true
-                            onAccepted: runBtn.clicked()
+                            MSegmented {
+                                options: [qsTr("ADB console"), qsTr("Logcat")]
+                                currentIndex: page.logcatTab ? 1 : 0
+                                onActivated: index => page.logcatTab = index === 1
+                            }
+                            Item { Layout.fillWidth: true }
+                            MButton {
+                                visible: page.logcatTab
+                                glyph: logcatModel.paused ? Theme.iconCodes.play : Theme.iconCodes.pause
+                                variant: "text"
+                                muted: true
+                                horizontalPadding: 8
+                                Layout.preferredWidth: implicitHeight // square: the card can be narrow
+                                ToolTip.visible: hovered
+                                ToolTip.text: logcatModel.paused ? qsTr("Resume") : qsTr("Pause")
+                                onClicked: logcatModel.paused = !logcatModel.paused
+                            }
+                            MButton {
+                                visible: page.logcatTab
+                                glyph: Theme.iconCodes.copy
+                                glyphFamily: Theme.iconFontOutlined
+                                variant: "text"
+                                muted: true
+                                horizontalPadding: 8
+                                Layout.preferredWidth: implicitHeight // square: the card can be narrow
+                                enabled: logcatView.count > 0
+                                ToolTip.visible: hovered
+                                ToolTip.text: qsTr("Copy the lines shown")
+                                onClicked: logcatModel.copy()
+                            }
+                            MButton {
+                                glyph: Theme.iconCodes.delete
+                                variant: "text"
+                                muted: true
+                                horizontalPadding: 8
+                                Layout.preferredWidth: implicitHeight // square: the card can be narrow
+                                enabled: page.logcatTab ? logcatModel.total > 0 : console_.length > 0
+                                ToolTip.visible: hovered
+                                ToolTip.text: page.logcatTab ? qsTr("Clear the list (the device keeps its log)") : qsTr("Clear the output")
+                                onClicked: page.logcatTab ? logcatModel.clear() : console_.clear()
+                            }
                         }
-                        MButton {
-                            id: runBtn
-                            text: adbManager.commandRunning ? qsTr("Stop") : qsTr("Run")
-                            glyph: adbManager.commandRunning ? Theme.iconCodes.stop : Theme.iconCodes.play
-                            enabled: adbManager.adbAvailable
-                            onClicked: {
-                                if (adbManager.commandRunning) { adbManager.cancelCommand(); return }
-                                if (cmdField.text.trim() === "") return
-                                adbManager.runCommand(page.selSerial, cmdField.text)
-                                cmdField.text = ""
+
+                        // ---- Logcat ----
+                        Binding { target: logcatModel; property: "serial"; value: page.selSerial }
+                        Binding { target: logcatModel; property: "active"; value: page.logcatTab && page.online && page.visible }
+                        RowLayout {
+                            visible: page.logcatTab
+                            Layout.fillWidth: true
+                            spacing: 8
+                            MComboBox {
+                                model: [qsTr("Verbose"), qsTr("Debug"), qsTr("Info"), qsTr("Warning"), qsTr("Error")]
+                                currentIndex: logcatModel.minLevel
+                                onActivated: index => logcatModel.minLevel = index
+                                Layout.preferredWidth: 130
+                            }
+                            MTextField {
+                                placeholderText: qsTr("App package (all apps)")
+                                font.family: Theme.monoFamily
+                                onEditingFinished: logcatModel.package = text
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 1 // share the row, don't grow to the placeholder
+                                Layout.minimumWidth: 0
+                            }
+                            MTextField {
+                                placeholderText: qsTr("Search tag or message")
+                                onTextChanged: logcatModel.search = text
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 1 // share the row, don't grow to the placeholder
+                                Layout.minimumWidth: 0
+                            }
+                        }
+                        Rectangle {
+                            visible: page.logcatTab
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            color: Theme.surface
+                            radius: Theme.radiusSmall
+                            ListView {
+                                id: logcatView
+                                anchors.fill: parent
+                                anchors.margins: 6
+                                clip: true
+                                model: logcatModel
+                                reuseItems: true
+                                boundsBehavior: Flickable.StopAtBounds
+                                // Follows new lines while at the bottom; scrolled up, it stays put.
+                                property bool follow: true
+                                onMovementEnded: follow = atYEnd
+                                onCountChanged: if (follow) Qt.callLater(positionViewAtEnd)
+                                ScrollBar.vertical: ScrollBar { }
+                                delegate: Text {
+                                    required property string time
+                                    required property int pid
+                                    required property string level
+                                    required property string tag
+                                    required property string message
+                                    width: ListView.view.width - 12
+                                    text: time.slice(6) + "  " + pid + "  " + level + "  " + tag + ": " + message
+                                    font.family: Theme.monoFamily
+                                    font.pixelSize: Theme.fontSizeSmall
+                                    wrapMode: Text.WrapAnywhere
+                                    textFormat: Text.PlainText
+                                    color: level === "E" || level === "F" ? Theme.error
+                                         : level === "W" ? Theme.warning
+                                         : level === "I" ? Theme.textOnSurface : Theme.textOnSurfaceVariant
+                                }
+                                Text {
+                                    anchors.centerIn: parent
+                                    visible: logcatView.count === 0
+                                    width: parent.width - 32
+                                    horizontalAlignment: Text.AlignHCenter
+                                    wrapMode: Text.WordWrap
+                                    color: Theme.textOnSurfaceVariant
+                                    text: !page.online ? qsTr("The device is offline.")
+                                        : logcatModel.total > 0 ? qsTr("No line matches the filters.")
+                                        : qsTr("Waiting for log lines…")
+                                }
+                            }
+                        }
+
+                        // ---- ADB console ----
+                        // Quick commands: small chips, so the output keeps the room.
+                        Flow {
+                            visible: !page.logcatTab
+                            Layout.fillWidth: true
+                            spacing: 6
+                            Repeater {
+                                model: [
+                                    { t: qsTr("Packages"), c: "shell pm list packages -3" },
+                                    { t: qsTr("Logcat"), c: "logcat -d -t 200" },
+                                    { t: qsTr("Battery"), c: "shell dumpsys battery" },
+                                    { t: qsTr("Properties"), c: "shell getprop" },
+                                    { t: qsTr("Storage"), c: "shell df -h /data" },
+                                    { t: qsTr("Wireless (tcpip 5555)"), c: "tcpip 5555" }
+                                ]
+                                delegate: MButton {
+                                    required property var modelData
+                                    text: modelData.t
+                                    compact: true
+                                    variant: "tonal"
+                                    ToolTip.visible: hovered
+                                    ToolTip.text: "adb " + modelData.c
+                                    enabled: page.online && !adbManager.commandRunning
+                                    onClicked: adbManager.runCommand(page.selSerial, modelData.c)
+                                }
+                            }
+                        }
+                        ScrollView {
+                            id: consoleView
+                            visible: !page.logcatTab
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            clip: true
+                            background: Rectangle { color: Theme.surface; radius: Theme.radiusSmall }
+                            TextArea {
+                                id: console_
+                                readOnly: true
+                                selectByMouse: true
+                                placeholderText: qsTr("Pick a quick command or type one below; its output shows here.")
+                                placeholderTextColor: Theme.textOnSurfaceVariant
+                                wrapMode: TextEdit.WrapAnywhere
+                                textFormat: TextEdit.RichText
+                                font.family: Theme.monoFamily
+                                font.pixelSize: Theme.fontSizeSmall
+                                color: Theme.textOnSurface
+                                background: null
+                            }
+                        }
+                        RowLayout {
+                            visible: !page.logcatTab
+                            Layout.fillWidth: true
+                            spacing: 8
+                            Text { text: "adb"; font.family: Theme.monoFamily; color: Theme.textOnSurfaceVariant }
+                            MTextField {
+                                id: cmdField
+                                placeholderText: qsTr("shell ls /sdcard   ·   install app.apk   ·   logcat -d")
+                                font.family: Theme.monoFamily
+                                Layout.fillWidth: true
+                                onAccepted: runBtn.clicked()
+                            }
+                            MButton {
+                                id: runBtn
+                                text: adbManager.commandRunning ? qsTr("Stop") : qsTr("Run")
+                                glyph: adbManager.commandRunning ? Theme.iconCodes.stop : Theme.iconCodes.play
+                                enabled: adbManager.adbAvailable
+                                onClicked: {
+                                    if (adbManager.commandRunning) { adbManager.cancelCommand(); return }
+                                    if (cmdField.text.trim() === "") return
+                                    adbManager.runCommand(page.selSerial, cmdField.text)
+                                    cmdField.text = ""
+                                }
                             }
                         }
                     }
