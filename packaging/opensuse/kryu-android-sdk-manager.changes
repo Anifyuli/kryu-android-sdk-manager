@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec 25 02:30:36 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 0.9.0:
+  * Downloads in the background: closing Kryu mid-download keeps it working in the tray, then it quits
+  * Install, update and remove join a queue instead of waiting; notifications at start, 50%, 90% and done
+  * Command-line tools download shows real progress and no longer needs unzip
+  * NixOS: errors now point to programs.nix-ld.enable when the SDK's programs can't start
+  * Fixed: the emulator start animation kept spinning after a quick boot or when the emulator was closed
+
+-------------------------------------------------------------------
 Fri Dec 25 00:42:16 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 0.8.0:

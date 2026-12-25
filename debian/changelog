@@ -1,3 +1,13 @@
+kryu-android-sdk-manager (0.9.0-1) unstable; urgency=medium
+
+  * Downloads in the background: closing Kryu mid-download keeps it working in the tray, then it quits.
+  * Install, update and remove join a queue instead of waiting; notifications at start, 50%, 90% and done.
+  * Command-line tools download shows real progress and no longer needs unzip.
+  * NixOS: errors now point to programs.nix-ld.enable when the SDK's programs can't start.
+  * Fixed: the emulator start animation kept spinning after a quick boot or when the emulator was closed.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Fri, 25 Dec 2026 09:30:36 +0700
+
 kryu-android-sdk-manager (0.8.0-1) unstable; urgency=medium
 
   * Wi-Fi pairing by QR code, as in Android Studio (Devices > Pair).

@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.8.0
+Version:        0.9.0
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -76,6 +76,13 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/icons/hicolor/scalable/apps/%{name}-device.svg
 
 %changelog
+* Fri Dec 25 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.9.0-1
+- Downloads in the background: closing Kryu mid-download keeps it working in the tray, then it quits
+- Install, update and remove join a queue instead of waiting; notifications at start, 50%, 90% and done
+- Command-line tools download shows real progress and no longer needs unzip
+- NixOS: errors now point to programs.nix-ld.enable when the SDK's programs can't start
+- Fixed: the emulator start animation kept spinning after a quick boot or when the emulator was closed
+
 * Fri Dec 25 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.8.0-1
 - Wi-Fi pairing by QR code, as in Android Studio (Devices > Pair)
 - Logcat viewer on the Devices page: live, filtered by level, app and text

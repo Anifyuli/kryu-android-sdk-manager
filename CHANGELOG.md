@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-25
+
+Downloads that keep going in the background, with a queue and desktop
+notifications, plus fixes for the command-line tools download and NixOS.
+
 ### Added
 - Downloads in the background: closing Kryu while it downloads or installs
   SDK packages or tools only hides it. Its tray icon shows the progress and
@@ -413,6 +418,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.9.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.9.0
 [0.8.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.8.0
 [0.7.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.7.0
 [0.6.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.6.1
