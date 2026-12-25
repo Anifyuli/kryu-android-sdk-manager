@@ -1,23 +1,19 @@
-{
-  lib,
-  stdenv,
-  cmake,
-  ninja,
-  pkg-config,
-  qt6,
-  ffmpeg,
-  withFfmpeg ? true,
+{ lib
+, stdenv
+, cmake
+, ninja
+, pkg-config
+, qt6
+, ffmpeg
+, withFfmpeg ? true
   # Declarative build (NixOS / nix-darwin / home-manager module): compiled
   # with KRYU_NIX_MANAGED, so Kryu offers no imperative installers and does
   # not edit shell profiles — the Nix configuration owns tools and env.
-  managedByNix ? false,
-  ...
-}:
-
-stdenv.mkDerivation {
+, managedByNix ? false
+, ...
+}: stdenv.mkDerivation {
   pname = "kryu-android-sdk-manager";
   version = lib.fileContents ../../VERSION;
-  # Hash-stable source: packaging/CI/docs-only changes must not rebuild Kryu.
   src = lib.cleanSourceWith {
     src = ../../.;
     filter =
@@ -56,16 +52,16 @@ stdenv.mkDerivation {
     cmake
     ninja
     pkg-config
-    qt6.qttools # lrelease for the bundled translations
+    qt6.qttools
     qt6.wrapQtAppsHook
   ];
 
   buildInputs = [
     qt6.qtbase
-    qt6.qtdeclarative # Qt Quick and Quick Controls 2 (the Material style)
+    qt6.qtdeclarative
     qt6.qtsvg
   ]
-  ++ lib.optional withFfmpeg ffmpeg # libavcodec/libswscale for screen mirroring
+  ++ lib.optional withFfmpeg ffmpeg
   ++ lib.optional stdenv.hostPlatform.isLinux qt6.qtwayland;
 
   cmakeFlags = lib.optional managedByNix "-DKRYU_NIX_MANAGED=ON";

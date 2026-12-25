@@ -1,11 +1,37 @@
-flake: { lib, pkgs, ... }:
+{ self, placement }:
+{ config, lib, pkgs, ... }: let
+  cfg = config.programs.kryu-android-sdk-manager;
+
+  envFlags = lib.concatStringsSep " " (
+    lib.optional (cfg.sdkPath != null) "--set ANDROID_HOME ${lib.escapeShellArg cfg.sdkPath}"
+    ++ lib.optional (cfg.javaHome != null) "--set JAVA_HOME ${lib.escapeShellArg cfg.javaHome}"
+    ++ lib.optional (cfg.toolsSource != null) "--set KRYU_TOOLS_SOURCE ${lib.escapeShellArg cfg.toolsSource}"
+  );
+
+  wrapFlags = lib.concatStringsSep " " (
+    [ envFlags ]
+    ++ [
+      "--prefix PATH : ${lib.makeBinPath (cfg.tools ++ lib.optional cfg.scrcpy.enable pkgs.scrcpy ++ [ pkgs.android-tools ])}"
+    ]
+  );
+
+  kryuPackage = pkgs.symlinkJoin {
+    name = "kryu-android-sdk-manager-wrapped";
+    paths = [ cfg.package ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/kryu-android-sdk-manager ${wrapFlags}
+      wrapProgram $out/bin/kryu ${wrapFlags}
+    '';
+  };
+in
 {
   options.programs.kryu-android-sdk-manager = {
     enable = lib.mkEnableOption "Kryu, the Android SDK manager without Android Studio";
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = flake.packages.${pkgs.stdenv.hostPlatform.system}.kryu-android-sdk-manager-managed;
+      default = self.packages.${pkgs.stdenv.hostPlatform.system}.kryu-android-sdk-manager-managed;
       description = ''
         The Kryu package to install. Defaults to the declarative build from
         this flake (compiled with KRYU_NIX_MANAGED); override with the regular
@@ -17,7 +43,7 @@ flake: { lib, pkgs, ... }:
       type = lib.types.listOf lib.types.package;
       default = [ ];
       example = lib.literalExpression "with pkgs; [ jdk21 nodejs ]";
-      description = "Toolchains Kryu expects (JDK, Node, Gradle, …) installed declaratively alongside Kryu.";
+      description = "Toolchains Kryu expects (JDK, Node, Gradle, …), exposed on Kryu's wrapped PATH rather than installed system-wide.";
     };
 
     toolsSource = lib.mkOption {
@@ -52,7 +78,9 @@ flake: { lib, pkgs, ... }:
     scrcpy.enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Install scrcpy for smooth screen mirroring; without it Kryu falls back to screenshots.";
+      description = "Expose scrcpy on Kryu's wrapped PATH for smooth screen mirroring; without it Kryu falls back to screenshots.";
     };
   };
+
+  config = lib.mkIf cfg.enable (placement kryuPackage);
 }
