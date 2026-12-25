@@ -18,6 +18,9 @@ All notable changes to Kryu are documented here. The format follows
 ### Fixed
 - A pop-out whose device went away (e.g. a Wi-Fi connection dropping) left
   "ReferenceError: page is not defined" in the log.
+- In a narrow window (1024 px) the console card beside the device screen got
+  almost no room and was cut off; it now goes below the screen, and the
+  panel scrolls.
 
 ### Changed
 - Windows packages are much smaller: FFmpeg is built with only the H.264
