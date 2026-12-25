@@ -7,25 +7,28 @@
     ++ lib.optional (cfg.toolsSource != null) "--set KRYU_TOOLS_SOURCE ${lib.escapeShellArg cfg.toolsSource}"
   );
 
-  # Wrapper-local environment: the variables exist only in Kryu's process
-  # (and its child tools), never in the user's shell session.
-  kryuPackage =
-    if envFlags == "" then
-      cfg.package
-    else
-      pkgs.symlinkJoin {
-        name = "kryu-android-sdk-manager-wrapped";
-        paths = [ cfg.package ];
-        postBuild = ''
-          ${pkgs.makeWrapper}/bin/wrapProgram $out/bin/kryu-android-sdk-manager ${envFlags}
-          ${pkgs.makeWrapper}/bin/wrapProgram $out/bin/kryu ${envFlags}
-        '';
-      };
+  # Tools (and scrcpy) live on Kryu's wrapped PATH only, not system-wide.
+  # android-tools (adb/fastboot) rides along the same way, so every module
+  # flavour gets a working adb without programs.adb.
+  wrapFlags = lib.concatStringsSep " " (
+    [ envFlags ]
+    ++ [
+      "--prefix PATH : ${lib.makeBinPath (cfg.tools ++ lib.optional cfg.scrcpy.enable pkgs.scrcpy ++ [ pkgs.android-tools ])}"
+    ]
+  );
+
+  # Wrapper-local environment: the variables (and tool PATH) exist only in
+  # Kryu's process (and its child tools), never in the user's shell session.
+  kryuPackage = pkgs.symlinkJoin {
+    name = "kryu-android-sdk-manager-wrapped";
+    paths = [ cfg.package ];
+    postBuild = ''
+      ${pkgs.makeWrapper}/bin/wrapProgram $out/bin/kryu-android-sdk-manager ${wrapFlags}
+      ${pkgs.makeWrapper}/bin/wrapProgram $out/bin/kryu ${wrapFlags}
+    '';
+  };
 in {
   config = lib.mkIf cfg.enable {
-    home.packages =
-      [ kryuPackage ]
-      ++ cfg.tools
-      ++ lib.optional cfg.scrcpy.enable pkgs.scrcpy;
+    home.packages = [ kryuPackage ];
   };
 }

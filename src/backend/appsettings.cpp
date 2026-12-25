@@ -237,6 +237,16 @@ void AppSettings::load()
     // Before this setting, a Java Home in Settings was the Java Kryu meant.
     m_javaSource = settings.value(QStringLiteral("javaSource"),
                                   m_javaHome.isEmpty() ? QStringLiteral("system") : QStringLiteral("custom")).toString();
+    // A stored "custom" Java Home that no longer exists (e.g. an old Nix
+    // store path) must not shadow detection at startup.
+#ifdef Q_OS_WIN
+    const QString javaExe = QStringLiteral("/bin/java.exe");
+#else
+    const QString javaExe = QStringLiteral("/bin/java");
+#endif
+    if (m_javaSource == QLatin1String("custom")
+        && !QFileInfo::exists(QDir::cleanPath(m_javaHome.trimmed()) + javaExe))
+        m_javaSource = QStringLiteral("system");
     m_channel = qBound(0, settings.value(QStringLiteral("channel"), 0).toInt(), 3);
     const QString accent = settings.value(QStringLiteral("accent")).toString();
     m_accent = QColor::isValidColorName(accent) ? QColor(accent).name() : QString();

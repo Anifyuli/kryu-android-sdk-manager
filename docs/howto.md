@@ -44,7 +44,8 @@ The flake has two builds of Kryu:
   **Environment › Apply** writes the shell profiles.
 - **Declarative** (the modules below): Kryu is compiled with
   `KRYU_NIX_MANAGED`. It offers no imperative installers and does not edit
-  shell profiles — tools and adb belong to your Nix configuration. The
+  shell profiles — tools and adb belong to your Nix configuration (tools are
+  exposed on Kryu's wrapped PATH only, not installed system-wide). The
   module wraps Kryu's binaries instead of touching your session: `sdkPath`
   and `javaHome` are passed as `ANDROID_HOME`/`JAVA_HOME` to Kryu's process
   only, so your shell environment stays clean (set those variables in your
@@ -57,7 +58,7 @@ NixOS (`nixosModules.kryu-android-sdk-manager`):
   imports = [ inputs.kryu-android-sdk-manager.nixosModules.kryu-android-sdk-manager ];
   programs.kryu-android-sdk-manager = {
     enable = true;
-    tools = with pkgs; [ jdk21 nodejs gradle ];  # installed declaratively
+    tools = with pkgs; [ jdk21 nodejs gradle ];  # on Kryu's wrapper PATH, not system-wide
     sdkPath = "/home/you/Android/Sdk";  # optional; Kryu detects it otherwise
     javaHome = "/path/to/jdk";  # optional; falls back to Kryu's Java detection
   };

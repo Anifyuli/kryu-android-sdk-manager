@@ -17,7 +17,40 @@
 stdenv.mkDerivation {
   pname = "kryu-android-sdk-manager";
   version = lib.fileContents ../../VERSION;
-  src = lib.cleanSource ../../.;
+  # Hash-stable source: packaging/CI/docs-only changes must not rebuild Kryu.
+  src = lib.cleanSourceWith {
+    src = ../../.;
+    filter =
+      path: type:
+      let
+        rel = lib.removePrefix (toString ../../.) (toString path);
+      in
+      !(
+        lib.hasPrefix "/packaging" rel
+        || lib.hasSuffix ".nix" rel
+        || rel == "/flake.lock"
+        || (
+          type == "directory"
+          && builtins.elem rel [
+            "/.github"
+            "/.copr"
+            "/debian"
+            "/docs"
+            "/scripts"
+            "/build"
+            "/dist"
+            "/CMakeFiles"
+          ]
+        )
+        || builtins.elem rel [
+          "/kryu-android-sdk-manager.spec"
+          "/CMakeCache.txt"
+          "/cmake_install.cmake"
+          "/compile_commands.json"
+          "/README.md"
+        ]
+      );
+  };
 
   nativeBuildInputs = [
     cmake
