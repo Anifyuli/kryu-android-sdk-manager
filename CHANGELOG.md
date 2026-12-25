@@ -6,6 +6,17 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Extended controls from a popped-out device window too (More › Extended
+  controls…), in a window of their own next to it.
+- A map in Extended controls › Location: click to pick the point, drag and
+  zoom. Its tiles come from OpenStreetMap, fetched only while that section is
+  open and cached on disk.
+
+### Changed
+- Extended controls: the selected section is marked in the accent colour,
+  with a gap between sections, and its icons line up with the title.
+
 ## [1.1.1] - 2026-12-25
 
 An SDK cleaner that finds system images no emulator uses and older

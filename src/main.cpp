@@ -11,7 +11,10 @@
 #include <QFontDatabase>
 #include <QGuiApplication>
 #include <QIcon>
+#include <QNetworkAccessManager>
+#include <QNetworkDiskCache>
 #include <QQmlApplicationEngine>
+#include <QQmlNetworkAccessManagerFactory>
 #include <QQmlContext>
 #include <QPalette>
 #include <QQuickStyle>
@@ -37,6 +40,39 @@
 #include "backend/logcatmodel.h"
 
 #include <QtGui/qtguiglobal.h>
+
+namespace {
+// Network for QML (the map tiles in Extended controls): a User-Agent that
+// names Kryu and a disk cache, as OpenStreetMap's tile usage policy asks.
+// create() runs on QML loader threads: each call makes its own manager.
+class KryuNetworkManager : public QNetworkAccessManager
+{
+public:
+    using QNetworkAccessManager::QNetworkAccessManager;
+protected:
+    QNetworkReply *createRequest(Operation op, const QNetworkRequest &original, QIODevice *data) override
+    {
+        QNetworkRequest req(original);
+        req.setHeader(QNetworkRequest::UserAgentHeader,
+                      QStringLiteral("Kryu/" KRYU_VERSION " (+https://github.com/Anifyuli/kryu-android-sdk-manager)"));
+        req.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::PreferCache);
+        return QNetworkAccessManager::createRequest(op, req, data);
+    }
+};
+class KryuNetworkFactory : public QQmlNetworkAccessManagerFactory
+{
+public:
+    QNetworkAccessManager *create(QObject *parent) override
+    {
+        auto *nam = new KryuNetworkManager(parent);
+        auto *cache = new QNetworkDiskCache(nam);
+        cache->setCacheDirectory(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/network"));
+        cache->setMaximumCacheSize(200 * 1024 * 1024);
+        nam->setCache(cache);
+        return nam;
+    }
+};
+} // namespace
 #if QT_CONFIG(opengl) // not in Qt for Windows on Arm
 #include <QOpenGLContext>
 #include <QOpenGLFunctions>
@@ -277,7 +313,9 @@ int main(int argc, char *argv[])
     mcpServer.syncFromSettings();
     Updater updater; // before the engine: QML bindings outlive it otherwise
 
+    KryuNetworkFactory networkFactory; // before the engine, so it outlives it
     QQmlApplicationEngine engine;
+    engine.setNetworkAccessManagerFactory(&networkFactory);
     engine.addImageProvider(QStringLiteral("adbscreen"), adbScreens);
     QQmlContext *context = engine.rootContext();
     context->setContextProperty(QStringLiteral("appSettings"), &settings);

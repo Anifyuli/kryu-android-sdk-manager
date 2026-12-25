@@ -1670,6 +1670,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Extended controls</source>
+        <translation>扩展控制</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Minimize</source>
         <translation>最小化</translation>
     </message>
@@ -1753,6 +1758,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Keep screen awake</source>
         <translation>保持屏幕常亮</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Extended controls…</source>
+        <translation>扩展控制…</translation>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
@@ -2463,8 +2473,8 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/components/EmulatorControls.qml"/>
-        <source>Latitude and longitude in degrees, as a map app copies them. Apps that ask for the location get this one.</source>
-        <translation>以度为单位的纬度和经度，与地图应用复制的格式相同。请求位置的应用会得到这个位置。</translation>
+        <source>Click the map, or type the latitude and longitude in degrees as a map app copies them, then Set. Apps that ask for the location get this one.</source>
+        <translation>点击地图，或按地图应用复制的格式输入以度为单位的纬度和经度，然后点设置。请求位置的应用会得到这个位置。</translation>
     </message>
     <message>
         <location filename="../qml/components/EmulatorControls.qml"/>

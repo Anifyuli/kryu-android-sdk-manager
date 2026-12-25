@@ -11,6 +11,9 @@ Rectangle {
     property string subtitle: ""
     property string glyph: ""
     property bool selected: false
+    // Selected in the full accent colour instead of its pale container.
+    property bool accentSelected: false
+    readonly property color selectedText: accentSelected ? Theme.textOnPrimary : Theme.textOnPrimaryContainer
     property bool showDivider: true
     signal clicked()
 
@@ -33,7 +36,7 @@ Rectangle {
         // is black at alpha 0, and fading from it passed through a dark grey
         // (a flicker on every hover in and out).
         readonly property color wash: Theme.surfaceContainerHigh
-        color: root.selected ? Theme.primaryContainer
+        color: root.selected ? (root.accentSelected ? Theme.primary : Theme.primaryContainer)
                              : (root.hovered ? wash : Qt.rgba(wash.r, wash.g, wash.b, 0))
         Behavior on color { ColorAnimation { duration: 120 } }
     }
@@ -53,7 +56,7 @@ Rectangle {
         Text {
             visible: root.glyph !== ""
             text: root.glyph
-            color: root.selected ? Theme.textOnPrimaryContainer : Theme.textOnSurfaceVariant
+            color: root.selected ? root.selectedText : Theme.textOnSurfaceVariant
             font.family: Theme.iconFontFamily
             font.pixelSize: 22
             Layout.alignment: Qt.AlignVCenter
@@ -63,7 +66,7 @@ Rectangle {
             spacing: 2
             Text {
                 text: root.title
-                color: root.selected ? Theme.textOnPrimaryContainer : Theme.textOnSurface
+                color: root.selected ? root.selectedText : Theme.textOnSurface
                 font.pixelSize: Theme.fontSizeBody
                 font.weight: root.selected ? Font.DemiBold : Font.Medium
                 elide: Text.ElideRight
@@ -72,7 +75,7 @@ Rectangle {
             Text {
                 visible: root.subtitle !== ""
                 text: root.subtitle
-                color: root.selected ? Theme.textOnPrimaryContainer : Theme.textOnSurfaceVariant
+                color: root.selected ? root.selectedText : Theme.textOnSurfaceVariant
                 font.pixelSize: Theme.fontSizeSmall
                 elide: Text.ElideMiddle
                 Layout.fillWidth: true

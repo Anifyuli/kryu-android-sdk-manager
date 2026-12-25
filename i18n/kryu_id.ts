@@ -1670,6 +1670,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Extended controls</source>
+        <translation>Extended controls</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Minimize</source>
         <translation>Minimalkan</translation>
     </message>
@@ -1753,6 +1758,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Keep screen awake</source>
         <translation>Jaga layar tetap menyala</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Extended controls…</source>
+        <translation>Extended controls…</translation>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
@@ -2463,8 +2473,8 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/components/EmulatorControls.qml"/>
-        <source>Latitude and longitude in degrees, as a map app copies them. Apps that ask for the location get this one.</source>
-        <translation>Lintang dan bujur dalam derajat, seperti yang disalin aplikasi peta. Aplikasi yang meminta lokasi akan menerima lokasi ini.</translation>
+        <source>Click the map, or type the latitude and longitude in degrees as a map app copies them, then Set. Apps that ask for the location get this one.</source>
+        <translation>Klik peta, atau ketik lintang dan bujur dalam derajat seperti yang disalin aplikasi peta, lalu tekan Atur. Aplikasi yang meminta lokasi akan menerima lokasi ini.</translation>
     </message>
     <message>
         <location filename="../qml/components/EmulatorControls.qml"/>

@@ -1674,6 +1674,11 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Extended controls</source>
+        <translation>Controlos avançados</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Minimize</source>
         <translation>Minimizar</translation>
     </message>
@@ -1757,6 +1762,11 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
         <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Keep screen awake</source>
         <translation>Manter a tela ligada</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Extended controls…</source>
+        <translation>Controlos avançados…</translation>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
@@ -2467,8 +2477,8 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
     </message>
     <message>
         <location filename="../qml/components/EmulatorControls.qml"/>
-        <source>Latitude and longitude in degrees, as a map app copies them. Apps that ask for the location get this one.</source>
-        <translation>Latitude e longitude em graus, como uma app de mapas as copia. As apps que pedem a localização recebem esta.</translation>
+        <source>Click the map, or type the latitude and longitude in degrees as a map app copies them, then Set. Apps that ask for the location get this one.</source>
+        <translation>Clique no mapa, ou escreva a latitude e a longitude em graus como uma app de mapas as copia, e prima Aplicar. As apps que pedem a localização recebem esta.</translation>
     </message>
     <message>
         <location filename="../qml/components/EmulatorControls.qml"/>

@@ -26,6 +26,23 @@ Window {
     color: "transparent"
     title: deviceName !== "" ? deviceName : qsTr("Device")
     property real zoom: 1.0
+
+    Window {
+        id: extWin
+        width: 800
+        height: 720
+        title: qsTr("Extended controls") + " · " + floatWin.title
+        color: Theme.surface
+        EmulatorControls {
+            id: extDialog
+            serial: floatWin.serial
+            modal: false
+            dim: false
+            closePolicy: Popup.CloseOnEscape
+            onClosed: extWin.close()
+        }
+        onClosing: extDialog.close()
+    }
     // Emulator-style toolbar to the right of the device, top-aligned,
     // with a gap; only the device and the toolbar take input.
     readonly property int gap: 10
@@ -183,6 +200,21 @@ Window {
                         text: qsTr("Keep screen awake")
                         checkable: true; checked: moreMenu.awake
                         onTriggered: adbManager.setKeepAwake(floatWin.serial, !moreMenu.awake)
+                    }
+                    MenuItem {
+                        visible: floatWin.serial.startsWith("emulator-")
+                        height: visible ? implicitHeight : 0
+                        text: qsTr("Extended controls…")
+                        onTriggered: {
+                            // Its own window next to this one: the pop-out is
+                            // transparent and too small to hold the dialog.
+                            extWin.x = floatWin.x + floatWin.width + 12
+                            extWin.y = floatWin.y
+                            extWin.show()
+                            extWin.raise()
+                            extWin.requestActivate()
+                            extDialog.open()
+                        }
                     }
                     MenuSeparator {}
                     MenuItem { text: qsTr("Open in scrcpy"); onTriggered: adbManager.launchScrcpy(floatWin.serial) }

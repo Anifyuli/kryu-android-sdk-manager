@@ -34,7 +34,7 @@ Dialog {
     modal: true
     anchors.centerIn: Overlay.overlay
     width: Math.min(780, (Overlay.overlay ? Overlay.overlay.width : 800) - 40)
-    height: Math.min(600, (Overlay.overlay ? Overlay.overlay.height : 640) - 40)
+    height: Math.min(700, (Overlay.overlay ? Overlay.overlay.height : 740) - 40)
     title: qsTr("Extended controls")
     standardButtons: Dialog.Close
 
@@ -161,7 +161,10 @@ Dialog {
             ListView {
                 Layout.preferredWidth: 190
                 Layout.fillHeight: true
+                // Icons line up with the title's left edge: the pill reaches past it.
+                Layout.leftMargin: -16
                 interactive: false
+                spacing: 4
                 model: [
                     { t: qsTr("Location"), g: Theme.iconCodes.location },
                     { t: qsTr("Cellular"), g: Theme.iconCodes.cellular },
@@ -178,6 +181,7 @@ Dialog {
                     title: modelData.t
                     glyph: modelData.g
                     selected: dlg.section === index
+                    accentSelected: true
                     showDivider: false
                     onClicked: { dlg.section = index; dlg.status = "" }
                 }
@@ -192,7 +196,7 @@ Dialog {
                 ColumnLayout {
                     spacing: 8
                     Title { text: qsTr("Single point") }
-                    Hint { text: qsTr("Latitude and longitude in degrees, as a map app copies them. Apps that ask for the location get this one.") }
+                    Hint { text: qsTr("Click the map, or type the latitude and longitude in degrees as a map app copies them, then Set. Apps that ask for the location get this one.") }
                     RowLayout {
                         spacing: 8
                         MTextField { id: locField; placeholderText: "-6.175392, 106.827153"; Layout.fillWidth: true; onAccepted: setPoint.clicked() }
@@ -212,6 +216,29 @@ Dialog {
                                 // geo fix takes the longitude first.
                                 dlg.run([["geo", "fix", String(lon), String(lat), String(alt)]],
                                         qsTr("Location set to %1, %2").arg(lat).arg(lon))
+                                osm.markerLat = lat
+                                osm.markerLon = lon
+                                osm.centerOn(lat, lon)
+                            }
+                        }
+                    }
+                    Rectangle {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        Layout.minimumHeight: 180
+                        radius: Theme.radiusSmall
+                        color: "transparent"
+                        border.color: Theme.outlineVariant
+                        OsmMap {
+                            id: osm
+                            anchors.fill: parent
+                            anchors.margins: 1
+                            // Tiles come from the internet: only while this section shows.
+                            active: dlg.opened && dlg.section === 0
+                            onPicked: (lat, lon) => {
+                                locField.text = lat.toFixed(6) + ", " + lon.toFixed(6)
+                                markerLat = lat
+                                markerLon = lon
                             }
                         }
                     }
@@ -226,16 +253,15 @@ Dialog {
                             font.pixelSize: Theme.fontSizeBody
                             elide: Text.ElideMiddle
                             Layout.fillWidth: true
+                            Layout.minimumWidth: 120
                         }
-                    }
-                    RowLayout {
-                        spacing: 8
-                        Label2 { text: qsTr("Speed") }
                         ValueBox {
                             id: routeSpeed
                             options: [1, 2, 4, 8, 16].map(n => ({ label: n + "×", value: String(n) }))
                             Layout.fillWidth: false
-                            Layout.preferredWidth: 100
+                            Layout.preferredWidth: 90
+                            ToolTip.visible: hovered
+                            ToolTip.text: qsTr("Speed")
                         }
                         MButton {
                             text: dlg.routePlaying ? qsTr("Stop") : qsTr("Play route")
@@ -249,9 +275,8 @@ Dialog {
                                 if (error !== "") dlg.fail(error)
                             }
                         }
-                        Label2 { text: dlg.routeText; Layout.fillWidth: true; elide: Text.ElideRight }
                     }
-                    Item { Layout.fillHeight: true }
+                    Hint { visible: dlg.routeText !== ""; text: dlg.routeText }
                 }
 
                 // ---- Cellular ----

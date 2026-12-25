@@ -1670,6 +1670,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Extended controls</source>
+        <translation>확장 컨트롤</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Minimize</source>
         <translation>최소화</translation>
     </message>
@@ -1753,6 +1758,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Keep screen awake</source>
         <translation>화면 켜짐 유지</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Extended controls…</source>
+        <translation>확장 컨트롤…</translation>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
@@ -2463,8 +2473,8 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/components/EmulatorControls.qml"/>
-        <source>Latitude and longitude in degrees, as a map app copies them. Apps that ask for the location get this one.</source>
-        <translation>지도 앱에서 복사한 형식의 위도와 경도(도)입니다. 위치를 요청하는 앱은 이 위치를 받습니다.</translation>
+        <source>Click the map, or type the latitude and longitude in degrees as a map app copies them, then Set. Apps that ask for the location get this one.</source>
+        <translation>지도를 클릭하거나, 지도 앱에서 복사한 형식으로 위도와 경도(도)를 입력한 뒤 설정을 누르세요. 위치를 요청하는 앱은 이 위치를 받습니다.</translation>
     </message>
     <message>
         <location filename="../qml/components/EmulatorControls.qml"/>

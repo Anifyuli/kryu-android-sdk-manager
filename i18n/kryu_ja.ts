@@ -1670,6 +1670,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Extended controls</source>
+        <translation>拡張コントロール</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Minimize</source>
         <translation>最小化</translation>
     </message>
@@ -1753,6 +1758,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/components/DeviceWindow.qml"/>
         <source>Keep screen awake</source>
         <translation>画面をオンのままにする</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DeviceWindow.qml"/>
+        <source>Extended controls…</source>
+        <translation>拡張コントロール…</translation>
     </message>
     <message>
         <location filename="../qml/components/DeviceWindow.qml"/>
@@ -2463,8 +2473,8 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/components/EmulatorControls.qml"/>
-        <source>Latitude and longitude in degrees, as a map app copies them. Apps that ask for the location get this one.</source>
-        <translation>地図アプリでコピーした形式の緯度と経度（度）。位置情報を求めるアプリにはこの位置が渡されます。</translation>
+        <source>Click the map, or type the latitude and longitude in degrees as a map app copies them, then Set. Apps that ask for the location get this one.</source>
+        <translation>地図をクリックするか、地図アプリでコピーした形式で緯度と経度（度）を入力して「設定」を押します。位置情報を求めるアプリにはこの位置が渡されます。</translation>
     </message>
     <message>
         <location filename="../qml/components/EmulatorControls.qml"/>
