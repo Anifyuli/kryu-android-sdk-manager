@@ -200,13 +200,64 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Installing %1 on %2 …</source>
         <translation>Instalando %1 em %2 …</translation>
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Installed %1.</source>
         <translation>%1 instalado.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%n installed</source>
+        <translation>
+            <numerusform>%n instalado</numerusform>
+            <numerusform>%n instalados</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%n copied to Download</source>
+        <translation>
+            <numerusform>%n copiado para Download</numerusform>
+            <numerusform>%n copiados para Download</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%n failed (see Logs)</source>
+        <translation>
+            <numerusform>%n falhou (veja os Logs)</numerusform>
+            <numerusform>%n falharam (veja os Logs)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Installing %1 …</source>
+        <translation>Instalando %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Copying %1 …</source>
+        <translation>Copiando %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Copying %1 to %2 …</source>
+        <translation>Copiando %1 para %2 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Copied %1 to Download.</source>
+        <translation>%1 copiado para Download.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
@@ -2452,6 +2503,11 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
         <location filename="../qml/components/FramedScreen.qml"/>
         <source>Connecting to screen…</source>
         <translation>Conectando à tela…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/FramedScreen.qml"/>
+        <source>Drop to install APKs and copy other files to Download</source>
+        <translation>Solte para instalar os APKs e copiar os outros arquivos para Download</translation>
     </message>
     <message>
         <location filename="../qml/components/FramedScreen.qml"/>

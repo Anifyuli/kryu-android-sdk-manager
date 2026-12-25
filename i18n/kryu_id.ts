@@ -200,13 +200,61 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Installing %1 on %2 …</source>
         <translation>Memasang %1 di %2 …</translation>
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Installed %1.</source>
         <translation>%1 terpasang.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%n installed</source>
+        <translation>
+            <numerusform>%n terpasang</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%n copied to Download</source>
+        <translation>
+            <numerusform>%n disalin ke Download</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%n failed (see Logs)</source>
+        <translation>
+            <numerusform>%n gagal (lihat Log)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Installing %1 …</source>
+        <translation>Memasang %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Copying %1 …</source>
+        <translation>Menyalin %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Copying %1 to %2 …</source>
+        <translation>Menyalin %1 ke %2 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Copied %1 to Download.</source>
+        <translation>%1 disalin ke Download.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
@@ -2451,6 +2499,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/components/FramedScreen.qml"/>
         <source>Connecting to screen…</source>
         <translation>Menghubungkan ke layar…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/FramedScreen.qml"/>
+        <source>Drop to install APKs and copy other files to Download</source>
+        <translation>Lepaskan untuk memasang APK dan menyalin file lain ke Download</translation>
     </message>
     <message>
         <location filename="../qml/components/FramedScreen.qml"/>

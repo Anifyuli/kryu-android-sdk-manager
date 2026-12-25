@@ -115,6 +115,9 @@ public:
     QStringList stopping() const { return m_stopping; }
     Q_INVOKABLE void reboot(const QString &serial, const QString &mode);
     Q_INVOKABLE void installApk(const QString &serial, const QString &apkPath);
+    // Files dropped on a device's screen, one after another: an APK installs,
+    // anything else (folders too) is copied to the device's Download folder.
+    Q_INVOKABLE void dropFiles(const QString &serial, const QStringList &paths);
     Q_INVOKABLE void screenshot(const QString &serial);
     // Rotate the screen a quarter turn: +1 left (counter-clockwise), -1 right.
     // Locks rotation, like the emulator's rotate buttons.
@@ -173,6 +176,8 @@ signals:
     void audioChanged(const QString &serial);
     void screenOffChanged();
     void screenshotSaved(const QString &serial, const QString &file);
+    // Progress of dropFiles(): busy while it works, then ok or not.
+    void dropStatus(const QString &serial, const QString &text, bool busy, bool ok);
     void rotationChanged(const QString &serial, int rotation); // 0-3, quarter turns CCW
     // Console output (stdout and stderr merged).
     void consoleOutput(const QString &text);

@@ -200,13 +200,61 @@
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Installing %1 on %2 …</source>
         <translation>正在把 %1 安裝到 %2…</translation>
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
         <source>Installed %1.</source>
         <translation>已安裝 %1。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%n installed</source>
+        <translation>
+            <numerusform>已安裝 %n 個</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%n copied to Download</source>
+        <translation>
+            <numerusform>已複製 %n 個到 Download</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%n failed (see Logs)</source>
+        <translation>
+            <numerusform>%n 個失敗（見記錄）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Installing %1 …</source>
+        <translation>正在安裝 %1…</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Copying %1 …</source>
+        <translation>正在複製 %1…</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Copying %1 to %2 …</source>
+        <translation>正在將 %1 複製到 %2…</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Copied %1 to Download.</source>
+        <translation>已將 %1 複製到 Download。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
     </message>
     <message>
         <location filename="../src/backend/adbmanager.cpp"/>
@@ -2451,6 +2499,11 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/components/FramedScreen.qml"/>
         <source>Connecting to screen…</source>
         <translation>正在連線螢幕…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/FramedScreen.qml"/>
+        <source>Drop to install APKs and copy other files to Download</source>
+        <translation>放開以安裝 APK，並將其他檔案複製到 Download</translation>
     </message>
     <message>
         <location filename="../qml/components/FramedScreen.qml"/>

@@ -176,6 +176,9 @@ Studio's embedded emulator), scrcpy or not.
 - Click, drag and scroll on the screen to control the device. After a click
   on the screen (or in the pop-out window) your keyboard types on the
   device: text, Enter, Backspace, arrows, Tab, Esc and Ctrl shortcuts.
+- **Drag files onto the screen** (here or in the pop-out window): an APK
+  installs, other files and folders are copied to the device's *Download*
+  folder. A notice on the screen shows how it goes; failures are in Logs.
 - **Frame** picks a frame: matched to the model, one from your SDK or
   Android Studio, Kryu's own phone/tablet/foldable frames, or none.
 - **Pop Out** opens the device in its own floating window with an

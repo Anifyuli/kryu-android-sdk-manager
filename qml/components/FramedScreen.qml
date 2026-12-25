@@ -238,6 +238,94 @@ Item {
         NumberAnimation on opacity { id: flashAnim; running: false; from: 0.7; to: 0; duration: 350 }
     }
     Timer { id: shotTimer; interval: 4000; onTriggered: root.shotFile = "" }
+
+    // Files dropped on the screen: an APK installs, anything else is copied
+    // to the device's Download folder. The notice below shows how it goes.
+    property string dropText: ""
+    property bool dropBusy: false
+    property bool dropOk: true
+    Connections {
+        target: adbManager
+        function onDropStatus(serial, text, busy, ok) {
+            if (serial !== root.serial) return
+            root.dropText = text
+            root.dropBusy = busy
+            root.dropOk = ok
+            if (busy) dropTimer.stop(); else dropTimer.restart()
+        }
+    }
+    Timer { id: dropTimer; interval: 6000; onTriggered: root.dropText = "" }
+    DropArea {
+        id: drop
+        x: root.paintedRect.x; y: root.paintedRect.y
+        width: root.paintedRect.width; height: root.paintedRect.height
+        keys: ["text/uri-list"]
+        onDropped: drag => {
+            // Local files only: a link dragged from a browser is no file.
+            const paths = drag.urls.filter(u => u.toString().startsWith("file:")).map(u => appSettings.toLocalPath(u))
+            if (paths.length > 0)
+                adbManager.dropFiles(root.serial, paths)
+        }
+    }
+    Rectangle {
+        visible: drop.containsDrag
+        x: root.paintedRect.x; y: root.paintedRect.y
+        width: root.paintedRect.width; height: root.paintedRect.height
+        radius: 12
+        color: Qt.rgba(0, 0, 0, 0.55)
+        border.width: 3
+        border.color: Theme.primary
+        Column {
+            anchors.centerIn: parent
+            width: parent.width - 24
+            spacing: 8
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: Theme.iconCodes.download
+                font.family: Theme.iconFontFamily
+                font.pixelSize: 40
+                color: "white"
+            }
+            Text {
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                text: qsTr("Drop to install APKs and copy other files to Download")
+                color: "white"
+                font.pixelSize: Theme.fontSizeBody
+            }
+        }
+    }
+
+    Rectangle {
+        visible: root.dropText !== "" && root.shotFile === ""
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: root.paintedRect.y + root.paintedRect.height - height - 24
+        width: dropRow.width + 24
+        height: Math.max(36, dropRow.height + 16)
+        radius: 18
+        color: Theme.surfaceContainerHigh
+        border.color: Theme.outlineVariant
+        Row {
+            id: dropRow
+            anchors.centerIn: parent
+            spacing: 8
+            RingSpinner {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 18; height: 18
+                stroke: 2
+                running: root.dropBusy
+            }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.min(implicitWidth, root.width - 80)
+                wrapMode: Text.WordWrap
+                text: root.dropText
+                color: root.dropOk ? Theme.textOnSurface : Theme.error
+                font.pixelSize: Theme.fontSizeSmall
+            }
+        }
+    }
     Rectangle {
         visible: root.shotFile !== ""
         anchors.horizontalCenter: parent.horizontalCenter

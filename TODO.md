@@ -16,7 +16,7 @@ Planned work, in order. Done items move to `CHANGELOG.md`.
   the phone scans it from *Wireless debugging › Pair device with QR code*.
 - [x] **Logcat viewer**: live, filtered by app, level and tag, with search and
   a colour per level (today the ADB console only dumps it).
-- [ ] **Drag & drop onto a device screen**: an APK installs, other files are
+- [x] **Drag & drop onto a device screen**: an APK installs, other files are
   pushed to `/sdcard/Download`.
 - [ ] **Emulator extended controls**: location, battery, network and rotation.
 - [ ] **SDK cleaner**: find system images no AVD uses and old Build-Tools, show

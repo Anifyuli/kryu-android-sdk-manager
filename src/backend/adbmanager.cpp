@@ -39,6 +39,7 @@ extern "C" {
 #include <chrono>
 #include <utility>
 #include <functional>
+#include <memory>
 
 static const QString kLogSource = QStringLiteral("devices"); // Logs page source
 
@@ -892,6 +893,59 @@ void AdbManager::installApk(const QString &serial, const QString &apkPath)
            [this, apkPath](const QString &) {
                m_log->info(kLogSource, tr("Installed %1.").arg(QFileInfo(apkPath).fileName()));
            }, 300000);
+}
+
+void AdbManager::dropFiles(const QString &serial, const QStringList &paths)
+{
+    const QString adb = adbPath();
+    if (adb.isEmpty() || paths.isEmpty())
+        return;
+    struct Job { QStringList left; int installed = 0, copied = 0, failed = 0; };
+    auto job = std::make_shared<Job>();
+    job->left = paths;
+    auto next = std::make_shared<std::function<void()>>();
+    *next = [this, serial, adb, job, next]() {
+        if (job->left.isEmpty()) {
+            QStringList done;
+            if (job->installed)
+                done << tr("%n installed", nullptr, job->installed);
+            if (job->copied)
+                done << tr("%n copied to Download", nullptr, job->copied);
+            if (job->failed)
+                done << tr("%n failed (see Logs)", nullptr, job->failed);
+            emit dropStatus(serial, done.join(QStringLiteral(" · ")), false, job->failed == 0);
+            *next = nullptr; // breaks the cycle through the captured `next`
+            return;
+        }
+        const QString path = job->left.takeFirst();
+        const QString name = QFileInfo(path).fileName();
+        const bool apk = path.endsWith(QLatin1String(".apk"), Qt::CaseInsensitive) && QFileInfo(path).isFile();
+        emit dropStatus(serial, apk ? tr("Installing %1 …").arg(name) : tr("Copying %1 …").arg(name), true, true);
+        m_log->info(kLogSource, apk ? tr("Installing %1 on %2 …").arg(name, serial)
+                                    : tr("Copying %1 to %2 …").arg(name, serial));
+        const QStringList args = apk
+            ? QStringList{QStringLiteral("-s"), serial, QStringLiteral("install"), QStringLiteral("-r"), path}
+            : QStringList{QStringLiteral("-s"), serial, QStringLiteral("push"), path, QStringLiteral("/sdcard/Download/")};
+        auto *p = new QProcess(this);
+        p->setProcessChannelMode(QProcess::MergedChannels);
+        connect(p, &QProcess::finished, this, [this, p, apk, name, job, next](int code, QProcess::ExitStatus status) {
+            const QString out = QString::fromUtf8(p->readAll()).trimmed();
+            p->deleteLater();
+            // `adb install` can exit 0 and still print "Failure [...]".
+            const bool ok = code == 0 && status == QProcess::NormalExit && !out.contains(QLatin1String("Failure"));
+            if (ok) {
+                ++(apk ? job->installed : job->copied);
+                m_log->info(kLogSource, apk ? tr("Installed %1.").arg(name) : tr("Copied %1 to Download.").arg(name));
+            } else {
+                ++job->failed;
+                m_log->error(kLogSource, tr("%1: %2").arg(name, out));
+            }
+            (*next)();
+        });
+        p->start(adb, args);
+        QTimer::singleShot(300000, p, &QProcess::kill); // as installApk(): a stuck device doesn't hang the queue
+    };
+    (*next)();
 }
 
 void AdbManager::screenshot(const QString &serial)
