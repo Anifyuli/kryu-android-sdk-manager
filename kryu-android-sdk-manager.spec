@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.7.0
+Version:        0.8.0
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -76,6 +76,13 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/icons/hicolor/scalable/apps/%{name}-device.svg
 
 %changelog
+* Fri Dec 25 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.8.0-1
+- Wi-Fi pairing by QR code, as in Android Studio (Devices > Pair)
+- Logcat viewer on the Devices page: live, filtered by level, app and text
+- Drag & drop onto a device screen: APKs install, other files go to Download
+- An AppImage for other Linux distributions; much smaller Windows packages
+- Fixed: a pop-out losing its device left a ReferenceError; the console card was cut off in a narrow window
+
 * Thu Dec 24 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.7.0-1
 - Update now refreshes the repositories first on Fedora and openSUSE (dnf --refresh, zypper refresh)
 - SDK Packages: a red X marks packages to remove; icons on Remove and Install Selected

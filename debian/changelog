@@ -1,3 +1,13 @@
+kryu-android-sdk-manager (0.8.0-1) unstable; urgency=medium
+
+  * Wi-Fi pairing by QR code, as in Android Studio (Devices > Pair).
+  * Logcat viewer on the Devices page: live, filtered by level, app and text.
+  * Drag & drop onto a device screen: APKs install, other files go to Download.
+  * An AppImage for other Linux distributions; much smaller Windows packages.
+  * Fixed: a pop-out losing its device left a ReferenceError; the console card was cut off in a narrow window.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Fri, 25 Dec 2026 07:42:16 +0700
+
 kryu-android-sdk-manager (0.7.0-1) unstable; urgency=medium
 
   * Update now refreshes the repositories first on Fedora and openSUSE (dnf --refresh, zypper refresh).

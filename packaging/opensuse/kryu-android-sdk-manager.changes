@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec 25 00:42:16 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 0.8.0:
+  * Wi-Fi pairing by QR code, as in Android Studio (Devices > Pair)
+  * Logcat viewer on the Devices page: live, filtered by level, app and text
+  * Drag & drop onto a device screen: APKs install, other files go to Download
+  * An AppImage for other Linux distributions; much smaller Windows packages
+  * Fixed: a pop-out losing its device left a ReferenceError; the console card was cut off in a narrow window
+
+-------------------------------------------------------------------
 Thu Dec 24 16:27:20 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 0.7.0:

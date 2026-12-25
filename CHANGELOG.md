@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-25
+
+Wi-Fi pairing by QR code, a Logcat viewer and drag & drop onto device
+screens, plus an AppImage for Linux.
+
 ### Added
 - Wi-Fi pairing by QR code, as in Android Studio: **Devices › Pair** shows a
   code to scan from the phone's *Wireless debugging* screen; Kryu pairs and
@@ -17,16 +22,16 @@ All notable changes to Kryu are documented here. The format follows
 - An AppImage for Linux distributions without a Kryu package (Arch, Mint,
   older Ubuntu, …), with its own Qt and FFmpeg.
 
+### Changed
+- Windows packages are much smaller: FFmpeg is built with only the H.264
+  decoder Kryu uses, as on macOS.
+
 ### Fixed
 - A pop-out whose device went away (e.g. a Wi-Fi connection dropping) left
   "ReferenceError: page is not defined" in the log.
 - In a narrow window (1024 px) the console card beside the device screen got
   almost no room and was cut off; it now goes below the screen, and the
   panel scrolls.
-
-### Changed
-- Windows packages are much smaller: FFmpeg is built with only the H.264
-  decoder Kryu uses, as on macOS.
 
 ## [0.7.0] - 2026-12-24
 
@@ -382,6 +387,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[0.8.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.8.0
 [0.7.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.7.0
 [0.6.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.6.1
 [0.6.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.6.0
