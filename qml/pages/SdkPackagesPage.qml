@@ -92,7 +92,7 @@ Item {
 
         // Group both tabs: the current one is shown, a search covers both.
         allGroups = [groupTab(merged, 0), groupTab(merged, 1)]
-        groups = allGroups[tab]
+        groups = allGroups[tab] || [] // Update Sites (tab 2) has no package groups
         flatten()
     }
 

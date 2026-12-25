@@ -6,6 +6,10 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Opening the Update Sites tab, or a package list refresh while it was open,
+  printed "TypeError: Type error" from the SDK Packages page.
+
 ## [1.0.0] - 2026-12-25
 
 Kryu 1.0: extended controls for emulators, as in the emulator's own panel,
