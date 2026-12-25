@@ -94,6 +94,7 @@ never changes Studio's own settings.
 | Ubuntu 26.10 | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Ubuntu 26.10" src="https://img.shields.io/github/v/tag/Anifyuli/kryu-android-sdk-manager?sort=semver&label=Ubuntu%2026.10&logo=ubuntu&logoColor=white&color=E95420"></a> | OBS |
 | Windows | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="Windows release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=Windows&color=0078D6&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDBoMTEuNHYxMS40SDB6TTEyLjYgMEgyNHYxMS40SDEyLjZ6TTAgMTIuNmgxMS40VjI0SDB6TTEyLjYgMTIuNkgyNFYyNEgxMi42eiIvPjwvc3ZnPg=="></a> | GitHub Releases |
 | Linux (AppImage) | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="AppImage release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=AppImage&color=FCC624&logo=linux&logoColor=black"></a> | GitHub Releases |
+| NixOS, Nix (Linux, macOS) | <img alt="Nix flake" src="https://img.shields.io/badge/Nix-flake-5277C3?logo=nixos&logoColor=white"> | This repository's flake |
 | macOS | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="macOS release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=macOS&color=000000&logo=apple&logoColor=white"></a> <img alt="Downloads" src="https://img.shields.io/github/downloads/Anifyuli/kryu-android-sdk-manager/total"> | GitHub Releases |
 
 OBS builds every repository from the same `master` source, named after the
@@ -129,6 +130,34 @@ chmod +x kryu-android-sdk-manager-*-x86_64.AppImage
 It carries its own Qt and FFmpeg and needs glibc 2.35 or newer (Ubuntu 22.04
 and later). Kryu tells you when a new version is out; download the new
 AppImage to update.
+
+### NixOS and Nix
+
+The repository is a flake (x86_64/aarch64 Linux, Apple silicon macOS):
+
+```sh
+nix run github:Anifyuli/kryu-android-sdk-manager            # try it
+nix profile install github:Anifyuli/kryu-android-sdk-manager # install
+nix profile upgrade kryu-android-sdk-manager                # update
+```
+
+Or declaratively, with the NixOS, nix-darwin or home-manager module:
+
+```nix
+# flake.nix
+inputs.kryu.url = "github:Anifyuli/kryu-android-sdk-manager";
+
+# configuration.nix (or home.nix with homeModules.default)
+imports = [ inputs.kryu.nixosModules.default ];
+programs.kryu-android-sdk-manager = {
+  enable = true;
+  tools = with pkgs; [ jdk21 ];  # on Kryu's PATH only
+};
+```
+
+On NixOS, the programs the SDK downloads (the emulator, the new sdkmanager)
+need `programs.nix-ld`. [The how-to](docs/howto.md#nix-and-nixos-imperative-or-declarative)
+has the libraries to list, and what the two builds differ in.
 
 ### Windows and macOS
 
@@ -171,6 +200,14 @@ brew install qt cmake ninja ffmpeg
 
 On Windows, install Qt with the Qt Online Installer (MSVC 2022 64-bit) and
 Visual Studio 2022.
+
+With Nix, the flake builds it, or gives a shell with all of the above:
+
+```bash
+nix build              # the app, in ./result/bin
+nix build .#kryu-android-sdk-manager-managed   # the declarative build
+nix develop            # then the cmake commands below
+```
 
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
