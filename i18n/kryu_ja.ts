@@ -347,6 +347,53 @@
         <source>Failed to start scrcpy.</source>
         <translation>scrcpy を起動できませんでした。</translation>
     </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>The emulator refused "%1": %2</source>
+        <translation>エミュレーターが「%1」を拒否しました: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>no answer</source>
+        <translation>応答なし</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>adb failed: %1</source>
+        <translation>adb が失敗しました: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Not an extended-controls command: %1</source>
+        <translation>拡張コントロールのコマンドではありません: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Leave out line breaks; at most 500 characters.</source>
+        <translation>改行は使えません。500 文字までです。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Snapshot names use letters, digits, dot, dash and underscore.</source>
+        <translation>スナップショット名には英字、数字、ドット、ハイフン、アンダースコアを使います。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Cannot read %1</source>
+        <translation>%1 を読み込めません</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Not a GPX or KML file: %1</source>
+        <translation>GPX または KML ファイルではありません: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>No points in %1</source>
+        <translation>%1 にポイントがありません</translation>
+    </message>
 </context>
 <context>
     <name>AvdManager</name>
@@ -1978,6 +2025,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Extended controls…</source>
+        <translation>拡張コントロール…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Reboot…</source>
         <translation>再起動…</translation>
     </message>
@@ -2305,6 +2357,559 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>[exit %1]</source>
         <translation>[終了 %1]</translation>
+    </message>
+</context>
+<context>
+    <name>EmulatorControls</name>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Ambient temperature</source>
+        <translation>周囲温度</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Light</source>
+        <translation>照度</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Pressure</source>
+        <translation>気圧</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Relative humidity</source>
+        <translation>相対湿度</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Proximity</source>
+        <translation>近接</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Magnetic field (x:y:z)</source>
+        <translation>磁場 (x:y:z)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Extended controls</source>
+        <translation>拡張コントロール</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Point %1 of %2</source>
+        <translation>ポイント %1 / %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Route finished (%1 points)</source>
+        <translation>ルート完了（%1 ポイント）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Stopped at point %1 of %2</source>
+        <translation>ポイント %1 / %2 で停止</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Choose a GPX or KML route</source>
+        <translation>GPX または KML のルートを選択</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Routes (*.gpx *.kml)</source>
+        <translation>ルート (*.gpx *.kml)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Location</source>
+        <translation>位置情報</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Cellular</source>
+        <translation>モバイル ネットワーク</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery</source>
+        <translation>バッテリー</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Phone</source>
+        <translation>電話</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Virtual sensors</source>
+        <translation>仮想センサー</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Fingerprint</source>
+        <translation>指紋</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Snapshots</source>
+        <translation>スナップショット</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Single point</source>
+        <translation>単一地点</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Latitude and longitude in degrees, as a map app copies them. Apps that ask for the location get this one.</source>
+        <translation>地図アプリでコピーした形式の緯度と経度（度）。位置情報を求めるアプリにはこの位置が渡されます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Altitude (m)</source>
+        <translation>高度 (m)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Set</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Enter the latitude (-90 to 90) and longitude (-180 to 180), e.g. -6.175392, 106.827153</source>
+        <translation>緯度（-90〜90）と経度（-180〜180）を入力してください。例: -6.175392, 106.827153</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>The altitude is a number of meters.</source>
+        <translation>高度はメートル単位の数値です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Location set to %1, %2</source>
+        <translation>位置を %1, %2 に設定しました</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Route</source>
+        <translation>ルート</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Plays a GPX or KML file point by point: at the pace its GPX times give, otherwise one point a second.</source>
+        <translation>GPX または KML ファイルを 1 ポイントずつ再生します。GPX の時刻どおりのペース、時刻がなければ 1 秒に 1 ポイントです。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Choose file…</source>
+        <translation>ファイルを選択…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>No route chosen</source>
+        <translation>ルート未選択</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Speed</source>
+        <translation>速度</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Play route</source>
+        <translation>ルートを再生</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Network type</source>
+        <translation>ネットワークの種類</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Full (no limit)</source>
+        <translation>フル（制限なし）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Network type: %1</source>
+        <translation>ネットワークの種類: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Latency</source>
+        <translation>レイテンシ</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>None</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Latency: %1</source>
+        <translation>レイテンシ: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Signal strength</source>
+        <translation>信号強度</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Great</source>
+        <translation>非常に良い</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Good</source>
+        <translation>良好</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Moderate</source>
+        <translation>普通</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Poor</source>
+        <translation>弱い</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Signal strength: %1 (the device shows it within 15 s)</source>
+        <translation>信号強度: %1（15 秒以内にデバイスに反映されます）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Voice status</source>
+        <translation>音声の状態</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Voice: %1</source>
+        <translation>音声: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Data status</source>
+        <translation>データの状態</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Data: %1</source>
+        <translation>データ: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Mobile data is metered</source>
+        <translation>モバイルデータは従量制です</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Mobile data is unmetered</source>
+        <translation>モバイルデータは定額です</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Metered mobile data</source>
+        <translation>従量制のモバイルデータ</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Charge level</source>
+        <translation>充電レベル</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Charger connection</source>
+        <translation>充電器の接続</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>AC charger</source>
+        <translation>AC 充電器</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery health</source>
+        <translation>バッテリーの状態</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Failed</source>
+        <translation>故障</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Dead</source>
+        <translation>寿命切れ</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Overvoltage</source>
+        <translation>過電圧</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Overheated</source>
+        <translation>過熱</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery status</source>
+        <translation>バッテリーのステータス</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Charging</source>
+        <translation>充電中</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Discharging</source>
+        <translation>放電中</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Not charging</source>
+        <translation>充電していません</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Full</source>
+        <translation>満充電</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Calls and messages arrive on the emulator as if from this number.</source>
+        <translation>通話とメッセージはこの番号からとしてエミュレーターに届きます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>From</source>
+        <translation>発信元</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Call device</source>
+        <translation>デバイスに発信</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Calling from %1</source>
+        <translation>%1 から発信中</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>End call</source>
+        <translation>通話を終了</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Call ended</source>
+        <translation>通話を終了しました</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Message</source>
+        <translation>メッセージ</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Hello from Kryu</source>
+        <translation>Kryu からこんにちは</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Send message</source>
+        <translation>メッセージを送信</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Write a message first.</source>
+        <translation>先にメッセージを入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Message sent from %1</source>
+        <translation>%1 からメッセージを送信しました</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Values the device's sensors report. Press Enter in a field to send it.</source>
+        <translation>デバイスのセンサーが報告する値です。フィールドで Enter を押すと送信します。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Not on this device</source>
+        <translation>このデバイスにはありません</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Numbers only (x:y:z for the magnetic field).</source>
+        <translation>数値のみ（磁場は x:y:z）。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>%1: %2 %3</source>
+        <translation>%1: %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Rotation</source>
+        <translation>回転</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Rotate left</source>
+        <translation>左に回転</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Rotate right</source>
+        <translation>右に回転</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Touches the emulator's fingerprint sensor with one of the fingers enrolled in its settings (Security › Fingerprint): Finger 1 is the first one enrolled.</source>
+        <translation>エミュレーターの設定（セキュリティ › 指紋）で登録した指で指紋センサーに触れます。指 1 は最初に登録した指です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Finger %1</source>
+        <translation>指 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Touch the sensor</source>
+        <translation>センサーに触れる</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Touched with %1</source>
+        <translation>%1 で触れました</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Save the emulator's state now and go back to it later. Quick boot starts from default_boot.</source>
+        <translation>エミュレーターの状態を今保存して、後で戻れます。クイックブートは default_boot から始まります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>No snapshots</source>
+        <translation>スナップショットはありません</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Load</source>
+        <translation>読み込む</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Loaded %1</source>
+        <translation>%1 を読み込みました</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Delete</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Delete the snapshot %1?</source>
+        <translation>スナップショット %1 を削除しますか?</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Quick boot starts from this one: the next start is a cold boot, and the emulator saves a new one when it closes.</source>
+        <translation>クイックブートはこのスナップショットから始まります。次回はコールドブートになり、エミュレーターを閉じると新しいものが保存されます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>The saved state is gone for good.</source>
+        <translation>保存した状態は完全に失われます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Deleted %1</source>
+        <translation>%1 を削除しました</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>New snapshot name</source>
+        <translation>新しいスナップショット名</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Save now</source>
+        <translation>今すぐ保存</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Snapshot names use letters, digits, dot, dash and underscore.</source>
+        <translation>スナップショット名には英字、数字、ドット、ハイフン、アンダースコアを使います。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Saving %1 …</source>
+        <translation>%1 を保存中 …</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Saved %1</source>
+        <translation>%1 を保存しました</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Home</source>
+        <translation>ホーム</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Roaming</source>
+        <translation>ローミング</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Searching</source>
+        <translation>検索中</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Denied (emergency calls only)</source>
+        <translation>拒否（緊急通報のみ）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Unregistered (off)</source>
+        <translation>未登録（オフ）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery: %1%, %2, %3</source>
+        <translation>バッテリー: %1%、%2、%3</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Enter a phone number (digits, + at the start).</source>
+        <translation>電話番号を入力してください（数字、先頭に + 可）。</translation>
     </message>
 </context>
 <context>

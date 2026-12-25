@@ -18,6 +18,8 @@ Planned work, in order. Done items move to `CHANGELOG.md`.
   a colour per level (today the ADB console only dumps it).
 - [x] **Drag & drop onto a device screen**: an APK installs, other files are
   pushed to `/sdcard/Download`.
-- [ ] **Emulator extended controls**: location, battery, network and rotation.
+- [x] **Emulator extended controls**, as the emulator's own panel: location
+  (a point or a GPX/KML route), cellular, battery, phone, virtual sensors,
+  fingerprint and snapshots.
 - [ ] **SDK cleaner**: find system images no AVD uses and old Build-Tools, show
   the space they take and remove them.

@@ -654,6 +654,14 @@ Item {
                                 onClicked: apkDialog.open()
                             }
                             MButton {
+                                visible: page.dev !== null && page.dev.emulator
+                                text: qsTr("Extended controls…")
+                                glyph: Theme.iconCodes.tune
+                                variant: "tonal"
+                                enabled: page.online
+                                onClicked: extDialog.open()
+                            }
+                            MButton {
                                 id: rebootBtn
                                 text: qsTr("Reboot…")
                                 glyph: Theme.iconCodes.power
@@ -1182,6 +1190,8 @@ Item {
             }
         }
     }
+
+    EmulatorControls { id: extDialog; serial: page.selSerial }
 
     MFileDialog {
         id: apkDialog

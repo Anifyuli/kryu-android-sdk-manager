@@ -347,6 +347,53 @@
         <source>Failed to start scrcpy.</source>
         <translation>Gagal menjalankan scrcpy.</translation>
     </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>The emulator refused "%1": %2</source>
+        <translation>Emulator menolak "%1": %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>no answer</source>
+        <translation>tidak ada jawaban</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>adb failed: %1</source>
+        <translation>adb gagal: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Not an extended-controls command: %1</source>
+        <translation>Bukan perintah extended controls: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Leave out line breaks; at most 500 characters.</source>
+        <translation>Jangan pakai baris baru; maksimal 500 karakter.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Snapshot names use letters, digits, dot, dash and underscore.</source>
+        <translation>Nama snapshot memakai huruf, angka, titik, tanda hubung, dan garis bawah.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Cannot read %1</source>
+        <translation>Tidak bisa membaca %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Not a GPX or KML file: %1</source>
+        <translation>Bukan berkas GPX atau KML: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>No points in %1</source>
+        <translation>Tidak ada titik di %1</translation>
+    </message>
 </context>
 <context>
     <name>AvdManager</name>
@@ -1978,6 +2025,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Extended controls…</source>
+        <translation>Extended controls…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Reboot…</source>
         <translation>Mulai ulang…</translation>
     </message>
@@ -2305,6 +2357,559 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>[exit %1]</source>
         <translation>[keluar %1]</translation>
+    </message>
+</context>
+<context>
+    <name>EmulatorControls</name>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Ambient temperature</source>
+        <translation>Suhu sekitar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Light</source>
+        <translation>Cahaya</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Pressure</source>
+        <translation>Tekanan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Relative humidity</source>
+        <translation>Kelembapan relatif</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Proximity</source>
+        <translation>Jarak dekat</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Magnetic field (x:y:z)</source>
+        <translation>Medan magnet (x:y:z)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Extended controls</source>
+        <translation>Extended controls</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Point %1 of %2</source>
+        <translation>Titik %1 dari %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Route finished (%1 points)</source>
+        <translation>Rute selesai (%1 titik)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Stopped at point %1 of %2</source>
+        <translation>Berhenti di titik %1 dari %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Choose a GPX or KML route</source>
+        <translation>Pilih rute GPX atau KML</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Routes (*.gpx *.kml)</source>
+        <translation>Rute (*.gpx *.kml)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Location</source>
+        <translation>Lokasi</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Cellular</source>
+        <translation>Seluler</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery</source>
+        <translation>Baterai</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Phone</source>
+        <translation>Telepon</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Virtual sensors</source>
+        <translation>Sensor virtual</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Fingerprint</source>
+        <translation>Sidik jari</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Snapshots</source>
+        <translation>Snapshot</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Single point</source>
+        <translation>Satu titik</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Latitude and longitude in degrees, as a map app copies them. Apps that ask for the location get this one.</source>
+        <translation>Lintang dan bujur dalam derajat, seperti yang disalin aplikasi peta. Aplikasi yang meminta lokasi akan menerima lokasi ini.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Altitude (m)</source>
+        <translation>Ketinggian (m)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Set</source>
+        <translation>Atur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Enter the latitude (-90 to 90) and longitude (-180 to 180), e.g. -6.175392, 106.827153</source>
+        <translation>Masukkan lintang (-90 sampai 90) dan bujur (-180 sampai 180), mis. -6.175392, 106.827153</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>The altitude is a number of meters.</source>
+        <translation>Ketinggian berupa angka dalam meter.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Location set to %1, %2</source>
+        <translation>Lokasi diatur ke %1, %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Route</source>
+        <translation>Rute</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Plays a GPX or KML file point by point: at the pace its GPX times give, otherwise one point a second.</source>
+        <translation>Memutar berkas GPX atau KML titik demi titik: mengikuti waktu di GPX, atau satu titik per detik.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Choose file…</source>
+        <translation>Pilih berkas…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>No route chosen</source>
+        <translation>Belum ada rute</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Speed</source>
+        <translation>Kecepatan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Stop</source>
+        <translation>Hentikan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Play route</source>
+        <translation>Putar rute</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Network type</source>
+        <translation>Jenis jaringan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Full (no limit)</source>
+        <translation>Penuh (tanpa batas)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Network type: %1</source>
+        <translation>Jenis jaringan: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Latency</source>
+        <translation>Latensi</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>None</source>
+        <translation>Tidak ada</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Latency: %1</source>
+        <translation>Latensi: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Signal strength</source>
+        <translation>Kekuatan sinyal</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Great</source>
+        <translation>Sangat baik</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Good</source>
+        <translation>Baik</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Moderate</source>
+        <translation>Sedang</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Poor</source>
+        <translation>Lemah</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Signal strength: %1 (the device shows it within 15 s)</source>
+        <translation>Kekuatan sinyal: %1 (perangkat menampilkannya dalam 15 detik)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Voice status</source>
+        <translation>Status suara</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Voice: %1</source>
+        <translation>Suara: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Data status</source>
+        <translation>Status data</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Data: %1</source>
+        <translation>Data: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Mobile data is metered</source>
+        <translation>Data seluler terukur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Mobile data is unmetered</source>
+        <translation>Data seluler tidak terukur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Metered mobile data</source>
+        <translation>Data seluler terukur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Charge level</source>
+        <translation>Tingkat daya</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Charger connection</source>
+        <translation>Koneksi pengisi daya</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>AC charger</source>
+        <translation>Pengisi daya AC</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery health</source>
+        <translation>Kesehatan baterai</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Failed</source>
+        <translation>Rusak</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Dead</source>
+        <translation>Mati</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Overvoltage</source>
+        <translation>Tegangan berlebih</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Overheated</source>
+        <translation>Terlalu panas</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Unknown</source>
+        <translation>Tidak diketahui</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery status</source>
+        <translation>Status baterai</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Charging</source>
+        <translation>Mengisi daya</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Discharging</source>
+        <translation>Tidak mengisi (dipakai)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Not charging</source>
+        <translation>Tidak mengisi</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Full</source>
+        <translation>Penuh</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Calls and messages arrive on the emulator as if from this number.</source>
+        <translation>Panggilan dan pesan masuk ke emulator seolah dari nomor ini.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>From</source>
+        <translation>Dari</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Call device</source>
+        <translation>Telepon perangkat</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Calling from %1</source>
+        <translation>Menelepon dari %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>End call</source>
+        <translation>Akhiri panggilan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Call ended</source>
+        <translation>Panggilan berakhir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Message</source>
+        <translation>Pesan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Hello from Kryu</source>
+        <translation>Halo dari Kryu</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Send message</source>
+        <translation>Kirim pesan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Write a message first.</source>
+        <translation>Tulis pesan dulu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Message sent from %1</source>
+        <translation>Pesan terkirim dari %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Values the device's sensors report. Press Enter in a field to send it.</source>
+        <translation>Nilai yang dilaporkan sensor perangkat. Tekan Enter di kolom untuk mengirimnya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Not on this device</source>
+        <translation>Tidak ada di perangkat ini</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Numbers only (x:y:z for the magnetic field).</source>
+        <translation>Hanya angka (x:y:z untuk medan magnet).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>%1: %2 %3</source>
+        <translation>%1: %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Rotation</source>
+        <translation>Rotasi</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Rotate left</source>
+        <translation>Putar ke kiri</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Rotate right</source>
+        <translation>Putar ke kanan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Touches the emulator's fingerprint sensor with one of the fingers enrolled in its settings (Security › Fingerprint): Finger 1 is the first one enrolled.</source>
+        <translation>Menyentuh sensor sidik jari emulator dengan salah satu jari yang terdaftar di pengaturannya (Keamanan › Sidik jari): Jari 1 adalah yang pertama didaftarkan.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Finger %1</source>
+        <translation>Jari %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Touch the sensor</source>
+        <translation>Sentuh sensor</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Touched with %1</source>
+        <translation>Disentuh dengan %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Save the emulator's state now and go back to it later. Quick boot starts from default_boot.</source>
+        <translation>Simpan kondisi emulator sekarang dan kembali ke sana nanti. Quick boot dimulai dari default_boot.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>No snapshots</source>
+        <translation>Tidak ada snapshot</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Load</source>
+        <translation>Muat</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Loaded %1</source>
+        <translation>%1 dimuat</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Delete</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Delete the snapshot %1?</source>
+        <translation>Hapus snapshot %1?</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Quick boot starts from this one: the next start is a cold boot, and the emulator saves a new one when it closes.</source>
+        <translation>Quick boot dimulai dari snapshot ini: start berikutnya menjadi cold boot, dan emulator menyimpan yang baru saat ditutup.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>The saved state is gone for good.</source>
+        <translation>Kondisi yang disimpan akan hilang selamanya.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Deleted %1</source>
+        <translation>%1 dihapus</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>New snapshot name</source>
+        <translation>Nama snapshot baru</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Save now</source>
+        <translation>Simpan sekarang</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Snapshot names use letters, digits, dot, dash and underscore.</source>
+        <translation>Nama snapshot memakai huruf, angka, titik, tanda hubung, dan garis bawah.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Saving %1 …</source>
+        <translation>Menyimpan %1 …</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Saved %1</source>
+        <translation>%1 tersimpan</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Home</source>
+        <translation>Jaringan asal</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Roaming</source>
+        <translation>Roaming</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Searching</source>
+        <translation>Mencari</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Denied (emergency calls only)</source>
+        <translation>Ditolak (hanya panggilan darurat)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Unregistered (off)</source>
+        <translation>Tidak terdaftar (mati)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery: %1%, %2, %3</source>
+        <translation>Baterai: %1%, %2, %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Enter a phone number (digits, + at the start).</source>
+        <translation>Masukkan nomor telepon (angka, + di depan).</translation>
     </message>
 </context>
 <context>

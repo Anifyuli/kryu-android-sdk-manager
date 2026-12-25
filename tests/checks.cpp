@@ -1,5 +1,6 @@
 // Self-checks for logic that is easy to get wrong and hard to try by hand.
 //   cmake --build build --target kryu-checks && ctest --test-dir build
+#include "backend/adbmanager.h"
 #include "backend/logcatmodel.h"
 #include "backend/qrpairing.h"
 
@@ -55,5 +56,22 @@ int main(int argc, char **argv)
 
     if (failures == 0)
         std::puts("all checks passed");
+    // Emulator console commands the extended controls may send.
+    const auto allowed = [](std::initializer_list<const char *> words) {
+        QStringList l;
+        for (const char *w : words) l << QString::fromUtf8(w);
+        return AdbManager::emuCommandAllowed(l);
+    };
+    check(allowed({"geo", "fix", "106.8", "-6.1"}), "geo fix allowed");
+    check(allowed({"sms", "send", "5551234", "hello there"}), "sms with spaces allowed");
+    check(!allowed({"sms", "send", "5551234", "hi\nkill"}), "line break can't start another command");
+    check(!allowed({"kill"}), "kill refused");
+    check(!allowed({"avd", "stop"}), "avd stop refused");
+    check(allowed({"avd", "snapshot", "save", "before_test-1"}), "snapshot save allowed");
+    check(!allowed({"avd", "snapshot", "save", "../x"}), "snapshot name with a slash refused");
+    check(allowed({"avd", "snapshot", "list"}), "snapshot list allowed");
+    check(!allowed({"avd", "snapshot", "pull", "x"}), "snapshot pull refused");
+    check(!allowed({"power", "ac", ""}), "empty word refused");
+
     return failures == 0 ? 0 : 1;
 }

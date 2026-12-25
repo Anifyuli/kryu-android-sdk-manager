@@ -347,6 +347,53 @@
         <source>Failed to start scrcpy.</source>
         <translation>scrcpy를 시작하지 못했습니다.</translation>
     </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>The emulator refused "%1": %2</source>
+        <translation>에뮬레이터가 "%1"을(를) 거부했습니다: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>no answer</source>
+        <translation>응답 없음</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>adb failed: %1</source>
+        <translation>adb 실패: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Not an extended-controls command: %1</source>
+        <translation>확장 컨트롤 명령이 아닙니다: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Leave out line breaks; at most 500 characters.</source>
+        <translation>줄바꿈 없이 최대 500자까지 입력하세요.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Snapshot names use letters, digits, dot, dash and underscore.</source>
+        <translation>스냅샷 이름에는 영문자, 숫자, 점, 하이픈, 밑줄만 쓸 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Cannot read %1</source>
+        <translation>%1을(를) 읽을 수 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Not a GPX or KML file: %1</source>
+        <translation>GPX 또는 KML 파일이 아닙니다: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>No points in %1</source>
+        <translation>%1에 지점이 없습니다</translation>
+    </message>
 </context>
 <context>
     <name>AvdManager</name>
@@ -1978,6 +2025,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Extended controls…</source>
+        <translation>확장 컨트롤…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Reboot…</source>
         <translation>다시 시작…</translation>
     </message>
@@ -2305,6 +2357,559 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>[exit %1]</source>
         <translation>[종료 %1]</translation>
+    </message>
+</context>
+<context>
+    <name>EmulatorControls</name>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Ambient temperature</source>
+        <translation>주변 온도</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Light</source>
+        <translation>조도</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Pressure</source>
+        <translation>기압</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Relative humidity</source>
+        <translation>상대 습도</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Proximity</source>
+        <translation>근접</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Magnetic field (x:y:z)</source>
+        <translation>자기장 (x:y:z)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Extended controls</source>
+        <translation>확장 컨트롤</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Point %1 of %2</source>
+        <translation>지점 %1 / %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Route finished (%1 points)</source>
+        <translation>경로 완료(지점 %1개)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Stopped at point %1 of %2</source>
+        <translation>지점 %1 / %2에서 중지됨</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Choose a GPX or KML route</source>
+        <translation>GPX 또는 KML 경로 선택</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Routes (*.gpx *.kml)</source>
+        <translation>경로 (*.gpx *.kml)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Location</source>
+        <translation>위치</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Cellular</source>
+        <translation>모바일 네트워크</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery</source>
+        <translation>배터리</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Phone</source>
+        <translation>전화</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Virtual sensors</source>
+        <translation>가상 센서</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Fingerprint</source>
+        <translation>지문</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Snapshots</source>
+        <translation>스냅샷</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Single point</source>
+        <translation>단일 지점</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Latitude and longitude in degrees, as a map app copies them. Apps that ask for the location get this one.</source>
+        <translation>지도 앱에서 복사한 형식의 위도와 경도(도)입니다. 위치를 요청하는 앱은 이 위치를 받습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Altitude (m)</source>
+        <translation>고도 (m)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Set</source>
+        <translation>설정</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Enter the latitude (-90 to 90) and longitude (-180 to 180), e.g. -6.175392, 106.827153</source>
+        <translation>위도(-90~90)와 경도(-180~180)를 입력하세요. 예: -6.175392, 106.827153</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>The altitude is a number of meters.</source>
+        <translation>고도는 미터 단위 숫자입니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Location set to %1, %2</source>
+        <translation>위치를 %1, %2(으)로 설정했습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Route</source>
+        <translation>경로</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Plays a GPX or KML file point by point: at the pace its GPX times give, otherwise one point a second.</source>
+        <translation>GPX 또는 KML 파일을 지점별로 재생합니다. GPX 시간에 맞춰, 시간이 없으면 1초에 한 지점씩 재생합니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Choose file…</source>
+        <translation>파일 선택…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>No route chosen</source>
+        <translation>선택한 경로 없음</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Speed</source>
+        <translation>속도</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Stop</source>
+        <translation>중지</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Play route</source>
+        <translation>경로 재생</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Network type</source>
+        <translation>네트워크 유형</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Full (no limit)</source>
+        <translation>전체(제한 없음)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Network type: %1</source>
+        <translation>네트워크 유형: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Latency</source>
+        <translation>지연 시간</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>None</source>
+        <translation>없음</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Latency: %1</source>
+        <translation>지연 시간: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Signal strength</source>
+        <translation>신호 강도</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Great</source>
+        <translation>매우 좋음</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Good</source>
+        <translation>좋음</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Moderate</source>
+        <translation>보통</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Poor</source>
+        <translation>약함</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Signal strength: %1 (the device shows it within 15 s)</source>
+        <translation>신호 강도: %1(기기에 15초 안에 표시됨)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Voice status</source>
+        <translation>음성 상태</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Voice: %1</source>
+        <translation>음성: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Data status</source>
+        <translation>데이터 상태</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Data: %1</source>
+        <translation>데이터: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Mobile data is metered</source>
+        <translation>모바일 데이터가 데이터 통신 연결로 설정됨</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Mobile data is unmetered</source>
+        <translation>모바일 데이터가 무제한으로 설정됨</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Metered mobile data</source>
+        <translation>데이터 통신 연결 모바일 데이터</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Charge level</source>
+        <translation>충전 수준</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Charger connection</source>
+        <translation>충전기 연결</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>AC charger</source>
+        <translation>AC 충전기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery health</source>
+        <translation>배터리 상태</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Failed</source>
+        <translation>고장</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Dead</source>
+        <translation>수명 다함</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Overvoltage</source>
+        <translation>과전압</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Overheated</source>
+        <translation>과열</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Unknown</source>
+        <translation>알 수 없음</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery status</source>
+        <translation>배터리 충전 상태</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Charging</source>
+        <translation>충전 중</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Discharging</source>
+        <translation>방전 중</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Not charging</source>
+        <translation>충전 안 함</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Full</source>
+        <translation>완충</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Calls and messages arrive on the emulator as if from this number.</source>
+        <translation>전화와 메시지가 이 번호에서 온 것처럼 에뮬레이터에 도착합니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>From</source>
+        <translation>보낸 사람</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Call device</source>
+        <translation>기기로 전화</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Calling from %1</source>
+        <translation>%1에서 전화 거는 중</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>End call</source>
+        <translation>통화 종료</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Call ended</source>
+        <translation>통화가 종료됨</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Message</source>
+        <translation>메시지</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Hello from Kryu</source>
+        <translation>Kryu에서 보낸 인사</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Send message</source>
+        <translation>메시지 보내기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Write a message first.</source>
+        <translation>먼저 메시지를 입력하세요.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Message sent from %1</source>
+        <translation>%1에서 메시지를 보냈습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Values the device's sensors report. Press Enter in a field to send it.</source>
+        <translation>기기 센서가 보고하는 값입니다. 입력란에서 Enter를 누르면 전송됩니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Not on this device</source>
+        <translation>이 기기에 없음</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Numbers only (x:y:z for the magnetic field).</source>
+        <translation>숫자만 입력하세요(자기장은 x:y:z).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>%1: %2 %3</source>
+        <translation>%1: %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Rotation</source>
+        <translation>회전</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Rotate left</source>
+        <translation>왼쪽으로 회전</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Rotate right</source>
+        <translation>오른쪽으로 회전</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Touches the emulator's fingerprint sensor with one of the fingers enrolled in its settings (Security › Fingerprint): Finger 1 is the first one enrolled.</source>
+        <translation>에뮬레이터 설정(보안 › 지문)에 등록된 손가락으로 지문 센서를 터치합니다. 손가락 1은 처음 등록한 손가락입니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Finger %1</source>
+        <translation>손가락 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Touch the sensor</source>
+        <translation>센서 터치</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Touched with %1</source>
+        <translation>%1(으)로 터치함</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Save the emulator's state now and go back to it later. Quick boot starts from default_boot.</source>
+        <translation>지금 에뮬레이터 상태를 저장하고 나중에 되돌아갈 수 있습니다. 빠른 부팅은 default_boot에서 시작합니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>No snapshots</source>
+        <translation>스냅샷 없음</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Load</source>
+        <translation>불러오기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Loaded %1</source>
+        <translation>%1을(를) 불러왔습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Delete</source>
+        <translation>삭제</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Delete the snapshot %1?</source>
+        <translation>스냅샷 %1을(를) 삭제할까요?</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Quick boot starts from this one: the next start is a cold boot, and the emulator saves a new one when it closes.</source>
+        <translation>빠른 부팅은 이 스냅샷에서 시작합니다. 다음 시작은 콜드 부팅이 되고, 에뮬레이터를 닫을 때 새 스냅샷이 저장됩니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>The saved state is gone for good.</source>
+        <translation>저장된 상태가 영구히 사라집니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Deleted %1</source>
+        <translation>%1을(를) 삭제했습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>New snapshot name</source>
+        <translation>새 스냅샷 이름</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Save now</source>
+        <translation>지금 저장</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Snapshot names use letters, digits, dot, dash and underscore.</source>
+        <translation>스냅샷 이름에는 영문자, 숫자, 점, 하이픈, 밑줄만 쓸 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Saving %1 …</source>
+        <translation>%1 저장 중 …</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Saved %1</source>
+        <translation>%1을(를) 저장했습니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Home</source>
+        <translation>홈</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Roaming</source>
+        <translation>로밍</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Searching</source>
+        <translation>검색 중</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Denied (emergency calls only)</source>
+        <translation>거부됨(긴급 전화만)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Unregistered (off)</source>
+        <translation>미등록(꺼짐)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery: %1%, %2, %3</source>
+        <translation>배터리: %1%, %2, %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Enter a phone number (digits, + at the start).</source>
+        <translation>전화번호를 입력하세요(숫자, 맨 앞에 + 가능).</translation>
     </message>
 </context>
 <context>

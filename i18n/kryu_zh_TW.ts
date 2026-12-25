@@ -347,6 +347,53 @@
         <source>Failed to start scrcpy.</source>
         <translation>啟動 scrcpy 失敗。</translation>
     </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>The emulator refused "%1": %2</source>
+        <translation>模擬器拒絕了「%1」：%2</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>no answer</source>
+        <translation>無回應</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>adb failed: %1</source>
+        <translation>adb 失敗：%1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Not an extended-controls command: %1</source>
+        <translation>不是延伸控制命令：%1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Leave out line breaks; at most 500 characters.</source>
+        <translation>不要換行；最多 500 個字元。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Snapshot names use letters, digits, dot, dash and underscore.</source>
+        <translation>快照名稱只能包含字母、數字、點、連字號和底線。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Cannot read %1</source>
+        <translation>無法讀取 %1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>Not a GPX or KML file: %1</source>
+        <translation>不是 GPX 或 KML 檔案：%1</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/adbmanager.cpp"/>
+        <source>No points in %1</source>
+        <translation>%1 中沒有點</translation>
+    </message>
 </context>
 <context>
     <name>AvdManager</name>
@@ -1978,6 +2025,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Extended controls…</source>
+        <translation>延伸控制…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Reboot…</source>
         <translation>重啟…</translation>
     </message>
@@ -2305,6 +2357,559 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>[exit %1]</source>
         <translation>[退出 %1]</translation>
+    </message>
+</context>
+<context>
+    <name>EmulatorControls</name>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Ambient temperature</source>
+        <translation>環境溫度</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Light</source>
+        <translation>光線</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Pressure</source>
+        <translation>氣壓</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Relative humidity</source>
+        <translation>相對濕度</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Proximity</source>
+        <translation>距離</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Magnetic field (x:y:z)</source>
+        <translation>磁場 (x:y:z)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Extended controls</source>
+        <translation>延伸控制</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Point %1 of %2</source>
+        <translation>第 %1 個點，共 %2 個</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Route finished (%1 points)</source>
+        <translation>路線已完成（%1 個點）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Stopped at point %1 of %2</source>
+        <translation>停在第 %1 個點，共 %2 個</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Choose a GPX or KML route</source>
+        <translation>選擇 GPX 或 KML 路線</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Routes (*.gpx *.kml)</source>
+        <translation>路線 (*.gpx *.kml)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Location</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Cellular</source>
+        <translation>行動網路</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery</source>
+        <translation>電池</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Phone</source>
+        <translation>電話</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Virtual sensors</source>
+        <translation>虛擬感測器</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Fingerprint</source>
+        <translation>指紋</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Snapshots</source>
+        <translation>快照</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Single point</source>
+        <translation>單一位置</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Latitude and longitude in degrees, as a map app copies them. Apps that ask for the location get this one.</source>
+        <translation>以度為單位的緯度和經度，與地圖應用程式複製的格式相同。要求位置的應用程式會取得這個位置。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Altitude (m)</source>
+        <translation>海拔 (公尺)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Set</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Enter the latitude (-90 to 90) and longitude (-180 to 180), e.g. -6.175392, 106.827153</source>
+        <translation>請輸入緯度（-90 到 90）和經度（-180 到 180），例如 -6.175392, 106.827153</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>The altitude is a number of meters.</source>
+        <translation>海拔是以公尺為單位的數字。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Location set to %1, %2</source>
+        <translation>位置已設為 %1, %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Route</source>
+        <translation>路線</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Plays a GPX or KML file point by point: at the pace its GPX times give, otherwise one point a second.</source>
+        <translation>逐點播放 GPX 或 KML 檔案：依 GPX 中的時間節奏，否則每秒一個點。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Choose file…</source>
+        <translation>選擇檔案…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>No route chosen</source>
+        <translation>未選擇路線</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Speed</source>
+        <translation>速度</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Play route</source>
+        <translation>播放路線</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Network type</source>
+        <translation>網路類型</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Full (no limit)</source>
+        <translation>完整（不限速）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Network type: %1</source>
+        <translation>網路類型：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Latency</source>
+        <translation>延遲</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>None</source>
+        <translation>無</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Latency: %1</source>
+        <translation>延遲：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Signal strength</source>
+        <translation>訊號強度</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Great</source>
+        <translation>極佳</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Good</source>
+        <translation>良好</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Moderate</source>
+        <translation>中等</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Poor</source>
+        <translation>弱</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Signal strength: %1 (the device shows it within 15 s)</source>
+        <translation>訊號強度：%1（裝置會在 15 秒內顯示）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Voice status</source>
+        <translation>語音狀態</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Voice: %1</source>
+        <translation>語音：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Data status</source>
+        <translation>數據狀態</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Data: %1</source>
+        <translation>數據：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Mobile data is metered</source>
+        <translation>行動數據按流量計費</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Mobile data is unmetered</source>
+        <translation>行動數據不按流量計費</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Metered mobile data</source>
+        <translation>按流量計費的行動數據</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Charge level</source>
+        <translation>電量</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Charger connection</source>
+        <translation>充電器連接</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>AC charger</source>
+        <translation>交流充電器</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery health</source>
+        <translation>電池健康狀態</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Failed</source>
+        <translation>故障</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Dead</source>
+        <translation>已失效</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Overvoltage</source>
+        <translation>過壓</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Overheated</source>
+        <translation>過熱</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery status</source>
+        <translation>電池狀態</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Charging</source>
+        <translation>充電中</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Discharging</source>
+        <translation>放電中</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Not charging</source>
+        <translation>未充電</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Full</source>
+        <translation>已充滿</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Calls and messages arrive on the emulator as if from this number.</source>
+        <translation>來電和簡訊會以此號碼的名義傳送到模擬器。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>From</source>
+        <translation>來自</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Call device</source>
+        <translation>撥打給裝置</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Calling from %1</source>
+        <translation>正在從 %1 撥打</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>End call</source>
+        <translation>掛斷</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Call ended</source>
+        <translation>通話已結束</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Message</source>
+        <translation>簡訊</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Hello from Kryu</source>
+        <translation>來自 Kryu 的問候</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Send message</source>
+        <translation>傳送簡訊</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Write a message first.</source>
+        <translation>請先輸入簡訊內容。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Message sent from %1</source>
+        <translation>已從 %1 傳送簡訊</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Values the device's sensors report. Press Enter in a field to send it.</source>
+        <translation>裝置感測器回報的數值。在欄位中按 Enter 傳送。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Not on this device</source>
+        <translation>此裝置沒有</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Numbers only (x:y:z for the magnetic field).</source>
+        <translation>只能輸入數字（磁場為 x:y:z）。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>%1: %2 %3</source>
+        <translation>%1：%2 %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Rotation</source>
+        <translation>旋轉</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Rotate left</source>
+        <translation>向左旋轉</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Rotate right</source>
+        <translation>向右旋轉</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Touches the emulator's fingerprint sensor with one of the fingers enrolled in its settings (Security › Fingerprint): Finger 1 is the first one enrolled.</source>
+        <translation>用模擬器設定中已註冊的某根手指（安全性 › 指紋）觸碰其指紋感測器：手指 1 是第一個註冊的。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Finger %1</source>
+        <translation>手指 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Touch the sensor</source>
+        <translation>觸碰感測器</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Touched with %1</source>
+        <translation>已用%1觸碰</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Save the emulator's state now and go back to it later. Quick boot starts from default_boot.</source>
+        <translation>立即儲存模擬器狀態，稍後再還原。快速啟動從 default_boot 開始。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>No snapshots</source>
+        <translation>沒有快照</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Load</source>
+        <translation>載入</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Loaded %1</source>
+        <translation>已載入 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Delete</source>
+        <translation>刪除</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Delete the snapshot %1?</source>
+        <translation>刪除快照 %1？</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Quick boot starts from this one: the next start is a cold boot, and the emulator saves a new one when it closes.</source>
+        <translation>快速啟動從這個快照開始：下次將冷啟動，模擬器關閉時會儲存新的快照。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>The saved state is gone for good.</source>
+        <translation>儲存的狀態將永久消失。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Deleted %1</source>
+        <translation>已刪除 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>New snapshot name</source>
+        <translation>新快照名稱</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Save now</source>
+        <translation>立即儲存</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Snapshot names use letters, digits, dot, dash and underscore.</source>
+        <translation>快照名稱只能包含字母、數字、點、連字號和底線。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Saving %1 …</source>
+        <translation>正在儲存 %1 …</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Saved %1</source>
+        <translation>已儲存 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Home</source>
+        <translation>本地網路</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Roaming</source>
+        <translation>漫遊</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Searching</source>
+        <translation>搜尋中</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Denied (emergency calls only)</source>
+        <translation>已拒絕（僅限緊急通話）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Unregistered (off)</source>
+        <translation>未註冊（關閉）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Battery: %1%, %2, %3</source>
+        <translation>電池：%1%，%2，%3</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/EmulatorControls.qml"/>
+        <source>Enter a phone number (digits, + at the start).</source>
+        <translation>請輸入電話號碼（數字，開頭可加 +）。</translation>
     </message>
 </context>
 <context>

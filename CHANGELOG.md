@@ -6,6 +6,15 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Extended controls for emulators (Devices › Extended controls…), as in the
+  emulator's own panel: location (a point, or a GPX/KML route played back),
+  cellular (network type, latency, signal, voice and data status, metered
+  data), battery (level, charger, health, status), phone (incoming calls and
+  SMS), virtual sensors (temperature, light, pressure, humidity, proximity,
+  magnetic field, rotation), fingerprint touches and snapshots (save, load,
+  delete). Kryu only sends the console commands these controls need.
+
 ## [0.9.0] - 2026-12-25
 
 Downloads that keep going in the background, with a queue and desktop

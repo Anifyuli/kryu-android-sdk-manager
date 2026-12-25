@@ -18,6 +18,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QXmlStreamReader>
 #include <QMutex>
 #include <QMutexLocker>
 #include <QProcess>
@@ -303,6 +304,8 @@ AdbManager::AdbManager(AppSettings *settings, LogModel *log, AdbScreenProvider *
     m_poll.setInterval(3000);
     connect(&m_poll, &QTimer::timeout, this, &AdbManager::refresh);
     connect(&m_statsTimer, &QTimer::timeout, this, &AdbManager::publishStats);
+    m_routeTimer.setSingleShot(true);
+    connect(&m_routeTimer, &QTimer::timeout, this, &AdbManager::routeStep);
     m_wakeWatch.setInterval(2000);
     connect(&m_wakeWatch, &QTimer::timeout, this, &AdbManager::watchWakefulness);
     m_awakeBeat.setInterval(10000);
@@ -359,11 +362,14 @@ bool AdbManager::scrcpyAvailable() const
 }
 
 void AdbManager::runAdb(const QStringList &args, const std::function<void(const QString &)> &done,
-                        int timeoutMs)
+                        int timeoutMs, const std::function<void(const QString &)> &failed)
 {
     const QString adb = adbPath();
     if (adb.isEmpty()) {
-        m_log->error(kLogSource, tr("adb not found. Install Platform-Tools from SDK Packages."));
+        const QString text = tr("adb not found. Install Platform-Tools from SDK Packages.");
+        m_log->error(kLogSource, text);
+        if (failed)
+            failed(text);
         return;
     }
     auto *p = new QProcess(this);
@@ -371,11 +377,13 @@ void AdbManager::runAdb(const QStringList &args, const std::function<void(const 
     auto *timer = new QTimer(p);
     timer->setSingleShot(true);
     connect(timer, &QTimer::timeout, p, &QProcess::kill);
-    connect(p, &QProcess::finished, this, [this, p, args, done](int code, QProcess::ExitStatus status) {
+    connect(p, &QProcess::finished, this, [this, p, args, done, failed](int code, QProcess::ExitStatus status) {
         const QString out = QString::fromUtf8(p->readAll());
         p->deleteLater();
         if (code != 0 || status != QProcess::NormalExit) {
             m_log->error(kLogSource, tr("adb %1 failed: %2").arg(args.join(QLatin1Char(' ')), out.trimmed()));
+            if (failed)
+                failed(out.trimmed());
             return;
         }
         if (done)
@@ -1815,4 +1823,178 @@ void AdbManager::publishStats()
                         << " decode_avg=" << (st.received ? st.decode / st.received : -1)
                         << " input_avg=" << (st.inputs ? st.input / st.inputs : -1)
                         << " inputs=" << st.inputs << Qt::endl;
+}
+
+// ---- Emulator extended controls ----
+// The console answers "OK", or "KO: <reason>" for a command it refused.
+
+void AdbManager::runEmuCommands(const QString &serial, QList<QStringList> commands, const QString &doneText)
+{
+    if (commands.isEmpty()) {
+        m_log->info(kLogSource, QStringLiteral("%1: %2").arg(serial, doneText));
+        emit emulatorControlResult(serial, doneText, true);
+        return;
+    }
+    const QStringList command = commands.takeFirst();
+    runAdb(QStringList{QStringLiteral("-s"), serial, QStringLiteral("emu")} + command,
+           [this, serial, commands, doneText, command](const QString &out) {
+               const QString reply = out.trimmed();
+               if (!reply.contains(QLatin1String("OK")) || reply.contains(QLatin1String("KO"))) {
+                   const QString text = tr("The emulator refused \"%1\": %2")
+                                            .arg(command.join(QLatin1Char(' ')),
+                                                 reply.isEmpty() ? tr("no answer") : reply);
+                   m_log->error(kLogSource, QStringLiteral("%1: %2").arg(serial, text));
+                   emit emulatorControlResult(serial, text, false);
+                   return;
+               }
+               runEmuCommands(serial, commands, doneText);
+           },
+           30000, [this, serial](const QString &out) {
+               emit emulatorControlResult(serial, tr("adb failed: %1").arg(out.isEmpty() ? tr("no answer") : out), false);
+           });
+}
+
+bool AdbManager::emuCommandAllowed(const QStringList &command, QString *why)
+{
+    // Sub-commands per console command that the extended controls use.
+    static const QHash<QString, QStringList> allowed = {
+        {QStringLiteral("geo"), {QStringLiteral("fix")}},
+        {QStringLiteral("power"), {QStringLiteral("ac"), QStringLiteral("status"), QStringLiteral("present"),
+                                   QStringLiteral("health"), QStringLiteral("capacity"), QStringLiteral("display")}},
+        {QStringLiteral("network"), {QStringLiteral("speed"), QStringLiteral("delay"), QStringLiteral("status")}},
+        {QStringLiteral("gsm"), {QStringLiteral("call"), QStringLiteral("accept"), QStringLiteral("cancel"),
+                                 QStringLiteral("busy"), QStringLiteral("hold"), QStringLiteral("data"),
+                                 QStringLiteral("voice"), QStringLiteral("signal-profile"), QStringLiteral("meter"),
+                                 QStringLiteral("status"), QStringLiteral("list")}},
+        {QStringLiteral("sms"), {QStringLiteral("send")}},
+        {QStringLiteral("sensor"), {QStringLiteral("set"), QStringLiteral("get"), QStringLiteral("status")}},
+        {QStringLiteral("finger"), {QStringLiteral("touch"), QStringLiteral("remove")}},
+        {QStringLiteral("avd"), {QStringLiteral("snapshot")}},
+    };
+    static const QStringList snapshotOps = {QStringLiteral("list"), QStringLiteral("save"),
+                                            QStringLiteral("load"), QStringLiteral("delete")};
+    static const QRegularExpression snapshotName(QStringLiteral("^[A-Za-z0-9_.-]{1,64}$"));
+    const auto no = [why](const QString &text) { if (why) *why = text; return false; };
+    if (command.size() < 2 || !allowed.value(command[0]).contains(command[1]))
+        return no(tr("Not an extended-controls command: %1").arg(command.join(QLatin1Char(' '))));
+    // The console reads lines: a line break would start another command.
+    for (const QString &word : command)
+        if (word.isEmpty() || word.contains(QLatin1Char('\n')) || word.contains(QLatin1Char('\r')) || word.size() > 500)
+            return no(tr("Leave out line breaks; at most 500 characters."));
+    if (command[0] == QLatin1String("avd")) {
+        if (command.size() < 3 || !snapshotOps.contains(command[2]))
+            return no(tr("Not an extended-controls command: %1").arg(command.join(QLatin1Char(' '))));
+        if (command[2] != QLatin1String("list") && (command.size() != 4 || !snapshotName.match(command[3]).hasMatch()))
+            return no(tr("Snapshot names use letters, digits, dot, dash and underscore."));
+    }
+    return true;
+}
+
+void AdbManager::emulatorCommands(const QString &serial, const QVariantList &commands, const QString &doneText)
+{
+    if (!serial.startsWith(QLatin1String("emulator-")))
+        return;
+    QList<QStringList> list;
+    for (const QVariant &v : commands) {
+        const QStringList command = v.toStringList();
+        QString why;
+        if (!emuCommandAllowed(command, &why)) {
+            emit emulatorControlResult(serial, why, false);
+            return;
+        }
+        list.append(command);
+    }
+    runEmuCommands(serial, list, doneText);
+}
+
+void AdbManager::emulatorQuery(const QString &serial, const QStringList &command)
+{
+    if (!serial.startsWith(QLatin1String("emulator-")) || !emuCommandAllowed(command, nullptr))
+        return;
+    runAdb(QStringList{QStringLiteral("-s"), serial, QStringLiteral("emu")} + command,
+           [this, serial, command](const QString &out) {
+               emit emulatorQueryResult(serial, command.join(QLatin1Char(' ')), out);
+           });
+}
+
+// GPX: <trkpt|rtept|wpt lat lon> with <ele> and <time>; KML: <coordinates>
+// holding "lon,lat[,alt]" tuples.
+QString AdbManager::playRoute(const QString &serial, const QString &path, double speed)
+{
+    stopRoute();
+    QFile file(path);
+    if (!serial.startsWith(QLatin1String("emulator-")) || !file.open(QIODevice::ReadOnly))
+        return tr("Cannot read %1").arg(path);
+    QList<RoutePoint> points;
+    QXmlStreamReader xml(&file);
+    RoutePoint *current = nullptr;
+    while (!xml.atEnd()) {
+        xml.readNext();
+        if (!xml.isStartElement())
+            continue;
+        const QStringView name = xml.name();
+        if (name == u"trkpt" || name == u"rtept" || name == u"wpt") {
+            bool okLat = false, okLon = false;
+            const double lat = xml.attributes().value(u"lat").toDouble(&okLat);
+            const double lon = xml.attributes().value(u"lon").toDouble(&okLon);
+            if (okLat && okLon) {
+                points.append({lat, lon, 0, -1});
+                current = &points.last();
+            }
+        } else if (name == u"ele" && current) {
+            current->ele = xml.readElementText().toDouble();
+        } else if (name == u"time" && current) {
+            const QDateTime t = QDateTime::fromString(xml.readElementText(), Qt::ISODateWithMs);
+            current->msec = t.isValid() ? t.toMSecsSinceEpoch() : -1;
+        } else if (name == u"coordinates") {
+            current = nullptr;
+            const QStringList tuples = xml.readElementText().simplified().split(QLatin1Char(' '), Qt::SkipEmptyParts);
+            for (const QString &tuple : tuples) {
+                const QStringList v = tuple.split(QLatin1Char(','));
+                if (v.size() >= 2)
+                    points.append({v[1].toDouble(), v[0].toDouble(), v.size() > 2 ? v[2].toDouble() : 0, -1});
+            }
+        }
+    }
+    if (xml.hasError() && points.isEmpty())
+        return tr("Not a GPX or KML file: %1").arg(xml.errorString());
+    if (points.isEmpty())
+        return tr("No points in %1").arg(QFileInfo(path).fileName());
+    m_route = points;
+    m_routeAt = 0;
+    m_routeSpeed = qBound(0.25, speed, 64.0);
+    m_routeSerial = serial;
+    routeStep();
+    return {};
+}
+
+void AdbManager::routeStep()
+{
+    if (m_routeAt >= m_route.size()) {
+        stopRoute();
+        return;
+    }
+    const RoutePoint p = m_route[m_routeAt];
+    runAdb({QStringLiteral("-s"), m_routeSerial, QStringLiteral("emu"), QStringLiteral("geo"), QStringLiteral("fix"),
+            QString::number(p.lon, 'f', 6), QString::number(p.lat, 'f', 6), QString::number(p.ele, 'f', 1)});
+    emit routeProgress(m_routeSerial, m_routeAt + 1, int(m_route.size()), true);
+    ++m_routeAt;
+    if (m_routeAt >= m_route.size()) {
+        stopRoute();
+        return;
+    }
+    // The file's own pace when both points have a time (capped at a minute), else one a second.
+    const RoutePoint &next = m_route[m_routeAt];
+    const qint64 gap = p.msec >= 0 && next.msec > p.msec ? qMin<qint64>(next.msec - p.msec, 60000) : 1000;
+    m_routeTimer.start(int(qMax<double>(50, gap / m_routeSpeed)));
+}
+
+void AdbManager::stopRoute()
+{
+    m_routeTimer.stop();
+    if (!m_routeSerial.isEmpty())
+        emit routeProgress(m_routeSerial, m_routeAt, int(m_route.size()), false);
+    m_routeSerial.clear();
+    m_route.clear();
+    m_routeAt = 0;
 }

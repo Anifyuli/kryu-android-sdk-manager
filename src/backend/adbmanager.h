@@ -122,6 +122,19 @@ public:
     // Rotate the screen a quarter turn: +1 left (counter-clockwise), -1 right.
     // Locks rotation, like the emulator's rotate buttons.
     Q_INVOKABLE void rotate(const QString &serial, int direction);
+    // Emulator extended controls, through its console (adb emu). Only the
+    // console commands those controls use are let through.
+    // emulatorCommands: each a list of words, run in order; ends in emulatorControlResult.
+    Q_INVOKABLE void emulatorCommands(const QString &serial, const QVariantList &commands, const QString &doneText);
+    // emulatorQuery: one read-only command (power display, gsm status, sensor get x,
+    // sensor status, avd snapshot list); its output comes in emulatorQueryResult.
+    Q_INVOKABLE void emulatorQuery(const QString &serial, const QStringList &command);
+    // A GPX or KML route, one "geo fix" per point: at the file's own pace
+    // (GPX times) or one point a second, faster by `speed`.
+    Q_INVOKABLE QString playRoute(const QString &serial, const QString &path, double speed); // error, or ""
+    Q_INVOKABLE void stopRoute();
+    // Whether the extended controls may send this console command (also no line breaks).
+    static bool emuCommandAllowed(const QStringList &command, QString *why = nullptr);
     // Play the device's sound on this computer (scrcpy, Android 11+).
     Q_INVOKABLE bool isAudioOn(const QString &serial) const { return m_audio.contains(serial); }
     Q_INVOKABLE void setAudio(const QString &serial, bool on);
@@ -179,6 +192,9 @@ signals:
     // Progress of dropFiles(): busy while it works, then ok or not.
     void dropStatus(const QString &serial, const QString &text, bool busy, bool ok);
     void rotationChanged(const QString &serial, int rotation); // 0-3, quarter turns CCW
+    void emulatorControlResult(const QString &serial, const QString &text, bool ok);
+    void emulatorQueryResult(const QString &serial, const QString &command, const QString &output);
+    void routeProgress(const QString &serial, int point, int count, bool playing);
     // Console output (stdout and stderr merged).
     void consoleOutput(const QString &text);
     // A command the console runs (shown after a shell-style prompt).
@@ -193,7 +209,16 @@ private:
     void fetchDetails(const QString &serial);
     // Fire-and-forget adb call; logs failures, `done` gets stdout on success.
     void runAdb(const QStringList &args, const std::function<void(const QString &)> &done = {},
-                int timeoutMs = 30000);
+                int timeoutMs = 30000, const std::function<void(const QString &)> &failed = {});
+    // Several console commands in a row; reports the first that fails, or `doneText`.
+    void runEmuCommands(const QString &serial, QList<QStringList> commands, const QString &doneText);
+    void routeStep();
+    struct RoutePoint { double lat, lon, ele; qint64 msec; };
+    QList<RoutePoint> m_route;
+    int m_routeAt = 0;
+    double m_routeSpeed = 1;
+    QString m_routeSerial;
+    QTimer m_routeTimer;
     void captureNext();
     // scrcpy-server streaming
     QString scrcpyServerPath() const;
