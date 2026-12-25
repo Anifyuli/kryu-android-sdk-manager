@@ -13,6 +13,10 @@ All notable changes to Kryu are documented here. The format follows
 - An AppImage for Linux distributions without a Kryu package (Arch, Mint,
   older Ubuntu, …), with its own Qt and FFmpeg.
 
+### Fixed
+- A pop-out whose device went away (e.g. a Wi-Fi connection dropping) left
+  "ReferenceError: page is not defined" in the log.
+
 ### Changed
 - Windows packages are much smaller: FFmpeg is built with only the H.264
   decoder Kryu uses, as on macOS.

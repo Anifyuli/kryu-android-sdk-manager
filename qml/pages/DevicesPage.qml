@@ -81,20 +81,21 @@ Item {
             onBackToKryu: page.backToKryu(serial)
             // Closing a pop-out while the main window is closed too: that was
             // Kryu's last window, so Kryu quits.
+            // dropPopOut() destroys this window, and with it this handler's
+            // scope: keep the page in a local first.
             onClosedByUser: {
-                page.dropPopOut(serial)
-                if (page.popOuts.length === 0 && page.Window.window && !page.Window.window.visible)
+                const p = page
+                p.dropPopOut(serial)
+                if (p.popOuts.length === 0 && p.Window.window && !p.Window.window.visible)
                     Qt.quit()
             }
             // The device went away: a hidden Kryu comes back rather than
             // running on with no window at all.
             onEnded: {
-                // Kryu quitting stops the stream too, after the page is gone.
-                if (typeof page === "undefined")
-                    return
-                page.dropPopOut(serial)
-                if (page.popOuts.length === 0)
-                    page.showMainWindow()
+                const p = page
+                p.dropPopOut(serial)
+                if (p.popOuts.length === 0)
+                    p.showMainWindow()
             }
         }
     }
