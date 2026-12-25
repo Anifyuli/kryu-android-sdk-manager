@@ -6,6 +6,12 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- SDK cleaner (SDK Packages › Clean Up…): lists system images no emulator
+  uses, and Build-Tools, NDK and CMake versions older than the newest stable
+  one installed, with the space each takes. Nothing is ticked up front; the
+  ones you pick are removed in one go.
+
 ### Fixed
 - Opening the Update Sites tab, or a package list refresh while it was open,
   printed "TypeError: Type error" from the SDK Packages page.

@@ -3684,6 +3684,63 @@ Click “Create Virtual Device” to add one.</source>
     </message>
 </context>
 <context>
+    <name>SdkCleaner</name>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Clean up the SDK</source>
+        <translation>SDK 정리</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>System images no emulator uses, and Build-Tools, NDK and CMake versions older than the newest one installed. Projects that pin an older version download it again when they build. Emulators in another AVD folder are not seen here: their images show up as unused.</source>
+        <translation>어떤 에뮬레이터도 쓰지 않는 시스템 이미지와, 설치된 최신 버전보다 오래된 Build-Tools, NDK, CMake 버전입니다. 오래된 버전을 고정한 프로젝트는 빌드할 때 다시 다운로드합니다. 다른 AVD 폴더의 에뮬레이터는 여기서 보이지 않으므로 그 이미지는 사용되지 않는 것으로 표시됩니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Select all (%1)</source>
+        <translation>모두 선택(%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>No emulator uses it</source>
+        <translation>사용하는 에뮬레이터 없음</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Newer version installed: %1</source>
+        <translation>최신 버전 설치됨: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Nothing to clean up: every system image is used by an emulator, and only the newest Build-Tools, NDK and CMake are installed.</source>
+        <translation>정리할 항목이 없습니다. 모든 시스템 이미지를 에뮬레이터가 사용 중이고, Build-Tools, NDK, CMake는 최신 버전만 설치되어 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Close</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Remove %n package(s), %1</source>
+        <translation>
+            <numerusform>패키지 %n개 제거, %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Remove %n package(s)</source>
+        <translation>
+            <numerusform>패키지 %n개 제거</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>SdkManager</name>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
@@ -4216,6 +4273,11 @@ Open the Dashboard to download them.</source>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Nothing selected</source>
         <translation>선택한 항목 없음</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Clean Up…</source>
+        <translation>정리…</translation>
     </message>
     <message>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>

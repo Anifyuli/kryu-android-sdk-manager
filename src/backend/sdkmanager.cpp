@@ -21,6 +21,7 @@
 #include <QSysInfo>
 #include <QSet>
 #include <QThreadPool>
+#include <QVersionNumber>
 #include <QXmlStreamReader>
 
 static const QString kLogSource = QStringLiteral("sdk"); // Logs page source
@@ -1111,4 +1112,61 @@ void SdkManager::onDownloadFinished()
         "rm -rf \"$tmp\"; "
         "echo KRYU_TOOLS_OK").arg(zip, target));
 #endif
+}
+
+// ---- SDK cleaner ----
+
+QVariantList SdkManager::cleanupCandidatesFor(const QStringList &installed, const QStringList &usedImages)
+{
+    // image.sysdir.1 is "system-images/android-34/google_apis/x86_64/".
+    QSet<QString> used;
+    for (QString dir : usedImages) {
+        dir.replace(QLatin1Char('\\'), QLatin1Char('/'));
+        while (dir.endsWith(QLatin1Char('/')))
+            dir.chop(1);
+        const int at = dir.indexOf(QLatin1String("system-images/"));
+        if (at >= 0)
+            used.insert(dir.mid(at).replace(QLatin1Char('/'), QLatin1Char(';')));
+    }
+    QVariantList out;
+    QHash<QString, QList<QPair<QVersionNumber, QString>>> families; // "build-tools" -> versions
+    for (const QString &path : installed) {
+        if (path.startsWith(QLatin1String("system-images;"))) {
+            if (!used.contains(path))
+                out.append(QVariantMap{{"path", path}, {"kind", "image"}});
+            continue;
+        }
+        const QString family = path.section(QLatin1Char(';'), 0, 0);
+        if (family == QLatin1String("build-tools") || family == QLatin1String("ndk") || family == QLatin1String("cmake"))
+            families[family].append({QVersionNumber::fromString(path.section(QLatin1Char(';'), 1)), path});
+    }
+    // "-rc1", "-beta2", "-alpha", a "preview" suffix: not stable.
+    static const QRegularExpression preview(QStringLiteral("(rc|alpha|beta|preview)"), QRegularExpression::CaseInsensitiveOption);
+    for (auto it = families.cbegin(); it != families.cend(); ++it) {
+        QVersionNumber newestStable;
+        QString newestStablePath;
+        for (const auto &v : it.value())
+            if (!preview.match(v.second.section(QLatin1Char(';'), 1)).hasMatch() && v.first > newestStable) {
+                newestStable = v.first;
+                newestStablePath = v.second;
+            }
+        if (newestStablePath.isEmpty())
+            continue; // only previews: keep them
+        for (const auto &v : it.value())
+            if (v.first < newestStable)
+                out.append(QVariantMap{{"path", v.second}, {"kind", "older"},
+                                       {"newer", newestStablePath.section(QLatin1Char(';'), 1)}});
+    }
+    std::sort(out.begin(), out.end(), [](const QVariant &a, const QVariant &b) {
+        return a.toMap().value(QStringLiteral("path")).toString() < b.toMap().value(QStringLiteral("path")).toString();
+    });
+    return out;
+}
+
+QVariantList SdkManager::cleanupCandidates(const QStringList &usedImages) const
+{
+    QStringList installed;
+    for (const SdkPackage &p : m_parsedInstalled)
+        installed.append(QString(p.path).replace(QLatin1Char('/'), QLatin1Char(';')));
+    return cleanupCandidatesFor(installed, usedImages);
 }

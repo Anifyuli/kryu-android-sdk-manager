@@ -3684,6 +3684,63 @@ Click “Create Virtual Device” to add one.</source>
     </message>
 </context>
 <context>
+    <name>SdkCleaner</name>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Clean up the SDK</source>
+        <translation>清理 SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>System images no emulator uses, and Build-Tools, NDK and CMake versions older than the newest one installed. Projects that pin an older version download it again when they build. Emulators in another AVD folder are not seen here: their images show up as unused.</source>
+        <translation>没有模拟器使用的系统映像，以及比已安装的最新版本更旧的 Build-Tools、NDK 和 CMake 版本。固定使用旧版本的项目在构建时会重新下载它。其他 AVD 文件夹中的模拟器在这里不可见：它们的映像会显示为未使用。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Select all (%1)</source>
+        <translation>全选（%1）</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>No emulator uses it</source>
+        <translation>没有模拟器使用</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Newer version installed: %1</source>
+        <translation>已安装较新版本：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Nothing to clean up: every system image is used by an emulator, and only the newest Build-Tools, NDK and CMake are installed.</source>
+        <translation>无需清理：每个系统映像都有模拟器在用，且只安装了最新的 Build-Tools、NDK 和 CMake。</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Remove %n package(s), %1</source>
+        <translation>
+            <numerusform>移除 %n 个软件包，%1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Remove %n package(s)</source>
+        <translation>
+            <numerusform>移除 %n 个软件包</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>SdkManager</name>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
@@ -4216,6 +4273,11 @@ Open the Dashboard to download them.</source>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Nothing selected</source>
         <translation>未选择任何内容</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Clean Up…</source>
+        <translation>清理…</translation>
     </message>
     <message>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>

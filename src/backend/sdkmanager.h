@@ -89,6 +89,12 @@ public:
     // Starts filling downloadSizes/diskSizes (once; disk sizes follow later
     // package changes). Only the SDK Packages page asks, so nothing else pays.
     Q_INVOKABLE void loadSizes();
+    // SDK cleaner: installed packages that can likely go. `usedImages` are the
+    // AVDs' image.sysdir.1 values. Each: {path, kind: "image"|"older", newer}.
+    Q_INVOKABLE QVariantList cleanupCandidates(const QStringList &usedImages) const;
+    // The rule behind it: system images no AVD uses; of build-tools, ndk and
+    // cmake, every version older than the newest stable one (newer previews stay).
+    static QVariantList cleanupCandidatesFor(const QStringList &installed, const QStringList &usedImages);
 
 signals:
     void sdkPathChanged();

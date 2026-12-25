@@ -2,6 +2,7 @@
 //   cmake --build build --target kryu-checks && ctest --test-dir build
 #include "backend/adbmanager.h"
 #include "backend/logcatmodel.h"
+#include "backend/sdkmanager.h"
 #include "backend/qrpairing.h"
 
 #include <QCoreApplication>
@@ -72,6 +73,29 @@ int main(int argc, char **argv)
     check(allowed({"avd", "snapshot", "list"}), "snapshot list allowed");
     check(!allowed({"avd", "snapshot", "pull", "x"}), "snapshot pull refused");
     check(!allowed({"power", "ac", ""}), "empty word refused");
+
+    // SDK cleaner.
+    {
+        const QVariantList c = SdkManager::cleanupCandidatesFor(
+            {QStringLiteral("system-images;android-34;google_apis;x86_64"),
+             QStringLiteral("system-images;android-35;google_apis_playstore;x86_64"),
+             QStringLiteral("build-tools;33.0.2"), QStringLiteral("build-tools;35.0.0"),
+             QStringLiteral("build-tools;36.0.0-rc1"), QStringLiteral("build-tools;34.0.0"),
+             QStringLiteral("ndk;26.1.10909125"), QStringLiteral("ndk;27.0.12077973"),
+             QStringLiteral("cmake;3.22.1"), QStringLiteral("platform-tools"), QStringLiteral("platforms;android-34")},
+            {QStringLiteral("system-images/android-34/google_apis/x86_64/")});
+        QStringList paths;
+        for (const QVariant &v : c) paths << v.toMap().value(QStringLiteral("path")).toString();
+        check(paths == QStringList({QStringLiteral("build-tools;33.0.2"), QStringLiteral("build-tools;34.0.0"),
+                                    QStringLiteral("ndk;26.1.10909125"),
+                                    QStringLiteral("system-images;android-35;google_apis_playstore;x86_64")}),
+              "cleaner: unused image, older build-tools/ndk; the newest stable, newer previews and the used image stay");
+        check(SdkManager::cleanupCandidatesFor({QStringLiteral("build-tools;36.0.0-rc1")}, {}).isEmpty(),
+              "cleaner: previews alone stay");
+        check(SdkManager::cleanupCandidatesFor({QStringLiteral("system-images;android-34;default;arm64-v8a")},
+                                               {QStringLiteral("C:\\Users\\x\\sdk\\system-images\\android-34\\default\\arm64-v8a\\")}).isEmpty(),
+              "cleaner: an absolute Windows sysdir still counts as used");
+    }
 
     return failures == 0 ? 0 : 1;
 }

@@ -764,6 +764,14 @@ Item {
                     Layout.fillWidth: true
                 }
                 MButton {
+                    text: qsTr("Clean Up…")
+                    glyph: Theme.iconCodes.delete
+                    variant: "outlined"
+                    enabled: sdkManager.cmdlineToolsInstalled && sdkManager.installed.length > 0
+                    onClicked: sdkCleaner.open()
+                    SdkCleaner { id: sdkCleaner }
+                }
+                MButton {
                     text: qsTr("Clear")
                     variant: "text"
                     enabled: Object.keys(page.selected).length > 0

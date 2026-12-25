@@ -3688,6 +3688,65 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
     </message>
 </context>
 <context>
+    <name>SdkCleaner</name>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Clean up the SDK</source>
+        <translation>Limpar o SDK</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>System images no emulator uses, and Build-Tools, NDK and CMake versions older than the newest one installed. Projects that pin an older version download it again when they build. Emulators in another AVD folder are not seen here: their images show up as unused.</source>
+        <translation>Imagens de sistema que nenhum emulador usa, e versões de Build-Tools, NDK e CMake anteriores à mais recente instalada. Os projetos que fixam uma versão antiga voltam a descarregá-la ao compilar. Os emuladores noutra pasta AVD não são vistos aqui: as suas imagens aparecem como não usadas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Select all (%1)</source>
+        <translation>Selecionar tudo (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>No emulator uses it</source>
+        <translation>Nenhum emulador a usa</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Newer version installed: %1</source>
+        <translation>Versão mais recente instalada: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Nothing to clean up: every system image is used by an emulator, and only the newest Build-Tools, NDK and CMake are installed.</source>
+        <translation>Nada a limpar: cada imagem de sistema é usada por um emulador, e só estão instaladas as versões mais recentes de Build-Tools, NDK e CMake.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Remove %n package(s), %1</source>
+        <translation>
+            <numerusform>Remover %n pacote, %1</numerusform>
+            <numerusform>Remover %n pacotes, %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/SdkCleaner.qml"/>
+        <source>Remove %n package(s)</source>
+        <translation>
+            <numerusform>Remover %n pacote</numerusform>
+            <numerusform>Remover %n pacotes</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>SdkManager</name>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
@@ -4221,6 +4280,11 @@ Abra o Painel para baixá-las.</translation>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>
         <source>Nothing selected</source>
         <translation>Nada selecionado</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SdkPackagesPage.qml"/>
+        <source>Clean Up…</source>
+        <translation>Limpar…</translation>
     </message>
     <message>
         <location filename="../qml/pages/SdkPackagesPage.qml"/>

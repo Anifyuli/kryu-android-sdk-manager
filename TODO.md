@@ -21,5 +21,5 @@ Planned work, in order. Done items move to `CHANGELOG.md`.
 - [x] **Emulator extended controls**, as the emulator's own panel: location
   (a point or a GPX/KML route), cellular, battery, phone, virtual sensors,
   fingerprint and snapshots.
-- [ ] **SDK cleaner**: find system images no AVD uses and old Build-Tools, show
+- [x] **SDK cleaner**: find system images no AVD uses and old Build-Tools, show
   the space they take and remove them.
