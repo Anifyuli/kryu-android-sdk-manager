@@ -550,6 +550,7 @@ Item {
                             text: qsTr("Disconnect")
                             glyph: Theme.iconCodes.linkOff
                             variant: "outlined"
+                            danger: true
                             onClicked: adbManager.disconnectDevice(page.selSerial)
                         }
                     }
@@ -665,7 +666,8 @@ Item {
                                 id: rebootBtn
                                 text: qsTr("Reboot…")
                                 glyph: Theme.iconCodes.power
-                                variant: "tonal"
+                                variant: "outlined"
+                                danger: true
                                 enabled: page.online
                                 onClicked: rebootMenu.popup(rebootBtn, 0, rebootBtn.height)
                                 Menu {
@@ -994,6 +996,7 @@ Item {
         width: 460
         title: qsTr("Pair with wireless debugging")
         standardButtons: byCode ? Dialog.Ok | Dialog.Cancel : Dialog.Close
+        footer: MDialogButtons {}
         onOpened: if (!byCode) qrPairing.start()
         onClosed: qrPairing.cancel()
         onByCodeChanged: if (opened) { if (byCode) qrPairing.cancel(); else qrPairing.start() }
@@ -1096,6 +1099,7 @@ Item {
         width: 460
         title: qsTr("Connect to a device")
         standardButtons: Dialog.Ok | Dialog.Cancel
+        footer: MDialogButtons {}
         onAccepted: {
             const addr = connAddr.text.trim()
             if (connSave.checked) adbManager.saveDevice(addr, connName.text, "")
@@ -1124,6 +1128,7 @@ Item {
         width: 420
         title: qsTr("Edit saved device")
         standardButtons: Dialog.Save | Dialog.Cancel
+        footer: MDialogButtons {}
         onAccepted: {
             const addr = savedAddr.text.trim()
             if (addr === "") return
@@ -1150,6 +1155,7 @@ Item {
         width: 420
         title: qsTr("Rename device")
         standardButtons: page.dev && page.dev.renamed ? (Dialog.Save | Dialog.Reset | Dialog.Cancel) : (Dialog.Save | Dialog.Cancel)
+        footer: MDialogButtons {}
         onOpened: renameField.text = page.dev ? page.dev.name : ""
         onAccepted: adbManager.renameDevice(page.selSerial, renameField.text)
         onReset: { adbManager.renameDevice(page.selSerial, ""); close() }
@@ -1173,6 +1179,7 @@ Item {
         width: 420
         title: qsTr("Save device")
         standardButtons: page.dev && page.dev.saved ? (Dialog.Save | Dialog.Discard | Dialog.Cancel) : (Dialog.Save | Dialog.Cancel)
+        footer: MDialogButtons {}
         onOpened: saveName.text = page.dev ? page.dev.name : ""
         onAccepted: adbManager.saveDevice(page.selSerial, saveName.text, page.dev ? (page.dev.model || "") : "")
         onDiscarded: { adbManager.forgetDevice(page.selSerial); close() }

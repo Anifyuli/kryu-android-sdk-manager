@@ -12,9 +12,16 @@ Item {
     }
 
     // Same form as "Create Virtual Device", like Android Studio's Edit.
-    function openEditor(name) { wizard.openEdit(name) }
+    function openEditor(name) { page.wizard().openEdit(name) }
 
-    Component.onCompleted: refresh()
+    // Opening the page re-reads only what is cheap: the SDK list is kept
+    // fresh by sdkManager itself after every action, and the device
+    // definitions hardly change (the Refresh button reads both again).
+    Component.onCompleted: {
+        if (sdkManager.installed.length === 0)
+            sdkManager.refresh()
+        avdManager.refresh(false)
+    }
 
     // The arrow next to Start: other ways to start, like Android Studio's.
     // Headless runs it in the background (watch it on the Devices page).
@@ -76,15 +83,16 @@ Item {
                     }
                     MButton {
                         text: qsTr("Refresh")
-                        variant: "text"
-                        enabled: !avdManager.busy && !sdkManager.busy
+                        glyph: Theme.iconCodes.refresh
+                        variant: "outlined"
+                        busy: avdManager.busy || sdkManager.busy
                         onClicked: page.refresh()
                     }
                     MButton {
                         text: qsTr("Create Virtual Device")
                         glyph: Theme.iconCodes.add
                         enabled: sdkManager.cmdlineToolsInstalled
-                        onClicked: wizard.openFresh()
+                        onClicked: page.wizard().openFresh()
                     }
                 }
 
@@ -229,6 +237,7 @@ Item {
                                     text: qsTr("Delete")
                                     glyph: Theme.iconCodes.delete
                                     variant: "outlined"
+                                    danger: true
                                     enabled: card.running === null && !card.starting
                                     ToolTip.visible: hovered && !enabled
                                     ToolTip.text: qsTr("Stop the emulator before deleting it")
@@ -252,9 +261,14 @@ Item {
         }
     }
 
-    AvdWizard {
-        id: wizard
-        onImportFrameRequested: skinZipDialog.open()
+    // The create/edit form is big: built on first use.
+    function wizard() { wizardLoader.active = true; return wizardLoader.item }
+    Loader {
+        id: wizardLoader
+        active: false
+        sourceComponent: Component {
+            AvdWizard { onImportFrameRequested: skinZipDialog.open() }
+        }
     }
 
     // ---------------- AVD details ----------------

@@ -195,7 +195,7 @@ Item {
                 MButton {
                     text: qsTr("Refresh All")
                     glyph: Theme.iconCodes.refresh
-                    variant: "tonal"
+                    variant: "outlined"
                     busy: sdkManager.busy || toolDetector.scanning
                     onClicked: page.refreshAll()
                 }
@@ -428,7 +428,7 @@ Item {
                                                         : qsTr("Gradle needs JDK 17 or newer.")
                     MButton {
                         text: qsTr("Detect")
-                        variant: "tonal"
+                        variant: "outlined"
                         onClicked: {
                             const home = envManager.detectJavaHome()
                             if (home !== "") appSettings.javaHome = home

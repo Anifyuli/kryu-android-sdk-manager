@@ -42,8 +42,8 @@ AvdManager::AvdManager(AppSettings *settings, SdkManager *sdk, CommandRunner *ru
     connect(&m_emulatorTail, &QTimer::timeout, this, &AvdManager::readEmulatorLogs);
     connect(m_runner, &CommandRunner::commandFinished, this, &AvdManager::onRunnerFinished);
     connect(m_sdk, &SdkManager::packagesChanged, this, &AvdManager::rebuildSystemImages);
-    connect(m_settings, &AppSettings::sdkPathChanged, this, &AvdManager::refresh);
-    connect(m_settings, &AppSettings::toolsSourceChanged, this, &AvdManager::refresh);
+    connect(m_settings, &AppSettings::sdkPathChanged, this, [this] { refresh(); });
+    connect(m_settings, &AppSettings::toolsSourceChanged, this, [this] { refresh(); });
     connect(m_runner, &CommandRunner::busyChanged, this, [this] {
         emit busyChanged();
         // Queued: busyChanged(false) fires before commandFinished, so starting
@@ -485,11 +485,13 @@ QString AvdManager::shellQuote(const QString &value) const
            + QLatin1Char('\'');
 }
 
-void AvdManager::refresh()
+void AvdManager::refresh(bool deviceList)
 {
     scanAvds();
     scanSkins();
     rebuildSystemImages();
+    if (!deviceList && !m_devices.isEmpty())
+        return;
 
     // Device definitions from `avdmanager list device`. The runner may be
     // busy with an AVD creation; retry once it frees up.
@@ -531,7 +533,8 @@ void AvdManager::rebuildSystemImages()
         for (const QVariant &entry : list) {
             const QVariantMap map = entry.toMap();
             const QString path = map.value(QStringLiteral("path")).toString();
-            const QStringList parts = path.split(QRegularExpression(QStringLiteral("[;/]")));
+            static const QRegularExpression separators(QStringLiteral("[;/]"));
+            const QStringList parts = path.split(separators);
             if (parts.size() < 4 || parts.at(0) != QLatin1String("system-images") || seen.contains(path))
                 continue;
             seen.insert(path);

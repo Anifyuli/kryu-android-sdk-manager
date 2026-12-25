@@ -6,6 +6,23 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Refresh buttons (Re-detect, Rescan, Refresh, Refresh All) spin for a
+  moment on every click, also when the work is done at once, and finish
+  their turn instead of snapping back.
+- Buttons shrink a little when pressed, and pages come in with a short fade
+  and rise.
+- Button colours follow how much an action matters: the main action filled,
+  destructive ones (delete, remove, clear, disconnect, reboot, end call) in
+  red, refresh and detect outlined. Text buttons with a label and the buttons
+  at the bottom of dialogs have an outline, so none is bare text.
+
+### Performance
+- The Emulators page opens about eight times faster (CPU) and with half the
+  memory: it no longer lists the SDK packages again (Kryu keeps that list up
+  to date after each action) nor reads the device definitions again, and the
+  create/edit form is built when first opened.
+
 ## [1.1.2] - 2026-12-25
 
 A map to pick the emulator's location, Extended controls from a popped-out

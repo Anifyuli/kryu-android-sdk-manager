@@ -134,6 +134,7 @@ qt_add_qml_module(kryu-android-sdk-manager
         qml/components/EmulatorControls.qml
         qml/components/SdkCleaner.qml
         qml/components/OsmMap.qml
+        qml/components/MDialogButtons.qml
         qml/components/MCard.qml
         qml/components/MTextField.qml
         qml/components/MListItem.qml

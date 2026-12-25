@@ -267,9 +267,17 @@ ApplicationWindow {
             if (current) {
                 idle.stop()
                 active = true
+                enter.restart()
             } else if (!keep && active) {
                 idle.restart()
             }
+        }
+        // A page comes in with a short fade and rise, not a hard cut.
+        transform: Translate { id: rise }
+        ParallelAnimation {
+            id: enter
+            NumberAnimation { target: lazy; property: "opacity"; from: 0; to: 1; duration: 180; easing.type: Easing.OutCubic }
+            NumberAnimation { target: rise; property: "y"; from: 10; to: 0; duration: 220; easing.type: Easing.OutCubic }
         }
         Timer {
             id: idle

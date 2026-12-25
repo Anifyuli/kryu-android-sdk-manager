@@ -106,7 +106,7 @@ Item {
             MButton {
                 text: qsTr("Rescan")
                 glyph: Theme.iconCodes.refresh
-                variant: "tonal"
+                variant: "outlined"
                 busy: toolDetector.scanning
                 onClicked: toolDetector.refresh()
             }

@@ -52,7 +52,9 @@ public:
     Q_INVOKABLE QString avdHome() const;
     Q_INVOKABLE QString avdPathFor(const QString &name) const;
     Q_INVOKABLE QString avdmanagerPath() const;
-    Q_INVOKABLE void refresh();
+    // deviceList: also re-read the device definitions (`avdmanager list
+    // device`, a Java start). They hardly change: a page opening skips it.
+    Q_INVOKABLE void refresh(bool deviceList = true);
     // `skinPath` empty = no device frame.
     Q_INVOKABLE void createAvd(const QString &name, const QString &systemImage,
                                const QString &deviceId, const QString &skinPath = QString());

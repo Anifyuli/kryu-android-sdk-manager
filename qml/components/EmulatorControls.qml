@@ -37,6 +37,7 @@ Dialog {
     height: Math.min(700, (Overlay.overlay ? Overlay.overlay.height : 740) - 40)
     title: qsTr("Extended controls")
     standardButtons: Dialog.Close
+    footer: MDialogButtons {}
 
     onOpened: {
         status = ""
@@ -411,7 +412,8 @@ Dialog {
                         MButton {
                             text: qsTr("End call")
                             glyph: Theme.iconCodes.callEnd
-                            variant: "tonal"
+                            variant: "outlined"
+                            danger: true
                             onClicked: { const n = dlg.number(); if (n) dlg.run([["gsm", "cancel", n]], qsTr("Call ended")) }
                         }
                     }
@@ -562,6 +564,7 @@ Dialog {
                             text: qsTr("Delete")
                             glyph: Theme.iconCodes.delete
                             variant: "outlined"
+                            danger: true
                             enabled: dlg.selectedSnapshot !== ""
                             onClicked: {
                                 const name = dlg.selectedSnapshot

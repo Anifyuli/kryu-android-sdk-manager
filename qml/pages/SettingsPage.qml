@@ -535,6 +535,7 @@ Item {
                         MButton {
                             text: qsTr("Clear")
                             variant: "outlined"
+                            danger: true
                             enabled: appSettings.mcpApiKey !== ""
                             Layout.alignment: Qt.AlignBottom
                             onClicked: appSettings.mcpApiKey = ""

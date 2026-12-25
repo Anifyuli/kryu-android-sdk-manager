@@ -68,7 +68,7 @@ Item {
                     MButton {
                         text: qsTr("Re-detect")
                         glyph: Theme.iconCodes.refresh
-                        variant: "text"
+                        variant: "outlined"
                         onClicked: envManager.refresh()
                     }
                 }

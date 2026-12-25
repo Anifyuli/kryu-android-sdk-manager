@@ -721,6 +721,7 @@ Item {
                             MButton {
                                 text: qsTr("Remove")
                                 variant: "outlined"
+                                danger: true
                                 onClicked: {
                                     const list = page.sitesCopy()
                                     list.splice(index, 1)
@@ -781,6 +782,7 @@ Item {
                     text: qsTr("Remove Selected")
                     glyph: Theme.iconCodes.close
                     variant: "outlined"
+                    danger: true
                     enabled: page.selectedPaths(false).length > 0
                     onClicked: {
                         const paths = page.selectedPaths(false)
@@ -841,6 +843,7 @@ Item {
         width: 520
         title: editIndex >= 0 ? qsTr("Edit Update Site") : qsTr("Add Update Site")
         standardButtons: Dialog.Save | Dialog.Cancel
+        footer: MDialogButtons {}
         onOpened: standardButton(Dialog.Save).enabled = Qt.binding(() => siteDialog.urlOk)
         onAccepted: {
             const list = page.sitesCopy()

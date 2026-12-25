@@ -22,7 +22,7 @@ Dialog {
     title: qsTr("Clean up the SDK")
 
     function scan() {
-        avdManager.refresh() // reads the AVD folder now, so every emulator's image counts
+        avdManager.refresh(false) // reads the AVD folder now, so every emulator's image counts
         items = sdkManager.cleanupCandidates(avdManager.avds.map(a => a.sysdir || ""))
         // Nothing is ticked up front: each removal is the user's pick.
         picked = ({})
@@ -143,6 +143,7 @@ Dialog {
                     : qsTr("Remove %n package(s)", "", dlg.pickedPaths.length)
                 glyph: Theme.iconCodes.delete
                 variant: "filled"
+                danger: true
                 enabled: dlg.pickedPaths.length > 0
                 onClicked: {
                     sdkManager.uninstallMany(dlg.pickedPaths)

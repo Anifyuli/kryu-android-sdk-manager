@@ -91,7 +91,8 @@ Item {
             }
             MButton {
                 text: qsTr("Clear")
-                variant: "tonal"
+                variant: "outlined"
+                danger: true
                 onClicked: logModel.clear()
             }
         }

@@ -21,6 +21,14 @@ Item {
 
     readonly property bool hovered: hoverHandler.hovered
     readonly property bool pressed: tapHandler.pressed
+    // Many refreshes finish within the click (a rescan, a re-read): busy is
+    // never seen. A refresh button spins at least this long, so the click shows.
+    readonly property bool spinning: busy || spinHold.running
+    Timer { id: spinHold; interval: 700 }
+    onBusyChanged: if (busy) spinHold.restart()
+
+    scale: pressed ? 0.96 : 1
+    Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutQuad } }
 
     implicitWidth: Math.max(compact ? 0 : 64, row.implicitWidth + horizontalPadding * 2)
     implicitHeight: compact ? 32 : Theme.controlHeight
@@ -55,8 +63,12 @@ Item {
             return Qt.rgba(base.r * (1 - layer) + c.r * layer, base.g * (1 - layer) + c.g * layer,
                            base.b * (1 - layer) + c.b * layer, Math.max(base.a, layer))
         }
-        border.width: root.variant === "outlined" ? 1 : 0
-        border.color: root.enabled ? Theme.outline : Theme.outlineVariant
+        // Text buttons with a label get a light outline too: no button is
+        // bare text. Icon-only ones (toolbars) stay plain.
+        border.width: root.variant === "outlined" || (root.variant === "text" && root.text !== "") ? 1 : 0
+        border.color: !root.enabled ? Theme.outlineVariant
+                      : root.danger ? Qt.rgba(Theme.error.r, Theme.error.g, Theme.error.b, root.variant === "outlined" ? 0.7 : 0.4)
+                      : root.variant === "outlined" ? Theme.outline : Theme.outlineVariant
         Behavior on color { ColorAnimation { duration: 100 } }
     }
 
@@ -67,18 +79,25 @@ Item {
 
         Text {
             id: glyphText
-            visible: root.glyph !== "" || root.busy
-            text: root.busy ? Theme.iconCodes.refresh : root.glyph
+            visible: root.glyph !== "" || root.spinning
+            text: root.spinning ? Theme.iconCodes.refresh : root.glyph
             color: root.contentColor
             font.family: root.glyphFamily
             font.pixelSize: root.compact ? 16 : 18
             rotation: root.glyphRotation
             RotationAnimator on rotation {
-                running: root.busy
+                running: root.spinning
                 from: 0; to: 360; duration: 900; loops: Animation.Infinite
-                // The spin leaves the icon at whatever angle it reached:
-                // put the glyph's own angle back.
-                onStopped: glyphText.rotation = Qt.binding(() => root.glyphRotation)
+                // The spin stops at whatever angle it reached: finish the turn.
+                onStopped: settle.start()
+            }
+            RotationAnimator {
+                id: settle
+                target: glyphText
+                to: 360
+                duration: 220
+                easing.type: Easing.OutCubic
+                onFinished: glyphText.rotation = Qt.binding(() => root.glyphRotation)
             }
         }
         Text {
@@ -96,6 +115,10 @@ Item {
     TapHandler {
         id: tapHandler
         enabled: root.enabled && !root.busy
-        onTapped: root.clicked()
+        onTapped: {
+            if (root.glyph === Theme.iconCodes.refresh)
+                spinHold.restart()
+            root.clicked()
+        }
     }
 }
