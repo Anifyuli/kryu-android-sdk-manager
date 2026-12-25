@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to attach the files to (e.g. v1.1.1); empty = artifacts only"
+        description: "Release tag to attach the files to (e.g. v1.1.2); empty = artifacts only"
         required: false
 
 permissions:

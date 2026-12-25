@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-25
+
+A map to pick the emulator's location, Extended controls from a popped-out
+device window, and a clearer Extended controls sidebar.
+
 ### Added
 - Extended controls from a popped-out device window too (More › Extended
   controls…), in a window of their own next to it.
@@ -458,6 +463,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[1.1.2]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.1.2
 [1.1.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.1.1
 [1.0.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.0.0
 [0.9.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.9.0

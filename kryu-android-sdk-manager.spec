@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        1.1.1
+Version:        1.1.2
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -76,6 +76,11 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/icons/hicolor/scalable/apps/%{name}-device.svg
 
 %changelog
+* Fri Dec 25 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.1.2-1
+- Extended controls: a map (OpenStreetMap) to pick the location
+- Extended controls from a popped-out device window (More menu)
+- Extended controls: the selected section in the accent colour, with tidier spacing
+
 * Fri Dec 25 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.1.1-1
 - SDK cleaner (SDK Packages, Clean Up): system images no emulator uses and older Build-Tools, NDK and CMake versions, with the space each takes
 - Fixed: opening the Update Sites tab printed a TypeError
