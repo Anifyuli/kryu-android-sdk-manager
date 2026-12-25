@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-25
+
+Livelier buttons and pages, button colours that follow how much an action
+matters, and a faster Emulators page.
+
 ### Changed
 - Refresh buttons (Re-detect, Rescan, Refresh, Refresh All) spin for a
   moment on every click, also when the work is done at once, and finish
@@ -480,6 +485,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[1.1.3]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.1.3
 [1.1.2]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.1.2
 [1.1.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.1.1
 [1.0.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.0.0

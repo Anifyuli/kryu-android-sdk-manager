@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        1.1.2
+Version:        1.1.3
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -76,6 +76,11 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/icons/hicolor/scalable/apps/%{name}-device.svg
 
 %changelog
+* Fri Dec 25 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.1.3-1
+- Refresh buttons spin on every click; buttons react when pressed; pages fade in
+- Button colours by urgency: main action filled, destructive actions red, no bare-text buttons
+- The Emulators page opens about eight times faster
+
 * Fri Dec 25 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.1.2-1
 - Extended controls: a map (OpenStreetMap) to pick the location
 - Extended controls from a popped-out device window (More menu)
