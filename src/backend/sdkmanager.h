@@ -113,6 +113,7 @@ private:
     void onDownloadProgress(qint64 received, qint64 total);
     void onDownloadFinished();
     QString shellQuote(const QString &value) const;
+    QString missingLoaderHint() const;
     void enqueueAction(const QString &doneAction, const QStringList &args, bool needsLicenses);
     void beginAction(const QString &doneAction, const QStringList &args, bool needsLicenses);
     void startNextAction();

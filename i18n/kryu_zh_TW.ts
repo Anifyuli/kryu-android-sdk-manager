@@ -3298,6 +3298,11 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>This system has no %1, which the SDK's prebuilt programs (sdkmanager, adb, the emulator) need. On NixOS, set programs.nix-ld.enable = true; and log in again.</source>
+        <translation>此系統缺少 %1，而 SDK 的預先編譯程式（sdkmanager、adb、模擬器）需要它。在 NixOS 上，請設定 programs.nix-ld.enable = true; 然後重新登入。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Looking up the latest command-line tools</source>
         <translation>正在查詢最新的命令列工具</translation>
     </message>

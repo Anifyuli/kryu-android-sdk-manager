@@ -3298,6 +3298,11 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>This system has no %1, which the SDK's prebuilt programs (sdkmanager, adb, the emulator) need. On NixOS, set programs.nix-ld.enable = true; and log in again.</source>
+        <translation>Sistem ini tidak punya %1, yang dibutuhkan program bawaan SDK (sdkmanager, adb, emulator). Di NixOS, setel programs.nix-ld.enable = true; lalu login ulang.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Looking up the latest command-line tools</source>
         <translation>Mencari command-line tools terbaru</translation>
     </message>

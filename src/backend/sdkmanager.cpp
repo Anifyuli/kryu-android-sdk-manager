@@ -170,6 +170,20 @@ void SdkManager::measureInstalled()
     });
 }
 
+// The SDK's programs (the `android` CLI behind sdkmanager, adb, the emulator)
+// are built for the usual Linux loader path, which NixOS doesn't have.
+QString SdkManager::missingLoaderHint() const
+{
+#ifdef Q_OS_LINUX
+    const QString loader = QSysInfo::currentCpuArchitecture() == QLatin1String("arm64")
+        ? QStringLiteral("/lib/ld-linux-aarch64.so.1") : QStringLiteral("/lib64/ld-linux-x86-64.so.2");
+    if (!QFile::exists(loader))
+        return tr("This system has no %1, which the SDK's prebuilt programs (sdkmanager, adb, the emulator) need. "
+                  "On NixOS, set programs.nix-ld.enable = true; and log in again.").arg(loader);
+#endif
+    return {};
+}
+
 bool SdkManager::usesAndroidCli() const
 {
     // The new wrapper is a shell script that forwards to `android sdk`.
@@ -852,6 +866,8 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
             m_listError = JavaRuntime::problem(output, QStringLiteral("sdkmanager"));
             if (m_listError.isEmpty())
                 m_listError = tr("sdkmanager --list failed (exit %1). Its output is in Logs.").arg(exitCode);
+                if (const QString hint = missingLoaderHint(); !hint.isEmpty())
+                    m_listError += QLatin1Char(' ') + hint;
             m_log->error(kLogSource, m_listError);
             const QString tail = output.trimmed().right(1500);
             if (!tail.isEmpty())
@@ -889,6 +905,8 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
 
     if (exitCode != 0) {
         m_log->error(kLogSource, tr("Failed (exit %1): %2").arg(exitCode).arg(finishedTitle));
+        if (const QString hint = missingLoaderHint(); !hint.isEmpty())
+            m_log->error(kLogSource, hint);
         emit taskFinished(finishedTitle, false);
         startNextAction();
         return;
@@ -994,6 +1012,10 @@ void SdkManager::downloadCmdlineTools(const QUrl &url)
     QNetworkRequest request(url);
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
                          QNetworkRequest::NoLessSafeRedirectPolicy);
+    // dl.google.com gzips the zip for clients that take gzip (Qt asks by
+    // default): Qt then unpacks it on the fly with no known total, and the
+    // progress stayed at 0% until the end.
+    request.setRawHeader("Accept-Encoding", "identity");
     m_downloadReply = m_network->get(request);
     connect(m_downloadReply, &QNetworkReply::downloadProgress, this,
             &SdkManager::onDownloadProgress);
@@ -1072,9 +1094,17 @@ void SdkManager::onDownloadFinished()
 #else
     const QString zip = shellQuote(m_downloadFilePath);
     const QString target = shellQuote(sdk + QStringLiteral("/cmdline-tools"));
+    // unzip isn't everywhere (NixOS): else bsdtar, Python or the JDK's jar
+    // (sdkmanager needs Java anyway). The last two drop the executable bits.
     m_runner->runShell(QStringLiteral(
         "set -e; tmp=$(mktemp -d); "
-        "unzip -q -o %1 -d \"$tmp\"; "
+        "if command -v unzip >/dev/null; then unzip -q -o %1 -d \"$tmp\"; "
+        "elif command -v bsdtar >/dev/null; then bsdtar -xf %1 -C \"$tmp\"; "
+        "elif command -v python3 >/dev/null; then python3 -m zipfile -e %1 \"$tmp\"; "
+        "elif command -v jar >/dev/null || [ -x \"$JAVA_HOME/bin/jar\" ]; then "
+        "  (cd \"$tmp\" && \"$(command -v jar || echo \"$JAVA_HOME/bin/jar\")\" xf %1); "
+        "else echo 'Extracting needs unzip, bsdtar, python3 or a JDK (jar): none was found.' >&2; exit 1; fi; "
+        "chmod +x \"$tmp\"/cmdline-tools/bin/*; "
         "mkdir -p %2; "
         "rm -rf %2/kryu; "
         "mv \"$tmp/cmdline-tools\" %2/kryu; "

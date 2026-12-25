@@ -17,6 +17,14 @@ All notable changes to Kryu are documented here. The format follows
   The tray icon's menu shows what runs, with its percentage.
 
 ### Fixed
+- Downloading the command-line tools stayed at 0% until the end: Google's
+  server sent the zip gzip-compressed, so its size wasn't known. Kryu now asks
+  for it as is.
+- The command-line tools no longer need `unzip`: without it, Kryu extracts
+  them with bsdtar, Python or the JDK's `jar` (NixOS has no unzip by default).
+- On NixOS without nix-ld the SDK's programs can't start (the new sdkmanager
+  runs a prebuilt `android` program): the error now says so and names
+  `programs.nix-ld.enable`.
 - An emulator closed from its own window (the X on its side toolbar) before
   it finished booting left Kryu's start animation spinning for up to three
   minutes; Kryu now notices that the emulator process ended.
