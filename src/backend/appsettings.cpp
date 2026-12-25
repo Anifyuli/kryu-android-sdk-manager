@@ -207,26 +207,19 @@ void AppSettings::setJavaSource(const QString &source)
 void AppSettings::load()
 {
     QSettings settings(kOrg, kApp);
-    // Environment overrides (set by the Nix module) win over QSettings and
-    // pin the matching field; the QML side disables those controls.
-    const QString envSdkPath = qEnvironmentVariable("KRYU_SDK_PATH");
-    const QString envJavaHome = qEnvironmentVariable("KRYU_JAVA_HOME");
-    const QString envInstaller = qEnvironmentVariable("KRYU_INSTALLER");
+    // KRYU_TOOLS_SOURCE (set by the Nix wrapper) wins over QSettings and
+    // pins the field; SDK/Java paths come from detection (ANDROID_HOME /
+    // JAVA_HOME in the environment, which the wrapper also sets).
     const QString envToolsSource = qEnvironmentVariable("KRYU_TOOLS_SOURCE");
-    m_sdkPathOverridden = !envSdkPath.isEmpty();
-    m_javaHomeOverridden = !envJavaHome.isEmpty();
-    m_installerOverridden = !envInstaller.isEmpty();
     m_toolsSourceOverridden = envToolsSource == QLatin1String("kryu")
         || envToolsSource == QLatin1String("system");
 
     const QString detected = detectSdkPath();
-    m_sdkPath = m_sdkPathOverridden ? envSdkPath
-                                    : settings.value(QStringLiteral("sdkPath"), detected).toString();
+    m_sdkPath = settings.value(QStringLiteral("sdkPath"), detected).toString();
     // If stored path is empty or clearly bogus, prefer detected.
-    if (!m_sdkPathOverridden && m_sdkPath.trimmed().isEmpty())
+    if (m_sdkPath.trimmed().isEmpty())
         m_sdkPath = detected;
-    m_javaHome = m_javaHomeOverridden ? envJavaHome
-                                      : settings.value(QStringLiteral("javaHome")).toString();
+    m_javaHome = settings.value(QStringLiteral("javaHome")).toString();
     m_cmdlineToolsUrl = settings.value(QStringLiteral("cmdlineToolsUrl"),
                                        defaultCmdlineToolsUrl()).toString();
     m_theme = settings.value(QStringLiteral("theme"), QString()).toString();
@@ -236,8 +229,7 @@ void AppSettings::load()
     m_toolsSource = m_toolsSourceOverridden ? envToolsSource
                                             : settings.value(QStringLiteral("toolsSource"),
                                                              QStringLiteral("kryu")).toString();
-    m_installer = m_installerOverridden ? envInstaller
-                                        : settings.value(QStringLiteral("installer")).toString();
+    m_installer = settings.value(QStringLiteral("installer")).toString();
     m_cmdlineToolsSource = settings.value(QStringLiteral("cmdlineToolsSource"), QStringLiteral("latest")).toString();
     m_renderer = settings.value(QStringLiteral("renderer")).toString();
     if (!m_renderer.isEmpty() && !renderers().contains(m_renderer))
@@ -312,7 +304,7 @@ void AppSettings::setScreenshotDir(const QString &dir)
 QString AppSettings::sdkPath() const { return m_sdkPath; }
 void AppSettings::setSdkPath(const QString &path)
 {
-    if (m_sdkPathOverridden || m_sdkPath == path)
+    if (m_sdkPath == path)
         return;
     m_sdkPath = path;
     save();
@@ -322,7 +314,7 @@ void AppSettings::setSdkPath(const QString &path)
 QString AppSettings::javaHome() const { return m_javaHome; }
 void AppSettings::setJavaHome(const QString &path)
 {
-    if (m_javaHomeOverridden || m_javaHome == path)
+    if (m_javaHome == path)
         return;
     m_javaHome = path;
     save();
@@ -406,7 +398,7 @@ void AppSettings::setToolsSource(const QString &source)
 QString AppSettings::installer() const { return m_installer; }
 void AppSettings::setInstaller(const QString &installer)
 {
-    if (m_installerOverridden || m_installer == installer)
+    if (m_installer == installer)
         return;
     m_installer = installer;
     save();

@@ -208,7 +208,7 @@ Item {
                     HoverHandler { id: nixManagedHover }
                     ToolTip.visible: nixManagedHover.hovered
                     ToolTip.delay: 500
-                    ToolTip.text: qsTr("The variables come from programs.kryu-android-sdk-manager (environment.variables / home.sessionVariables), so Kryu does not edit shell profiles. Change the configuration and rebuild instead.")
+                    ToolTip.text: qsTr("The variables are set on Kryu's wrapped binaries by programs.kryu-android-sdk-manager, so Kryu does not edit shell profiles. Change the configuration and rebuild instead.")
                 }
                 Text {
                     text: qsTr("An environment block is written between the '# >>> kryu-android-sdk-manager >>>' markers so it can be safely updated again.")

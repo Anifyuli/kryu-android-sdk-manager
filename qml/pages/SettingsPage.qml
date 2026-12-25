@@ -37,18 +37,14 @@ Item {
                         spacing: 10
                         MTextField {
                             id: sdkPathField
-                            label: appSettings.sdkPathOverridden
-                                   ? qsTr("Android SDK Path (set by your Nix configuration)")
-                                   : qsTr("Android SDK Path")
+                            label: qsTr("Android SDK Path")
                             text: appSettings.sdkPath
-                            enabled: !appSettings.sdkPathOverridden
                             onTextEdited: appSettings.sdkPath = text
                             Layout.fillWidth: true
                         }
                         MButton {
                             text: qsTr("Browse")
                             variant: "tonal"
-                            enabled: !appSettings.sdkPathOverridden
                             Layout.alignment: Qt.AlignBottom // level with the field, not its label
                             onClicked: sdkDialog.open()
                         }
@@ -58,25 +54,20 @@ Item {
                         spacing: 10
                         MTextField {
                             id: javaHomeField
-                            label: appSettings.javaHomeOverridden
-                                   ? qsTr("Java Home (JAVA_HOME, set by your Nix configuration)")
-                                   : qsTr("Java Home (JAVA_HOME)")
+                            label: qsTr("Java Home (JAVA_HOME)")
                             placeholderText: qsTr("Leave empty to use system Java")
                             text: appSettings.javaHome
-                            enabled: !appSettings.javaHomeOverridden
                             onTextEdited: appSettings.javaHome = text
                             Layout.fillWidth: true
                         }
                         MButton {
                             text: qsTr("Browse")
                             variant: "tonal"
-                            enabled: !appSettings.javaHomeOverridden
                             Layout.alignment: Qt.AlignBottom // level with the field, not its label
                             onClicked: javaDialog.open()
                         }
                         MButton {
                             text: qsTr("Detect")
-                            enabled: !appSettings.javaHomeOverridden
                             Layout.alignment: Qt.AlignBottom // level with the field, not its label
                             variant: "outlined"
                             onClicked: {
@@ -89,7 +80,7 @@ Item {
                     MComboBox {
                         id: jdkCombo
                         property var jdks: envManager.detectJdks()
-                        visible: jdks.length > 0 && !appSettings.javaHomeOverridden
+                        visible: jdks.length > 0
                         Layout.fillWidth: true
                         model: jdks
                         displayText: qsTr("Select a detected JDK… (%1 found)").arg(jdks.length)
@@ -173,7 +164,6 @@ Item {
                         }
                         MSegmented {
                             readonly property var values: ["kryu", "system", "custom"]
-                            enabled: !appSettings.javaHomeOverridden
                             options: [qsTr("Kryu (JBR)"), qsTr("System"), qsTr("Java Home")]
                             currentIndex: Math.max(0, values.indexOf(appSettings.javaSource))
                             onActivated: function(index) {

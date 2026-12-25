@@ -55,11 +55,7 @@ class AppSettings : public QObject
     // Declarative Nix build (KRYU_NIX_MANAGED): tools and environment come
     // from the NixOS/darwin/home-manager configuration, not from Kryu.
     Q_PROPERTY(bool nixManaged READ nixManaged CONSTANT)
-    // Environment overrides (KRYU_SDK_PATH, …) from the Nix module: the
-    // matching field is pinned and read-only in the UI. Fixed at startup.
-    Q_PROPERTY(bool sdkPathOverridden READ sdkPathOverridden CONSTANT)
-    Q_PROPERTY(bool javaHomeOverridden READ javaHomeOverridden CONSTANT)
-    Q_PROPERTY(bool installerOverridden READ installerOverridden CONSTANT)
+    // KRYU_TOOLS_SOURCE from the Nix wrapper pins the tools source.
     Q_PROPERTY(bool toolsSourceOverridden READ toolsSourceOverridden CONSTANT)
 
 public:
@@ -140,9 +136,6 @@ public:
         return false;
 #endif
     }
-    bool sdkPathOverridden() const { return m_sdkPathOverridden; }
-    bool javaHomeOverridden() const { return m_javaHomeOverridden; }
-    bool installerOverridden() const { return m_installerOverridden; }
     bool toolsSourceOverridden() const { return m_toolsSourceOverridden; }
 
 signals:
@@ -188,8 +181,5 @@ private:
     int m_mcpPort = 47821;
     QString m_mcpBindAddress = QStringLiteral("127.0.0.1");
     QString m_mcpApiKey;
-    bool m_sdkPathOverridden = false;
-    bool m_javaHomeOverridden = false;
-    bool m_installerOverridden = false;
     bool m_toolsSourceOverridden = false;
 };

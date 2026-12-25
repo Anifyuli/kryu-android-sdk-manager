@@ -20,16 +20,6 @@ flake: { lib, pkgs, ... }:
       description = "Toolchains Kryu expects (JDK, Node, Gradle, …) installed declaratively alongside Kryu.";
     };
 
-    installer = lib.mkOption {
-      type = lib.types.nullOr (lib.types.enum [ "nix" "mise" "asdf" "sdkman" ]);
-      default = "nix";
-      description = ''
-        Default tool installer offered by Kryu (KRYU_INSTALLER). The
-        declarative build only offers Nix, so this only matters with the
-        regular package. Null leaves Kryu's own default.
-      '';
-    };
-
     toolsSource = lib.mkOption {
       type = lib.types.nullOr (lib.types.enum [ "kryu" "system" ]);
       default = null;
@@ -43,9 +33,9 @@ flake: { lib, pkgs, ... }:
       type = lib.types.nullOr lib.types.str;
       default = null;
       description = ''
-        Absolute Android SDK location. Passed to Kryu as KRYU_SDK_PATH and,
-        with environment.enable, exported as ANDROID_HOME. Null lets Kryu
-        detect the SDK itself.
+        Absolute Android SDK location. Passed to Kryu's wrapped binaries as
+        ANDROID_HOME (process-local only, never the user session). Null lets
+        Kryu detect the SDK itself.
       '';
     };
 
@@ -53,12 +43,11 @@ flake: { lib, pkgs, ... }:
       type = lib.types.nullOr lib.types.str;
       default = null;
       description = ''
-        JDK location. Passed to Kryu as KRYU_JAVA_HOME and, with
-        environment.enable, exported as JAVA_HOME. Null leaves Kryu's default.
+        JDK location. Passed to Kryu's wrapped binaries as JAVA_HOME
+        (process-local only, never the user session). Null leaves Kryu's
+        Java detection (JAVA_HOME / PATH / found JDKs) in charge.
       '';
     };
-
-    environment.enable = lib.mkEnableOption "exporting ANDROID_HOME (sdkPath) and JAVA_HOME (javaHome) as session variables";
 
     scrcpy.enable = lib.mkOption {
       type = lib.types.bool;
