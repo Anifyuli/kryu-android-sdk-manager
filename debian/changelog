@@ -1,3 +1,9 @@
+kryu-android-sdk-manager (1.0.0-1) unstable; urgency=medium
+
+  * Extended controls for emulators: location (a point or a GPX/KML route), cellular, battery, phone calls and SMS, virtual sensors, fingerprint and snapshots.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Fri, 25 Dec 2026 10:20:32 +0700
+
 kryu-android-sdk-manager (0.9.0-1) unstable; urgency=medium
 
   * Downloads in the background: closing Kryu mid-download keeps it working in the tray, then it quits.

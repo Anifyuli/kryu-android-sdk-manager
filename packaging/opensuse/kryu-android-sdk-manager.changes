@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 25 03:20:32 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 1.0.0:
+  * Extended controls for emulators: location (a point or a GPX/KML route), cellular, battery, phone calls and SMS, virtual sensors, fingerprint and snapshots
+
+-------------------------------------------------------------------
 Fri Dec 25 02:30:36 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 0.9.0:

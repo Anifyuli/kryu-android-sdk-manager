@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        0.9.0
+Version:        1.0.0
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -76,6 +76,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/icons/hicolor/scalable/apps/%{name}-device.svg
 
 %changelog
+* Fri Dec 25 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.0.0-1
+- Extended controls for emulators: location (a point or a GPX/KML route), cellular, battery, phone calls and SMS, virtual sensors, fingerprint and snapshots
+
 * Fri Dec 25 2026 Anifyuli <anifyuliansyah@gmail.com> - 0.9.0-1
 - Downloads in the background: closing Kryu mid-download keeps it working in the tray, then it quits
 - Install, update and remove join a queue instead of waiting; notifications at start, 50%, 90% and done
