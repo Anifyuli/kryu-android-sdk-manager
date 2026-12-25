@@ -37,13 +37,15 @@ jobs:
             qt_arch: win64_msvc2022_64
             runner: windows-latest
             wix_arch: x64
-            ffmpeg: win64
+            msvc_arch: x64
+            ff_arch: x86_64
           - arch: arm64
             qt_host: windows_arm64
             qt_arch: win64_msvc2022_arm64
             runner: windows-11-arm
             wix_arch: arm64
-            ffmpeg: winarm64
+            msvc_arch: arm64
+            ff_arch: aarch64
     steps:
       - uses: actions/checkout@v4
 
@@ -55,15 +57,45 @@ jobs:
           arch: ${{ matrix.qt_arch }}
           cache: true
 
-      # H.264 decoding for phone screens: FFmpeg's LGPL shared build (BtbN),
-      # with MSVC import libraries. Without it mirroring uses screenshots.
-      - name: Get FFmpeg
-        shell: pwsh
+      # H.264 decoding for phone screens (without it mirroring uses
+      # screenshots): a minimal FFmpeg, only what Kryu uses (the H.264
+      # decoder, avutil, swscale), built with MSVC in MSYS2's shell. A full
+      # build's avcodec alone is about 94 MB.
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: ${{ matrix.msvc_arch }}
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MSYS
+          update: false
+          path-type: inherit # keeps MSVC's cl and link from the step above
+          install: make diffutils nasm perl
+
+      - name: Build FFmpeg (minimal)
+        shell: msys2 {0}
         run: |
-          $name = "ffmpeg-n8.1-latest-${{ matrix.ffmpeg }}-lgpl-shared-8.1"
-          Invoke-WebRequest "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/$name.zip" -OutFile ffmpeg.zip
-          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg-dl
-          Move-Item "ffmpeg-dl\$name" ffmpeg
+          set -e
+          rm -f /usr/bin/link.exe # coreutils' link would hide MSVC's
+          # arm64 assembly goes through armasm64 via gas-preprocessor.
+          mkdir -p "$HOME/bin" && export PATH="$HOME/bin:$PATH"
+          curl -sSLf -o "$HOME/bin/gas-preprocessor.pl" \
+            https://raw.githubusercontent.com/FFmpeg/gas-preprocessor/master/gas-preprocessor.pl
+          chmod +x "$HOME/bin/gas-preprocessor.pl"
+          V=8.1.4
+          curl -sSLf -o ffmpeg.tar.xz "https://ffmpeg.org/releases/ffmpeg-$V.tar.xz"
+          tar xf ffmpeg.tar.xz
+          FF="$(cygpath -u "$GITHUB_WORKSPACE")/ffmpeg"
+          mkdir -p build-ff && cd build-ff
+          "../ffmpeg-$V/configure" --prefix="$FF" --toolchain=msvc --arch=${{ matrix.ff_arch }} \
+            --disable-everything --enable-decoder=h264 \
+            --disable-programs --disable-doc --disable-avdevice --disable-avformat \
+            --disable-avfilter --disable-swresample --disable-network --disable-autodetect \
+            --enable-shared --disable-static
+          make -j"$(nproc)"
+          make install
+          cp "../ffmpeg-$V/COPYING.LGPLv2.1" "$FF/LICENSE.txt"
+          ls -l "$FF/bin" "$FF/lib"
 
       # No -G: CMake picks the newest Visual Studio on the runner (Qt's
       # MSVC 2022 binaries work with later MSVC toolsets).
@@ -82,9 +114,9 @@ jobs:
       - name: Deploy Qt runtime
         shell: pwsh
         run: |
-          # The FFmpeg DLLs Kryu loads (avcodec also needs swresample), and
-          # FFmpeg's licence: it is LGPL, linked dynamically.
-          foreach ($lib in "avcodec", "avutil", "swscale", "swresample") {
+          # The FFmpeg DLLs Kryu loads, and FFmpeg's licence: it is LGPL,
+          # linked dynamically.
+          foreach ($lib in "avcodec", "avutil", "swscale") {
             Copy-Item "ffmpeg\bin\$lib-*.dll" "build\Release\"
           }
           New-Item -ItemType Directory -Force "build\Release\licenses" | Out-Null
@@ -270,5 +302,45 @@ jobs:
           tag_name: ${{ env.RELEASE_TAG }}
           files: dist/*.dmg
 
-  # Linux packages come from Fedora Copr and openSUSE OBS (see
-  # packaging/README.md), built against each distribution's own Qt.
+  # ------------------------------------------------------------------
+  # Linux: an AppImage for distributions without a Kryu package. Built on
+  # Ubuntu 22.04 so its glibc is old enough for most systems. Distribution
+  # packages come from Fedora Copr and openSUSE OBS (packaging/README.md).
+  # ------------------------------------------------------------------
+  appimage:
+    name: Linux x86_64 (AppImage)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          cache: true
+
+      - name: Build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build nasm libgl1-mesa-dev libegl1-mesa-dev \
+            libxkbcommon-dev libxkbcommon-x11-0 libfontconfig1-dev libfuse2 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 \
+            libxcb-xinerama0 libxcb-xkb1 libxcb-shape0 libwayland-cursor0 libwayland-egl1
+
+      - name: Build AppImage
+        run: |
+          VERSION="${RELEASE_TAG#v}"
+          [[ $VERSION =~ ^[0-9] ]] || VERSION="" # untagged run: CMakeLists' version
+          packaging/appimage/build-appimage.sh $VERSION
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kryu-linux-appimage
+          path: dist/*.AppImage
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          files: dist/*.AppImage

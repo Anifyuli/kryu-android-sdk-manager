@@ -93,6 +93,7 @@ never changes Studio's own settings.
 | Ubuntu 26.04 | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Ubuntu 26.04" src="https://img.shields.io/github/v/tag/Anifyuli/kryu-android-sdk-manager?sort=semver&label=Ubuntu%2026.04&logo=ubuntu&logoColor=white&color=E95420"></a> | OBS |
 | Ubuntu 26.10 | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Ubuntu 26.10" src="https://img.shields.io/github/v/tag/Anifyuli/kryu-android-sdk-manager?sort=semver&label=Ubuntu%2026.10&logo=ubuntu&logoColor=white&color=E95420"></a> | OBS |
 | Windows | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="Windows release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=Windows&color=0078D6&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDBoMTEuNHYxMS40SDB6TTEyLjYgMEgyNHYxMS40SDEyLjZ6TTAgMTIuNmgxMS40VjI0SDB6TTEyLjYgMTIuNkgyNFYyNEgxMi42eiIvPjwvc3ZnPg=="></a> | GitHub Releases |
+| Linux (AppImage) | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="AppImage release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=AppImage&color=FCC624&logo=linux&logoColor=black"></a> | GitHub Releases |
 | macOS | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="macOS release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=macOS&color=000000&logo=apple&logoColor=white"></a> <img alt="Downloads" src="https://img.shields.io/github/downloads/Anifyuli/kryu-android-sdk-manager/total"> | GitHub Releases |
 
 OBS builds every repository from the same `master` source, named after the
@@ -112,6 +113,22 @@ Repositories for openSUSE Tumbleweed/Slowroll/Leap 16.1, Debian 13/Testing/
 Unstable and Ubuntu 26.04/26.10 are on the
 [Open Build Service](https://software.opensuse.org/download.html?project=home%3Ashukaku&package=kryu-android-sdk-manager).
 Pick your distribution there for the one-line setup.
+
+### Other Linux distributions (AppImage)
+
+Arch, Linux Mint, older Ubuntu and anything else: download
+`kryu-android-sdk-manager-<version>-x86_64.AppImage` from
+[GitHub Releases](https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest),
+then:
+
+```sh
+chmod +x kryu-android-sdk-manager-*-x86_64.AppImage
+./kryu-android-sdk-manager-*-x86_64.AppImage
+```
+
+It carries its own Qt and FFmpeg and needs glibc 2.35 or newer (Ubuntu 22.04
+and later). Kryu tells you when a new version is out; download the new
+AppImage to update.
 
 ### Windows and macOS
 

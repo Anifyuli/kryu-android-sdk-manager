@@ -49,6 +49,9 @@ struct PackageManager {
 PackageManager packageManager()
 {
 #ifdef Q_OS_LINUX
+    // An AppImage isn't the distribution's package: a new one is downloaded.
+    if (qEnvironmentVariableIsSet("APPIMAGE"))
+        return {};
     const auto os = osRelease();
     const QStringList family = (os.value(QStringLiteral("ID")) + QLatin1Char(' ') + os.value(QStringLiteral("ID_LIKE")))
                                    .split(QLatin1Char(' '), Qt::SkipEmptyParts);

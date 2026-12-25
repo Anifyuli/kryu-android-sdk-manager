@@ -6,6 +6,14 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- An AppImage for Linux distributions without a Kryu package (Arch, Mint,
+  older Ubuntu, …), with its own Qt and FFmpeg.
+
+### Changed
+- Windows packages are much smaller: FFmpeg is built with only the H.264
+  decoder Kryu uses, as on macOS.
+
 ## [0.7.0] - 2026-12-24
 
 The MCP server from 0.6.1 made this a feature release; 0.7.0 adds these.

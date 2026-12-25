@@ -11,6 +11,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
+# Link GL as libGL.so.1, which Qt's own libraries need anyway, not GLVND's
+# libOpenGL.so.0: that one is missing on a plain Ubuntu, where the AppImage
+# then won't start.
+set(OpenGL_GL_PREFERENCE LEGACY)
 find_package(Qt6 REQUIRED COMPONENTS
     Core
     Gui

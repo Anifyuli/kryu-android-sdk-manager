@@ -2,7 +2,7 @@
 
 | Channel | Formats | Built by |
 |---|---|---|
-| GitHub Releases | Windows `.msi`/`.zip` (x64, arm64), macOS universal `.dmg` | `.github/workflows/release.yml` on a `v*` tag |
+| GitHub Releases | Windows `.msi`/`.zip` (x64, arm64), macOS universal `.dmg`, Linux x86_64 `.AppImage` (`packaging/appimage/build-appimage.sh`) | `.github/workflows/release.yml` on a `v*` tag |
 | Fedora Copr — [anifyuliansyah/kryu-android-sdk-manager](https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/) | RPM for Fedora and EPEL | Copr SCM package + GitHub webhook, `.copr/Makefile` |
 | openSUSE Build Service — [home:shukaku](https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager) | openSUSE Tumbleweed/Slowroll/Leap, Debian, Ubuntu | `packaging/obs/_service` |
 
