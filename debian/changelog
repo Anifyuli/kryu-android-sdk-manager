@@ -1,3 +1,10 @@
+kryu-android-sdk-manager (1.1.1-1) unstable; urgency=medium
+
+  * SDK cleaner (SDK Packages, Clean Up): system images no emulator uses and older Build-Tools, NDK and CMake versions, with the space each takes.
+  * Fixed: opening the Update Sites tab printed a TypeError.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Fri, 25 Dec 2026 10:34:16 +0700
+
 kryu-android-sdk-manager (1.0.0-1) unstable; urgency=medium
 
   * Extended controls for emulators: location (a point or a GPX/KML route), cellular, battery, phone calls and SMS, virtual sensors, fingerprint and snapshots.

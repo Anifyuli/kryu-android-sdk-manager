@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 25 03:34:16 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 1.1.1:
+  * SDK cleaner (SDK Packages, Clean Up): system images no emulator uses and older Build-Tools, NDK and CMake versions, with the space each takes
+  * Fixed: opening the Update Sites tab printed a TypeError
+
+-------------------------------------------------------------------
 Fri Dec 25 03:20:32 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 1.0.0:

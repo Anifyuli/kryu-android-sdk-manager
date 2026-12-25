@@ -3,7 +3,7 @@
   WiX v4+ installer for Kryu: SDK Manager for Android.
   Build (see .github/workflows/release.yml):
     wix build packaging/windows/kryu.wxs -arch x64 \
-      -d ProductVersion=1.0.0 -d PayloadDir=<deployed-files-dir> \
+      -d ProductVersion=1.1.1 -d PayloadDir=<deployed-files-dir> \
       -out kryu-android-sdk-manager-windows-x64.msi
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
