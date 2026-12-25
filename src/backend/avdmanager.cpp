@@ -21,6 +21,13 @@
 #include <QTextStream>
 #include <QXmlStreamReader>
 
+#ifdef Q_OS_WIN
+#include <windows.h>
+#else
+#include <cerrno>
+#include <csignal>
+#endif
+
 static const QString kLogSource = QStringLiteral("emulator"); // Logs page source
 
 AvdManager::AvdManager(AppSettings *settings, SdkManager *sdk, CommandRunner *runner,
@@ -1136,15 +1143,17 @@ bool AvdManager::launchAvd(const QString &name, bool headless, bool coldBoot)
     QDir().mkpath(logDir);
     const QString logFile = logDir + QStringLiteral("/emulator-") + name + QStringLiteral(".log");
     QFile::remove(logFile);
+    qint64 pid = 0;
     QProcess proc;
     proc.setProgram(emulator);
     proc.setArguments(args);
     proc.setStandardOutputFile(logFile, QIODevice::Append);
     proc.setStandardErrorFile(logFile, QIODevice::Append);
-    const bool ok = proc.startDetached();
+    const bool ok = proc.startDetached(&pid);
     if (ok) {
         m_emulatorLogs.insert(logFile, 0);
         m_emulatorTail.start();
+        m_startPids.insert(name, pid);
         setStarting(name, true);
         // ponytail: a crash without FATAL in the log ends "starting" only here.
         QTimer::singleShot(180000, this, [this, name] { setStarting(name, false); });
@@ -1158,8 +1167,25 @@ bool AvdManager::launchAvd(const QString &name, bool headless, bool coldBoot)
     return ok;
 }
 
+// Whether a process still runs (it may belong to another user: still running).
+static bool processAlive(qint64 pid)
+{
+#ifdef Q_OS_WIN
+    HANDLE h = OpenProcess(SYNCHRONIZE, FALSE, DWORD(pid));
+    if (!h)
+        return GetLastError() == ERROR_ACCESS_DENIED;
+    const bool alive = WaitForSingleObject(h, 0) == WAIT_TIMEOUT;
+    CloseHandle(h);
+    return alive;
+#else
+    return ::kill(pid_t(pid), 0) == 0 || errno == EPERM;
+#endif
+}
+
 void AvdManager::setStarting(const QString &name, bool on)
 {
+    if (!on)
+        m_startPids.remove(name);
     if (m_starting.contains(name) == on)
         return;
     if (on)
@@ -1171,6 +1197,13 @@ void AvdManager::setStarting(const QString &name, bool on)
 
 void AvdManager::readEmulatorLogs()
 {
+    // Closed before it finished booting (its window's X, a crash without
+    // FATAL): the emulator process is gone, so it is no longer starting.
+    // On Linux and macOS `emulator` becomes the qemu process, same pid.
+    for (const QString &name : m_startPids.keys())
+        if (!processAlive(m_startPids.value(name)))
+            setStarting(name, false);
+
     for (auto it = m_emulatorLogs.begin(); it != m_emulatorLogs.end(); ++it) {
         QFile f(it.key());
         if (f.size() <= it.value() || !f.open(QIODevice::ReadOnly))
@@ -1190,7 +1223,9 @@ void AvdManager::readEmulatorLogs()
             const auto m = re.match(raw.trimmed());
             const QString kind = m.hasMatch() ? m.captured(1) : QString();
             const QString msg = QStringLiteral("[%1] %2").arg(avd, m.hasMatch() ? m.captured(2) : raw.trimmed());
-            if (kind == QLatin1String("FATAL") || msg.contains(QLatin1String("Boot completed")))
+            // A cold boot logs "Boot completed"; a quick boot only that its snapshot loaded.
+            if (kind == QLatin1String("FATAL") || msg.contains(QLatin1String("Boot completed"))
+                || msg.contains(QLatin1String("Successfully loaded snapshot")))
                 setStarting(avd, false);
             if (kind == QLatin1String("ERROR") || kind == QLatin1String("FATAL"))
                 m_log->error(kLogSource, msg);

@@ -119,6 +119,7 @@ private:
     // Emulator output: each launch writes to a file, followed into the log.
     QHash<QString, qint64> m_emulatorLogs; // file -> bytes already read
     QStringList m_starting;
+    QHash<QString, qint64> m_startPids; // AVD -> its emulator process, while starting
     void setStarting(const QString &name, bool on);
     QTimer m_emulatorTail;
     void readEmulatorLogs();   // { name, props }: an image change waiting for its download

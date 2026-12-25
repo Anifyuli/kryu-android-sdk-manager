@@ -6,6 +6,14 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- An emulator closed from its own window (the X on its side toolbar) before
+  it finished booting left Kryu's start animation spinning for up to three
+  minutes; Kryu now notices that the emulator process ended.
+- After a quick boot (from a snapshot) the start animation could keep
+  spinning: the emulator doesn't always log "Boot completed" then. A loaded
+  snapshot now counts as started.
+
 ## [0.8.0] - 2026-12-25
 
 Wi-Fi pairing by QR code, a Logcat viewer and drag & drop onto device
