@@ -2056,6 +2056,46 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>QR code</source>
+        <translation>Código QR</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>On the device: Developer options › Wireless debugging › Pair device with QR code, then scan this. The phone and this computer must be on the same Wi-Fi.</source>
+        <translation>En el dispositivo: Opciones de desarrollador › Depuración inalámbrica › Vincular dispositivo con código QR y escanea este código. El teléfono y este equipo deben estar en la misma Wi-Fi.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Waiting for the phone to scan…</source>
+        <translation>Esperando a que el teléfono escanee…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pairing…</source>
+        <translation>Vinculando…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Paired. Connecting…</source>
+        <translation>Vinculado. Conectando…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>If the phone doesn't react, use Pairing code.</source>
+        <translation>Si el teléfono no reacciona, usa Código de vinculación.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pair another</source>
+        <translation>Vincular otro</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Try again</source>
+        <translation>Reintentar</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>On the device: Developer options › Wireless debugging › Pair device with pairing code. Enter the IP address &amp; port and the code shown there.</source>
         <translation>En el dispositivo: Opciones de desarrollador › Depuración inalámbrica › Vincular dispositivo con código de vinculación. Introduce la dirección IP y el puerto y el código que aparecen allí.</translation>
     </message>
@@ -2066,6 +2106,7 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <translation>Dirección IP y puerto</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Pairing code</source>
         <translation>Código de vinculación</translation>
@@ -2829,6 +2870,34 @@ Haz clic en «Crear dispositivo virtual» para añadir uno.</translation>
         <location filename="../src/backend/systeminfo.cpp"/>
         <source>Unknown</source>
         <translation>Desconocido</translation>
+    </message>
+</context>
+<context>
+    <name>QrPairing</name>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>adb not found. Install Platform-Tools from SDK Packages.</source>
+        <translation>No se encontró adb. Instala Platform-Tools desde Paquetes del SDK.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>No phone scanned the QR code. Start again to get a new one.</source>
+        <translation>Ningún teléfono escaneó el código QR. Empieza de nuevo para obtener otro.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Paired. If the phone isn't listed, use Connect with the address on its Wireless debugging screen.</source>
+        <translation>Vinculado. Si el teléfono no aparece, usa Conectar con la dirección que muestra su pantalla de Depuración inalámbrica.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Pairing with %1 …</source>
+        <translation>Vinculando con %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Connected to %1.</source>
+        <translation>Conectado a %1.</translation>
     </message>
 </context>
 <context>

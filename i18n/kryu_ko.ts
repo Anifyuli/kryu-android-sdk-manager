@@ -2055,6 +2055,46 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>QR code</source>
+        <translation>QR 코드</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>On the device: Developer options › Wireless debugging › Pair device with QR code, then scan this. The phone and this computer must be on the same Wi-Fi.</source>
+        <translation>기기에서: 개발자 옵션 › 무선 디버깅 › QR 코드로 기기 페어링을 연 뒤 이 코드를 스캔하세요. 휴대전화와 이 컴퓨터는 같은 Wi-Fi에 있어야 합니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Waiting for the phone to scan…</source>
+        <translation>휴대전화의 스캔을 기다리는 중…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pairing…</source>
+        <translation>페어링 중…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Paired. Connecting…</source>
+        <translation>페어링되었습니다. 연결 중…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>If the phone doesn't react, use Pairing code.</source>
+        <translation>휴대전화가 반응하지 않으면 페어링 코드를 사용하세요.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pair another</source>
+        <translation>다른 기기 페어링</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Try again</source>
+        <translation>다시 시도</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>On the device: Developer options › Wireless debugging › Pair device with pairing code. Enter the IP address &amp; port and the code shown there.</source>
         <translation>기기에서: 개발자 옵션 › 무선 디버깅 › 페어링 코드로 기기 페어링. 그곳에 표시된 IP 주소와 포트, 코드를 입력하세요.</translation>
     </message>
@@ -2065,6 +2105,7 @@ Click “Create Virtual Device” to add one.</source>
         <translation>IP 주소 및 포트</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Pairing code</source>
         <translation>페어링 코드</translation>
@@ -2828,6 +2869,34 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../src/backend/systeminfo.cpp"/>
         <source>Unknown</source>
         <translation>알 수 없음</translation>
+    </message>
+</context>
+<context>
+    <name>QrPairing</name>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>adb not found. Install Platform-Tools from SDK Packages.</source>
+        <translation>adb를 찾을 수 없습니다. SDK 패키지에서 Platform-Tools를 설치하세요.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>No phone scanned the QR code. Start again to get a new one.</source>
+        <translation>QR 코드를 스캔한 휴대전화가 없습니다. 다시 시작해 새 코드를 받으세요.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Paired. If the phone isn't listed, use Connect with the address on its Wireless debugging screen.</source>
+        <translation>페어링되었습니다. 휴대전화가 목록에 없으면 무선 디버깅 화면의 주소로 연결을 사용하세요.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Pairing with %1 …</source>
+        <translation>%1와(과) 페어링 중…</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Connected to %1.</source>
+        <translation>%1에 연결했습니다.</translation>
     </message>
 </context>
 <context>

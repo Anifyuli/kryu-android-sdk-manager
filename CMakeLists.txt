@@ -64,8 +64,18 @@ add_library(kryu-backend STATIC
     src/backend/javaruntime.cpp
     src/backend/mcpserver.h
     src/backend/mcpserver.cpp
+    src/backend/qrpairing.h
+    src/backend/qrpairing.cpp
+    src/thirdparty/qrcodegen/qrcodegen.hpp
+    src/thirdparty/qrcodegen/qrcodegen.cpp
 )
 target_include_directories(kryu-backend PUBLIC src)
+
+# Self-checks, not built by default: cmake --build build --target kryu-checks && ctest --test-dir build
+enable_testing()
+add_executable(kryu-checks EXCLUDE_FROM_ALL tests/checks.cpp)
+target_link_libraries(kryu-checks PRIVATE kryu-backend)
+add_test(NAME kryu-checks COMMAND kryu-checks)
 target_compile_definitions(kryu-backend PUBLIC KRYU_VERSION="${PROJECT_VERSION}")
 target_link_libraries(kryu-backend PUBLIC
     Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Network)

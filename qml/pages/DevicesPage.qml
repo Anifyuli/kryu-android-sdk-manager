@@ -89,6 +89,9 @@ Item {
             // The device went away: a hidden Kryu comes back rather than
             // running on with no window at all.
             onEnded: {
+                // Kryu quitting stops the stream too, after the page is gone.
+                if (typeof page === "undefined")
+                    return
                 page.dropPopOut(serial)
                 if (page.popOuts.length === 0)
                     page.showMainWindow()
@@ -848,23 +851,98 @@ Item {
     // ---------------- Dialogs ----------------
     Dialog {
         id: pairDialog
+        // QR code (as Android Studio) or the 6-digit pairing code.
+        property bool byCode: false
         modal: true
         anchors.centerIn: Overlay.overlay
         width: 460
         title: qsTr("Pair with wireless debugging")
-        standardButtons: Dialog.Ok | Dialog.Cancel
-        onAccepted: adbManager.pair(pairAddr.text, pairCode.text)
+        standardButtons: byCode ? Dialog.Ok | Dialog.Cancel : Dialog.Close
+        onOpened: if (!byCode) qrPairing.start()
+        onClosed: qrPairing.cancel()
+        onByCodeChanged: if (opened) { if (byCode) qrPairing.cancel(); else qrPairing.start() }
+        onAccepted: if (byCode) adbManager.pair(pairAddr.text, pairCode.text)
         contentItem: ColumnLayout {
             spacing: 12
+            MSegmented {
+                options: [qsTr("QR code"), qsTr("Pairing code")]
+                currentIndex: pairDialog.byCode ? 1 : 0
+                onActivated: index => pairDialog.byCode = index === 1
+                Layout.alignment: Qt.AlignHCenter
+            }
+
+            // ---- QR code ----
             Text {
+                visible: !pairDialog.byCode
+                text: qsTr("On the device: Developer options › Wireless debugging › Pair device with QR code, then scan this. The phone and this computer must be on the same Wi-Fi.")
+                color: Theme.textOnSurfaceVariant
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
+            Rectangle {
+                // White around the code, in dark mode too: scanners need the contrast.
+                visible: !pairDialog.byCode
+                Layout.alignment: Qt.AlignHCenter
+                // Whole device pixels per module, about 300 px: phone cameras read it off a screen more easily.
+                readonly property int px: Math.max(1, Math.floor(300 * Screen.devicePixelRatio / Math.max(1, qrPairing.qrModules)))
+                readonly property real side: px * qrPairing.qrModules / Screen.devicePixelRatio
+                implicitWidth: side; implicitHeight: side
+                radius: 8
+                color: "white"
+                Image {
+                    anchors.fill: parent
+                    source: qrPairing.qrImage
+                    sourceSize: Qt.size(parent.px * qrPairing.qrModules, parent.px * qrPairing.qrModules)
+                    smooth: false
+                    opacity: qrPairing.state === "waiting" ? 1 : 0.15
+                }
+                RingSpinner {
+                    anchors.centerIn: parent
+                    width: 56; height: 56
+                    running: qrPairing.state === "pairing" || qrPairing.state === "connecting"
+                }
+            }
+            Text {
+                visible: !pairDialog.byCode
+                text: qrPairing.state === "waiting" ? qsTr("Waiting for the phone to scan…")
+                    : qrPairing.state === "pairing" ? qsTr("Pairing…")
+                    : qrPairing.state === "connecting" ? qsTr("Paired. Connecting…")
+                    : qrPairing.message
+                color: qrPairing.state === "failed" ? Theme.error : Theme.textOnSurfaceVariant
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
+            Text {
+                // Some phones' scanners (seen on ColorOS) never read the code.
+                visible: !pairDialog.byCode && qrPairing.state === "waiting"
+                text: qsTr("If the phone doesn't react, use Pairing code.")
+                color: Theme.textOnSurfaceVariant
+                font.pixelSize: Theme.fontSizeSmall
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
+            MButton {
+                visible: !pairDialog.byCode && (qrPairing.state === "failed" || qrPairing.state === "done")
+                text: qrPairing.state === "done" ? qsTr("Pair another") : qsTr("Try again")
+                variant: "tonal"
+                Layout.alignment: Qt.AlignHCenter
+                onClicked: qrPairing.start()
+            }
+
+            // ---- Pairing code ----
+            Text {
+                visible: pairDialog.byCode
                 text: qsTr("On the device: Developer options › Wireless debugging › Pair device with pairing code. Enter the IP address & port and the code shown there.")
                 color: Theme.textOnSurfaceVariant
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
             }
-            MTextField { id: pairAddr; label: qsTr("IP address & port"); placeholderText: "192.168.1.20:37099"; Layout.fillWidth: true }
-            MTextField { id: pairCode; label: qsTr("Pairing code"); placeholderText: "123456"; Layout.fillWidth: true }
+            MTextField { id: pairAddr; visible: pairDialog.byCode; label: qsTr("IP address & port"); placeholderText: "192.168.1.20:37099"; Layout.fillWidth: true }
+            MTextField { id: pairCode; visible: pairDialog.byCode; label: qsTr("Pairing code"); placeholderText: "123456"; Layout.fillWidth: true }
             Text {
+                visible: pairDialog.byCode
                 text: qsTr("After pairing, use Connect with the port shown on the Wireless debugging screen.")
                 color: Theme.textOnSurfaceVariant
                 font.pixelSize: Theme.fontSizeSmall

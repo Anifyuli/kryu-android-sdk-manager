@@ -2055,6 +2055,46 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>QR code</source>
+        <translation>Kode QR</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>On the device: Developer options › Wireless debugging › Pair device with QR code, then scan this. The phone and this computer must be on the same Wi-Fi.</source>
+        <translation>Di perangkat: Opsi developer › Wireless debugging › Sambungkan perangkat dengan kode QR, lalu pindai kode ini. HP dan komputer ini harus berada di Wi-Fi yang sama.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Waiting for the phone to scan…</source>
+        <translation>Menunggu HP memindai…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pairing…</source>
+        <translation>Memasangkan…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Paired. Connecting…</source>
+        <translation>Terpasang. Menghubungkan…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>If the phone doesn't react, use Pairing code.</source>
+        <translation>Kalau HP tidak bereaksi, pakai Kode penyambungan.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pair another</source>
+        <translation>Pasangkan perangkat lain</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Try again</source>
+        <translation>Coba lagi</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>On the device: Developer options › Wireless debugging › Pair device with pairing code. Enter the IP address &amp; port and the code shown there.</source>
         <translation>Di perangkat: Opsi developer › Wireless debugging › Sambungkan perangkat dengan kode penyambungan. Masukkan alamat IP &amp; port serta kode yang tampil di sana.</translation>
     </message>
@@ -2065,6 +2105,7 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <translation>Alamat IP &amp; port</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Pairing code</source>
         <translation>Kode penyambungan</translation>
@@ -2828,6 +2869,34 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../src/backend/systeminfo.cpp"/>
         <source>Unknown</source>
         <translation>Tidak diketahui</translation>
+    </message>
+</context>
+<context>
+    <name>QrPairing</name>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>adb not found. Install Platform-Tools from SDK Packages.</source>
+        <translation>adb tidak ditemukan. Pasang Platform-Tools dari Paket SDK.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>No phone scanned the QR code. Start again to get a new one.</source>
+        <translation>Tidak ada HP yang memindai kode QR. Mulai lagi untuk mendapat kode baru.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Paired. If the phone isn't listed, use Connect with the address on its Wireless debugging screen.</source>
+        <translation>Terpasang. Kalau HP tidak muncul di daftar, pakai Hubungkan dengan alamat di layar Wireless debugging-nya.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Pairing with %1 …</source>
+        <translation>Memasangkan dengan %1 …</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Connected to %1.</source>
+        <translation>Terhubung ke %1.</translation>
     </message>
 </context>
 <context>

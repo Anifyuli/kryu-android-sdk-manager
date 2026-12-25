@@ -2055,6 +2055,46 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>QR code</source>
+        <translation>QR 碼</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>On the device: Developer options › Wireless debugging › Pair device with QR code, then scan this. The phone and this computer must be on the same Wi-Fi.</source>
+        <translation>在裝置上：開發者選項 › 無線除錯 › 使用 QR 碼配對裝置，然後掃描此碼。手機和這台電腦必須連上同一個 Wi-Fi。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Waiting for the phone to scan…</source>
+        <translation>正在等待手機掃描…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pairing…</source>
+        <translation>正在配對…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Paired. Connecting…</source>
+        <translation>已配對。正在連線…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>If the phone doesn't react, use Pairing code.</source>
+        <translation>如果手機沒有反應，請使用配對碼。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pair another</source>
+        <translation>配對另一台</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Try again</source>
+        <translation>重試</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>On the device: Developer options › Wireless debugging › Pair device with pairing code. Enter the IP address &amp; port and the code shown there.</source>
         <translation>在裝置上：開發者選項 › 無線除錯 › 使用配對碼配對裝置。輸入那裡顯示的 IP 地址和埠以及配對碼。</translation>
     </message>
@@ -2065,6 +2105,7 @@ Click “Create Virtual Device” to add one.</source>
         <translation>IP 地址和埠</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Pairing code</source>
         <translation>配對碼</translation>
@@ -2828,6 +2869,34 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../src/backend/systeminfo.cpp"/>
         <source>Unknown</source>
         <translation>未知</translation>
+    </message>
+</context>
+<context>
+    <name>QrPairing</name>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>adb not found. Install Platform-Tools from SDK Packages.</source>
+        <translation>未找到 adb。請從 SDK 套件安裝 Platform-Tools。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>No phone scanned the QR code. Start again to get a new one.</source>
+        <translation>沒有手機掃描 QR 碼。請重新開始以取得新的 QR 碼。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Paired. If the phone isn't listed, use Connect with the address on its Wireless debugging screen.</source>
+        <translation>已配對。如果手機沒有出現在清單中，請使用其無線除錯畫面上的位址進行連線。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Pairing with %1 …</source>
+        <translation>正在與 %1 配對…</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Connected to %1.</source>
+        <translation>已連線到 %1。</translation>
     </message>
 </context>
 <context>

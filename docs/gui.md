@@ -148,10 +148,14 @@ version, battery and screen size.
 ### Connecting
 
 - **USB**: turn on *USB debugging* in Developer options and plug the phone in.
-- **Wi-Fi**: on the phone open *Developer options › Wireless debugging ›
-  Pair device with pairing code*. In Kryu choose **Pair**, enter the IP
-  address & port and the code, then **Connect** with the port shown on the
-  Wireless debugging screen.
+- **Wi-Fi, by QR code** (as Android Studio): in Kryu choose **Pair**; on the
+  phone open *Developer options › Wireless debugging › Pair device with QR
+  code* and scan the code Kryu shows. Kryu pairs and connects by itself. The
+  phone and the computer must be on the same Wi-Fi (Kryu finds the phone over
+  mDNS, which some guest or office networks block).
+- **Wi-Fi, by pairing code**: **Pair › Pairing code**; on the phone open
+  *Pair device with pairing code*, enter its IP address & port and the code,
+  then **Connect** with the port shown on the Wireless debugging screen.
 - **Save device** keeps a Wi-Fi device in *Saved devices* to reconnect in one
   click; the pencil edits its name and address (the wireless port changes
   when debugging is turned off and on), the cross forgets it.

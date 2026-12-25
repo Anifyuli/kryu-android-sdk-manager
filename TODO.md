@@ -12,7 +12,7 @@ Planned work, in order. Done items move to `CHANGELOG.md`.
 
 ## Next features
 
-- [ ] **Wi-Fi pairing by QR code**, as Android Studio: Kryu shows a QR code,
+- [x] **Wi-Fi pairing by QR code**, as Android Studio: Kryu shows a QR code,
   the phone scans it from *Wireless debugging › Pair device with QR code*.
 - [ ] **Logcat viewer**: live, filtered by app, level and tag, with search and
   a colour per level (today the ADB console only dumps it).

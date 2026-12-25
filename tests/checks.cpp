@@ -1,0 +1,43 @@
+// Self-checks for logic that is easy to get wrong and hard to try by hand.
+//   cmake --build build --target kryu-checks && ctest --test-dir build
+#include "backend/qrpairing.h"
+
+#include <QCoreApplication>
+#include <cstdio>
+
+static int failures = 0;
+static void check(bool ok, const char *what)
+{
+    if (!ok) {
+        std::fprintf(stderr, "FAIL: %s\n", what);
+        ++failures;
+    }
+}
+
+int main(int argc, char **argv)
+{
+    QCoreApplication app(argc, argv);
+
+    // `adb mdns services` as adb 37 prints it.
+    const QString out = QStringLiteral(
+        "List of discovered mdns services\n"
+        "adb-R5CR10ABCDE-xYz12\t_adb-tls-connect._tcp\t192.168.1.20:41235\n"
+        "kryu-abcd2345\t_adb-tls-pairing._tcp\t192.168.1.20:37099\n"
+        "adb-OTHER-q1\t_adb-tls-connect._tcp\t192.168.1.31:40001\n");
+    check(QrPairing::findService(out, QStringLiteral("kryu-abcd2345"), QStringLiteral("_adb-tls-pairing._tcp"))
+              == QLatin1String("192.168.1.20:37099"), "pairing service by name");
+    check(QrPairing::findService(out, QStringLiteral("kryu-other"), QStringLiteral("_adb-tls-pairing._tcp")).isEmpty(),
+          "another name is not ours");
+    check(QrPairing::findService(out, {}, QStringLiteral("_adb-tls-connect._tcp"), QStringLiteral("192.168.1.31"))
+              == QLatin1String("192.168.1.31:40001"), "connect service on the paired host");
+    check(QrPairing::findService(out, {}, QStringLiteral("_adb-tls-connect._tcp"), QStringLiteral("192.168.1.99")).isEmpty(),
+          "no connect service on another host");
+    check(QrPairing::findService(QStringLiteral("List of discovered mdns services\n"), {},
+                                 QStringLiteral("_adb-tls-connect._tcp")).isEmpty(), "empty list");
+    check(QrPairing::qrDataUrl(QStringLiteral("WIFI:T:ADB;S:x;P:y;;")).startsWith(QLatin1String("data:image/svg+xml;base64,")),
+          "QR code as an SVG data URL");
+
+    if (failures == 0)
+        std::puts("all checks passed");
+    return failures == 0 ? 0 : 1;
+}

@@ -2055,6 +2055,46 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>QR code</source>
+        <translation>QR コード</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>On the device: Developer options › Wireless debugging › Pair device with QR code, then scan this. The phone and this computer must be on the same Wi-Fi.</source>
+        <translation>デバイスで: 開発者向けオプション › ワイヤレス デバッグ › QR コードによるデバイスのペア設定 を開き、このコードをスキャンします。スマートフォンとこのコンピューターは同じ Wi-Fi に接続している必要があります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Waiting for the phone to scan…</source>
+        <translation>スマートフォンのスキャンを待っています…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pairing…</source>
+        <translation>ペア設定中…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Paired. Connecting…</source>
+        <translation>ペア設定しました。接続中…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>If the phone doesn't react, use Pairing code.</source>
+        <translation>スマートフォンが反応しない場合は、ペア設定コードを使ってください。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Pair another</source>
+        <translation>別のデバイスをペア設定</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
+        <source>Try again</source>
+        <translation>再試行</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <source>On the device: Developer options › Wireless debugging › Pair device with pairing code. Enter the IP address &amp; port and the code shown there.</source>
         <translation>デバイスで: 開発者向けオプション › ワイヤレス デバッグ › ペア設定コードによるデバイスのペア設定。そこに表示される IP アドレスとポート、コードを入力します。</translation>
     </message>
@@ -2065,6 +2105,7 @@ Click “Create Virtual Device” to add one.</source>
         <translation>IP アドレスとポート</translation>
     </message>
     <message>
+        <location filename="../qml/pages/DevicesPage.qml"/>
         <location filename="../qml/pages/DevicesPage.qml"/>
         <source>Pairing code</source>
         <translation>ペア設定コード</translation>
@@ -2828,6 +2869,34 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../src/backend/systeminfo.cpp"/>
         <source>Unknown</source>
         <translation>不明</translation>
+    </message>
+</context>
+<context>
+    <name>QrPairing</name>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>adb not found. Install Platform-Tools from SDK Packages.</source>
+        <translation>adb が見つかりません。SDK パッケージから Platform-Tools をインストールしてください。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>No phone scanned the QR code. Start again to get a new one.</source>
+        <translation>QR コードをスキャンしたスマートフォンはありません。もう一度始めて新しいコードを表示してください。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Paired. If the phone isn't listed, use Connect with the address on its Wireless debugging screen.</source>
+        <translation>ペア設定しました。スマートフォンが一覧にない場合は、ワイヤレス デバッグ画面のアドレスで接続を使ってください。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Pairing with %1 …</source>
+        <translation>%1 とペア設定中…</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/qrpairing.cpp"/>
+        <source>Connected to %1.</source>
+        <translation>%1 に接続しました。</translation>
     </message>
 </context>
 <context>

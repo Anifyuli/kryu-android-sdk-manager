@@ -9,6 +9,7 @@ talks to the following third-party works.
 |---|---|---|
 | [Material Icons](https://github.com/google/material-design-icons) (Google) | `resources/fonts/MaterialIcons-Regular.ttf`, `resources/fonts/MaterialIconsOutlined-Regular.otf` | [Apache License 2.0](LICENSES/Apache-2.0.txt) |
 | [FFmpeg](https://ffmpeg.org) (libavcodec, libavutil, libswscale), linked dynamically, built from ffmpeg.org sources with only the H.264 decoder | Windows: `avcodec-*.dll`, `avutil-*.dll`, `swscale-*.dll`, licence in `licenses/FFmpeg-LICENSE.txt`; macOS: `Contents/Frameworks/libav*.dylib`, `libswscale*.dylib`, licence in `Contents/Resources/licenses/`; AppImage: `usr/lib/libav*.so*`, `libswscale*.so*`, licence in `usr/share/licenses/` | GNU LGPL 2.1 or later |
+| [QR Code generator library](https://www.nayuki.io/page/qr-code-generator-library) (Project Nayuki), compiled in | `src/thirdparty/qrcodegen/` (the QR code for Wi-Fi pairing) | MIT (in the source files) |
 
 ### App icon
 
