@@ -97,6 +97,8 @@ signals:
     void packagesChanged();
     void downloadProgressChanged();
     void taskChanged();
+    // An install, removal, update or the command-line tools ended (not a list refresh).
+    void taskFinished(const QString &title, bool ok);
     void sitesChanged();
     void sizesChanged();
 

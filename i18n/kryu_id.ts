@@ -2885,6 +2885,61 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <source>Kryu keeps working in the background</source>
+        <translation>Kryu tetap bekerja di latar belakang</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>It quits by itself when the downloads are done. Its tray icon opens it again.</source>
+        <translation>Kryu keluar sendiri setelah unduhan selesai. Ikonnya di tray membukanya kembali.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Loading the package list</source>
+        <translation>Memuat daftar paket</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>%1 more queued</source>
+        <translation>%1 lagi dalam antrean</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Done: %1</source>
+        <translation>Selesai: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Failed: %1</source>
+        <translation>Gagal: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Logs in Kryu has the details.</source>
+        <translation>Detailnya ada di Log di Kryu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Started: %1</source>
+        <translation>Dimulai: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>%1% done</source>
+        <translation>%1% selesai</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Installed %1</source>
+        <translation>%1 terpasang</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Installing %1</source>
+        <translation>Memasang %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
         <source>Open Settings</source>
         <translation>Buka Pengaturan</translation>
     </message>
@@ -3162,6 +3217,14 @@ Klik “Buat Perangkat Virtual” untuk menambahkan.</translation>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Command-line tools installed.</source>
         <translation>Command-line tools terpasang.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Command-line tools</source>
+        <translation>Command-line tools</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
@@ -4423,8 +4486,8 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     <name>ToolDetector</name>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
-        <source>Another installation is still running.</source>
-        <translation>Instalasi lain masih berjalan.</translation>
+        <source>%1 is queued: it installs when the current installation ends.</source>
+        <translation>%1 masuk antrean: dipasang setelah instalasi yang berjalan selesai.</translation>
     </message>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
@@ -4742,6 +4805,19 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Add to config</source>
         <translation>Tambah ke config</translation>
+    </message>
+</context>
+<context>
+    <name>Tray</name>
+    <message>
+        <location filename="../src/tray.cpp"/>
+        <source>Open Kryu</source>
+        <translation>Buka Kryu</translation>
+    </message>
+    <message>
+        <location filename="../src/tray.cpp"/>
+        <source>Quit and stop downloads</source>
+        <translation>Keluar dan hentikan unduhan</translation>
     </message>
 </context>
 <context>

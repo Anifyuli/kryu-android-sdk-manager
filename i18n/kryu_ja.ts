@@ -2885,6 +2885,61 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <source>Kryu keeps working in the background</source>
+        <translation>Kryu はバックグラウンドで作業を続けています</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>It quits by itself when the downloads are done. Its tray icon opens it again.</source>
+        <translation>ダウンロードが終わると自動で終了します。トレイのアイコンから再び開けます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Loading the package list</source>
+        <translation>パッケージ一覧を読み込み中</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>%1 more queued</source>
+        <translation>ほか %1 件が待機中</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Done: %1</source>
+        <translation>完了: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Failed: %1</source>
+        <translation>失敗: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Logs in Kryu has the details.</source>
+        <translation>詳細は Kryu のログにあります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Started: %1</source>
+        <translation>開始: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>%1% done</source>
+        <translation>%1% 完了</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Installed %1</source>
+        <translation>%1 をインストールしました</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Installing %1</source>
+        <translation>%1 をインストール中</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
         <source>Open Settings</source>
         <translation>設定を開く</translation>
     </message>
@@ -3162,6 +3217,14 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Command-line tools installed.</source>
         <translation>コマンドライン ツールをインストールしました。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Command-line tools</source>
+        <translation>コマンドラインツール</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
@@ -4423,8 +4486,8 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     <name>ToolDetector</name>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
-        <source>Another installation is still running.</source>
-        <translation>別のインストールがまだ実行中です。</translation>
+        <source>%1 is queued: it installs when the current installation ends.</source>
+        <translation>%1 は待機中です。現在のインストールが終わるとインストールされます。</translation>
     </message>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
@@ -4742,6 +4805,19 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Add to config</source>
         <translation>設定に追加</translation>
+    </message>
+</context>
+<context>
+    <name>Tray</name>
+    <message>
+        <location filename="../src/tray.cpp"/>
+        <source>Open Kryu</source>
+        <translation>Kryu を開く</translation>
+    </message>
+    <message>
+        <location filename="../src/tray.cpp"/>
+        <source>Quit and stop downloads</source>
+        <translation>終了してダウンロードを中止</translation>
     </message>
 </context>
 <context>

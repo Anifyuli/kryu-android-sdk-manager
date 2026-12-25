@@ -24,6 +24,7 @@ class ToolDetector : public QObject
     Q_PROPERTY(QString installer READ installer NOTIFY toolsChanged)
     // Tool name being installed, "" when idle.
     Q_PROPERTY(QString installing READ installing NOTIFY installingChanged)
+    Q_PROPERTY(int queuedInstalls READ queuedInstalls NOTIFY installingChanged) // waiting their turn
     // mise's global config file, and how many tools it lists that aren't
     // installed yet (tools() entries carry "declared" / "declaredMissing").
     Q_PROPERTY(QString miseConfigFile READ miseConfigFile CONSTANT)
@@ -37,6 +38,7 @@ public:
     QVariantList installers() const;
     QString installer() const;
     QString installing() const;
+    int queuedInstalls() const { return int(m_installQueue.size()); }
 
     Q_INVOKABLE void refresh();
     // Command that installs `tool` with the current installer, "" if unsupported.
@@ -53,6 +55,7 @@ signals:
     void scanningChanged();
     void toolsChanged();
     void installingChanged();
+    void installFinished(const QString &tool, bool ok);
 
 private:
     QString installCommandWith(const QString &tool, const QString &id) const;
@@ -71,6 +74,7 @@ private:
     CommandRunner m_runner;
     QVariantList m_tools;
     QString m_installing;
+    QList<QPair<QString, QString>> m_installQueue; // label, command
     QString m_outputBuffer;
     bool m_scanning = false;
 };

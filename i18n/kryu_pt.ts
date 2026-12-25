@@ -2889,6 +2889,61 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <source>Kryu keeps working in the background</source>
+        <translation>O Kryu continua a trabalhar em segundo plano</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>It quits by itself when the downloads are done. Its tray icon opens it again.</source>
+        <translation>Fecha sozinho quando as transferências terminarem. O ícone na bandeja volta a abri-lo.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Loading the package list</source>
+        <translation>Carregando a lista de pacotes</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>%1 more queued</source>
+        <translation>mais %1 na fila</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Done: %1</source>
+        <translation>Concluído: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Failed: %1</source>
+        <translation>Falhou: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Logs in Kryu has the details.</source>
+        <translation>Os detalhes estão em Registos, no Kryu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Started: %1</source>
+        <translation>Iniciado: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>%1% done</source>
+        <translation>%1% concluído</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Installed %1</source>
+        <translation>%1 instalado</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Installing %1</source>
+        <translation>Instalando %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
         <source>Open Settings</source>
         <translation>Abrir Configurações</translation>
     </message>
@@ -3166,6 +3221,14 @@ Clique em “Criar dispositivo virtual” para adicionar um.</translation>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Command-line tools installed.</source>
         <translation>Ferramentas de linha de comando instaladas.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Command-line tools</source>
+        <translation>Ferramentas de linha de comandos</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
@@ -4429,8 +4492,8 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
     <name>ToolDetector</name>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
-        <source>Another installation is still running.</source>
-        <translation>Outra instalação ainda está em andamento.</translation>
+        <source>%1 is queued: it installs when the current installation ends.</source>
+        <translation>%1 está na fila: é instalado quando a instalação atual terminar.</translation>
     </message>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
@@ -4749,6 +4812,19 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</tran
         <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Add to config</source>
         <translation>Adicionar à configuração</translation>
+    </message>
+</context>
+<context>
+    <name>Tray</name>
+    <message>
+        <location filename="../src/tray.cpp"/>
+        <source>Open Kryu</source>
+        <translation>Abrir o Kryu</translation>
+    </message>
+    <message>
+        <location filename="../src/tray.cpp"/>
+        <source>Quit and stop downloads</source>
+        <translation>Sair e parar as transferências</translation>
     </message>
 </context>
 <context>

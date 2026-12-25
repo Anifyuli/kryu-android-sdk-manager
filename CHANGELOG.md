@@ -6,6 +6,16 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Downloads in the background: closing Kryu while it downloads or installs
+  SDK packages or tools only hides it. Its tray icon shows the progress and
+  opens it again; Kryu quits by itself once the work is done.
+- Install, update and remove no longer wait for running work: they join the
+  queue, for SDK packages and tools alike.
+- Desktop notifications while Kryu isn't the window in front: when a
+  download or install starts, at 50% and 90%, and when it finishes or fails.
+  The tray icon's menu shows what runs, with its percentage.
+
 ### Fixed
 - An emulator closed from its own window (the X on its side toolbar) before
   it finished booting left Kryu's start animation spinning for up to three

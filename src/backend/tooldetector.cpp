@@ -229,6 +229,12 @@ ToolDetector::ToolDetector(AppSettings *settings, LogModel *log, QObject *parent
             m_log->info(kLogSource, tr("Installed %1.").arg(tool));
         else
             m_log->error(kLogSource, tr("Installing %1 failed (exit %2). See the log above.").arg(tool).arg(exitCode));
+        emit installFinished(tool, exitCode == 0);
+        if (!m_installQueue.isEmpty()) {
+            const auto next = m_installQueue.takeFirst();
+            runInstall(next.first, next.second);
+            return; // refresh() after the last one
+        }
         refresh();
     });
 }
@@ -403,7 +409,14 @@ QString ToolDetector::installCommandWith(const QString &tool, const QString &id)
 void ToolDetector::runInstall(const QString &label, const QString &command)
 {
     if (!m_installing.isEmpty() || m_runner.busy()) {
-        m_log->warning(kLogSource, tr("Another installation is still running."));
+        for (const auto &queued : std::as_const(m_installQueue))
+            if (queued.first == label)
+                return; // already waiting
+        if (label == m_installing)
+            return;
+        m_installQueue.append({label, command});
+        m_log->info(kLogSource, tr("%1 is queued: it installs when the current installation ends.").arg(label));
+        emit installingChanged();
         return;
     }
     m_installing = label;

@@ -819,10 +819,12 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
         QFile::remove(m_downloadFilePath);
         if (exitCode == 0 && output.contains(QLatin1String("KRYU_TOOLS_OK"))) {
             m_log->info(kLogSource, tr("Command-line tools installed."));
+            emit taskFinished(tr("Command-line tools"), true);
             emit statusChanged();
             refresh();
         } else {
             m_log->error(kLogSource, tr("Failed to extract command-line tools (exit %1).").arg(exitCode));
+            emit taskFinished(tr("Command-line tools"), false);
         }
         return;
     }
@@ -870,6 +872,7 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
     if (action == QLatin1String("licenses") && !m_doneAction.isEmpty()) {
         if (exitCode != 0) {
             m_log->error(kLogSource, tr("License acceptance failed (exit %1).").arg(exitCode));
+            emit taskFinished(finishedTitle, false);
             m_doneAction.clear();
             m_nextArgs.clear();
             startNextAction();
@@ -886,12 +889,14 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
 
     if (exitCode != 0) {
         m_log->error(kLogSource, tr("Failed (exit %1): %2").arg(exitCode).arg(finishedTitle));
+        emit taskFinished(finishedTitle, false);
         startNextAction();
         return;
     }
 
     if (action == QLatin1String("licenses")) {
         m_log->info(kLogSource, tr("Licenses accepted."));
+        emit taskFinished(finishedTitle, true);
         startNextAction();
         return;
     }
@@ -900,6 +905,7 @@ void SdkManager::onRunnerFinished(int exitCode, const QString &output)
         || action == QLatin1String("update") || action == QLatin1String("installBatch")
         || action == QLatin1String("uninstallBatch")) {
         m_log->info(kLogSource, tr("Done: %1").arg(finishedTitle));
+        emit taskFinished(finishedTitle, true);
         startNextAction();
     }
 }
@@ -961,6 +967,7 @@ void SdkManager::installCmdlineTools()
                                         "Settings › Command-line Tools can use a download URL instead.")
                                          .arg(reply->error() != QNetworkReply::NoError ? reply->errorString()
                                                                                        : tr("no package for this system")));
+            emit taskFinished(tr("Command-line tools"), false);
             return;
         }
         downloadCmdlineTools(QUrl(QStringLiteral("https://dl.google.com/android/repository/") + file));
@@ -1029,6 +1036,7 @@ void SdkManager::onDownloadFinished()
         m_log->error(kLogSource, tr("Download failed."));
         QFile::remove(m_downloadFilePath);
         setTask({});
+        emit taskFinished(tr("Command-line tools"), false);
         return;
     }
 

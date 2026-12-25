@@ -86,6 +86,8 @@ qt_add_executable(kryu-android-sdk-manager
     src/main.cpp
     src/updater.h
     src/updater.cpp
+    src/tray.h
+    src/tray.cpp
     resources.qrc
 )
 # Update check against GitHub Releases, on in release builds and distro

@@ -19,12 +19,106 @@ ApplicationWindow {
     // Closing the main window while a device is popped out only hides it:
     // the pop-out stays, and "Back to Kryu" (or starting Kryu again, which
     // brings this one forward) shows it again. Otherwise Kryu quits.
+    // While Kryu downloads or installs, closing it only hides it: the work
+    // goes on, the tray icon brings it back, and Kryu quits when it's done.
     onClosing: close => {
         if (AppState.popOutOpen) {
             close.accepted = false
             window.hide()
+        } else if (window.working) {
+            close.accepted = false
+            window.hide()
+            window.inBackground = true
+            tray.notify(qsTr("Kryu keeps working in the background"),
+                        qsTr("It quits by itself when the downloads are done. Its tray icon opens it again."))
         } else {
             Qt.quit()
+        }
+    }
+
+    // ---- Downloads and installs in the background ----
+    readonly property bool working: (sdkManager.taskTitle !== "" && sdkManager.taskTitle !== qsTr("Loading the package list"))
+                                    || sdkManager.queuedTasks > 0 || sdkManager.downloadProgress >= 0
+                                    || toolDetector.installing !== "" || toolDetector.queuedInstalls > 0
+    property bool inBackground: false // closed while working
+    onWorkingChanged: {
+        if (working)
+            return
+        trayLinger.restart() // a last notification can still be clicked
+        if (inBackground && !AppState.popOutOpen && !window.visible)
+            backgroundQuit.start()
+    }
+    // Long enough for the last notification to show (Windows drops it with the icon).
+    Timer { id: backgroundQuit; interval: 8000; onTriggered: if (!window.visible && !window.working) Qt.quit() }
+    Timer { id: trayLinger; interval: 10000 }
+    Binding { target: tray; property: "visible"; value: window.working || window.inBackground || trayLinger.running }
+    Binding {
+        target: tray
+        property: "status"
+        value: taskPanel.title === "" ? []
+             : [taskPanel.title + (taskPanel.progress >= 0 ? " · " + taskPanel.progress + "%" : "")]
+               .concat(taskPanel.queued > 0 ? [qsTr("%1 more queued").arg(taskPanel.queued)] : [])
+    }
+    Binding {
+        target: tray
+        property: "toolTip"
+        value: taskPanel.title === "" ? "Kryu"
+             : "Kryu: " + taskPanel.title + (taskPanel.progress >= 0 ? " (" + taskPanel.progress + "%)" : "")
+    }
+    function showFromTray() {
+        backgroundQuit.stop()
+        window.inBackground = false
+        window.show()
+        window.raise()
+        window.requestActivate()
+    }
+    Connections {
+        target: tray
+        function onOpenRequested() { window.showFromTray() }
+        function onQuitRequested() { Qt.quit() }
+    }
+    // Finished work, told on the desktop when Kryu isn't the window in front.
+    function taskEnded(title, ok) {
+        if (window.active)
+            return
+        tray.notify(ok ? qsTr("Done: %1").arg(title) : qsTr("Failed: %1").arg(title),
+                    ok ? "" : qsTr("Logs in Kryu has the details."), !ok)
+    }
+    Connections {
+        target: sdkManager
+        function onTaskFinished(title, ok) { window.taskEnded(title, ok) }
+    }
+    // And on the way: when a download starts, then at 50% and 90%.
+    property string milestoneTask: ""
+    property int milestoneStep: 0 // 0 started, 1 past 50%, 2 past 90%
+    function checkMilestones() {
+        const t = taskPanel.title, p = taskPanel.progress
+        if (t === "" || !(taskPanel.sdkTask || toolDetector.installing !== "")) {
+            milestoneTask = ""
+            return
+        }
+        if (t !== milestoneTask) {
+            milestoneTask = t
+            milestoneStep = 0
+            if (!window.active)
+                tray.notify(qsTr("Started: %1").arg(t), "")
+        }
+        const step = p >= 90 ? 2 : p >= 50 ? 1 : 0
+        if (step > milestoneStep) {
+            milestoneStep = step
+            if (!window.active)
+                tray.notify(t, qsTr("%1% done").arg(step === 2 ? 90 : 50))
+        }
+    }
+    Connections {
+        target: taskPanel
+        function onTitleChanged() { window.checkMilestones() }
+        function onProgressChanged() { window.checkMilestones() }
+    }
+    Connections {
+        target: toolDetector
+        function onInstallFinished(tool, ok) {
+            window.taskEnded(ok ? qsTr("Installed %1").arg(tool) : qsTr("Installing %1").arg(tool), ok)
         }
     }
 
@@ -451,6 +545,7 @@ ApplicationWindow {
 
     // Running work, in the bottom-right corner above the pages.
     TaskPanel {
+        id: taskPanel
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.rightMargin: 20

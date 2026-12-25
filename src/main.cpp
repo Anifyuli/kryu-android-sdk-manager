@@ -30,6 +30,7 @@
 #include "backend/sdkmanager.h"
 #include "backend/systeminfo.h"
 #include "backend/tooldetector.h"
+#include "tray.h"
 #include "updater.h"
 #include "backend/javaruntime.h"
 #include "backend/qrpairing.h"
@@ -291,6 +292,8 @@ int main(int argc, char *argv[])
     context->setContextProperty(QStringLiteral("adbManager"), &adbManager);
     context->setContextProperty(QStringLiteral("qrPairing"), &qrPairing);
     context->setContextProperty(QStringLiteral("logcatModel"), &logcatModel);
+    Tray tray; // shown while Kryu downloads, also with its window closed
+    context->setContextProperty(QStringLiteral("tray"), &tray);
     context->setContextProperty(QStringLiteral("mcpServer"), &mcpServer);
     context->setContextProperty(QStringLiteral("updater"), &updater);
     context->setContextProperty(QStringLiteral("javaRuntime"), &javaRuntime);

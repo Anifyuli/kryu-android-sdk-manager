@@ -2885,6 +2885,61 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <source>Kryu keeps working in the background</source>
+        <translation>Kryu가 백그라운드에서 계속 작업합니다</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>It quits by itself when the downloads are done. Its tray icon opens it again.</source>
+        <translation>다운로드가 끝나면 자동으로 종료됩니다. 트레이 아이콘으로 다시 열 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Loading the package list</source>
+        <translation>패키지 목록 불러오는 중</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>%1 more queued</source>
+        <translation>%1개 더 대기 중</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Done: %1</source>
+        <translation>완료: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Failed: %1</source>
+        <translation>실패: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Logs in Kryu has the details.</source>
+        <translation>자세한 내용은 Kryu의 로그에 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Started: %1</source>
+        <translation>시작됨: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>%1% done</source>
+        <translation>%1% 완료</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Installed %1</source>
+        <translation>%1 설치됨</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Installing %1</source>
+        <translation>%1 설치 중</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
         <source>Open Settings</source>
         <translation>설정 열기</translation>
     </message>
@@ -3162,6 +3217,14 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Command-line tools installed.</source>
         <translation>명령줄 도구를 설치했습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Command-line tools</source>
+        <translation>명령줄 도구</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
@@ -4423,8 +4486,8 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     <name>ToolDetector</name>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
-        <source>Another installation is still running.</source>
-        <translation>다른 설치가 아직 실행 중입니다.</translation>
+        <source>%1 is queued: it installs when the current installation ends.</source>
+        <translation>%1 대기 중: 현재 설치가 끝나면 설치됩니다.</translation>
     </message>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
@@ -4742,6 +4805,19 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Add to config</source>
         <translation>설정에 추가</translation>
+    </message>
+</context>
+<context>
+    <name>Tray</name>
+    <message>
+        <location filename="../src/tray.cpp"/>
+        <source>Open Kryu</source>
+        <translation>Kryu 열기</translation>
+    </message>
+    <message>
+        <location filename="../src/tray.cpp"/>
+        <source>Quit and stop downloads</source>
+        <translation>종료하고 다운로드 중지</translation>
     </message>
 </context>
 <context>

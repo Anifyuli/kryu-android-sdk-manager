@@ -2885,6 +2885,61 @@ Click “Create Virtual Device” to add one.</source>
     </message>
     <message>
         <location filename="../qml/Main.qml"/>
+        <source>Kryu keeps working in the background</source>
+        <translation>Kryu 正在后台继续工作</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>It quits by itself when the downloads are done. Its tray icon opens it again.</source>
+        <translation>下载完成后会自动退出。点击托盘图标可重新打开。</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Loading the package list</source>
+        <translation>正在加载软件包列表</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>%1 more queued</source>
+        <translation>另有 %1 个在排队</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Done: %1</source>
+        <translation>完成：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Failed: %1</source>
+        <translation>失败：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Logs in Kryu has the details.</source>
+        <translation>详情请见 Kryu 中的“日志”。</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Started: %1</source>
+        <translation>已开始：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>%1% done</source>
+        <translation>已完成 %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Installed %1</source>
+        <translation>已安装 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
+        <source>Installing %1</source>
+        <translation>正在安装 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml"/>
         <source>Open Settings</source>
         <translation>打开设置</translation>
     </message>
@@ -3162,6 +3217,14 @@ Click “Create Virtual Device” to add one.</source>
         <location filename="../src/backend/sdkmanager.cpp"/>
         <source>Command-line tools installed.</source>
         <translation>命令行工具已安装。</translation>
+    </message>
+    <message>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <location filename="../src/backend/sdkmanager.cpp"/>
+        <source>Command-line tools</source>
+        <translation>命令行工具</translation>
     </message>
     <message>
         <location filename="../src/backend/sdkmanager.cpp"/>
@@ -4423,8 +4486,8 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
     <name>ToolDetector</name>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
-        <source>Another installation is still running.</source>
-        <translation>仍有另一个安装正在进行。</translation>
+        <source>%1 is queued: it installs when the current installation ends.</source>
+        <translation>%1 已加入队列：当前安装结束后开始安装。</translation>
     </message>
     <message>
         <location filename="../src/backend/tooldetector.cpp"/>
@@ -4742,6 +4805,19 @@ Backend: sdkmanager · avdmanager · emulator · JAVA_HOME · ANDROID_HOME</sour
         <location filename="../qml/pages/ToolsPage.qml"/>
         <source>Add to config</source>
         <translation>添加到配置</translation>
+    </message>
+</context>
+<context>
+    <name>Tray</name>
+    <message>
+        <location filename="../src/tray.cpp"/>
+        <source>Open Kryu</source>
+        <translation>打开 Kryu</translation>
+    </message>
+    <message>
+        <location filename="../src/tray.cpp"/>
+        <source>Quit and stop downloads</source>
+        <translation>退出并停止下载</translation>
     </message>
 </context>
 <context>

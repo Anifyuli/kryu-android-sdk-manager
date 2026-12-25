@@ -395,8 +395,7 @@ Dialog {
                       ? qsTr("Create Emulator") : qsTr("Install")
                 glyph: Theme.iconCodes.download
                 variant: "filled"
-                enabled: dlg.listed && !sdkManager.busy
-                         && (dlg.chosen.length > 0 || dlg.makeEmulator)
+                enabled: dlg.listed && (dlg.chosen.length > 0 || dlg.makeEmulator)
                 onClicked: dlg.start()
             }
         }

@@ -20,7 +20,8 @@ Rectangle {
         : toolDetector.installing !== "" ? qsTr("See Logs for the installer's output")
         : ""
     readonly property int progress: sdkTask ? sdkManager.taskProgress : -1
-    readonly property int queued: sdkTask ? sdkManager.queuedTasks : 0
+    readonly property int queued: sdkTask ? sdkManager.queuedTasks
+                                  : toolDetector.installing !== "" ? toolDetector.queuedInstalls : 0
     readonly property bool active: title !== ""
 
     width: 360

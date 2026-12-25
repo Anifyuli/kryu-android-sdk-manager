@@ -317,13 +317,13 @@ Item {
                 text: sdkManager.licensesAccepted ? qsTr("Licenses Accepted") : qsTr("Accept Licenses")
                 glyph: sdkManager.licensesAccepted ? Theme.iconCodes.check : ""
                 variant: "tonal"
-                enabled: !sdkManager.licensesAccepted && !sdkManager.busy && sdkManager.cmdlineToolsInstalled
+                enabled: !sdkManager.licensesAccepted && sdkManager.cmdlineToolsInstalled
                 onClicked: sdkManager.acceptLicenses()
             }
             MButton {
                 text: qsTr("Update All")
                 variant: "tonal"
-                enabled: !sdkManager.busy && sdkManager.cmdlineToolsInstalled && sdkManager.updates.length > 0
+                enabled: sdkManager.cmdlineToolsInstalled && sdkManager.updates.length > 0
                 onClicked: AppState.confirm({
                     title: qsTr("Update %1 package(s)?").arg(sdkManager.updates.length),
                     text: qsTr("Kryu downloads the newest revision of each and accepts their licenses. Running emulators may need a restart afterwards."),
@@ -452,7 +452,6 @@ Item {
                             }
 
                             MCheckbox {
-                                enabled: !sdkManager.busy
                                 readonly property int count: rowItem.isGroup
                                     ? page.selectedCount(rowItem.modelData.paths) : 0
                                 checked: rowItem.isGroup ? count === rowItem.modelData.paths.length
@@ -774,7 +773,7 @@ Item {
                     text: qsTr("Remove Selected")
                     glyph: Theme.iconCodes.close
                     variant: "outlined"
-                    enabled: !sdkManager.busy && page.selectedPaths(false).length > 0
+                    enabled: page.selectedPaths(false).length > 0
                     onClicked: {
                         const paths = page.selectedPaths(false)
                         AppState.confirm({
@@ -795,7 +794,7 @@ Item {
                         : qsTr("Install Selected")
                     glyph: Theme.iconCodes.download
                     variant: "filled"
-                    enabled: !sdkManager.busy && page.selectedPaths(true).length > 0
+                    enabled: page.selectedPaths(true).length > 0
                     onClicked: {
                         const paths = page.selectedPaths(true)
                         let total = 0

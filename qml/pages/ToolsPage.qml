@@ -265,7 +265,10 @@ Item {
                                     glyph: Theme.iconCodes.download
                                     variant: "tonal"
                                     busy: toolDetector.installing === modelData.name
-                                    enabled: sdk ? !sdkManager.busy : toolDetector.installing === ""
+                                    // Others queue behind running work; the command-line tools download doesn't.
+                                    enabled: !sdk ? toolDetector.installing !== modelData.name
+                                           : modelData.name === "sdkmanager" || modelData.name === "avdmanager"
+                                             ? !sdkManager.busy && sdkManager.downloadProgress < 0 : true
                                     onClicked: sdk ? page.installSdkTool(modelData.name)
                                                    : page.installTool(modelData.name)
                                     ToolTip.visible: hovered && !sdk
