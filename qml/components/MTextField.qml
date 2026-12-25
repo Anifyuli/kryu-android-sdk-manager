@@ -59,6 +59,7 @@ ColumnLayout {
             anchors.fill: parent
             anchors.leftMargin: 14
             anchors.rightMargin: 14
+            enabled: root.enabled
             verticalAlignment: TextInput.AlignVCenter
             color: Theme.textOnSurface
             selectionColor: Theme.primary

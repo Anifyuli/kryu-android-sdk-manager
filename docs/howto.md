@@ -28,10 +28,48 @@ Step-by-step recipes for common jobs. Each one works in the app or with the
 | openSUSE, Debian, Ubuntu | add the repository for your release from the [Open Build Service page](https://software.opensuse.org/download.html?project=home%3Ashukaku&package=kryu-android-sdk-manager), then install `kryu-android-sdk-manager` |
 | Windows 10/11 (x64, arm64) | the `.msi` from [GitHub Releases](https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest) installs to Program Files with Start menu and desktop shortcuts; the `.zip` is portable: unpack anywhere and run `kryu-android-sdk-manager.exe` |
 | macOS 12+ (Apple silicon, Intel) | open the `.dmg` and drag Kryu to Applications. It is not notarized: the first time, right-click the app › **Open** › **Open** |
+| NixOS, or any *nix with Nix | `nix profile install github:Anifyuli/kryu-android-sdk-manager`, or the declarative modules (see below) |
 
 Every package also installs the `kryu` command-line tool. On Windows and
 macOS, **Environment › Apply** puts it on your `PATH` (see
 [below](#set-android_home-java_home-and-path)).
+
+### Nix and NixOS: imperative or declarative
+
+The flake has two builds of Kryu:
+
+- **Imperative** (`nix profile install github:Anifyuli/kryu-android-sdk-manager`
+  or `nix run`): behaves like the distro packages. The **Tools** page offers
+  Nix (`nix profile install`) alongside mise/asdf/SDKMAN!, and
+  **Environment › Apply** writes the shell profiles.
+- **Declarative** (the modules below): Kryu is compiled with
+  `KRYU_NIX_MANAGED`. It offers no imperative installers and does not edit
+  shell profiles — tools and adb belong to your Nix configuration (tools are
+  exposed on Kryu's wrapped PATH only, not installed system-wide). The
+  module wraps Kryu's binaries instead of touching your session: `sdkPath`
+  and `javaHome` are passed as `ANDROID_HOME`/`JAVA_HOME` to Kryu's process
+  only, so your shell environment stays clean (set those variables in your
+  shell config yourself if your own terminal work needs them).
+
+NixOS (`nixosModules.kryu-android-sdk-manager`):
+
+```nix
+{
+  imports = [ inputs.kryu-android-sdk-manager.nixosModules.kryu-android-sdk-manager ];
+  programs.kryu-android-sdk-manager = {
+    enable = true;
+    tools = with pkgs; [ jdk21 nodejs gradle ];  # on Kryu's wrapper PATH, not system-wide
+    sdkPath = "/home/you/Android/Sdk";  # optional; Kryu detects it otherwise
+    javaHome = "/path/to/jdk";  # optional; falls back to Kryu's Java detection
+  };
+}
+```
+
+darwin (`darwinModules.kryu-android-sdk-manager`) & home-manager (`homeModules.kryu-android-sdk-manager`)
+installs the same options.
+
+The SDK folder itself (`~/Android/Sdk`, downloaded by sdkmanager) stays
+imperative in both modes — declarative covers Kryu and the host tools.
 
 ## Set up Android development from zero
 
@@ -174,13 +212,16 @@ exist on your system:
 
 | System | Choices |
 |---|---|
-| Linux | mise, asdf, SDKMAN!, dnf, apt, zypper, pacman, Snap, Homebrew |
+| Linux | mise, asdf, SDKMAN!, dnf, apt, zypper, pacman, Snap, Homebrew, Nix (NixOS) |
 | macOS | mise, asdf, SDKMAN!, Homebrew, MacPorts |
 | Windows | mise, winget, Scoop, Chocolatey |
 
 - **mise** and **asdf** can be installed from the list in one step: mise
   from its official installer (winget on Windows), asdf from Homebrew on a
   Mac that has it, otherwise its release binary into `~/.local/bin`.
+- The declarative Nix build (`KRYU_NIX_MANAGED`, see the Nix section above)
+  offers no installer at all: missing tools are added to the Nix
+  configuration and rebuilt, and their rows say which package to add.
 - When the chosen installer has no package for a tool, Kryu uses the next
   one that does. For example, Watchman isn't packaged on Fedora or openSUSE,
   so it comes from mise (Meta's own build).
@@ -211,6 +252,7 @@ How Kryu updates depends on how you installed it:
 | Copr, OBS (Linux) | Kryu tells you when a new version is out, at start and in **Settings › About**. Update it with your package manager: `sudo dnf upgrade`, `sudo zypper update`, or `sudo apt update && sudo apt upgrade`. |
 | GitHub Releases (Windows) | Kryu offers the update at start or from **Settings › About › Update now**. It downloads it, closes, installs and starts again. The `.msi` install asks for administrator rights; the portable `.zip` is unpacked over its own folder. |
 | GitHub Releases (macOS) | The same. The new app replaces the old one, which goes to the Trash. |
+| Nix / NixOS | No update notice: update the package input and rebuild (`nix profile upgrade`, or your flake / system configuration). |
 | Built from source | No check and no notice: `git pull` and build again. |
 
 ## Build Kryu from source

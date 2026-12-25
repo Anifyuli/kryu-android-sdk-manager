@@ -207,6 +207,13 @@ void AppSettings::setJavaSource(const QString &source)
 void AppSettings::load()
 {
     QSettings settings(kOrg, kApp);
+    // KRYU_TOOLS_SOURCE (set by the Nix wrapper) wins over QSettings and
+    // pins the field; SDK/Java paths come from detection (ANDROID_HOME /
+    // JAVA_HOME in the environment, which the wrapper also sets).
+    const QString envToolsSource = qEnvironmentVariable("KRYU_TOOLS_SOURCE");
+    m_toolsSourceOverridden = envToolsSource == QLatin1String("kryu")
+        || envToolsSource == QLatin1String("system");
+
     const QString detected = detectSdkPath();
     m_sdkPath = settings.value(QStringLiteral("sdkPath"), detected).toString();
     // If stored path is empty or clearly bogus, prefer detected.
@@ -219,8 +226,9 @@ void AppSettings::load()
     m_language = settings.value(QStringLiteral("language"), QString()).toString();
     m_miseDeclareOnly = settings.value(QStringLiteral("miseDeclareOnly"), false).toBool();
     m_fontFamily = settings.value(QStringLiteral("fontFamily"), QString()).toString();
-    m_toolsSource = settings.value(QStringLiteral("toolsSource"),
-                                   QStringLiteral("kryu")).toString();
+    m_toolsSource = m_toolsSourceOverridden ? envToolsSource
+                                            : settings.value(QStringLiteral("toolsSource"),
+                                                             QStringLiteral("kryu")).toString();
     m_installer = settings.value(QStringLiteral("installer")).toString();
     m_cmdlineToolsSource = settings.value(QStringLiteral("cmdlineToolsSource"), QStringLiteral("latest")).toString();
     m_renderer = settings.value(QStringLiteral("renderer")).toString();
@@ -229,6 +237,16 @@ void AppSettings::load()
     // Before this setting, a Java Home in Settings was the Java Kryu meant.
     m_javaSource = settings.value(QStringLiteral("javaSource"),
                                   m_javaHome.isEmpty() ? QStringLiteral("system") : QStringLiteral("custom")).toString();
+    // A stored "custom" Java Home that no longer exists (e.g. an old Nix
+    // store path) must not shadow detection at startup.
+#ifdef Q_OS_WIN
+    const QString javaExe = QStringLiteral("/bin/java.exe");
+#else
+    const QString javaExe = QStringLiteral("/bin/java");
+#endif
+    if (m_javaSource == QLatin1String("custom")
+        && !QFileInfo::exists(QDir::cleanPath(m_javaHome.trimmed()) + javaExe))
+        m_javaSource = QStringLiteral("system");
     m_channel = qBound(0, settings.value(QStringLiteral("channel"), 0).toInt(), 3);
     const QString accent = settings.value(QStringLiteral("accent")).toString();
     m_accent = QColor::isValidColorName(accent) ? QColor(accent).name() : QString();
@@ -380,7 +398,7 @@ QUrl AppSettings::toUrl(const QString &path) const
 QString AppSettings::toolsSource() const { return m_toolsSource; }
 void AppSettings::setToolsSource(const QString &source)
 {
-    if (m_toolsSource == source)
+    if (m_toolsSourceOverridden || m_toolsSource == source)
         return;
     m_toolsSource = source;
     save();

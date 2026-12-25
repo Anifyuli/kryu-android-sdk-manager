@@ -52,6 +52,11 @@ class AppSettings : public QObject
     Q_PROPERTY(int mcpPort READ mcpPort WRITE setMcpPort NOTIFY mcpSettingsChanged)
     Q_PROPERTY(QString mcpBindAddress READ mcpBindAddress WRITE setMcpBindAddress NOTIFY mcpSettingsChanged)
     Q_PROPERTY(QString mcpApiKey READ mcpApiKey WRITE setMcpApiKey NOTIFY mcpSettingsChanged)
+    // Declarative Nix build (KRYU_NIX_MANAGED): tools and environment come
+    // from the NixOS/darwin/home-manager configuration, not from Kryu.
+    Q_PROPERTY(bool nixManaged READ nixManaged CONSTANT)
+    // KRYU_TOOLS_SOURCE from the Nix wrapper pins the tools source.
+    Q_PROPERTY(bool toolsSourceOverridden READ toolsSourceOverridden CONSTANT)
 
 public:
     explicit AppSettings(QObject *parent = nullptr);
@@ -123,6 +128,16 @@ public:
     void setMcpApiKey(const QString &key);
     Q_INVOKABLE QString generateMcpApiKey();
 
+    bool nixManaged() const
+    {
+#ifdef KRYU_NIX_MANAGED
+        return true;
+#else
+        return false;
+#endif
+    }
+    bool toolsSourceOverridden() const { return m_toolsSourceOverridden; }
+
 signals:
     void sdkPathChanged();
     void javaHomeChanged();
@@ -166,4 +181,5 @@ private:
     int m_mcpPort = 47821;
     QString m_mcpBindAddress = QStringLiteral("127.0.0.1");
     QString m_mcpApiKey;
+    bool m_toolsSourceOverridden = false;
 };

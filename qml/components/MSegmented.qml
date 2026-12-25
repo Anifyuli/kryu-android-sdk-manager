@@ -14,6 +14,7 @@ Rectangle {
     implicitWidth: segRow.implicitWidth + 8
     radius: height / 2
     color: Theme.surfaceVariant
+    opacity: enabled ? 1 : 0.5
 
     RowLayout {
         id: segRow
@@ -61,6 +62,8 @@ Rectangle {
                 HoverHandler { cursorShape: Qt.PointingHandCursor }
                 TapHandler {
                     onTapped: {
+                        if (!root.enabled)
+                            return
                         root.currentIndex = optionIndex
                         root.activated(optionIndex)
                     }

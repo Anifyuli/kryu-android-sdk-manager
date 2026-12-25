@@ -133,6 +133,7 @@ Item {
                         }
                         MSegmented {
                             options: [qsTr("Kryu"), qsTr("System")]
+                            enabled: !appSettings.toolsSourceOverridden
                             currentIndex: appSettings.toolsSource === "system" ? 1 : 0
                             onActivated: function(index) {
                                 appSettings.toolsSource = index === 1 ? "system" : "kryu"

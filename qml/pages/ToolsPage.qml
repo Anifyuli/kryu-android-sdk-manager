@@ -82,6 +82,7 @@ Item {
             }
             MSegmented {
                 readonly property var ids: toolDetector.installers.map(i => i.id)
+                enabled: !appSettings.nixManaged
                 options: toolDetector.installers.map(i => ({ label: i.label, unavailable: !i.available }))
                 currentIndex: Math.max(0, ids.indexOf(toolDetector.installer))
                 onActivated: index => {
@@ -110,6 +111,23 @@ Item {
                 busy: toolDetector.scanning
                 onClicked: toolDetector.refresh()
             }
+        }
+
+        // Declarative Nix build: the Nix configuration owns the tools.
+        MCard {
+            visible: appSettings.nixManaged
+            Layout.fillWidth: true
+            padding: 14
+            Text {
+                text: qsTr("Managed by your Nix configuration")
+                color: Theme.textOnSurface
+                font.pixelSize: Theme.fontSizeBody
+                wrapMode: Text.Wrap; Layout.fillWidth: true
+            }
+            HoverHandler { id: nixManagedHover }
+            ToolTip.visible: nixManagedHover.hovered
+            ToolTip.delay: 500
+            ToolTip.text: qsTr("Tools are installed declaratively: add a package to programs.kryu-android-sdk-manager.tools (or home.packages) and rebuild.")
         }
 
         // mise is declarative: its global config lists the tools.
