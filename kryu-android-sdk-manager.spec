@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        1.1.3
+Version:        1.2.0
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -77,6 +77,11 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/metainfo/io.github.anifyuli.kryu_android_sdk_manager.metainfo.xml
 
 %changelog
+* Sat Dec 26 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.2.0-1
+- Nix flake with NixOS, nix-darwin and home-manager modules (thanks to fmway)
+- AppStream metadata for GNOME Software, Discover and other software centres
+- A missing custom Java Home no longer hides the detected Java
+
 * Fri Dec 25 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.1.3-1
 - Refresh buttons spin on every click; buttons react when pressed; pages fade in
 - Button colours by urgency: main action filled, destructive actions red, no bare-text buttons

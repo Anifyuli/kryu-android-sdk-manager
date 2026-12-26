@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 26 02:02:38 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 1.2.0:
+  * Nix flake with NixOS, nix-darwin and home-manager modules (thanks to fmway)
+  * AppStream metadata for GNOME Software, Discover and other software centres
+  * A missing custom Java Home no longer hides the detected Java
+
+-------------------------------------------------------------------
 Fri Dec 25 06:31:55 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 1.1.3:

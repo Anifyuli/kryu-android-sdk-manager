@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-26
+
+Nix support and AppStream metadata: install Kryu with Nix or NixOS, and find
+it in software centres.
+
 ### Added
 - AppStream metadata, so software centres such as GNOME Software and
   Discover show Kryu with its description, screenshots and release notes.
@@ -502,6 +507,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[1.2.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.0
 [1.1.3]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.1.3
 [1.1.2]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.1.2
 [1.1.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.1.1

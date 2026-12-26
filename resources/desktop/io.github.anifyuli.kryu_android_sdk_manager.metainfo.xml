@@ -95,6 +95,10 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.2.0" date="2026-12-26">
+      <url type="details">https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.0</url>
+      <description><p>Nix support and AppStream metadata: install Kryu with Nix or NixOS, and find it in software centres.</p></description>
+    </release>
     <release version="1.1.3" date="2026-12-25">
       <url type="details">https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.1.3</url>
       <description><p>Livelier buttons and pages, button colours that follow how much an action matters, and a faster Emulators page.</p></description>
