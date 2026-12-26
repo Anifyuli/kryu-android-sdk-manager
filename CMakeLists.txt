@@ -1,7 +1,8 @@
 cmake_minimum_required(VERSION 3.21)
 
-# The version lives in VERSION (also read by package.nix)
-file(READ "${CMAKE_CURRENT_LIST_DIR}/VERSION" KRYU_VERSION)
+# The version lives in VERSION.txt (not VERSION: on macOS and Windows that
+# name would shadow the C++ <version> header; also read by package.nix)
+file(READ "${CMAKE_CURRENT_LIST_DIR}/VERSION.txt" KRYU_VERSION)
 string(STRIP "${KRYU_VERSION}" KRYU_VERSION)
 
 project(kryu-android-sdk-manager
@@ -11,7 +12,7 @@ project(kryu-android-sdk-manager
 )
 
 # Re-run cmake when the version changes, not only on a fresh configure.
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/VERSION")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/VERSION.txt")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

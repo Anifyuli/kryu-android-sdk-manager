@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- The Windows and macOS builds: on their case-insensitive file systems the
+  new `VERSION` file stood in for the C++ `<version>` header. It is
+  `VERSION.txt` now.
+
 ## [1.2.0] - 2026-12-26
 
 Nix support and AppStream metadata: install Kryu with Nix or NixOS, and find

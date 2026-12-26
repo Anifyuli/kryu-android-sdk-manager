@@ -10,7 +10,7 @@
 ## Making a release
 
 1. `python3 packaging/bump-version.py X.Y.Z "Summary." "Bullet" …` does
-   all of this step. By hand: bump the version in `VERSION` (read by CMake and `packaging/nix/package.nix`),
+   all of this step. By hand: bump the version in `VERSION.txt` (read by CMake and `packaging/nix/package.nix`),
    `kryu-android-sdk-manager.spec`,
    `packaging/opensuse/kryu-android-sdk-manager.spec`,
    `packaging/obs/kryu-android-sdk-manager.dsc` (`Version` and

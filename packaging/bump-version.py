@@ -44,11 +44,11 @@ def main():
     if len(sys.argv) < 4 or not re.fullmatch(r"\d+\.\d+\.\d+", sys.argv[1]):
         sys.exit(__doc__)
     ver, summary, bullets = sys.argv[1], sys.argv[2], sys.argv[3:]
-    old = (ROOT / "VERSION").read_text().strip()
+    old = (ROOT / "VERSION.txt").read_text().strip()
     now = datetime.datetime.now().astimezone()
     utc = now.astimezone(datetime.timezone.utc)
 
-    (ROOT / "VERSION").write_text(ver + "\n")
+    (ROOT / "VERSION.txt").write_text(ver + "\n")
     for spec in ("kryu-android-sdk-manager.spec", "packaging/opensuse/kryu-android-sdk-manager.spec"):
         edit(spec, sub1(r"^(Version:\s+)\S+", rf"\g<1>{ver}"))
     entry = f"* {now:%a %b %d %Y} {MAINTAINER} - {ver}-1\n" + "".join(f"- {b}\n" for b in bullets) + "\n"

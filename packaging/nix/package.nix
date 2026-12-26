@@ -13,7 +13,7 @@
 , ...
 }: stdenv.mkDerivation {
   pname = "kryu-android-sdk-manager";
-  version = lib.fileContents ../../VERSION;
+  version = lib.fileContents ../../VERSION.txt;
   src = lib.cleanSourceWith {
     src = ../../.;
     filter =
