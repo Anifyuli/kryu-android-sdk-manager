@@ -75,5 +75,6 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/applications/%{name}-device.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 %{_datadir}/icons/hicolor/scalable/apps/%{name}-device.svg
+%{_datadir}/metainfo/io.github.anifyuli.kryu_android_sdk_manager.metainfo.xml
 
 %changelog

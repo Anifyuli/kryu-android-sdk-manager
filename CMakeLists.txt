@@ -247,8 +247,11 @@ install(FILES resources/icons/device-window.svg
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
     RENAME kryu-android-sdk-manager-device.svg
 )
-# Shell completions for `kryu` (PowerShell's ships in the Windows zip/msi).
+# Shell completions for `kryu` (PowerShell's ships in the Windows zip/msi),
+# and the AppStream metadata software centres show.
 if(UNIX AND NOT APPLE)
+    install(FILES resources/desktop/io.github.anifyuli.kryu_android_sdk_manager.metainfo.xml
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
     install(FILES completions/kryu.bash
         DESTINATION ${CMAKE_INSTALL_DATADIR}/bash-completion/completions RENAME kryu)
     install(FILES completions/_kryu

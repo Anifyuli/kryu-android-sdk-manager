@@ -7,6 +7,8 @@ All notable changes to Kryu are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- AppStream metadata, so software centres such as GNOME Software and
+  Discover show Kryu with its description, screenshots and release notes.
 - Nix support (thanks to @fmway, #2): a flake with two builds and one module
   for NixOS, nix-darwin and home-manager. `nix profile install` gives the
   ordinary Kryu, which can also install tools with Nix; the modules use a
