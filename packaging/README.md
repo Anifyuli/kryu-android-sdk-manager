@@ -6,6 +6,7 @@
 | Fedora Copr — [anifyuliansyah/kryu-android-sdk-manager](https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/) | RPM for Fedora and EPEL | Copr SCM package + GitHub webhook, `.copr/Makefile` |
 | openSUSE Build Service — [home:shukaku](https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager) | openSUSE Tumbleweed/Slowroll/Leap, Debian, Ubuntu | `packaging/obs/_service` |
 | Nix flake | Imperative and declarative (managed) builds, NixOS/darwin/home-manager modules | `flake.nix` + `packaging/nix/`, built by the user's Nix |
+| FlatPark | Signed Flatpak remote; installs the official AppImage as extra-data | `packaging/flatpak/io.github.anifyuli.kryu_android_sdk_manager/`, built in a FlatPark checkout |
 
 ## Making a release
 

@@ -164,10 +164,14 @@ int main(int argc, char *argv[])
     // Wayland app-id / X11 class; matches the installed .desktop file. Only
     // when it is installed: Qt registers the name with xdg-desktop-portal,
     // which warns for an unknown app (e.g. running from the build tree).
-    // Without it the app-id is the executable name, which is the same.
-    const QString desktopId = QStringLiteral("kryu-android-sdk-manager");
+    // The Flatpak installs it under the AppStream id, packages under the
+    // executable name (which is also the app-id without one).
+    const QString desktopId = QStringLiteral("io.github.anifyuli.kryu_android_sdk_manager");
+    const QString legacyDesktopId = QStringLiteral("kryu-android-sdk-manager");
     if (!QStandardPaths::locate(QStandardPaths::ApplicationsLocation, desktopId + QStringLiteral(".desktop")).isEmpty())
         QGuiApplication::setDesktopFileName(desktopId);
+    else if (!QStandardPaths::locate(QStandardPaths::ApplicationsLocation, legacyDesktopId + QStringLiteral(".desktop")).isEmpty())
+        QGuiApplication::setDesktopFileName(legacyDesktopId);
     QGuiApplication::setOrganizationDomain(QStringLiteral("kryu.dev"));
     // Multi-size window icon from the launcher artwork.
     QIcon windowIcon;

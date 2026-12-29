@@ -65,6 +65,7 @@ def main():
          + f"\n -- {MAINTAINER}  {email.utils.format_datetime(now)}\n\n" + s)
     for path in ("packaging/windows/kryu.wxs", ".github/workflows/release.yml"):
         edit(path, lambda s: s.replace(old, ver))
+    # FlatPark package metainfo releases are updated by the FlatPark updater from resolve-update.sh.
 
     para = textwrap.fill(summary, 76, break_on_hyphens=False)
     edit("CHANGELOG.md", lambda s: sub1(r"^## \[Unreleased\]\n\n", rf"\g<0>## [{ver}] - {now:%Y-%m-%d}\n\n{para}\n\n")(

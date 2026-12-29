@@ -94,6 +94,7 @@ never changes Studio's own settings.
 | Ubuntu 26.10 | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Ubuntu 26.10" src="https://img.shields.io/github/v/tag/Anifyuli/kryu-android-sdk-manager?sort=semver&label=Ubuntu%2026.10&logo=ubuntu&logoColor=white&color=E95420"></a> | OBS |
 | Windows | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="Windows release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=Windows&color=0078D6&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDBoMTEuNHYxMS40SDB6TTEyLjYgMEgyNHYxMS40SDEyLjZ6TTAgMTIuNmgxMS40VjI0SDB6TTEyLjYgMTIuNkgyNFYyNEgxMi42eiIvPjwvc3ZnPg=="></a> | GitHub Releases |
 | Linux (AppImage) | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="AppImage release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=AppImage&color=FCC624&logo=linux&logoColor=black"></a> | GitHub Releases |
+| Flatpak | <img alt="FlatPark" src="https://img.shields.io/badge/FlatPark-soon-4A90D9?logo=flatpak&logoColor=white"> | [FlatPark](https://flatpark.org) |
 | NixOS, Nix (Linux, macOS) | <img alt="Nix flake" src="https://img.shields.io/badge/Nix-flake-5277C3?logo=nixos&logoColor=white"> | This repository's flake |
 | macOS | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="macOS release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=macOS&color=000000&logo=apple&logoColor=white"></a> <img alt="Downloads" src="https://img.shields.io/github/downloads/Anifyuli/kryu-android-sdk-manager/total"> | GitHub Releases |
 
@@ -130,6 +131,24 @@ chmod +x kryu-android-sdk-manager-*-x86_64.AppImage
 It carries its own Qt and FFmpeg and needs glibc 2.35 or newer (Ubuntu 22.04
 and later). Kryu tells you when a new version is out; download the new
 AppImage to update.
+
+### Flatpak
+
+Once Kryu is listed on [FlatPark](https://flatpark.org), a community Flatpak
+repository:
+
+```sh
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
+flatpak install flatpark io.github.anifyuli.kryu_android_sdk_manager
+flatpak run io.github.anifyuli.kryu_android_sdk_manager
+```
+
+It unpacks the official AppImage and updates with your other Flatpak apps. In
+the sandbox Kryu finds only a JDK in your home folder (mise, SDKMAN, `~/.jdks`)
+or the one set as Java Home in Settings, uses the SDK's own adb, and plays no
+device sound (that needs scrcpy on the host). The command line is
+`flatpak run --command=kryu io.github.anifyuli.kryu_android_sdk_manager`.
 
 ### NixOS and Nix
 

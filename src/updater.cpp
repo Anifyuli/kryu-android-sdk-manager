@@ -272,7 +272,9 @@ void Updater::fetchNotes(const QString &tag)
 bool Updater::supported() const
 {
 #ifdef KRYU_SELF_UPDATE
-    return true;
+    // Flatpak updates a Flatpak, as the package manager does a package.
+    static const bool flatpak = QFile::exists(QStringLiteral("/.flatpak-info"));
+    return !flatpak;
 #else
     return false;
 #endif

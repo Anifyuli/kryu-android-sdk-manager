@@ -6,7 +6,13 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- A Flatpak package for [FlatPark](https://flatpark.org), made from the
+  AppImage (`packaging/flatpak/`); each release tells FlatPark about itself.
+
 ### Fixed
+- In a Flatpak, Kryu's window has the app's own icon, and Kryu doesn't
+  announce new versions: Flatpak updates it.
 - The Windows and macOS builds: on their case-insensitive file systems the
   new `VERSION` file stood in for the C++ `<version>` header. It is
   `VERSION.txt` now.
