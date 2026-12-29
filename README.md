@@ -13,6 +13,7 @@
   <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?logo=github"></a>
   <a href="https://copr.fedorainfracloud.org/coprs/anifyuliansyah/kryu-android-sdk-manager/"><img alt="Copr version" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcopr.fedorainfracloud.org%2Fapi_3%2Fpackage%3Fownername%3Danifyuliansyah%26projectname%3Dkryu-android-sdk-manager%26packagename%3Dkryu-android-sdk-manager%26with_latest_succeeded_build%3DTrue&query=%24.builds.latest_succeeded.source_package.version&label=Copr&logo=fedora&color=51a2da"></a>
   <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="OBS builds" src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fbuild.opensuse.org%2Fprojects%2Fhome%3Ashukaku%2Fpackages%2Fkryu-android-sdk-manager%2Fbadge.svg%3Ftype%3Dpercent&query=%2F%2F*%5Blocal-name()%3D%27text%27%5D%5Blast()%5D&label=OBS&logo=opensuse&color=73ba25"></a>
+  <a href="https://flatpark.org/apps/io.github.anifyuli.kryu_android_sdk_manager/"><img alt="FlatPark" src="https://img.shields.io/badge/FlatPark-available-4A90D9?logo=flatpak&logoColor=white"></a>
   <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/actions/workflows/release.yml"><img alt="Release build" src="https://img.shields.io/github/actions/workflow/status/Anifyuli/kryu-android-sdk-manager/release.yml?label=installers&logo=githubactions&logoColor=white"></a>
   <br>
   <img alt="Linux" src="https://img.shields.io/badge/Linux-supported-FCC624?logo=linux&logoColor=black">
@@ -21,6 +22,8 @@
   <img alt="Qt 6" src="https://img.shields.io/badge/Qt-6-41CD52?logo=qt&logoColor=white">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/Anifyuli/kryu-android-sdk-manager"></a>
 </p>
+
+<p align="center"><a href="https://flatpark.org/apps/io.github.anifyuli.kryu_android_sdk_manager/"><img src="https://flatpark.org/badges/get-it-on-flatpark.svg" alt="Get it on FlatPark" height="48"></a></p>
 
 Kryu is a desktop app for installing and managing the **Android SDK, system
 images, emulators (AVD) and connected devices**. It is built for people who
@@ -94,7 +97,7 @@ never changes Studio's own settings.
 | Ubuntu 26.10 | <a href="https://build.opensuse.org/package/show/home:shukaku/kryu-android-sdk-manager"><img alt="Ubuntu 26.10" src="https://img.shields.io/github/v/tag/Anifyuli/kryu-android-sdk-manager?sort=semver&label=Ubuntu%2026.10&logo=ubuntu&logoColor=white&color=E95420"></a> | OBS |
 | Windows | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="Windows release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=Windows&color=0078D6&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDBoMTEuNHYxMS40SDB6TTEyLjYgMEgyNHYxMS40SDEyLjZ6TTAgMTIuNmgxMS40VjI0SDB6TTEyLjYgMTIuNkgyNFYyNEgxMi42eiIvPjwvc3ZnPg=="></a> | GitHub Releases |
 | Linux (AppImage) | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="AppImage release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=AppImage&color=FCC624&logo=linux&logoColor=black"></a> | GitHub Releases |
-| Flatpak | <img alt="FlatPark" src="https://img.shields.io/badge/FlatPark-soon-4A90D9?logo=flatpak&logoColor=white"> | [FlatPark](https://flatpark.org) |
+| Flatpak | <a href="https://flatpark.org/apps/io.github.anifyuli.kryu_android_sdk_manager/"><img alt="FlatPark" src="https://img.shields.io/badge/FlatPark-available-4A90D9?logo=flatpak&logoColor=white"></a> | [FlatPark](https://flatpark.org/apps/io.github.anifyuli.kryu_android_sdk_manager/) |
 | NixOS, Nix (Linux, macOS) | <img alt="Nix flake" src="https://img.shields.io/badge/Nix-flake-5277C3?logo=nixos&logoColor=white"> | This repository's flake |
 | macOS | <a href="https://github.com/Anifyuli/kryu-android-sdk-manager/releases/latest"><img alt="macOS release" src="https://img.shields.io/github/v/release/Anifyuli/kryu-android-sdk-manager?label=macOS&color=000000&logo=apple&logoColor=white"></a> <img alt="Downloads" src="https://img.shields.io/github/downloads/Anifyuli/kryu-android-sdk-manager/total"> | GitHub Releases |
 
@@ -134,8 +137,10 @@ AppImage to update.
 
 ### Flatpak
 
-Once Kryu is listed on [FlatPark](https://flatpark.org), a community Flatpak
-repository:
+Kryu is on
+[FlatPark](https://flatpark.org/apps/io.github.anifyuli.kryu_android_sdk_manager/),
+a community Flatpak repository. Add Flathub (for the runtime) and FlatPark
+(for Kryu), then install it:
 
 ```sh
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -144,6 +149,7 @@ flatpak install flatpark io.github.anifyuli.kryu_android_sdk_manager
 flatpak run io.github.anifyuli.kryu_android_sdk_manager
 ```
 
+Once FlatPark is added you can also find Kryu in Discover or GNOME Software.
 It unpacks the official AppImage and updates with your other Flatpak apps. In
 the sandbox Kryu finds only a JDK in your home folder (mise, SDKMAN, `~/.jdks`)
 or the one set as Java Home in Settings, uses the SDK's own adb, and plays no
