@@ -59,9 +59,9 @@ modules:
         filename: kryu.AppImage
         only-arches:
           - x86_64
-        url: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/download/v1.2.0/kryu-android-sdk-manager-1.2.0-x86_64.AppImage
-        sha256: dff305179f8a002379cb856c57abbf0bc8756e62d0ddfcde7ec54fcbb2fb4a0a
-        size: 50031096
+        url: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/download/v1.2.1/kryu-android-sdk-manager-1.2.1-x86_64.AppImage
+        sha256: 0cceaf9a84ab82ed4bdb54d430ca8a8fff6613297536b98fc3e9590d36cce642
+        size: 50035192
       # END MANAGED EXTRA-DATA
       - type: file
         path: apply_extra.sh
