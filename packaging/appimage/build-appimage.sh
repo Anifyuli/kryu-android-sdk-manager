@@ -68,9 +68,15 @@ export EXTRA_QT_MODULES="svg;waylandclient"
 EXTRA_PLATFORM_PLUGINS=$(cd "$QT_ROOT_DIR/plugins/platforms" && ls libqwayland*.so | paste -sd';')
 export EXTRA_PLATFORM_PLUGINS
 export LD_LIBRARY_PATH="$FF/lib:$QT_ROOT_DIR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+# The Qt plugin doesn't bring Wayland's EGL client integration: without it Qt
+# Quick gets no OpenGL on Wayland and the window stays black.
+GFX=AppDir/usr/plugins/wayland-graphics-integration-client
+mkdir -p "$GFX"
+cp "$QT_ROOT_DIR"/plugins/wayland-graphics-integration-client/*.so "$GFX/"
 export LDAI_OUTPUT="$SRC/dist/kryu-android-sdk-manager-$VERSION-$ARCH.AppImage"
 "./linuxdeploy-$ARCH.AppImage" --appdir AppDir \
     -e AppDir/usr/bin/kryu-android-sdk-manager -e AppDir/usr/bin/kryu \
+    --deploy-deps-only "$GFX" \
     -d AppDir/usr/share/applications/kryu-android-sdk-manager.desktop \
     -i AppDir/usr/share/icons/hicolor/256x256/apps/kryu-android-sdk-manager.png \
     --plugin qt --output appimage

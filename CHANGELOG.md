@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- The AppImage (and the Flatpak made from it) showed a black window on
+  Wayland: Qt's EGL client integration for Wayland was missing, so Qt
+  Quick had no OpenGL. It comes along now.
+
 ## [1.2.1] - 2026-12-29
 
 Flatpak via FlatPark, and the Windows and macOS builds build again from the
