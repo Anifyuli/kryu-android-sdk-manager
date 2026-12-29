@@ -6,6 +6,10 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-29
+
+The AppImage and the Flatpak show their window on Wayland again.
+
 ### Fixed
 - The AppImage (and the Flatpak made from it) showed a black window on
   Wayland: Qt's EGL client integration for Wayland was missing, so Qt
@@ -528,6 +532,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[1.2.2]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.2
 [1.2.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.1
 [1.2.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.0
 [1.1.3]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.1.3

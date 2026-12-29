@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 29 08:40:11 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 1.2.2:
+  * AppImage and Flatpak: Qt's Wayland EGL client integration is bundled, so the window is no longer black on Wayland
+
+-------------------------------------------------------------------
 Tue Dec 29 03:36:28 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 1.2.1:

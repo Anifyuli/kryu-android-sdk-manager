@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        1.2.1
+Version:        1.2.2
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -77,6 +77,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/metainfo/io.github.anifyuli.kryu_android_sdk_manager.metainfo.xml
 
 %changelog
+* Tue Dec 29 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.2.2-1
+- AppImage and Flatpak: Qt's Wayland EGL client integration is bundled, so the window is no longer black on Wayland
+
 * Tue Dec 29 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.2.1-1
 - Flatpak package for FlatPark, made from the AppImage
 - In a Flatpak: the app's own window icon, no update notice
