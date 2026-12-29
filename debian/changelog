@@ -1,3 +1,11 @@
+kryu-android-sdk-manager (1.2.1-1) unstable; urgency=medium
+
+  * Flatpak package for FlatPark, made from the AppImage.
+  * In a Flatpak: the app's own window icon, no update notice.
+  * Windows and macOS builds: VERSION is now VERSION.txt.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Tue, 29 Dec 2026 10:36:28 +0700
+
 kryu-android-sdk-manager (1.2.0-1) unstable; urgency=medium
 
   * Nix flake with NixOS, nix-darwin and home-manager modules (thanks to fmway).

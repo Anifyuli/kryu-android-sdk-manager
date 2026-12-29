@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 29 03:36:28 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 1.2.1:
+  * Flatpak package for FlatPark, made from the AppImage
+  * In a Flatpak: the app's own window icon, no update notice
+  * Windows and macOS builds: VERSION is now VERSION.txt
+
+-------------------------------------------------------------------
 Sat Dec 26 02:02:38 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 1.2.0:

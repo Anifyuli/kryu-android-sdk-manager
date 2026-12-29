@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-29
+
+Flatpak via FlatPark, and the Windows and macOS builds build again from the
+tagged source.
+
 ### Added
 - A Flatpak package for [FlatPark](https://flatpark.org), made from the
   AppImage (`packaging/flatpak/`); each release tells FlatPark about itself.
@@ -518,6 +523,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[1.2.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.1
 [1.2.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.0
 [1.1.3]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.1.3
 [1.1.2]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.1.2

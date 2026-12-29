@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        1.2.0
+Version:        1.2.1
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -77,6 +77,11 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/metainfo/io.github.anifyuli.kryu_android_sdk_manager.metainfo.xml
 
 %changelog
+* Tue Dec 29 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.2.1-1
+- Flatpak package for FlatPark, made from the AppImage
+- In a Flatpak: the app's own window icon, no update notice
+- Windows and macOS builds: VERSION is now VERSION.txt
+
 * Sat Dec 26 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.2.0-1
 - Nix flake with NixOS, nix-darwin and home-manager modules (thanks to fmway)
 - AppStream metadata for GNOME Software, Discover and other software centres
