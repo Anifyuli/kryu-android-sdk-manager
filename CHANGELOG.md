@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Devices, in a narrow window: long output in the ADB console or Logcat
+  scrolls in the console again, instead of stretching it so the whole panel
+  had to scroll.
+
 ## [1.2.2] - 2026-12-29
 
 The AppImage and the Flatpak show their window on Wayland again.

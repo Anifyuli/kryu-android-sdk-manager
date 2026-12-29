@@ -783,7 +783,9 @@ Item {
                     MCard {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        Layout.minimumHeight: rightFlick.narrow ? 460 : 0
+                        // Narrow: a fixed height, so long output scrolls in the console,
+                        // not the whole panel (the content's implicit height would grow it).
+                        Layout.preferredHeight: rightFlick.narrow ? Math.max(460, rightFlick.height) : -1
                         RowLayout {
                             Layout.fillWidth: true
                             MSegmented {
