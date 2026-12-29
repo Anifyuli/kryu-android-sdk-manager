@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-29
+
+Long console and Logcat output scrolls in the console again in a narrow
+window.
+
 ### Fixed
 - Devices, in a narrow window: long output in the ADB console or Logcat
   scrolls in the console again, instead of stretching it so the whole panel
@@ -537,6 +542,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[1.2.3]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.3
 [1.2.2]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.2
 [1.2.1]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.1
 [1.2.0]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.0

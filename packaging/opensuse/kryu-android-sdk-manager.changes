@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 29 09:26:25 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 1.2.3:
+  * Devices, in a narrow window: long ADB console or Logcat output scrolls in the console, not the whole panel
+
+-------------------------------------------------------------------
 Tue Dec 29 08:40:11 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 1.2.2:

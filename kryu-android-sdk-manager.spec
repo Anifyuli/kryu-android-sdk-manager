@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        1.2.2
+Version:        1.2.3
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -77,6 +77,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/metainfo/io.github.anifyuli.kryu_android_sdk_manager.metainfo.xml
 
 %changelog
+* Tue Dec 29 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.2.3-1
+- Devices, in a narrow window: long ADB console or Logcat output scrolls in the console, not the whole panel
+
 * Tue Dec 29 2026 Anifyuli <anifyuliansyah@gmail.com> - 1.2.2-1
 - AppImage and Flatpak: Qt's Wayland EGL client integration is bundled, so the window is no longer black on Wayland
 
