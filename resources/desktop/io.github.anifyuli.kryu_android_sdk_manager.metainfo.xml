@@ -38,7 +38,6 @@
   <update_contact>anifyuliansyah@gmail.com</update_contact>
   <categories>
     <category>Development</category>
-    <category>IDE</category>
   </categories>
   <keywords>
     <keyword>android</keyword>
@@ -161,10 +160,10 @@
     <release version="0.2.1" date="2026-12-23">
       <url type="details">https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.2.1</url>
     </release>
-    <release version="0.2.0" date="2026-12-23">
+    <release version="0.2.0" date="2026-12-22">
       <url type="details">https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.2.0</url>
     </release>
-    <release version="0.1.0" date="2026-12-23">
+    <release version="0.1.0" date="2026-12-22">
       <url type="details">https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v0.1.0</url>
       <description><p>First public release.</p></description>
     </release>
