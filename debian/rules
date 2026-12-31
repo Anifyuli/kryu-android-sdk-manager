@@ -5,3 +5,8 @@
 
 override_dh_auto_configure:
 	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release -DCMAKE_SKIP_INSTALL_RPATH=ON -DKRYU_SELF_UPDATE=ON
+
+# The self-checks are not in the default target.
+override_dh_auto_test:
+	dh_auto_build -- kryu-checks
+	dh_auto_test
