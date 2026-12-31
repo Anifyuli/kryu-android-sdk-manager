@@ -6,7 +6,7 @@
 #
 
 Name:           kryu-android-sdk-manager
-Version:        1.2.3
+Version:        1.2.4
 Release:        0
 Summary:        Android SDK, emulator and device manager without Android Studio
 License:        MIT AND Apache-2.0

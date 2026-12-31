@@ -1,3 +1,9 @@
+kryu-android-sdk-manager (1.2.4-1) unstable; urgency=medium
+
+  * Settings: an icon in front of every section, to find it at a glance.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Fri, 01 Jan 2027 06:03:42 +0700
+
 kryu-android-sdk-manager (1.2.3-1) unstable; urgency=medium
 
   * Devices, in a narrow window: long ADB console or Logcat output scrolls in the console, not the whole panel.

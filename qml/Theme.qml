@@ -232,6 +232,8 @@ QtObject {
         "volumeUp": "\uE050",
         "volumeDown": "\uE04D",
         "link": "\uE157",
-        "linkOff": "\uE16F"
+        "linkOff": "\uE16F",
+        "palette": "\uE40A",
+        "info": "\uE88E"
     })
 }

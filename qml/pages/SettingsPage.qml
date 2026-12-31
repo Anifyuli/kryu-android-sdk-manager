@@ -8,6 +8,29 @@ Item {
 
     property string detectedJava: ""
 
+    // A card's title, with an icon in front so sections are easy to spot.
+    component SectionTitle: RowLayout {
+        id: sectionTitle
+        property string text
+        property string glyph
+        spacing: 10
+        Text {
+            text: sectionTitle.glyph
+            color: Theme.primary
+            font.family: Theme.iconFontFamily
+            font.pixelSize: 22
+            Accessible.ignored: true
+        }
+        Text {
+            text: sectionTitle.text
+            color: Theme.primary
+            font.pixelSize: Theme.fontSizeTitle
+            font.weight: Font.DemiBold
+            Layout.fillWidth: true
+            Accessible.role: Accessible.Heading
+        }
+    }
+
     Flickable {
         anchors.fill: parent
         contentHeight: contentCol.implicitHeight + 32
@@ -26,11 +49,9 @@ Item {
                 Layout.fillWidth: true
                 ColumnLayout {
                     spacing: 14
-                    Text {
+                    SectionTitle {
+                        glyph: Theme.iconCodes.folder
                         text: qsTr("SDK & Location")
-                        color: Theme.textOnSurface
-                        font.pixelSize: Theme.fontSizeTitle
-                        font.weight: Font.DemiBold
                     }
 
                     RowLayout {
@@ -210,11 +231,9 @@ Item {
                 Layout.fillWidth: true
                 ColumnLayout {
                     spacing: 14
-                    Text {
+                    SectionTitle {
+                        glyph: Theme.iconCodes.palette
                         text: qsTr("Appearance")
-                        color: Theme.textOnSurface
-                        font.pixelSize: Theme.fontSizeTitle
-                        font.weight: Font.DemiBold
                     }
                     // Every row: label, control, then a short note; controls line up.
                     component SettingRow: RowLayout {
@@ -382,11 +401,9 @@ Item {
                 Layout.fillWidth: true
                 ColumnLayout {
                     spacing: 14
-                    Text {
+                    SectionTitle {
+                        glyph: Theme.iconCodes.terminal
                         text: qsTr("Command-line Tools")
-                        color: Theme.textOnSurface
-                        font.pixelSize: Theme.fontSizeTitle
-                        font.weight: Font.DemiBold
                     }
                     RowLayout {
                         spacing: 16
@@ -442,11 +459,9 @@ Item {
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 10
-                        Text {
+                        SectionTitle {
+                            glyph: Theme.iconCodes.link
                             text: qsTr("MCP Server")
-                            color: Theme.textOnSurface
-                            font.pixelSize: Theme.fontSizeTitle
-                            font.weight: Font.DemiBold
                             Layout.fillWidth: true
                         }
                         MChip {
@@ -598,11 +613,9 @@ Item {
                 Layout.fillWidth: true
                 ColumnLayout {
                     spacing: 8
-                    Text {
+                    SectionTitle {
+                        glyph: Theme.iconCodes.info
                         text: qsTr("About")
-                        color: Theme.textOnSurface
-                        font.pixelSize: Theme.fontSizeTitle
-                        font.weight: Font.DemiBold
                     }
                     RowLayout {
                         spacing: 16
