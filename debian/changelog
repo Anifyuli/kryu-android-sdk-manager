@@ -1,3 +1,12 @@
+kryu-android-sdk-manager (1.2.5-1) unstable; urgency=medium
+
+  * Keyboard and screen reader support for buttons, segmented choices, checkboxes and list items.
+  * Three checkboxes changed nothing when clicked; segmented choices and checkboxes follow their settings.
+  * Non-ASCII command output no longer turns into replacement characters.
+  * No see-through seam at the edge of the device frame.
+
+ -- Anifyuli <anifyuliansyah@gmail.com>  Sat, 02 Jan 2027 06:36:12 +0700
+
 kryu-android-sdk-manager (1.2.4-1) unstable; urgency=medium
 
   * Settings: an icon in front of every section, to find it at a glance.

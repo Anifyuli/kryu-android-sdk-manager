@@ -1,5 +1,5 @@
 Name:           kryu-android-sdk-manager
-Version:        1.2.4
+Version:        1.2.5
 Release:        1%{?snapshot}%{?dist}
 Summary:        Android SDK, emulator and device manager without Android Studio
 
@@ -77,6 +77,12 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-device.deskto
 %{_datadir}/metainfo/io.github.anifyuli.kryu_android_sdk_manager.metainfo.xml
 
 %changelog
+* Sat Jan 02 2027 Anifyuli <anifyuliansyah@gmail.com> - 1.2.5-1
+- Keyboard and screen reader support for buttons, segmented choices, checkboxes and list items
+- Three checkboxes changed nothing when clicked; segmented choices and checkboxes follow their settings
+- Non-ASCII command output no longer turns into replacement characters
+- No see-through seam at the edge of the device frame
+
 * Fri Jan 01 2027 Anifyuli <anifyuliansyah@gmail.com> - 1.2.4-1
 - Settings: an icon in front of every section, to find it at a glance
 

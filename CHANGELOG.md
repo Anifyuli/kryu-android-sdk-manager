@@ -6,6 +6,11 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.5] - 2027-01-02
+
+Keyboard and screen reader support, checkboxes that change when clicked, and
+whole characters in command output.
+
 ### Added
 - Buttons, segmented choices, checkboxes and list items work from the
   keyboard (Tab, then Space or Enter; arrow keys in a segmented choice) and
@@ -566,6 +571,7 @@ First public release.
 - Windows (`.msi`, `.zip`) and universal macOS (`.dmg`) builds on GitHub
   Releases; Fedora/EPEL via Copr; openSUSE, Debian and Ubuntu via OBS.
 
+[1.2.5]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.5
 [1.2.4]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.4
 [1.2.3]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.3
 [1.2.2]: https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.2

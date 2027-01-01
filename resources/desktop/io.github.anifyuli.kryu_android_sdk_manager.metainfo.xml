@@ -94,6 +94,10 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.2.5" date="2027-01-02">
+      <url type="details">https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.5</url>
+      <description><p>Keyboard and screen reader support, checkboxes that change when clicked, and whole characters in command output.</p></description>
+    </release>
     <release version="1.2.4" date="2027-01-01">
       <url type="details">https://github.com/Anifyuli/kryu-android-sdk-manager/releases/tag/v1.2.4</url>
       <description><p>The sections of the settings have an icon each.</p></description>

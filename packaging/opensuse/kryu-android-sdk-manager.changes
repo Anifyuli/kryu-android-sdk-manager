@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Jan 01 23:36:12 UTC 2027 - Anifyuli <anifyuliansyah@gmail.com>
+
+- Update to 1.2.5:
+  * Keyboard and screen reader support for buttons, segmented choices, checkboxes and list items
+  * Three checkboxes changed nothing when clicked; segmented choices and checkboxes follow their settings
+  * Non-ASCII command output no longer turns into replacement characters
+  * No see-through seam at the edge of the device frame
+
+-------------------------------------------------------------------
 Thu Dec 31 23:03:42 UTC 2026 - Anifyuli <anifyuliansyah@gmail.com>
 
 - Update to 1.2.4:
