@@ -140,7 +140,7 @@ Item {
                 spacing: 12
                 MCheckbox {
                     checked: appSettings.miseDeclareOnly
-                    onToggled: appSettings.miseDeclareOnly = checked
+                    onToggled: appSettings.miseDeclareOnly = !checked
                 }
                 ColumnLayout {
                     Layout.fillWidth: true

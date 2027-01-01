@@ -8,12 +8,12 @@ CommandRunner::CommandRunner(QObject *parent)
     : QObject(parent)
 {
     connect(&m_process, &QProcess::readyReadStandardOutput, this, [this] {
-        const QString text = QString::fromLocal8Bit(m_process.readAllStandardOutput());
+        const QString text = m_outDecoder(m_process.readAllStandardOutput());
         m_output += text;
         emit outputReceived(text);
     });
     connect(&m_process, &QProcess::readyReadStandardError, this, [this] {
-        const QString text = QString::fromLocal8Bit(m_process.readAllStandardError());
+        const QString text = m_errDecoder(m_process.readAllStandardError());
         m_output += text;
         emit outputReceived(text);
     });
@@ -48,6 +48,8 @@ void CommandRunner::run(const QString &program, const QStringList &arguments,
         return;
     }
     m_output.clear();
+    m_outDecoder.resetState();
+    m_errDecoder.resetState();
     m_process.setWorkingDirectory(workingDirectory.isEmpty() ? QDir::homePath() : workingDirectory);
     m_process.setProgram(program);
     m_process.setArguments(arguments);

@@ -10,6 +10,8 @@ Rectangle {
     property bool checked: false
     property bool partial: false
     property bool removing: false
+    // Asks for the other state: the user sets checked (usually through its
+    // binding). The box doesn't flip itself, which would break that binding.
     signal toggled()
 
     readonly property bool filled: checked || partial
@@ -21,6 +23,30 @@ Rectangle {
     border.width: filled ? 0 : 2
     border.color: Theme.textOnSurfaceVariant
     opacity: enabled ? 1.0 : 0.38
+
+    // Keyboard and screen readers. Its label is a Text beside it: set
+    // Accessible.name where it is used.
+    activeFocusOnTab: enabled
+    Accessible.role: Accessible.CheckBox
+    Accessible.checkable: true
+    Accessible.checked: checked
+    Accessible.onToggleAction: toggled()
+    Accessible.onPressAction: toggled()
+    Keys.onPressed: e => {
+        if (e.key === Qt.Key_Space) {
+            if (!e.isAutoRepeat) toggled()
+            e.accepted = true
+        }
+    }
+    Rectangle {
+        anchors.fill: parent
+        anchors.margins: -3
+        radius: 6
+        color: "transparent"
+        border.width: 2
+        border.color: Theme.primary
+        visible: root.activeFocus
+    }
 
     Text {
         anchors.centerIn: parent
@@ -34,9 +60,6 @@ Rectangle {
 
     TapHandler {
         enabled: root.enabled
-        onTapped: {
-            root.checked = !root.checked
-            root.toggled()
-        }
+        onTapped: root.toggled()
     }
 }

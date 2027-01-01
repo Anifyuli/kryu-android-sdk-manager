@@ -2,6 +2,7 @@
 
 #include <QHash>
 #include <QSet>
+#include <QStringDecoder>
 #include <QImage>
 #include <QMutex>
 #include <QObject>
@@ -245,6 +246,7 @@ private:
     QHash<QString, QVariantMap> m_details; // by serial
     QHash<QString, qint64> m_detailsAsked; // when details were last fetched (ms since epoch)
     QProcess *m_console = nullptr;
+    QStringDecoder m_consoleDecoder{QStringDecoder::Utf8}; // keeps a character split between reads
     QHash<QString, QProcess *> m_audio; // by serial
     QString m_mirrorSerial;
     QProcess *m_capture = nullptr;

@@ -230,7 +230,7 @@ Item {
                             checked: page.selectedShells[modelData.id] === true
                             onToggled: {
                                 const copy = Object.assign({}, page.selectedShells)
-                                copy[modelData.id] = checked
+                                copy[modelData.id] = !checked
                                 page.selectedShells = copy
                             }
                         }

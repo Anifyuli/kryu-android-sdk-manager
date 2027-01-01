@@ -3,6 +3,7 @@
 #include <QObject>
 #include <QProcess>
 #include <QString>
+#include <QStringDecoder>
 #include <QStringList>
 
 // Runs an external process asynchronously and streams its combined
@@ -39,5 +40,8 @@ private:
 
     QProcess m_process;
     QString m_output;
+    // One decoder per stream keeps a character that a read cut in two.
+    QStringDecoder m_outDecoder{QStringDecoder::System};
+    QStringDecoder m_errDecoder{QStringDecoder::System};
     bool m_busy = false;
 };

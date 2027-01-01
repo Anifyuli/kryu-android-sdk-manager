@@ -140,7 +140,7 @@ Updater::Updater(QObject *parent)
 {
     m_proc.setProcessChannelMode(QProcess::MergedChannels);
     connect(&m_proc, &QProcess::readyRead, this, [this] {
-        m_log += QString::fromLocal8Bit(m_proc.readAll());
+        m_log += m_logDecoder(m_proc.readAll());
         if (m_log.size() > 20000) // keep the end: that's where errors are
             m_log = m_log.right(20000);
         emit changed();
@@ -210,6 +210,7 @@ void Updater::upgrade()
     if (!canUpgrade() || m_proc.state() != QProcess::NotRunning)
         return;
     m_log.clear();
+    m_logDecoder.resetState();
     setState(QStringLiteral("upgrading"));
     m_proc.start(QStringLiteral("pkexec"), packageManager().run);
 }

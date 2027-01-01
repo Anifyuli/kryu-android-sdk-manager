@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QPointer>
 #include <QProcess>
+#include <QStringDecoder>
 
 class QNetworkReply;
 
@@ -80,6 +81,7 @@ private:
     QNetworkAccessManager m_network;
     QPointer<QNetworkReply> m_reply;
     QProcess m_proc;
+    QStringDecoder m_logDecoder{QStringDecoder::System}; // keeps a character split between reads
     QString m_state = QStringLiteral("idle");
     QString m_latest, m_releaseUrl, m_assetUrl, m_assetName, m_notes, m_error, m_log;
     int m_progress = -1;

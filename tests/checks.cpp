@@ -1,11 +1,13 @@
 // Self-checks for logic that is easy to get wrong and hard to try by hand.
 //   cmake --build build --target kryu-checks && ctest --test-dir build
 #include "backend/adbmanager.h"
+#include "backend/commandrunner.h"
 #include "backend/logcatmodel.h"
 #include "backend/sdkmanager.h"
 #include "backend/qrpairing.h"
 
 #include <QCoreApplication>
+#include <QEventLoop>
 #include <cstdio>
 
 static int failures = 0;
@@ -96,6 +98,21 @@ int main(int argc, char **argv)
                                                {QStringLiteral("C:\\Users\\x\\sdk\\system-images\\android-34\\default\\arm64-v8a\\")}).isEmpty(),
               "cleaner: an absolute Windows sysdir still counts as used");
     }
+
+#ifndef Q_OS_WIN
+    // A UTF-8 character cut between two reads still arrives whole: "記" is
+    // E8 A8 98, written as E8, a pause, then A8 98.
+    {
+        CommandRunner runner;
+        QString streamed;
+        QObject::connect(&runner, &CommandRunner::outputReceived, [&](const QString &t) { streamed += t; });
+        QEventLoop loop;
+        QObject::connect(&runner, &CommandRunner::commandFinished, &loop, &QEventLoop::quit);
+        runner.runShell(QStringLiteral("printf '\\350'; sleep 0.3; printf '\\250\\230'"));
+        loop.exec();
+        check(streamed == QString::fromUtf8("\xe8\xa8\x98"), "a character split between reads is decoded whole");
+    }
+#endif
 
     return failures == 0 ? 0 : 1;
 }

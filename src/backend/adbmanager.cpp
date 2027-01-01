@@ -828,12 +828,13 @@ void AdbManager::runCommand(const QString &serial, const QString &commandLine)
     }
     emit consoleCommand(QStringLiteral("adb ") + args.join(QLatin1Char(' ')));
     m_console = new QProcess(this);
+    m_consoleDecoder.resetState();
     m_console->setProcessChannelMode(QProcess::MergedChannels);
     connect(m_console, &QProcess::readyRead, this, [this] {
-        emit consoleOutput(QString::fromUtf8(m_console->readAll()));
+        emit consoleOutput(m_consoleDecoder(m_console->readAll()));
     });
     connect(m_console, &QProcess::finished, this, [this](int code) {
-        emit consoleOutput(QString::fromUtf8(m_console->readAll()));
+        emit consoleOutput(m_consoleDecoder(m_console->readAll()));
         emit consoleExit(code);
         m_console->deleteLater();
         m_console = nullptr;

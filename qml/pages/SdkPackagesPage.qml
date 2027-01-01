@@ -463,7 +463,7 @@ Item {
                                     if (rowItem.isGroup)
                                         page.setSelected(rowItem.modelData.paths, count < rowItem.modelData.paths.length)
                                     else
-                                        page.setSelected([rowItem.modelData.path], checked)
+                                        page.setSelected([rowItem.modelData.path], !checked)
                                 }
                             }
 
@@ -694,7 +694,7 @@ Item {
                                 checked: modelData.enabled
                                 onToggled: {
                                     const list = page.sitesCopy()
-                                    list[index].enabled = checked
+                                    list[index].enabled = !checked
                                     page.saveSites(list)
                                 }
                             }

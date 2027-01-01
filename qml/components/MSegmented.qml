@@ -16,6 +16,21 @@ Rectangle {
     color: Theme.surfaceVariant
     opacity: enabled ? 1 : 0.5
 
+    // Keyboard: Tab reaches it, Left/Right pick the neighbouring option.
+    activeFocusOnTab: enabled
+    Accessible.role: Accessible.PageTabList
+    Keys.onPressed: e => {
+        const step = e.key === Qt.Key_Left ? -1 : e.key === Qt.Key_Right ? 1 : 0
+        if (step === 0)
+            return
+        e.accepted = true
+        const i = currentIndex + step
+        if (i >= 0 && i < options.length)
+            activated(i)
+    }
+    border.width: activeFocus ? 2 : 0
+    border.color: Theme.primary
+
     RowLayout {
         id: segRow
         anchors.fill: parent
@@ -37,6 +52,13 @@ Rectangle {
                 // Option: a string, or { label, unavailable } where unavailable
                 // shows a red ✕ before the label.
                 readonly property bool unavailable: typeof option === "object" && option.unavailable === true
+                readonly property string label: typeof option === "string" ? option
+                                                : (option.label !== undefined ? option.label : option)
+                Accessible.role: Accessible.PageTab
+                Accessible.name: label
+                Accessible.selectable: true
+                Accessible.selected: optionIndex === root.currentIndex
+                Accessible.onPressAction: if (root.enabled) root.activated(optionIndex)
                 Row {
                     id: segmentLabel
                     anchors.centerIn: parent
@@ -50,8 +72,7 @@ Rectangle {
                     }
                     Text {
                         width: Math.min(implicitWidth, 172 - x)
-                        text: typeof option === "string" ? option
-                             : (option.label !== undefined ? option.label : option)
+                        text: parent.parent.label
                         color: optionIndex === root.currentIndex ? Theme.textOnPrimary : Theme.textOnSurfaceVariant
                         font.pixelSize: Theme.fontSizeBody
                         font.weight: optionIndex === root.currentIndex ? Font.Medium : Font.Normal
@@ -64,7 +85,8 @@ Rectangle {
                     onTapped: {
                         if (!root.enabled)
                             return
-                        root.currentIndex = optionIndex
+                        // Only tell: the page's currentIndex binding shows the
+                        // choice (assigning it here would break that binding).
                         root.activated(optionIndex)
                     }
                 }

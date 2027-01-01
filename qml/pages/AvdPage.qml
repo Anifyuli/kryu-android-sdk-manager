@@ -360,6 +360,8 @@ Item {
                 }
                 MButton {
                     glyph: Theme.iconCodes.close
+                    ToolTip.visible: hovered
+                    ToolTip.text: qsTr("Close")
                     variant: "text"
                     onClicked: infoDialog.close()
                 }

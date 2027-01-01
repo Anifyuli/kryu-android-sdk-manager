@@ -253,7 +253,7 @@ Dialog {
                                      || (!row.needsEmulator && !dlg.skipped[row.modelData.key])
                             onToggled: {
                                 const s = Object.assign({}, dlg.skipped)
-                                s[row.modelData.key] = !checked
+                                s[row.modelData.key] = checked // the box asks to flip: ticked now means skipped next
                                 dlg.skipped = s
                             }
                         }
@@ -299,7 +299,7 @@ Dialog {
                         Layout.topMargin: 2
                         enabled: dlg.wantEmulator
                         checked: dlg.createEmulator && dlg.wantEmulator
-                        onToggled: dlg.createEmulator = checked
+                        onToggled: dlg.createEmulator = !checked
                     }
                     Text {
                         Layout.alignment: Qt.AlignTop

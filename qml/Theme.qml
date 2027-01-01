@@ -204,7 +204,6 @@ QtObject {
         "memory": "\uE322",
         "school": "\uE80C",
         "help": "\uE887",
-        "copy": "\uE14D",
         "storage": "\uE1DB",
         "developerBoard": "\uE30D",
         "desktop": "\uE30C",
