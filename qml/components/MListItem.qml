@@ -28,6 +28,22 @@ Rectangle {
 
     property bool hovered: hoverHandler.hovered
 
+    // Keyboard and screen readers: Tab reaches it, Space/Enter open it.
+    activeFocusOnTab: true
+    Accessible.role: Accessible.ListItem
+    Accessible.name: subtitle !== "" ? title + ", " + subtitle : title
+    Accessible.selectable: true
+    Accessible.selected: selected
+    Accessible.onPressAction: clicked()
+    Keys.onPressed: e => {
+        if (e.key === Qt.Key_Space || e.key === Qt.Key_Return || e.key === Qt.Key_Enter) {
+            if (!e.isAutoRepeat) clicked()
+            e.accepted = true
+        }
+    }
+    border.width: activeFocus ? 2 : 0
+    border.color: Theme.primary
+
     // Inset state layer: selection pill + hover wash share the same margins.
     Rectangle {
         anchors.fill: parent

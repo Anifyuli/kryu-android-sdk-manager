@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import Kryu
 
@@ -18,6 +19,27 @@ Item {
     property bool compact: false // small chip-like button (quick actions)
     property int horizontalPadding: compact ? 12 : variant === "text" ? 12 : 20
     signal clicked()
+
+    // Keyboard and screen readers: Tab reaches it, Space/Enter press it, and
+    // it reads as a button named by its label (icon-only: by its tooltip).
+    activeFocusOnTab: enabled && !busy
+    Accessible.role: Accessible.Button
+    Accessible.name: text !== "" ? text : ToolTip.text
+    Accessible.focusable: true
+    Accessible.onPressAction: click()
+    Keys.onPressed: e => {
+        if (e.key === Qt.Key_Space || e.key === Qt.Key_Return || e.key === Qt.Key_Enter) {
+            if (!e.isAutoRepeat) click()
+            e.accepted = true
+        }
+    }
+    function click() {
+        if (!enabled || busy)
+            return
+        if (glyph === Theme.iconCodes.refresh)
+            spinHold.restart()
+        clicked()
+    }
 
     readonly property bool hovered: hoverHandler.hovered
     readonly property bool pressed: tapHandler.pressed
@@ -115,10 +137,16 @@ Item {
     TapHandler {
         id: tapHandler
         enabled: root.enabled && !root.busy
-        onTapped: {
-            if (root.glyph === Theme.iconCodes.refresh)
-                spinHold.restart()
-            root.clicked()
-        }
+        onTapped: root.click()
+    }
+    // Focus ring, shown only when the keyboard focused it (a click takes no focus).
+    Rectangle {
+        anchors.fill: parent
+        anchors.margins: -3
+        radius: height / 2
+        color: "transparent"
+        border.width: 2
+        border.color: Theme.primary
+        visible: root.activeFocus
     }
 }

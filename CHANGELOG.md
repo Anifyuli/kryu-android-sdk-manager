@@ -6,6 +6,23 @@ All notable changes to Kryu are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Buttons, segmented choices, checkboxes and list items work from the
+  keyboard (Tab, then Space or Enter; arrow keys in a segmented choice) and
+  read out to screen readers with a role and a name.
+
+### Fixed
+- Three checkboxes did not change when clicked: keyboard input in the
+  emulator wizard, "save" in the Connect dialog and metered mobile data in
+  the extended controls.
+- A segmented choice or checkbox kept showing an old value after its setting
+  changed elsewhere; the installer choice on the Tools page stays put when its
+  install question is cancelled.
+- Non-ASCII text (as 記 or é) in the ADB console, command output and update
+  log no longer turns into � when a character arrives in two pieces.
+- The device frame has no see-through seam at the edge of the screen at some
+  window sizes.
+
 ## [1.2.4] - 2027-01-01
 
 The sections of the settings have an icon each.
