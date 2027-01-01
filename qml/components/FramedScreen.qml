@@ -112,6 +112,16 @@ Item {
             onPressed: root.Window.window.startSystemMove()
         }
 
+        // Black under the display hole, a bit past its edges: scaled, the
+        // screen's edge falls between pixels and the see-through hole in the
+        // art (and a transparent pop-out window) would show as a thin seam.
+        Rectangle {
+            z: -1
+            visible: root.framed
+            x: screen.x - 2 / root.k; y: screen.y - 2 / root.k
+            width: screen.width + 4 / root.k; height: screen.height + 4 / root.k
+            color: "black"
+        }
         Item {
             id: screen
             z: 1
